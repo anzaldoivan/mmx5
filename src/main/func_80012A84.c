@@ -1,5 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
 #define D_800C931C_as_u16 (*(u16*)&g_pad1_buttons)
 
 extern void SetDispMask(s32);
@@ -12,6 +13,12 @@ extern s32 D_8006FC24;
 extern s32 D_80091D54;
 extern u16 D_8009A41A;
 extern s8 D_8009A424;
+
+#if VERSION >= VER_EU
+#define FRAME_RATE 50
+#else
+#define FRAME_RATE 60
+#endif
 
 void func_80012A84(void) {
     s32 t;
@@ -31,14 +38,14 @@ void func_80012A84(void) {
                 end_task_slot(1);
                 end_task_slot(2);
                 end_task_slot(3);
-                D_8009A41A = 60;
+                D_8009A41A = FRAME_RATE;
                 func_8001E668();
                 func_80016384();
                 func_8002CF20();
                 func_8001E6AC();
             }
         } else {
-            D_8009A41A = 60;
+            D_8009A41A = FRAME_RATE;
         }
     }
 }

@@ -1,8 +1,10 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s32 setup_file_load(s32, s32, s32);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern s32 CdReset(s32);
 extern s32 CdControlB(s32, u8*, u8*);
 extern int VSync(int mode);
@@ -18,6 +20,18 @@ extern u8 D_800D1598;
 extern u8 D_800D1F3C;
 extern u32 D_800E95A0;
 extern s32 D_800E95A4;
+
+#if VERSION < VER_US
+#define D_8007D764_A 0x90
+#define D_8007D764_B 0x91
+#define D_8007D76A_A 0x95
+#define D_8007D76A_B 0x94
+#else
+#define D_8007D764_A 0x88
+#define D_8007D764_B 0x89
+#define D_8007D76A_A 0x8D
+#define D_8007D76A_B 0x8C
+#endif
 
 void func_80056708(u8* arg0) {
     u8 param[8];
@@ -44,9 +58,9 @@ void func_80056708(u8* arg0) {
                 break;
             }
             if (((s8*)p)[0x31] == 1) {
-                D_8007D764 = 0x88;
+                D_8007D764 = D_8007D764_A;
             } else {
-                D_8007D764 = 0x89;
+                D_8007D764 = D_8007D764_B;
             }
             g_playthrough_state.u[0x32] = g_playthrough_state.u[0x31];
             D_800D1598 = 0;
@@ -59,9 +73,9 @@ void func_80056708(u8* arg0) {
         q = g_playthrough_state.u;
         if (((s8*)q)[0xC] == 0x12) {
             if (D_8009A0A2 == 0) {
-                D_8007D76A = 0x8D;
+                D_8007D76A = D_8007D76A_A;
             } else {
-                D_8007D76A = 0x8C;
+                D_8007D76A = D_8007D76A_B;
             }
         }
         break;
@@ -83,7 +97,7 @@ void func_80056708(u8* arg0) {
             setup_file_load(D_8007D758[D_800D1C0C.s], 4, D_8009A758);
             D_800E95A0 = 0;
         } else if (++D_800E95A0 >= 0x259) {
-            func_80066D98(0);
+            CdReadyCallback(0);
             while (CdReset(0) == 0) {
             }
             while (CdControlB(0xE, param, 0) == 0) {

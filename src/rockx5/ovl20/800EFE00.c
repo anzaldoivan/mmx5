@@ -2,11 +2,19 @@
 #include "mmx5/ovl20.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "mmx5/version.h"
+#include "include_asm.h"
 
 extern void func_8002C3CC(void*, void*, s32, s32, s32);
 extern u8 D_800F61F0_ovl20[];
 extern u8 D_800F65F0_ovl20[];
 extern u8 D_800F69F0_ovl20[];
+
+#if VERSION >= VER_EU
+#define TIME_STEP 180000 /* 1 h in 50 Hz frames */
+#else
+#define TIME_STEP 216000 /* 1 h in 60 Hz frames */
+#endif
 
 void func_800EFE00_ovl20(u8* arg0) {
     u8* base;
@@ -29,7 +37,7 @@ void func_800EFE00_ovl20(u8* arg0) {
                       k - *(s8*)(base + 0x27), k);
         ((s32(*)())load_palette)(0x40, D_800F69F0_ovl20, 0x10);
         if (*(s8*)(base + 0x27) == 0) {
-            *(s32*)(arg0 + 0xAC) += 0xFFFCB440;
+            *(s32*)(arg0 + 0xAC) += -TIME_STEP;
             arg0[2]++;
         }
     }
@@ -37,6 +45,14 @@ void func_800EFE00_ovl20(u8* arg0) {
 
 extern u8 D_800F6DF0_ovl20[];
 extern u8 D_800F6DFB_ovl20;
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#define CANCEL_MASK 0x40  /* JP backs out with cross */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#define CANCEL_MASK 0x10  /* US/EU back out with triangle */
+#endif
 
 void func_800EFF4C_ovl20(u8* arg0) {
     s8 old;
@@ -60,7 +76,7 @@ void func_800EFF4C_ovl20(u8* arg0) {
     }
     v.b = D_800F6DF0_ovl20[(s8)g_playthrough_state.u[0x30]];
     g_playthrough_state.u[0x2A] = v.b;
-    if (g_pad1_buttons[2] & 0x840) {
+    if (g_pad1_buttons[2] & (0x800 | CONFIRM_MASK)) {
         arg0[0x49] = v.b;
         if (v.b == 5) {
             arg0[0x44] = 1;
@@ -72,7 +88,7 @@ void func_800EFF4C_ovl20(u8* arg0) {
         arg0[2]++;
         return;
     }
-    if (g_pad1_buttons[2] & 0x10) {
+    if (g_pad1_buttons[2] & CANCEL_MASK) {
         arg0[2] = 8;
         *(s16*)(arg0 + 8) = 0;
     }
@@ -107,7 +123,7 @@ void func_800F00A4_ovl20(u8* arg0) {
             *(s8*)(base + 0x27) = 0x20;
             arg0[1] = 4;
             arg0[2] = 0;
-            *(s32*)(arg0 + 0xAC) += 0x34BC0;
+            *(s32*)(arg0 + 0xAC) += TIME_STEP;
             base[0x2D] = 0;
         }
     }

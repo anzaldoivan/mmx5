@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+PadSetAct	jal	psyz/include/libetc.h	void PadSetAct(int port, unsigned char* data, int len);	refs/psyz/psyz/include/libetc.h:396	void PadSetAct(s32, u8*, s32);	src/main/func_8001255C.c:6	match
+PadSetActAlign	jal	psyz/include/libetc.h	int PadSetActAlign(int port, char* data);	refs/psyz/psyz/include/libetc.h:410	s32 PadSetActAlign(s32, u8*);	src/main/func_8001255C.c:7	match
+PadStartCom	jal	psyz/include/libetc.h	void PadStartCom(void);	refs/psyz/psyz/include/libetc.h:277	void PadStartCom(void);	src/main/system/init_system.c:17	match

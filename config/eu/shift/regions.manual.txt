@@ -1,0 +1,9 @@
+# symport: config/eu/shift/regions.manual.txt -- manual rows for config/eu/shift/regions.txt, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
+# symport: Fill an EU value only from evidence. Then run symport.py port again.
+A.bound	80105000	80105000	# EU exe lui/ori 80105000 at the ported US sites (7 sites, e.g. 80013EF0, 80013F4C), +0
+A.slack	1F62	1F0A	# 80105000 - EU max_end 801030F6 (ovl04, dest 800EE9C8 + EU size)
+A.lo.bound	800FA000	800FA000	# EU B load dest 800FA000 (exe lui/ori at ported 8001369C, 80014310), +0
+A.lo.slack	1F08	1EB0	# 800FA000 - EU max_end 800F8150 (ovl18, dest 800EE9C8 + EU size)
+B.bound	80105000	80105000	# EU exe lui/ori 80105000 at the ported US sites, +0
+B.slack	4E8E	4E8E	# 80105000 - EU max_end 80100172 (ovl34, dest 800FA000 + EU size)

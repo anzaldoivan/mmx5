@@ -1,0 +1,3 @@
+# name via header psyz psyz_cite game game_cite class
+SpuGetKeyStatus	jal	psyz/include/libspu.h	long SpuGetKeyStatus(u_long voice_bit);	refs/psyz/psyz/include/libspu.h:849	s32 SpuGetKeyStatus(s32);	src/main/func_80016E38.c:3,src/main/sound/key_on_sfx_voices.c:5	match
+SpuSetTransferMode	jal	psyz/include/libspu.h	long SpuSetTransferMode(long mode);	refs/psyz/psyz/include/libspu.h:1242	void SpuSetTransferMode(s32 mode);	src/main/80014D00.c:141	ret-mismatch

@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void SetDispMask(s32);
 extern void func_80012EAC(void);
@@ -13,6 +15,12 @@ extern u8* func_8002D2DC(void);
 extern u8 D_8007113C[];
 extern u8 D_80071148[];
 extern u8 D_80071154[];
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20
+#else
+#define CONFIRM_MASK 0x40
+#endif
 
 void func_80021B2C(u8* arg0) {
     u8* base;
@@ -27,7 +35,7 @@ void func_80021B2C(u8* arg0) {
     }
     if (*(s32*)(arg0 + 0x34) == 0) {
         func_800211C4(base + 7, 1);
-        if (!(D_800C9320.h & 0x40)) {
+        if (!(D_800C9320.h & CONFIRM_MASK)) {
             return;
         }
         play_sound(0, 0x22, 0);
@@ -63,7 +71,7 @@ void func_80021B2C(u8* arg0) {
         }
     } else {
         func_800211C4(base + 7, 1);
-        if (!(D_800C9320.h & 0x40)) {
+        if (!(D_800C9320.h & CONFIRM_MASK)) {
             return;
         }
         play_sound(0, 0x22, 0);

@@ -1,0 +1,9 @@
+# symport: config/jp/shift/regions.manual.txt -- manual rows for config/jp/shift/regions.txt, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <JP value or -> TAB # <why>.
+# symport: Fill a JP value only from evidence. Then run symport.py port again.
+A.bound	80105000	80105000	# JP exe lui/ori 80105000 at 7 pairs, as US (T4.c2)
+A.slack	1F62	A9A	# 80105000 - JP max_end 80104566 (ovl04, dest 800EFE38 + JP size) (T4.c2)
+A.lo.bound	800FA000	800FA000	# JP B load dest 800FA000, exe lui/ori at 2 pairs, as US (T4.c2)
+A.lo.slack	1F08	A40	# 800FA000 - JP max_end 800F95C0 (ovl18, dest 800EFE38 + JP size) (T4.c2)
+B.bound	80105000	80105000	# JP exe lui/ori 80105000 at 7 pairs, as US (T4.c2)
+B.slack	4E8E	4E8E	# 80105000 - JP max_end 80100172 (ovl34, dest 800FA000 + JP size) (T4.c2)

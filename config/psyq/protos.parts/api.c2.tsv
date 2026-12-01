@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+CloseTh	jal	-	-	-	s32 CloseTh(s32);	src/main/func_80012C34.c:7,src/main/func_80012EAC.c:5,src/main/task/end_task_slot.c:4	missing-in-psyz
+EnableEvent	jal	psyz/include/libapi.h	long EnableEvent(long event);	refs/psyz/psyz/include/libapi.h:667	M2C_UNK EnableEvent(s32);	src/main/func_8001D220.c:7	match
+EnterCriticalSection	jal	psyz/include/kernel.h	void PS1_EnterCriticalSection(void);	refs/psyz/psyz/include/kernel.h:167	s32 EnterCriticalSection();	src/main/func_80012C34.c:9,src/main/func_80012EAC.c:4,src/main/func_8001D220.c:8,src/main/task/create_task.c:3,src/main/task/end_task_slot.c:3	other:psyz-macro-alias

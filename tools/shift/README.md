@@ -1,7 +1,7 @@
 # tools/shift: exe shiftability
 
 `scan.py` finds values in the exe ELF (`main`) and the overlay ELF (`rockx5`). It finds every value that points into
-SLUS_013.34's range or an overlay region and that no relocation symbolizes. Phase 2.3 drove the exe-target findings to 0 so that the
+the exe range of the version or an overlay region and that no relocation symbolizes. Phase 2.3 drove the exe-target findings to 0 so that the
 exe can be padded and relinked. Phase 2.4 adds the overlay targets (directions exe->exe, exe->ovl, ovl->exe, ovl->ovl).
 
 ## Usage
@@ -18,6 +18,10 @@ each ELF (`<name>.map`) tells text from data.
 
 ## Range
 
+`scan.py` reads the constants of the version from `config/<v>/splat.main.yaml`. The exe name is `name`. The range start
+is the `main` vram. The image end is the first `type: bss` vram. The overlay vram is that vram + `bss_size`, and gp
+is `gp_value`. The US values are the example here: `SLUS_013.34`, 0x80010000, 0x80092000, 0x800EE970 and 0x80091C30.
+
 The range is `[0x80010000, bss_end)`: the image `[0x80010000, 0x80092000)` + bss. Header b_size is 0, so bss_end is
 the end of the exe ELF's alloc NOBITS sections (splat bss subsegment, `.main_bss` → 0x800EE970). Without one, bss_end
 is the highest SHN_ABS symbol below overlay vram 0x800EE970, rounded up to 4, + 4. `scan.py` prints the range as
@@ -25,7 +29,7 @@ is the highest SHN_ABS symbol below overlay vram 0x800EE970, rounded up to 4, + 
 
 Overlay regions (2.4 T1): `scan.py` groups the rockx5 `ovlNN` by `ovlNN_VRAM`. A region is
 `[vram, max ovlNN_VRAM_END)`. These names are ld map symbols, and `scan.py` reads them from the rockx5 ELF symtab.
-Region A is 0x800EE970 (ovl00-29). Region B is 0x800FA000 (ovl30-58). A runs past B's start.
+In US, region A is 0x800EE970 (ovl00-29). Region B is 0x800FA000 (ovl30-58). A runs past B's start.
 
 `scan.py` prints the regions as `shift-scan: ovl regions <lo>..<hi>, …`. Each `.ovlNN` section must start at
 `ovlNN_VRAM` and span `ovlNN_ROM_END - ovlNN_ROM_START`. If a section does not, `scan.py` exits with an error.
@@ -48,7 +52,8 @@ only SHF_ALLOC sections with bytes.
 - A `hilo` finding is a `lui rX` without HI16 + the first lo user without LO16, with the combined value in range. A lo
   user is one of addiu ori lw lh lb lbu lhu sw sh sb lwc2 swc2, with base rX. The window is 8 words. The window stops
   early when an instruction writes rX or when text ends.
-- A `gprel` finding is a load/store/addiu with base $gp and no GPREL16, with `0x80091C30 + simm16` in range.
+- A `gprel` finding is a load/store/addiu with base $gp and no GPREL16, with `gp_value + simm16` in range (US
+  `0x80091C30`).
   `addiu gp,gp,x` is the gp setup, and `scan.py` skips it.
 - A `jal` finding is a j/jal without R_MIPS_26, with the target in range.
 - An `abs` finding is any relocation whose symbol is SHN_ABS (0xfff1) with a value in range. The absolutes that splat
@@ -85,9 +90,11 @@ Each line of `config/us/shift/not_pointers.txt` is `<alias> <site vaddr> <value>
 `scan.py` does not count a listed site with that value, in any rockx5 overlay with that site. Every line needs a
 reason. The shifted replay arbitrates.
 
-The sites are retail vaddrs. With `--retail-exe ELF`, `scan.py` moves each main site to the scanned exe by retail
-symbol+offset. `make shift-scan SHIFT=1` passes the ELF of build/main. If a name is missing in either ELF, `scan.py`
-exits 1.
+With `--retail-exe ELF`, `scan.py` moves each main site, a retail vaddr, to the scanned exe by retail
+symbol+offset. With `--retail-ovl ELF` as well, `scan.py` moves each rockx5 site the same way. A row's overlays are
+the retail sections whose word at the site is the value, or a `lui` of its high half. Each overlay gives one row,
+named by a symbol of that section. `make shift-scan SHIFT=1` passes the ELFs of build/main and build/rockx5. If a
+name or a rockx5 row's overlay is missing, `scan.py` exits 1.
 
 ## Regions and bounds (2.4 T2)
 

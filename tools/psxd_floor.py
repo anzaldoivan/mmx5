@@ -2178,14 +2178,18 @@ def transition(repo, base: Tree, head: Tree, online: bool = False) -> tuple[list
 def state(repo, tree: Tree, here: bool = True, base: Tree | None = None) -> list[tuple[str, str]]:
     """[(check, detail)] for a tree as it stands: its baseline, its ledgers (`base`: the tree the change starts
     from, whose assembly rows are not opened again), and (`here`: the work tree holds this tree) the game's own
-    debt scanner, its README and its category ids."""
+    debt scanner and its category ids (the README entry is disabled below)."""
     out = [("debt", f) for f in state_findings(repo, tree)[0]]
     out += [("names", d) for lv, d in names_findings(repo, tree, base) if lv == "FAIL"]
     if not here:
         return out
     out += own_debt(repo, tree)
-    for check, rel, args in (("readme", "README.md", ["lint", "README.md"]),
-                             ("categories", "config/categories.tsv", ["categories", "config/categories.tsv", "--history"])):
+    # DISABLED: readme (the README lint entry) — 2026-11-30, phase 5.2 T19
+    # Original intent: run `psxd_publish.py lint README.md` in the gate and fail on its findings.
+    # Why disabled: the developer judged the README lint more trouble than help (R545).
+    # Re-enable if the developer asks, or psxdecomp upgrades its lint: restore
+    # ("readme", "README.md", ["lint", "README.md"]) as the first entry of the tuple below.
+    for check, rel, args in (("categories", "config/categories.tsv", ["categories", "config/categories.tsv", "--history"]),):
         if tree.has(rel):
             rc, lines = _sibling_run(repo, *args, "--repo", str(repo))
             if rc:

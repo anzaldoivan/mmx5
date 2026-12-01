@@ -1,5 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 extern int VSync(int mode);
@@ -25,6 +27,7 @@ void func_80035040(void) {
     }
     *(s32*)(p + 0x18) = *(s32*)(p + 0x8);
     *(s32*)(p + 0x1C) = *(s32*)(p + 0xC);
+#if VERSION >= VER_US
     if (D_800C9318 != 0) {
         if (*(volatile u16*)(p + 0x7C) &
             2) { // !FAKE: volatile read keeps the per-test reload
@@ -44,6 +47,7 @@ void func_80035040(void) {
         }
         return;
     }
+#endif
     if (D_80074540[p[5] & 0x3F] != 0) {
         if (q[0x7B] != 0) {
             if ((*(u16*)(q + 0xC) == 2 && *(s8*)(q + 0x26) != 0) ||

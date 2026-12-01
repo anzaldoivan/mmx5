@@ -5,6 +5,7 @@
 #include "mmx5/system.h"
 #include "mmx5/movement.h"
 #include "mmx5/sound.h"
+#include "mmx5/version.h"
 
 extern u8 D_80074EE0[];
 extern u8 D_80076100[];
@@ -236,6 +237,12 @@ void func_800EEE5C_ovl12(ObjEE5C* obj) {
     apply_object_motion(obj);
 }
 
+#if VERSION < VER_US
+#define ACTION_SOUND 0x39 /* JP */
+#else
+#define ACTION_SOUND 0x3D
+#endif
+
 void func_800EEFE0_ovl12(u8* obj) {
     s16 d;
 
@@ -245,7 +252,7 @@ void func_800EEFE0_ovl12(u8* obj) {
         obj[0x15] = 0;
         if ((d < 0 ? -d : d) < 0x20) {
             set_animation(obj, 7);
-            play_sound(2, 0x3D, obj);
+            play_sound(2, ACTION_SOUND, obj);
             obj[6] += 2;
         } else {
             *(s32*)(obj + 0x20) = (d << 16) / 42;
@@ -256,7 +263,7 @@ void func_800EEFE0_ovl12(u8* obj) {
         d = 0x40 - *(u16*)(obj + 0xA);
         if ((d < 0 ? -d : d) < 0x20) {
             set_animation(obj, 7);
-            play_sound(2, 0x3D, obj);
+            play_sound(2, ACTION_SOUND, obj);
             obj[6] += 2;
         } else {
             *(s32*)(obj + 0x20) = (d << 16) / 42;

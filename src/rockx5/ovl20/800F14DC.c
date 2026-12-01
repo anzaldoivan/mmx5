@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 void func_800F14DC_ovl20(u8* arg0) {
     u8* p;
@@ -30,8 +32,14 @@ void func_800F14DC_ovl20(u8* arg0) {
     }
 }
 
+#if VERSION < VER_US
+#define CANCEL_MASK 0x40 /* JP backs out with cross */
+#else
+#define CANCEL_MASK 0x10 /* US/EU back out with triangle */
+#endif
+
 void func_800F15A0_ovl20(u8* arg0) {
-    if (D_800C9320.h & 0x10) {
+    if (D_800C9320.h & CANCEL_MASK) {
         play_sound(5, 1, 0);
         arg0[1] = 7;
         arg0[2] = 2;

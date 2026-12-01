@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsSepPlay	jal	psyz/include/libsnd.h	void SsSepPlay(short sep_access_num, short seq_num, char play_mode, short l_count);	refs/psyz/psyz/include/libsnd.h:650	-	-	no-game-decl
+SsSepSetVol	jal	psyz/include/libsnd.h	void SsSepSetVol(short sep_access_num, short seq_num, short voll, short volr);	refs/psyz/psyz/include/libsnd.h:685	void SsSepSetVol(s32, s32, s32, s32);	src/main/load_stage_entry_file.c:6	arg-mismatch
+SsSepStop	jal	psyz/include/libsnd.h	void SsSepStop(short sep_access_num, short seq_num);	refs/psyz/psyz/include/libsnd.h:675	-	-	no-game-decl

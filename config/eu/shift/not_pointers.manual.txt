@@ -1,0 +1,15 @@
+# symport: config/eu/shift/not_pointers.manual.txt -- manual rows for config/eu/shift/not_pointers.txt, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
+# symport: Fill an EU value only from evidence. Then run symport.py port again.
+rockx5:800FAED8	800FAED8	800FAF30	# owner ovl09: the one overlay whose US word at 800FAED8 is the row value; EU ovl09 word at its port 800FAF30 is the same value
+rockx5:800FB99C	800FB99C	800FB9F4	# owner ovl10: the one overlay whose US word at 800FB99C is the row value; EU ovl10 word at its port 800FB9F4 is the same value
+rockx5:800FBA20	800FBA20	800FBA78	# owner ovl10: the one overlay whose US word at 800FBA20 is the row value; EU ovl10 word at its port 800FBA78 is the same value
+rockx5:800F1F24	800F1F24	800F1F7C	# owner ovl12: the one overlay whose US word at 800F1F24 is the row value; EU ovl12 word at its port 800F1F7C is the same value
+rockx5:800F1EC8	800F1EC8	800F1F20	# owner ovl14: the one overlay whose US word at 800F1EC8 is the row value; EU ovl14 word at its port 800F1F20 is the same value
+rockx5:800FE008	800FE008	800FE060	# owner ovl28: the one overlay whose US word at 800FE008 is the row value; EU ovl28 word at its port 800FE060 is the same value
+rockx5:800FF9E0	800FF9E0	800FF9E0	# owner ovl35: the one overlay whose US word at 800FF9E0 is the row value; EU ovl35 word at its port 800FF9E0 is the same value
+rockx5:800FE864	800FE864	800FE864	# owner ovl36: the one overlay whose US word at 800FE864 is the row value; EU ovl36 word at its port 800FE864 is the same value
+rockx5:800FE8E8	800FE8E8	800FE8E8	# owner ovl36: the one overlay whose US word at 800FE8E8 is the row value; EU ovl36 word at its port 800FE8E8 is the same value
+main:80013528.value	800FA000	800FA000	# EU lui a1,0x800F at 8001354C, ori a1,a1,0xA000 at 80013590 (+0x44, past the 8-word window, as US 8001356C): 800FA000
+rockx5:80102000.value	00000002	800EA802	# EU word at 80102058 (D_80101FF8_ovl07 EU 80102050 + 8): bytes 02 A8 0E 80 = table entry 8 + 3 pad bytes (US 02 00 00 00)
+rockx5:800EE990.value	E7A00804	800E0804	# EU word at 800EE9E8 (D_800EE988_ovl21 EU 800EE9E0 + 8): bytes 04 08 = struct bytes 8-9, 0E 80 = pad before ovl21 text (US A0 E7)

@@ -2,6 +2,8 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s32 func_8001D7E8(u8);
 extern s16 func_8001FF18(void*, s32);
@@ -33,6 +35,12 @@ static inline s32 func_800F107C_ovl24_poll(u8* arg0) {
     return 0;
 }
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
+
 void func_800F107C_ovl24(u8* arg0) {
     u8* p;
     s32 n;
@@ -45,7 +53,7 @@ void func_800F107C_ovl24(u8* arg0) {
         play_sound(0, 0xC, 0);
         D_800D1C00_as_X4_EngineObj.unkA ^= 1;
     }
-    if (g_pad1_buttons[2] & 0x40) {
+    if (g_pad1_buttons[2] & CONFIRM_MASK) {
         play_sound(0, 0x22, 0);
         p = D_800F5F84_ovl24;
         n = 0x5F;

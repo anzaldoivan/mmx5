@@ -1,11 +1,19 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s32 func_8003E6FC(void*, s8);
 extern void player_clear_dash(u8*);
 extern void func_8003CF74(u8*, s32);
 extern void func_8003C5D8(u8* obj);
 extern void func_80043678(u8* obj);
+
+#if VERSION < VER_US
+#define DASH_SOUND 0xA
+#else
+#define DASH_SOUND 0x7
+#endif
 
 s32 func_80041C80(u8* obj) {
     u16 flags;
@@ -38,7 +46,7 @@ s32 func_80041C80(u8* obj) {
             obj[0x8C] = 0;
             player_clear_dash(obj);
             func_8003B33C(obj, 0x67);
-            func_8003CF74(obj, 7);
+            func_8003CF74(obj, DASH_SOUND);
             obj[0x61] = 0;
             obj[0xA4] = 0;
             func_8003C5D8(obj);

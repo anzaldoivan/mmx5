@@ -34,6 +34,9 @@ fetches every tool by pinned checksum or commit. It checks that the extraction m
 The script remembers the path of your dump in an ignored file. Then `make extract` and `make check` use that path as
 their default `CUE=`. To use another dump, give `CUE=/path/to/dump.cue` to make.
 
+The second argument of the script is the version, and it defaults to `us`. The script keeps one remembered path for
+each version: `.run/dump-cue` for `us` and `.run/dump-cue.<version>` for another version.
+
 If you give no argument, the script prepares the toolchain alone. Then it prints a usage line and exits with code 2.
 
 ## Build and check
@@ -68,8 +71,66 @@ hash lists are `config/check.<version>.<binary>.sha`. Shared configuration stays
 To pick a version, set `VERSION` on the make line, for example `make check VERSION=us`.
 The census and progress tools take `--version <version>` for the same choice.
 `make check-all` runs `make check` once for each row of `config/versions.tsv`.
-It prints `check-all: 1 of 1 versions green (us)`.
+It prints `check-all: <green> of <rows> versions green (<versions>)`.
+
+The registry has three rows: `us`, `eu` and `jp`. The `eu` row is the European disc, serial `SLES-03557`. The `jp`
+row is the Japanese disc, serial `SLPM-86666`. All three versions build with the same compiler pin.
+
+To extract the European disc, run this command once.
+
+```sh
+bash bootstrap.sh "/path/to/Mega Man X5 (Europe).cue" eu
+```
+
+The script extracts the disc to `extracted/eu/` and checks that the manifest equals the tracked
+`extracted/eu/manifest.jsonl`. After that, `make extract VERSION=eu` uses the remembered path. You can also give the
+path to make: `make extract VERSION=eu CUE="/path/to/Mega Man X5 (Europe).cue"`.
+
+To extract the Japanese disc, run this command once.
+
+```sh
+bash bootstrap.sh "/path/to/Rockman X5 (Japan).cue" jp
+```
+
+The script extracts the disc to `extracted/jp/` and checks it against the tracked `extracted/jp/manifest.jsonl`.
+After that, `make extract VERSION=jp` uses the remembered path. You can also pass `CUE=` to make, as for EU.
+
+If a version other than `us` has no remembered path and no `CUE=`, `make extract` stops. It names the command to run.
+Make never takes the US dump for another version. If the disc has no executable of the version at its root,
+`tools/extract/extract.py` stops before it writes a file. The executable of each version is in `config/discs.tsv`.
 Each C file compiles with `-DVERSION=VER_<VERSION in capitals>`, for example `-DVERSION=VER_US`.
+
+The script remembers one cue for each version. The US cue is in `.run/dump-cue`. The European cue is in
+`.run/dump-cue.eu` and the Japanese cue is in `.run/dump-cue.jp`.
+
+To build the European version, run these commands in this order. The `rockx5` binary splits against the built
+`main`, so build `main` first.
+
+```sh
+make split build VERSION=eu BINARY=main
+make split build VERSION=eu BINARY=rockx5
+make check VERSION=eu
+```
+
+To build the Japanese version, run the same commands with `VERSION=jp`.
+
+```sh
+make split build VERSION=jp BINARY=main
+make split build VERSION=jp BINARY=rockx5
+make check VERSION=jp
+```
+
+To check every version, run `make check-all`. With all hash lists present, it prints
+`check-all: 3 of 3 versions green (us, eu, jp)`.
+
+```sh
+make check-all
+```
+
+If `config/check.eu.<binary>.sha` exists, the build checks the hash of the binary. If the file does not exist, the
+build prints `build: <out> linked, not byte-checked: no config/check.eu.<binary>.sha`. Then `make check` counts that
+binary as FAIL. Both EU hash lists are in the repository. If the JP hash lists are missing, `make check-all` prints
+`check-all: jp FAIL` and `check-all: 2 of 3 versions green (us, eu)`.
 
 ## Rebuild the disc
 

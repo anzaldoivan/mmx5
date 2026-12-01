@@ -1,0 +1,153 @@
+# symport: config/jp/symbols.rockx5.manual.txt -- manual rows for config/jp/symbols.rockx5.txt, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <JP value or -> TAB # <why>.
+# symport: Fill a JP value only from evidence. Then run symport.py port again.
+D_800F2100_ovl12	0x800F2100	0x800F35DC	# JP from 2 reference sites (fill)
+D_800F20A4_ovl14	0x800F20A4	0x800F3580	# JP from 2 reference sites (fill)
+D_800EEE64_ovl13	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl13 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61EC0)
+D_800EEE64_ovl15	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl15 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61EC8)
+D_800EEE64_ovl17	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl17 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61ED0)
+D_800EEE64_ovl19	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl19 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61ED8)
+D_800EF16C_ovl22	0x800EF16C	0x800F0634	# JP D_800EF16C_ovl22 at 800F0634: 1 reloc words agree (fill: gap +14C8, JP word 800F0634 at main 0x61EE4)
+D_800EF330_ovl23	0x800EF330	0x800F07F8	# JP lui/addiu at JP 80029C74/7C, the port of the US main reloc site 80028810 (reloc_addrs.main rom:0x19010); neighbours +0x14C8 (T4.c1)
+D_800EF848_ovl23	0x800EF848	0x800F0D10	# JP D_800EF848_ovl23 at 800F0D10: 1 reloc words agree (fill: gap +14C8, JP word 800F0D10 at main 0x61EE8)
+D_800F0234_ovl21	0x800F0234	0x800F1718	# JP D_800F0234_ovl21 at 800F1718: 1 reloc words agree (T8.c1 by hand: unbracketed, run below +14E4, JP word 800F1718 at main 0x61EE0)
+D_800F0C98_ovl25	0x800F0C98	0x800F2160	# JP D_800F0C98_ovl25 at 800F2160: 1 reloc words agree (fill: gap +14C8, JP word 800F2160 at main 0x61EF0)
+D_800F1B18_ovl14	0x800F1B18	0x800F2FF4	# JP D_800F1B18_ovl14 at 800F2FF4: 1 reloc words agree (fill: gap +14DC, JP word 800F2FF4 at main 0x61EC4)
+D_800F1B74_ovl12	0x800F1B74	0x800F3050	# JP D_800F1B74_ovl12 at 800F3050: 1 reloc words agree (fill: gap +14DC, JP word 800F3050 at main 0x61EBC)
+D_800F25A4_ovl16	0x800F25A4	0x800F3A6C	# JP D_800F25A4_ovl16 at 800F3A6C: 1 reloc words agree (fill: gap +14C8, JP word 800F3A6C at main 0x61ECC)
+D_800F398C_ovl08	0x800F398C	0x800F4E54	# JP D_800F398C_ovl08 at 800F4E54: 1 reloc words agree (fill: gap +14C8, JP word 800F4E54 at main 0x61EA4)
+D_800F42D0_ovl02	0x800F42D0	0x800F5798	# JP from 2 reference sites (fill)
+D_800F4D40_ovl05	0x800F4D40	0x800F6208	# JP D_800F4D40_ovl05 at 800F6208: 1 reloc words agree (fill: gap +14C8, JP word 800F6208 at main 0x61E94)
+D_800F5F28_ovl24	0x800F5F28	0x800F7450	# JP D_800F5F28_ovl24 at 800F7450: 1 reloc words agree (T8.c1 by hand: unbracketed, run below +1528, JP word 800F7450 at main 0x61EEC)
+D_800F5F94_ovl20	0x800F5F94	0x800F7468	# JP D_800F5F94_ovl20 at 800F7468: 1 reloc words agree (fill: gap +14D4, JP word 800F7468 at main 0x61EDC)
+D_800F70EC_ovl18	0x800F70EC	0x800F85B4	# JP D_800F70EC_ovl18 at 800F85B4: 1 reloc words agree (fill: gap +14C8, JP word 800F85B4 at main 0x61E1C)
+D_800EF2D8_ovl23	0x800EF2D8	-	# ovl23 800EF2D8 in no run
+D_800EF324_ovl23	0x800EF324	0x800F07EC	# JP from 1 reference sites (fill)
+D_800EF2CC_ovl23	0x800EF2CC	-	# ovl23 800EF2CC in no run
+D_800EE988_ovl07	0x800EE988	0x800EFE50	# JP from 1 reference sites (fill)
+D_800EE988_ovl24	0x800EE988	0x800EFE50	# JP from 2 reference sites (fill)
+D_800EE98C_ovl24	0x800EE98C	0x800EFE54	# JP head string at the US offset +0x1C, 1 lui/addiu site (JP rom C2310) (T4.c2)
+D_800EE9A0_ovl24	0x800EE9A0	0x800EFE68	# JP head string at the US offset +0x30, 1 lui/addiu site (JP rom C2384) (T4.c2)
+D_800FF94C_ovl06	0x800FF94C	0x80100E14	# JP from 14 reference sites (fill)
+D_800FF94E_ovl06	0x800FF94E	0x80100E16	# JP from 12 reference sites (fill)
+D_80101F74_ovl07	0x80101F74	-	# ovl07 80101F74 in no run
+D_80101F7C_ovl07	0x80101F7C	-	# ovl07 80101F7C in no run
+D_80101F88_ovl07	0x80101F88	-	# ovl07 80101F88 in no run
+D_80101F94_ovl07	0x80101F94	-	# ovl07 80101F94 in no run
+D_80101FA0_ovl07	0x80101FA0	-	# ovl07 80101FA0 in no run
+D_80101FAC_ovl07	0x80101FAC	-	# ovl07 80101FAC in no run
+D_80101FB0_ovl07	0x80101FB0	0x80103478	# JP from 1 reference sites (fill)
+D_80101FB4_ovl07	0x80101FB4	-	# ovl07 80101FB4 in no run
+D_80101FB8_ovl07	0x80101FB8	0x80103480	# JP from 1 reference sites (fill)
+D_80101FBC_ovl07	0x80101FBC	0x80103484	# JP from 1 reference sites (fill)
+D_80101FBE_ovl07	0x80101FBE	-	# ovl07 80101FBE in no run
+D_80101FC2_ovl07	0x80101FC2	-	# ovl07 80101FC2 in no run
+D_80101FC4_ovl07	0x80101FC4	0x8010348C	# JP from 1 reference sites (fill)
+D_80101FC8_ovl07	0x80101FC8	-	# ovl07 80101FC8 in no run
+D_80101FCC_ovl07	0x80101FCC	0x80103494	# JP from 1 reference sites (fill)
+D_80101FD4_ovl07	0x80101FD4	0x8010349C	# JP from 1 reference sites (fill)
+D_80101FE0_ovl07	0x80101FE0	0x801034A8	# JP from 1 reference sites (fill)
+D_80101FEC_ovl07	0x80101FEC	0x801034B4	# JP from 1 reference sites (fill)
+D_80101FF8_ovl07	0x80101FF8	0x801034C0	# JP from 1 reference sites (fill)
+D_800F3980_ovl08	0x800F3980	-	# ovl08 800F3980 in no run
+D_800F3984_ovl08	0x800F3984	-	# ovl08 800F3984 in no run
+D_800F3988_ovl08	0x800F3988	-	# ovl08 800F3988 in no run
+D_800F18B8_ovl12	0x800F18B8	0x800F2D80	# JP from 1 reference sites (fill)
+D_800F1B68_ovl12	0x800F1B68	-	# ovl12 800F1B68 in no run
+D_800F1B6C_ovl12	0x800F1B6C	-	# ovl12 800F1B6C in no run
+D_800F1B70_ovl12	0x800F1B70	-	# ovl12 800F1B70 in no run
+D_800F1B78_ovl12	0x800F1B78	-	# ovl12 800F1B78 in no run
+D_800F1B7C_ovl12	0x800F1B7C	-	# ovl12 800F1B7C in no run
+D_800F1B80_ovl12	0x800F1B80	-	# ovl12 800F1B80 in no run
+D_800F2000_ovl12	0x800F2000	0x800F34DC	# JP from 1 reference sites (fill)
+D_800F2018_ovl12	0x800F2018	-	# ovl12 800F2018 in no run
+D_800F2028_ovl12	0x800F2028	0x800F3504	# JP from 1 reference sites (fill)
+D_800F2030_ovl12	0x800F2030	-	# ovl12 800F2030 in no run
+D_800F203C_ovl12	0x800F203C	0x800F3518	# JP from 1 reference sites (fill)
+D_800F2044_ovl12	0x800F2044	0x800F3520	# JP from 1 reference sites (fill)
+D_800F2058_ovl12	0x800F2058	0x800F3534	# JP from 1 reference sites (fill)
+D_800F2064_ovl12	0x800F2064	-	# ovl12 800F2064 in no run
+D_800F2068_ovl12	0x800F2068	-	# ovl12 800F2068 in no run
+D_800F206C_ovl12	0x800F206C	-	# ovl12 800F206C in no run
+D_800F2070_ovl12	0x800F2070	0x800F354C	# JP from 1 reference sites (fill)
+D_800F2074_ovl12	0x800F2074	-	# ovl12 800F2074 in no run
+D_800F2078_ovl12	0x800F2078	-	# ovl12 800F2078 in no run
+D_800F2084_ovl12	0x800F2084	-	# ovl12 800F2084 in no run
+D_800F2088_ovl12	0x800F2088	0x800F3564	# JP from 1 reference sites (fill)
+D_800F2090_ovl12	0x800F2090	-	# ovl12 800F2090 in no run
+D_800F2094_ovl12	0x800F2094	0x800F3570	# JP from 1 reference sites (fill)
+D_800F209C_ovl12	0x800F209C	-	# ovl12 800F209C in no run
+D_800F20A4_ovl12	0x800F20A4	0x800F3580	# JP from 1 reference sites (fill)
+D_800F20BC_ovl12	0x800F20BC	0x800F3598	# JP from 1 reference sites (fill)
+D_800F20C0_ovl12	0x800F20C0	0x800F359C	# JP from 1 reference sites (fill)
+D_800F20C4_ovl12	0x800F20C4	0x800F35A0	# JP from 1 reference sites (fill)
+D_800F20C8_ovl12	0x800F20C8	0x800F35A4	# JP from 1 reference sites (fill)
+D_800F20CC_ovl12	0x800F20CC	0x800F35A8	# JP from 1 reference sites (fill)
+D_800F20D0_ovl12	0x800F20D0	0x800F35AC	# JP from 1 reference sites (fill)
+D_800F20DC_ovl12	0x800F20DC	0x800F35B8	# JP from 1 reference sites (fill)
+D_800F20E8_ovl12	0x800F20E8	0x800F35C4	# JP from 1 reference sites (fill)
+D_800F20F4_ovl12	0x800F20F4	0x800F35D0	# JP from 1 reference sites (fill)
+D_800F1860_ovl14	0x800F1860	-	# ovl14 800F1860 in no run
+D_800F1B0C_ovl14	0x800F1B0C	-	# ovl14 800F1B0C in no run
+D_800F1B10_ovl14	0x800F1B10	-	# ovl14 800F1B10 in no run
+D_800F1B14_ovl14	0x800F1B14	-	# ovl14 800F1B14 in no run
+D_800F1B1C_ovl14	0x800F1B1C	-	# ovl14 800F1B1C in no run
+D_800F1B20_ovl14	0x800F1B20	-	# ovl14 800F1B20 in no run
+D_800F1B24_ovl14	0x800F1B24	-	# ovl14 800F1B24 in no run
+D_800F1FA4_ovl14	0x800F1FA4	0x800F3480	# JP from 1 reference sites (fill)
+D_800F1FBC_ovl14	0x800F1FBC	-	# ovl14 800F1FBC in no run
+D_800F1FCC_ovl14	0x800F1FCC	0x800F34A8	# JP from 1 reference sites (fill)
+D_800F1FD4_ovl14	0x800F1FD4	-	# ovl14 800F1FD4 in no run
+D_800F1FE0_ovl14	0x800F1FE0	0x800F34BC	# JP from 1 reference sites (fill)
+D_800F1FE8_ovl14	0x800F1FE8	0x800F34C4	# JP from 1 reference sites (fill)
+D_800F1FFC_ovl14	0x800F1FFC	0x800F34D8	# JP from 1 reference sites (fill)
+D_800F2008_ovl14	0x800F2008	-	# ovl14 800F2008 in no run
+D_800F200C_ovl14	0x800F200C	-	# ovl14 800F200C in no run
+D_800F2010_ovl14	0x800F2010	-	# ovl14 800F2010 in no run
+D_800F2014_ovl14	0x800F2014	0x800F34F0	# JP from 1 reference sites (fill)
+D_800F2018_ovl14	0x800F2018	-	# ovl14 800F2018 in no run
+D_800F201C_ovl14	0x800F201C	-	# ovl14 800F201C in no run
+D_800F2028_ovl14	0x800F2028	-	# ovl14 800F2028 in no run
+D_800F202C_ovl14	0x800F202C	0x800F3508	# JP from 1 reference sites (fill)
+D_800F2034_ovl14	0x800F2034	-	# ovl14 800F2034 in no run
+D_800F2038_ovl14	0x800F2038	0x800F3514	# JP from 1 reference sites (fill)
+D_800F2040_ovl14	0x800F2040	-	# ovl14 800F2040 in no run
+D_800F2048_ovl14	0x800F2048	0x800F3524	# JP from 1 reference sites (fill)
+D_800F2060_ovl14	0x800F2060	0x800F353C	# JP from 1 reference sites (fill)
+D_800F2064_ovl14	0x800F2064	0x800F3540	# JP from 1 reference sites (fill)
+D_800F2068_ovl14	0x800F2068	0x800F3544	# JP from 1 reference sites (fill)
+D_800F206C_ovl14	0x800F206C	0x800F3548	# JP from 1 reference sites (fill)
+D_800F2070_ovl14	0x800F2070	0x800F354C	# JP from 1 reference sites (fill)
+D_800F2074_ovl14	0x800F2074	0x800F3550	# JP from 1 reference sites (fill)
+D_800F2080_ovl14	0x800F2080	0x800F355C	# JP from 1 reference sites (fill)
+D_800F208C_ovl14	0x800F208C	0x800F3568	# JP from 1 reference sites (fill)
+D_800F2098_ovl14	0x800F2098	0x800F3574	# JP from 1 reference sites (fill)
+D_800F5918_ovl20	0x800F5918	0x800F6DEC	# JP from 5 reference sites (fill)
+D_800F5F84_ovl20	0x800F5F84	-	# ovl20 800F5F84 in no run
+D_800EF2AC_ovl23	0x800EF2AC	-	# ovl23 800EF2AC in no run
+D_800EF2D4_ovl23	0x800EF2D4	-	# ovl23 800EF2D4 in no run
+D_800EF2E4_ovl23	0x800EF2E4	0x800F07AC	# JP from 1 reference sites (fill)
+D_800EF2F4_ovl23	0x800EF2F4	-	# ovl23 800EF2F4 in no run
+D_800EF304_ovl23	0x800EF304	0x800F07CC	# JP from 1 reference sites (fill)
+D_800EF32C_ovl23	0x800EF32C	0x800F07F4	# JP from 1 reference sites (fill)
+D_800EF34C_ovl23	0x800EF34C	0x800F0814	# JP from 1 reference sites (fill)
+D_800EF83C_ovl23	0x800EF83C	-	# ovl23 800EF83C in no run
+D_800F5988_ovl24	0x800F5988	-	# ovl24 800F5988 in no run
+D_800F5F2A_ovl24	0x800F5F2A	-	# ovl24 800F5F2A in no run
+D_800F5F2C_ovl24	0x800F5F2C	-	# ovl24 800F5F2C in no run
+D_800F5F30_ovl24	0x800F5F30	-	# ovl24 800F5F30 in no run
+D_800F5F34_ovl24	0x800F5F34	-	# ovl24 800F5F34 in no run
+D_800F5F38_ovl24	0x800F5F38	-	# ovl24 800F5F38 in no run
+D_800F5F74_ovl24	0x800F5F74	0x800F749C	# JP from 6 reference sites (fill)
+D_800F5F76_ovl24	0x800F5F76	0x800F749E	# JP from 6 reference sites (fill)
+D_800F5F78_ovl24	0x800F5F78	0x800F74A0	# JP from 10 reference sites (fill)
+D_800F5F7A_ovl24	0x800F5F7A	0x800F74A2	# JP from 3 reference sites (fill)
+D_800F5F7B_ovl24	0x800F5F7B	0x800F74A3	# JP from 3 reference sites (fill)
+D_800F5F7C_ovl24	0x800F5F7C	0x800F74A4	# JP from 3 reference sites (fill)
+D_800F5F7D_ovl24	0x800F5F7D	0x800F74A5	# JP from 2 reference sites (fill)
+D_800F5F7E_ovl24	0x800F5F7E	0x800F74A6	# JP from 2 reference sites (fill)
+D_800F5F7F_ovl24	0x800F5F7F	0x800F74A7	# JP from 3 reference sites (fill)
+D_800F5F80_ovl24	0x800F5F80	0x800F74A8	# JP from 4 reference sites (fill)
+D_800F5F84_ovl24	0x800F5F84	0x800F74AC	# JP from 5 reference sites (fill)
+D_800F0C94_ovl25	0x800F0C94	-	# ovl25 800F0C94 in no run
+D_800F0CA4_ovl25	0x800F0CA4	-	# ovl25 800F0CA4 in no run

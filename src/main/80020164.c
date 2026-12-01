@@ -2,22 +2,32 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_800132F8(s8 arg);
 extern void func_800211C4(void*, s32);
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#define CANCEL_MASK 0x40  /* JP backs out with cross */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#define CANCEL_MASK 0x10  /* US/EU back out with triangle */
+#endif
 
 void func_80020164(u8* arg0) {
     u8* p = D_8009A420;
 
     if (((s8*)p)[4] == 0) {
-        if (D_800C9320.h & 0x40) {
+        if (D_800C9320.h & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             if (p[7] != 1) {
                 func_800132F8(8);
             }
             arg0[1]++;
             *(s16*)(arg0 + 0xA) = p[7];
-        } else if (D_800C9320.h & 0x10) {
+        } else if (D_800C9320.h & CANCEL_MASK) {
             func_800132F8(8);
             *(s16*)(arg0 + 0xA) = 2;
             arg0[1]++;
@@ -33,14 +43,14 @@ void func_80020230(u8* arg0) {
     u8* p = D_8009A420;
 
     if (((s8*)p)[4] == 0) {
-        if (D_800C9320.h & 0x40) {
+        if (D_800C9320.h & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             if (p[7] != 0) {
                 func_800132F8(8);
             }
             arg0[1]++;
             *(s16*)(arg0 + 0xA) = p[7];
-        } else if (D_800C9320.h & 0x10) {
+        } else if (D_800C9320.h & CANCEL_MASK) {
             func_800132F8(8);
             *(s16*)(arg0 + 0xA) = 2;
             arg0[1]++;

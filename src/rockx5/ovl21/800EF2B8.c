@@ -1,7 +1,10 @@
 #include "types.h"
 #include "mmx5/object.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern Buf800EF2B8 D_800EE988_ovl21;
+extern u8 D_800D1C40[];
 
 void func_800EF2B8_ovl21(u8* obj) {
     Buf800EF2B8 buf;
@@ -22,6 +25,9 @@ void func_800EF2B8_ovl21(u8* obj) {
         }
     }
     if (*(s8*)(obj + 2) == 4 && *(s16*)(obj + 0xA) >= 0xA0) {
+#if VERSION < VER_US
+        play_sound(0, buf.b[D_800D1C40[1]], 0);
+#endif
         *(s16*)(obj + 0xA) = 0xA0;
         obj[4] = 2;
     }

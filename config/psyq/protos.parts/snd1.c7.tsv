@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsStart	jal	psyz/include/libsnd.h	void SsStart(void);	refs/psyz/psyz/include/libsnd.h:289	M2C_UNK SsStart();	src/main/func_80016CD0.c:8	ret-mismatch
+SsUtGetVagAtr	jal	psyz/include/libsnd.h	short SsUtGetVagAtr(short vabId, short progNum, short toneNum, VagAtr* vagatrptr);	refs/psyz/psyz/include/libsnd.h:1356	void SsUtGetVagAtr(s32, s16, s16, u8*);	src/main/sound/key_on_sfx_voices.c:6	other:ret-and-arg
+SsUtKeyOffV	jal	psyz/include/libsnd.h	short SsUtKeyOffV(short voice);	refs/psyz/psyz/include/libsnd.h:1090	s32 SsUtKeyOffV(s16);	src/main/sound/silence_sound.c:4	ret-mismatch

@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_80013288(s32);
 extern s32 func_8002002C(s32);
@@ -87,6 +89,12 @@ extern u8 D_8006FADB;
 extern u8 D_8007301C[];
 extern void func_800132F8(s8 arg);
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20
+#else
+#define CONFIRM_MASK 0x40
+#endif
+
 void func_8002B8F0(void) {
     u8 i;
     u8 j;
@@ -99,7 +107,7 @@ void func_8002B8F0(void) {
         return;
     }
     if ((D_800C931C_as_Pad800218E0.unk4 & 0x800) ||
-        ((D_800C931C_as_Pad800218E0.unk4 & 0x40) &&
+        ((D_800C931C_as_Pad800218E0.unk4 & CONFIRM_MASK) &&
          D_8009A420_as_Sel800218E0.unk7.u == 10)) {
         play_sound(0, 0x22, 0);
         func_800132F8(8);
@@ -151,7 +159,7 @@ void func_8002B8F0(void) {
             }
         }
     } else if (D_8009A420_as_Sel800218E0.unk7.u < 10) {
-        if (D_800C931C_as_Pad800218E0.unk4 & 0x40) {
+        if (D_800C931C_as_Pad800218E0.unk4 & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             D_8006FADB ^= D_8007301C[D_8009A420_as_Sel800218E0.unk7.u - 7];
         }

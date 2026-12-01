@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+open	jal	psyz/include/libapi.h	int open(const char* devname, int flag);	refs/psyz/psyz/include/libapi.h:277	s32 open(u8* name, s32 mode);	src/main/save/memcard_read_save_file.c:6,src/rockx5/ovl24/memcard_write_save_file_ovl24.c:9	match
+read	jal	psyz/include/libapi.h	long read(long fd, void* buf, long n);	refs/psyz/psyz/include/libapi.h:299	s32 read(s32 fd, u8* buf, s32 n);	src/main/save/memcard_read_save_file.c:8,src/rockx5/ovl24/memcard_write_save_file_ovl24.c:10	match
+write	jal	psyz/include/libapi.h	int write(int fd, char* buf, int n);	refs/psyz/psyz/include/libapi.h:312	s32 write(s32 fd, u8* buf, u32 n);	src/rockx5/ovl24/memcard_write_save_file_ovl24.c:11	match

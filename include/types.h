@@ -4921,6 +4921,39 @@ typedef struct {
     u8 x94[7];
     s8 x9B[7];
 } Obj8003F4C4;
+
+typedef struct {
+    /* 0x00 */ u8 pad0[4];
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 unk5;
+    /* 0x06 */ u8 pad6[0x14 - 0x06];
+    /* 0x14 */ u8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 pad17[0x20 - 0x17];
+    /* 0x20 */ s32 unk20;
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s32 unk28;
+    /* 0x2C */ s32 unk2C;
+    /* 0x30 */ u8* unk30;
+    /* 0x34 */ u8 pad34[0x50 - 0x34];
+    /* 0x50 */ u8* unk50;
+    /* 0x54 */ u8* unk54;
+    /* 0x58 */ u8* unk58;
+    /* 0x5C */ u8 unk5C;
+    /* 0x5D */ u8 pad5D[3];
+    /* 0x60 */ u8 unk60;
+    /* 0x61 */ u8 unk61;
+    /* 0x62 */ u8 pad62[0x67 - 0x62];
+    /* 0x67 */ u8 unk67;
+    /* 0x68 */ s32 unk68;
+    /* 0x6C */ u8 pad6C[0x7C - 0x6C];
+    /* 0x7C */ s16 unk7C;
+    /* 0x7E */ u8 pad7E[2];
+    /* 0x80 */ u8 unk80;
+    /* 0x81 */ u8 pad81[3];
+    /* 0x84 */ s32 unk84;
+} Ent5320;
 /* lift: end */
 
 /* X4 object views shared by the X6 ports (adapted from mmx6 x4.h, AGPL-3.0, THIRD_PARTY.md); fields only where

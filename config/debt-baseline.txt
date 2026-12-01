@@ -32,17 +32,22 @@ raise protected 1 2026-11-27 T3: ledger.py reads the former alias slus through l
 raise protected 1 2026-11-27 T5: ledger.py reads census data via layout.census_dir()
 raise protected 2 2026-11-27 T6: build.yml reads the version's check lists; no-rom.yml step names mk/main.mk
 raise protected 4 2026-11-27 T1: scan.py reads config/<v>/symbols; the progress note drops its rules/ cite; B3
+raise protected 1 2026-11-29 T13: build.yml matrix adds SLES_035.57, the EU build job
+raise protected 1 2026-11-29 5.2 T4: scan.py PLACEHOLDER accepts version-tagged names func_jp_/D_jp_ (R229)
+raise protected 2 2026-11-30 5.2 T11: build.yml matrix adds SLPM_866.66, the JP build job; ledger.py version records (T9)
+raise protected 1 2026-12-01 5.2 T19: README lint off in the floor gate state() (R545)
+raise protected 1 2026-12-01 5.2 T19: render_disc drops the target-SHA lines; README Versions table (R545)
 raise asm 2 2026-10-26 first public release with the floor: header.s and game_80013348.s were already counted in dev's baseline
 raise asm 2 2026-10-26 first public release with the floor: header.s and game_80013348.s were already counted in dev's baseline
-74 pin
-238 goto
+75 pin
+240 goto
 21 goto-unmarked
-22898 offset
-45 address
+22918 offset
+47 address
 11 cast
-10219 field
+10266 field
 2 asm
-4260 placeholder
-26914 placeholder-use
-9072 extern
-4102 filename
+4261 placeholder
+26827 placeholder-use
+9112 extern
+4100 filename

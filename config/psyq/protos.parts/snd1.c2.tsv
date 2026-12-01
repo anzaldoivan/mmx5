@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsQuit	jal	psyz/include/libsnd.h	void SsQuit(void);	refs/psyz/psyz/include/libsnd.h:312	void SsQuit(void);	src/main/func_80016294.c:9	match
+SsSepClose	jal	psyz/include/libsnd.h	void SsSepClose(short sep_access_num);	refs/psyz/psyz/include/libsnd.h:640	void SsSepClose(s32);	src/main/80014D00.c:5,src/main/func_80016294.c:4,src/main/func_80016384.c:3,src/main/load_stage_entry_file.c:4	arg-mismatch
+SsSepOpenJ	jal	psyz/include/libsnd.h	short SsSepOpenJ(unsigned long* addr, short vab_id, short seq_num);	refs/psyz/psyz/include/libsnd.h:633	s32 SsSepOpenJ(u8*, s32, s32);	src/main/80014D00.c:6,src/main/load_stage_entry_file.c:5	other:ret-and-arg

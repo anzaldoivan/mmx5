@@ -5,6 +5,8 @@
 #include "mmx5/system.h"
 #include "mmx5/movement.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 #define D_800F1BC4_ovl12 D_800F1B68_ovl14
 #define D_800F1BC8_ovl12 D_800F1B6C_ovl14

@@ -1,5 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern u8 D_80074EE0[];
 extern u8 D_80076560[];
@@ -11,6 +13,12 @@ extern u8 D_800FE388_ovl28[];
 extern u8 D_800FE38C_ovl28[];
 extern u8 D_800FE390_ovl28[];
 extern void* D_800FE6A0_ovl28[];
+
+#if VERSION >= VER_EU
+#define TIMER_2_MIN 0x1770 /* the US 0x1C20 (2 minutes at 60 Hz) at 50 Hz */
+#else
+#define TIMER_2_MIN 0x1C20
+#endif
 
 void func_800F77A8_ovl28(u8* o) {
     s32 v;
@@ -86,7 +94,7 @@ state: {
         }
         t++;
         *(s32*)(o + 0x88) = t;
-        if (t >= 0x1C20 && *(s8*)(o + 5) == 3) {
+        if (t >= TIMER_2_MIN && *(s8*)(o + 5) == 3) {
             *(s32*)(o + 0x88) = -1;
             o[5] = 7;
             o[6] = 0;

@@ -1,12 +1,14 @@
 #include "types.h"
 #include "addr.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void ResetCallback(void);
 extern void StopCallback(void);
 extern void ResetGraph(s32);
 extern void InitGeom(void);
-extern void func_80068028(s32, s32);
-extern void func_80068048(s32);
+extern void SetGeomOffset(s32, s32);
+extern void SetGeomScreen(s32);
 extern void InitCARD(s32);
 extern void StartCARD(void);
 extern void _bu_init(void);
@@ -41,18 +43,27 @@ extern u8 D_800D5188[];
 extern u8 D_800D51A0[];
 extern u8 D_800D51C8[];
 
+#if VERSION >= VER_EU
+#define FRAME_RATE 50
+#define VIDEO_MODE_INIT() SetVideoMode(1) /* PAL only */
+#else
+#define FRAME_RATE 60
+#define VIDEO_MODE_INIT()
+#endif
+
 void init_system(void) {
     s16 rect[4];
     s16 ofs[4];
     u8* disp0;
     u8* env;
 
+    VIDEO_MODE_INIT();
     ResetCallback();
     StopCallback();
     ResetGraph(0);
     InitGeom();
-    func_80068028(0xA0, 0x78);
-    func_80068048(0x200);
+    SetGeomOffset(0xA0, 0x78);
+    SetGeomScreen(0x200);
     InitCARD(0);
     StartCARD();
     env = D_800C933C;
@@ -97,6 +108,6 @@ void init_system(void) {
     read_rock_bin_toc();
     func_80012BD8();
     D_80091D54 = 0;
-    D_8009A41A = 0x3C;
+    D_8009A41A = FRAME_RATE;
     create_task(0, func_8001E048);
 }

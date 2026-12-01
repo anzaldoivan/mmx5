@@ -5,6 +5,8 @@
 #include "mmx5/movement.h"
 #include "mmx5/system.h"
 #include "mmx5/object.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 #define func_800EFAD8_ovl12 func_800EFAD8_ovl14
 #include "shared/func_800EFAD8_ovl12.c"

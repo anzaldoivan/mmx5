@@ -2,6 +2,8 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_80013438(u8*, u8*);
 extern void func_8002002C(s32);
@@ -75,8 +77,14 @@ void func_8001DCC8(u8* a0) {
 
 extern u8 D_800D1F28[];
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
+
 void func_8001DDF4(void) {
-    if (D_800C9320.h & 0x40) {
+    if (D_800C9320.h & CONFIRM_MASK) {
         play_sound(0, 0x22, 0);
         ((s32(*)())func_8002C50C)();
         D_800D1F28[0] = 7;

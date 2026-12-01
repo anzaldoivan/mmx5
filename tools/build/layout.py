@@ -153,12 +153,13 @@ def x6_prog(prog):
 VERSIONED = ("splat.", "symbols.", "reloc_addrs.", "shift")  # address-bound config: config/<VERSION>/<name>
 
 
-def config_path(name):  # an address-bound config file by its flat name (splat.main.yaml, dedup.us.yaml, shift/x)
+def config_path(name, v=None):  # an address-bound config file by its flat name (splat.main.yaml, dedup.us.yaml, shift/x)
+    v = v or VERSION  # v: another registered version's file (version_only_units, 5.2 T4.c1)
     if name == "dedup.us.yaml":
-        return Path("config") / VERSION / "dedup.yaml"
+        return Path("config") / v / "dedup.yaml"
     if name.startswith("check."):  # stays at the top: the kit reads config/check.*.sha
-        return Path("config") / f"check.{VERSION}.{name[len('check.'):]}"
-    return Path("config") / VERSION / name if name.startswith(VERSIONED) else Path("config") / name
+        return Path("config") / f"check.{v}.{name[len('check.'):]}"
+    return Path("config") / v / name if name.startswith(VERSIONED) else Path("config") / name
 
 
 def build_dir(binary=None):
@@ -196,7 +197,8 @@ def census_dir():  # the census tools' data (inventory, groups, report, boundari
 
 PATH_KINDS = {"version": version, "config": config_path, "build": build_dir, "asm": asm_dir, "assets": assets_dir,
               "extracted": extracted_dir, "expected": expected_path, "main": lambda: MAIN,
-              "binaries": lambda: " ".join(BINARIES), "census": census_dir}
+              "binaries": lambda: " ".join(BINARIES), "census": census_dir,
+              "version-only": lambda b: " ".join(str(locate(b, n, seg=s)) for n, s, _ in version_only_units(b))}
 TSV = "config/layout.tsv"
 DEDUP = str(config_path("dedup.us.yaml"))
 SYSTEMS = "docs/oracle/x6-systems.tsv"
@@ -305,13 +307,26 @@ def _parse_yaml(lines):
     return Yaml(opts, {k: tuple(v) for k, v in segs.items()}, units, starts, rdir)
 
 
-def _yaml_file(alias, root):
-    return Path(root) / config_path(f"splat.{alias}.yaml")
+def _yaml_file(alias, root, v=None):
+    return Path(root) / config_path(f"splat.{alias}.yaml", v)
 
 
-def _yaml(alias, root):
-    y = _cached(_yaml_file(alias, root), _parse_yaml)
+def _yaml(alias, root, v=None):
+    y = _cached(_yaml_file(alias, root, v), _parse_yaml)
     return y if y is not None else Yaml({}, {}, [])
+
+
+def version_only_units(alias, root=ROOT):
+    """[(name, seg, line)] of the c units another registered version's yaml lists and this version's does not (a JP-only
+    unit, 5.2 T4.c1): their files are known here, never stray, and config/layout.tsv holds their rows for every version."""
+    seen, out = {(n, s) for n, s, _ in _yaml(alias, root).units}, []
+    reg = Path(root) / "config" / "versions.tsv"  # a tree without a registry (a tool's fixture) is one version
+    for v in versions(root) if reg.is_file() else ():
+        for n, s, ln in (_yaml(alias, root, v).units if v != VERSION else ()):
+            if (n, s) not in seen:
+                seen.add((n, s))
+                out.append((n, s, ln))
+    return out
 
 
 def _parse_unit_rows(lines):
@@ -740,7 +755,7 @@ def rows(root=ROOT):
         held_by = {}  # a merged unit's (segment, stem) -> its members, each keeping its own row
         for m, (stem, sg) in _merged_at(a, root).items():
             held_by.setdefault((sg, stem), []).append(m)
-        for u, sg, _ in _yaml(a, root).units:
+        for u, sg, _ in _yaml(a, root).units + version_only_units(a, root):
             for n in held_by.get((sg, u), [u]):
                 ns = sg or segment(a, n, root)
                 ov = "-" if a == MAIN else (ns or "-")
@@ -973,6 +988,7 @@ def misplaced(root=ROOT):
                 m += 1
             elif loc != home(a, n, root, s):
                 moved.setdefault((a, s), []).append((loc, home(a, n, root, s)))
+        known.update(locate(a, n, root, s) for n, s, _ in version_only_units(a, root))
     for (a, s), files in sorted(moved.items(), key=lambda kv: (kv[0][0], kv[0][1] or "")):
         m += len(files)
         if len(files) > 20:

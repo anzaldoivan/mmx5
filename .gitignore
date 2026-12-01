@@ -35,6 +35,14 @@ __pycache__/
 /extracted/us/*
 !/extracted/us/manifest.jsonl
 !/extracted/us/manifest.sha1
+!/extracted/eu/
+/extracted/eu/*
+!/extracted/eu/manifest.jsonl
+!/extracted/eu/manifest.sha1
+!/extracted/jp/
+/extracted/jp/*
+!/extracted/jp/manifest.jsonl
+!/extracted/jp/manifest.sha1
 
 # 3. Generated disassembly, assets and build output — `make extract` / `make build` recreate them;
 #    the durable record is the symbol file. (A pasted listing of target instructions is class 3 too.)

@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsSeqPlay	jal	psyz/include/libsnd.h	void SsSeqPlay(short seq_access_num, char play_mode, short l_count);	refs/psyz/psyz/include/libsnd.h:501	-	-	no-game-decl
+SsSeqStop	jal	psyz/include/libsnd.h	void SsSeqStop(short seq_access_num);	refs/psyz/psyz/include/libsnd.h:535	-	-	no-game-decl
+SsSetMVol	jal	psyz/include/libsnd.h	void SsSetMVol(short voll, short volr);	refs/psyz/psyz/include/libsnd.h:840	M2C_UNK SsSetMVol(M2C_UNK, M2C_UNK);	src/main/func_80016CD0.c:7	ret-mismatch

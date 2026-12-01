@@ -19,8 +19,8 @@ with their own dump can rebuild the binaries from this README alone.
 | Disc | Serial | Executable | SHA-1 of the data track |
 |---|---|---|---|
 | USA | SLUS-01334 | `SLUS_013.34` | `10709231f857636b5ccd3cd9acebc91458dcb5fd` |
-
-The target `SLUS_013.34` has SHA-1 `476e55ff4ac698a1ee0654c0f08804a5837bd2f3` (`config/check.us.main.sha`). Every build checks its rebuild against it.
+| Europe | SLES-03557 | `SLES_035.57` | `59acd61199db314b16f043e342ce20cd1fe3d37f` |
+| Japan | SLPM-86666 | `SLPM_866.66` | `6cd2e6b1c845fd7dc6f9acd4e265d1adc787ce31` |
 <!-- psxdecomp:disc:end -->
 
 > [!IMPORTANT]
@@ -28,6 +28,18 @@ The target `SLUS_013.34` has SHA-1 `476e55ff4ac698a1ee0654c0f08804a5837bd2f3` (`
 > no vendor SDK. You build from your own legally obtained dump. The `.gitignore` is the firewall. The gate is
 > `tools/audit_public.py` (its sources are in `config/firewall.txt`), and CI runs it on every push. See
 > [`src/NOTICE.md`](src/NOTICE.md).
+
+### Versions
+
+| Version | Executable | Compiler | Checksums |
+|---|---|---|---|
+| [![US](https://decomp.dev/anzaldoivan/mmx5/SLUS_013.34.svg?mode=shield&category=game&label=US)](https://decomp.dev/anzaldoivan/mmx5/SLUS_013.34) | `SLUS_013.34` | gcc 2.95.2 | [`check.us.main.sha`](config/check.us.main.sha), [`check.us.rockx5.sha`](config/check.us.rockx5.sha) |
+| [![EU](https://decomp.dev/anzaldoivan/mmx5/SLES_035.57.svg?mode=shield&category=game&label=EU)](https://decomp.dev/anzaldoivan/mmx5/SLES_035.57) | `SLES_035.57` | gcc 2.95.2 | [`check.eu.main.sha`](config/check.eu.main.sha), [`check.eu.rockx5.sha`](config/check.eu.rockx5.sha) |
+| [![JP](https://decomp.dev/anzaldoivan/mmx5/SLPM_866.66.svg?mode=shield&category=game&label=JP)](https://decomp.dev/anzaldoivan/mmx5/SLPM_866.66) | `SLPM_866.66` | gcc 2.95.2 (see the note) | [`check.jp.main.sha`](config/check.jp.main.sha), [`check.jp.rockx5.sha`](config/check.jp.rockx5.sha) |
+
+Each version builds both code binaries: its executable and `ROCK_X5.BIN`. Every build checks each binary against
+its checksum file. All units compile with gcc 2.95.2. The one exception is the JP-only unit
+`src/main/func_jp_80011EB8.c`, which compiles with gcc 2.7.2 (see `docs/ops/compiler-pin.md`).
 
 ## Progress
 

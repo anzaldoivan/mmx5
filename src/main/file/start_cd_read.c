@@ -1,10 +1,10 @@
 #include "types.h"
 
 extern s32 CdIntToPos(s32, void*);
-extern s32 func_80066D78(s32, s32);
+extern s32 CdReady(s32, s32);
 extern s32 CdControl(s32, u8*, u8*);
 extern int VSync(int mode);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern u8 D_8009811C;
 extern s32 D_800E5A24;
 extern s32 D_800E5A30;
@@ -22,7 +22,7 @@ void start_cd_read(void) {
     CdIntToPos(D_800E5A24, &D_800E5A48);
     D_800E5A24 -= 1;
     for (;;) {
-        if (func_80066D78(1, 0) != 0) {
+        if (CdReady(1, 0) != 0) {
             continue;
         }
         if (CdControl(0xE, &param, 0) == 0) {
@@ -34,9 +34,9 @@ void start_cd_read(void) {
         }
     }
     if (D_800E5A30 == 0) {
-        func_80066D98(func_80015C00);
+        CdReadyCallback(func_80015C00);
     } else {
-        func_80066D98(func_80014A30);
+        CdReadyCallback(func_80014A30);
     }
     while (CdControl(6, 0, 0) == 0) {
     }

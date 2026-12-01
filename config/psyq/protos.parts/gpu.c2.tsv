@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+DrawSync	jal	psyz/include/libgpu.h	int DrawSync(int mode);	refs/psyz/psyz/include/libgpu.h:1116	s32 DrawSync(s32);	src/main/80020FA0.c:3,src/main/func_8001A028.c:16,src/main/func_8001A30C.c:17,src/main/func_8001A628.c:9,src/main/func_8001B1A8.c:4,src/main/main.c:20,src/main/system/init_system.c:22	match
+DrawSyncCallback	jal	psyz/include/libgpu.h	u_long DrawSyncCallback(void (*func)());	refs/psyz/psyz/include/libgpu.h:1080	void DrawSyncCallback(void (*)(void));	src/main/func_8001A028.c:18,src/main/func_8001E0D0.c:5	ret-mismatch
+GetTPage	jal	psyz/include/libgpu.h	u_short GetTPage(int tp, int abr, int x, int y);	refs/psyz/psyz/include/libgpu.h:672	s32 GetTPage(s32 tp, s32 abr, s32 x, s32 y);	src/main/func_80013C04.c:6,src/main/func_80025240.c:7,src/main/func_8002553C.c:7	ret-mismatch

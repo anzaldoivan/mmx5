@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s32 func_80066D78(s32, s32);
+extern s32 CdReady(s32, s32);
 extern s32 CdControlB(s32, s32, u8*);
 extern s32 start_cd_read(s32, s32);
 extern u8 D_8009811C;
@@ -22,7 +22,7 @@ void read_dat_file(s32 arg0, s32 arg1) {
     // !FAKE: pins b to $5 so the table load lands in the argument register (as in poll_rock_bin_read)
     register s32 b asm("$5");
 
-    if (func_80066D78(1, 0) != 0) {
+    if (CdReady(1, 0) != 0) {
         CdControlB(9, 0, 0);
     }
     if (D_8009811C != 0x80) {

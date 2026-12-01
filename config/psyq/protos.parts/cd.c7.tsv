@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+StCdInterrupt	jal	-	-	-	void StCdInterrupt(void);	src/main/func_8001AD8C.c:7	missing-in-psyz
+StFreeRing	jal	psyz/include/libcd.h	u_long StFreeRing(u_long* base);	refs/psyz/psyz/include/libcd.h:586	void StFreeRing(u32* base);	src/main/func_8001A7A8.c:11,src/main/func_8001AAE8.c:10	ret-mismatch
+StGetNext	jal	psyz/include/libcd.h	u_long StGetNext(u_long** addr, u_long** header);	refs/psyz/psyz/include/libcd.h:576	s32 StGetNext(u32** addr, StHdr8130** hdr);	src/main/func_8001A7A8.c:10,src/main/func_8001AAE8.c:5	match

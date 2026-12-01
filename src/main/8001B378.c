@@ -2,6 +2,8 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s32 func_8001D7E8(u8);
 extern s32 func_8001D3A8(u8);
@@ -149,6 +151,14 @@ static inline s32 func_8001B5B8_start(u8* arg0) {
     return 0;
 }
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#define CANCEL_MASK 0x40  /* JP backs out with cross */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#define CANCEL_MASK 0x10  /* US/EU back out with triangle */
+#endif
+
 void func_8001B5B8(u8* arg0) {
     s32 i;
     u8* p;
@@ -191,7 +201,7 @@ void func_8001B5B8(u8* arg0) {
         }
         func_8001B984();
     }
-    if (D_800C931C_as_Pad800218E0.unk4 & 0x10) {
+    if (D_800C931C_as_Pad800218E0.unk4 & CANCEL_MASK) {
         play_sound(0, 0x22, 0);
         ((s32(*)())func_8002C50C)();
         D_800D1F28[0] = 7;
@@ -199,7 +209,8 @@ void func_8001B5B8(u8* arg0) {
         return;
     }
     b = D_800E81D8;
-    if ((D_800C931C_as_Pad800218E0.unk4 & 0x40) && **(u8**)(b + 0xC) != 0xFF) {
+    if ((D_800C931C_as_Pad800218E0.unk4 & CONFIRM_MASK) &&
+        **(u8**)(b + 0xC) != 0xFF) {
         play_sound(0, 0x22, 0);
         b[7] = D_8009A427;
         p = func_8002D27C();
@@ -274,7 +285,7 @@ void func_8001B818(u8* arg0) {
         play_sound(0, 0xC, 0);
         D_800D1C00_as_X4_EngineObj.unkA ^= 1;
     }
-    if (g_pad1_buttons[2] & 0x40) {
+    if (g_pad1_buttons[2] & CONFIRM_MASK) {
         play_sound(0, 0x22, 0);
         p = D_800E81D4;
         n = 0x5F;

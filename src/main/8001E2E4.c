@@ -1,10 +1,24 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_800132F8(s32);
 extern s32 func_80017D88(void);
 extern s8 D_8009A424;
+
+#if VERSION >= VER_EU
+#define IDLE_TIMEOUT 0x3A98 /* 5 min at 50 Hz */
+#else
+#define IDLE_TIMEOUT 0x4650 /* 5 min at 60 Hz */
+#endif
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
 
 void func_8001E2E4(u8* obj) {
     if (D_8009A424 == 0) {
@@ -24,7 +38,7 @@ void func_8001E2E4(u8* obj) {
                 obj[2] = obj[2] + 1;
             }
         }
-        if (g_pad1_buttons[2] & 0x840) {
+        if (g_pad1_buttons[2] & (0x800 | CONFIRM_MASK)) {
             play_sound(0, 0x22, 0);
             func_800132F8(8);
             func_80017D88();
@@ -32,7 +46,7 @@ void func_8001E2E4(u8* obj) {
         }
         if (g_pad1_buttons[2] == 0) {
             *(u16*)(obj + 4) += 1;
-            if (*(s16*)(obj + 4) > 0x4650) {
+            if (*(s16*)(obj + 4) > IDLE_TIMEOUT) {
                 func_80017D88();
                 func_800132F8(8);
                 *(u16*)(obj + 4) = 0;

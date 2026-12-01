@@ -1716,8 +1716,7 @@ segments:
       - [0xADFE4, c, func_800F5154_ovl18]  # carve was: - [0xADFE4, asm, ovl18_800F5154]  # carve
       - [0xAE02C, c, func_800F519C_ovl18]  # carve was: - [0xAE02C, asm, ovl18_800F519C]  # carve
       - [0xAE174, c, func_800F52E4_ovl18]  # carve
-      - [0xAE1B0, asm, ovl18_800F5320]  # carve
-      - [0xAE27C, c, 800F53EC]
+      - [0xAE1B0, c, 800F5320]
       - [0xAE370, c, 800F54E0]
       - [0xAE498, c, func_800F5608_ovl18]  # carve was: - [0xAE498, asm, ovl18_800F5608]  # carve
       - [0xAE4D4, c, 800F5644]

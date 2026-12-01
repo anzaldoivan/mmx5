@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsSetStereo	jal	psyz/include/libsnd.h	void SsSetStereo(void);	refs/psyz/psyz/include/libsnd.h:890	void SsSetStereo(void);	src/main/func_80016D1C.c:5	match
+SsSetTableSize	jal	psyz/include/libsnd.h	void SsSetTableSize(char* table, short s_max, short t_max);	refs/psyz/psyz/include/libsnd.h:332	void SsSetTableSize(void* table, s32 l, s32 t);	src/main/func_80015FAC.c:5	arg-mismatch
+SsSetTickMode	jal	psyz/include/libsnd.h	void SsSetTickMode(long tick_mode);	refs/psyz/psyz/include/libsnd.h:323	void SsSetTickMode(s32 mode);	src/main/func_80015FAC.c:6	match

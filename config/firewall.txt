@@ -26,6 +26,8 @@ glob:  *.toc
 # PCSX-Redux savestates (emulated RAM/VRAM = game bytes; tools/replay/README.md)
 glob:  *.sstate
 purge: SLUS_013.34
+purge: SLES_035.57
+purge: SLPM_866.66
 # extracted/: every path is forbidden except extracted/<v>/manifest.jsonl and manifest.sha1 (tracked, hashes only).
 # <v> is any two-letter version folder (config/versions.tsv), so a new version's folder is covered too.
 # fnmatchcase has no negation and `*` crosses `/`, so the exception is a divergence chain: each line forbids the paths
@@ -70,9 +72,15 @@ glob:  **/*.safetensors
 # ---- hash sources ----
 fixture:  config/firewall-fixture.sha1
 required: extracted/us/manifest.jsonl
+required: extracted/eu/manifest.jsonl
+required: extracted/jp/manifest.jsonl
 required: config/medium.sha1
 required: config/check.us.main.sha                # per-binary contracts: one line each (a glob is satisfied by any match)
 required: config/check.us.rockx5.sha
+required: config/check.eu.main.sha
+required: config/check.eu.rockx5.sha
+required: config/check.jp.main.sha
+required: config/check.jp.rockx5.sha
 # optional: assets/us/retail/manifest.jsonl         # exported DAT entries; loaded by audit_public.py when present (no rule kind)
 
 # ---- psxdecomp: the reference library (upstream clones; never tracked) ----

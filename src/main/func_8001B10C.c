@@ -3,10 +3,10 @@
 void func_8001AF60(void);
 s32 CdControlB(s32, s32, u8*);
 int VSync(int mode);
-void func_800672B8(s32);
-void* func_80066D98(void* func);
+void CdDataCallback(s32);
+void* CdReadyCallback(void* func);
 void DecDCToutCallback(void* func);
-void func_80064788(void);
+void StUnSetRing(void);
 s32 CdReset(s32);
 s32 CdControl(s32, u8*, u8*);
 
@@ -18,10 +18,10 @@ void func_8001B10C(void) {
     while (CdControlB(9, 0, 0) == 0) {
     }
     VSync(0);
-    func_800672B8(0);
-    func_80066D98(0);
+    CdDataCallback(0);
+    CdReadyCallback(0);
     DecDCToutCallback(0);
-    func_80064788();
+    StUnSetRing();
     while (CdReset(0) == 0) {
     }
     VSync(3);

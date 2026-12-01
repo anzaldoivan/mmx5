@@ -2,6 +2,7 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "addr.h"
+#include "mmx5/version.h"
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 extern u8 D_800AA9A8[];
@@ -39,6 +40,12 @@ static inline s32 func_80018400_c(s32 off) {
 static inline s32 func_80018400_b(u8* p) {
     return (s32)p;
 }
+
+#if VERSION < VER_US
+#define WEAPON_ICON_Y 0xD0
+#else
+#define WEAPON_ICON_Y 0xCE
+#endif
 
 void func_80018400(void) {
     s32 n;
@@ -183,14 +190,16 @@ void func_80018400(void) {
             } else {
                 code = 0x11;
             }
-            func_80018AEC(code, 0xE0, 0xCE, 0, 2, 1);
+            func_80018AEC(code, 0xE0, WEAPON_ICON_Y, 0, 2, 1);
         } else {
-            func_80018AEC(D_80070AA0[((s8*)y)[0x14]], 0xE0, 0xCE, 0, 2, 1);
+            func_80018AEC(D_80070AA0[((s8*)y)[0x14]], 0xE0, WEAPON_ICON_Y, 0, 2,
+                          1);
         }
     } else if (((s8*)y)[0x14] == 0 && w[0x1BA] == 0) {
-        func_80018AEC(D_80070AC5, 0xE0, 0xCE, 0, 2, 1);
+        func_80018AEC(D_80070AC5, 0xE0, WEAPON_ICON_Y, 0, 2, 1);
     } else {
-        func_80018AEC(D_80070AB4[func_80018400_d14()], 0xE0, 0xCE, 0, 2, 1);
+        func_80018AEC(D_80070AB4[func_80018400_d14()], 0xE0, WEAPON_ICON_Y, 0,
+                      2, 1);
     }
     func_80019C4C();
 }

@@ -1,0 +1,12 @@
+# vram lib_id version library evidence verdict
+0x80067f98	9	4.7	LIBGTE.LIB	sig:LIBGTE.LIB/MSC00.OBJ	agree
+0x8006c208	1	4.7	LIBC.LIB	sig:LIBC.LIB/A63.OBJ	agree
+0x8006c2c8	0	4.7	LIBAPI.LIB	sig:LIBAPI.LIB/C114.OBJ	agree
+0x8007dd20	17	4.7	LIBSPU.LIB	refs:47	agree
+0x8007e1e4	16	4.7	LIBSND.LIB	refs:14	agree
+0x8007e930	6	4.7	LIBETC.LIB	refs:8	agree
+0x8007fbc0	4	4.7	LIBCD.LIB	refs:55	agree
+0x80081000	7	4.7	LIBGPU.LIB	refs:24	agree
+0x800812a8	14	4.7	LIBPRESS.LIB	refs:13	agree
+0x80091b20	3	4.7	LIBCARD.LIB	elimination	agree
+0x80091b80	12	4.7	LIBPAD.LIB	refs:55	agree
