@@ -520,15 +520,8 @@ def render_disc(ctx: Ctx) -> list[str]:
         h = data_track(medium, d["track"])
         cell = "`%s`%s" % (h, " (Redump)" if d["source"] == "redump" else "") if h else "not recorded yet"
         out.append("| %s | %s | `%s` | %s |" % (d["disc"], d["serial"], d["executable"], cell))
-    seen = []
-    for d in ctx.discs:
-        if d["executable"] in seen:
-            continue
-        seen.append(d["executable"])
-        t = target_sha(ctx.repo, d["executable"])
-        if t:
-            out += ["", "The target `%s` has SHA-1 `%s` (`%s`). Every build checks its rebuild against it."
-                    % (d["executable"], t[0], t[1])]
+    # The per-target SHA-1 lines are dropped (5.2 T19, R545): the hand-written Versions table of the README names
+    # each version's config/check.<v>.<binary>.sha. Was: one line per executable from target_sha().
     return out
 
 

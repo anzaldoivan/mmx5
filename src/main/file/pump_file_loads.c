@@ -7,8 +7,8 @@ void start_cd_read(s32, s32);
 M2C_UNK setup_file_load(M2C_UNK, M2C_UNK, M2C_UNK);
 int VSync(int mode);
 s32 CdReset(s32);
-s32 func_80066D78(s32, s32);
-void* func_80066D98(void* func);
+s32 CdReady(s32, s32);
+void* CdReadyCallback(void* func);
 s32 CdControlB(M2C_UNK, M2C_UNK, u8*);
 extern u8 D_80091D50;
 extern s32 D_80091D54;
@@ -45,7 +45,7 @@ void pump_file_loads(void) {
                 if (D_800E5A30 == 0) {
                     idx = D_800E5BE9;
                     loc = D_800E5BEC;
-                    if (func_80066D78(1, 0) != 0) {
+                    if (CdReady(1, 0) != 0) {
                         CdControlB(9, 0, 0);
                     }
                     if (D_8009811C != 0x80) {
@@ -70,7 +70,7 @@ void pump_file_loads(void) {
                 }
             } else {
                 if (++D_800E5BF0 >= 0x259) {
-                    func_80066D98(0);
+                    CdReadyCallback(0);
                     while (CdReset(0) == 0) {
                     }
                     while (CdControlB(0xE, (s32)param, 0) == 0) {

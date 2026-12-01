@@ -160,7 +160,7 @@ function	main		func_8005A238	_SsInit	accepted	psyq-sig:docs/oracle/annotations.j
 function	main		func_8005A254	SSINIT_OBJ_1C	accepted	psyq-sig:docs/oracle/annotations.jsonl:946	
 function	main		func_8005A284	SSINIT_OBJ_4C	accepted	psyq-sig:docs/oracle/annotations.jsonl:947	
 function	main		func_8005A28C	SSINIT_OBJ_54	accepted	psyq-sig:docs/oracle/annotations.jsonl:948	
-function	main		func_8005A318	SsUtReverbOff	accepted	psyq-sig:docs/oracle/annotations.jsonl:952	
+function	main		func_8005A318	SsUtReverbOff	rejected	psyq-sig:docs/oracle/annotations.jsonl:952	3.7 T4: replaced by SpuInit
 function	main		func_8005A338	SsIsEos	accepted	psyq-sig:docs/oracle/annotations.jsonl:953	
 function	main		func_8005A378	SsSepOpenJ	accepted	psyq-sig:docs/oracle/annotations.jsonl:954	
 function	main		func_8005A3C0	SSOPENPJ_OBJ_48	accepted	psyq-sig:docs/oracle/annotations.jsonl:955	
@@ -2278,3 +2278,45 @@ data	main		D_8007B2E8	g_visual_animation_tables	accepted	x6-twin:docs/oracle/x6-
 data	main		D_80091D58	g_tilemap_layer_stride	accepted	x6-twin:docs/oracle/x6-twins.tsv:3854	4.8 T10: second source xref:src/main/load_stage.c:131; mmx6@344d0c91 config/symbols/basis.tsv:608 code consistent-with-bytes; global pair docs/leads/ram.tsv:24; accepted load_stage (config/names.tsv:2213, addendum-based) sets it to the product of the two per-stage tilemap dimension bytes; no splat label and no symbol line: C0371 placeholder needed; C read: src/main/load_stage.c:115-134
 data	main		D_800C9328	g_draw_info_buffers	accepted	x6-twin:docs/oracle/x6-twins.tsv:3548	4.8 T10: second source xref:src/main/main.c:45; mmx6@344d0c91 config/symbols/basis.tsv:621 code consistent-with-bytes; global pair docs/leads/ram.tsv:29; accepted main (psyq-sig, config/names.tsv:4; not the pairing twin func_8001A628) picks buffer idx*0xB0 each frame and passes its DispEnv/DrawEnv/OT; splat dlabel asm/main/data/8009A0A8.bss.s:489; C read: src/main/main.c:38-50
 data	main		D_800D1C00	g_playthrough_state	provisional	x6-twin:docs/oracle/x6-twins.tsv:3685	4.8 T10: mmx6@344d0c91 config/symbols/basis.tsv:624 community consistent-with-bytes; global pair docs/leads/ram.tsv:31; names the whole 0x1BC block (include/mmx5/globals.h:30-33), not the +0x0 byte; addendum sheet TBL_Playthrough calls it the game state block (consistent) and its +0xC stage (addendum-index.tsv:145) is the field the twin func_80027238 reads; caveat: mmx6's name also comes from an acediez sheet (X6 Tweaks PlaythroughTable), so fall back to provisional if one author counts as one origin; splat dlabel asm/main/data/8009A0A8.bss.s:554 (size 0x1); T10 expert: provisional, mmx6 Tweaks and X5 addendum are one author (acediez), one origin
+data	main		D_80091C30	_gp	provisional	toolchain:docs/ops/toolchain.md:20	linker gp base: crt0 lui/addiu %hi/%lo(_gp), ld_gp_expression. A symbols row lets the EU asm label its gp word
+function	main		func_80059848	_SpuDataCallback	accepted	psyq-sig:config/psyq/x5.names.tsv:23	PSYQ.I: psyqident LIBSPU.LIB/S_DCB.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005A2D8	SsInit	accepted	psyq-sig:config/psyq/x5.names.tsv:39	PSYQ.I: psyqident LIBSND.LIB/SSINIT_C.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005A318	SpuInit	accepted	psyq-sig:config/psyq/x5.names.tsv:40	PSYQ.I: psyqident LIBSPU.LIB/S_I.OBJ boundaries-wrong:UT_ROFF.OBJ, SDK 4.7 object match, relocations checked; SSINIT_C's SpuInit reloc decodes here; replaces SsUtReverbOff (rejected, UT_ROFF.OBJ refused here, config/psyq/x5.objects.tsv boundaries-wrong:UT_ROFF.OBJ)
+function	main		func_8005A908	SsQuit	accepted	psyq-sig:config/psyq/x5.names.tsv:46	PSYQ.I: psyqident LIBSND.LIB/SSQUIT.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005A928	SpuQuit	accepted	psyq-sig:config/psyq/x5.names.tsv:47	PSYQ.I: psyqident LIBSPU.LIB/S_Q.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005E428	SsUtReverbOn	accepted	psyq-sig:config/psyq/x5.names.tsv:117	PSYQ.I: psyqident LIBSND.LIB/UT_RON.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005E6A8	_SsVmDamperOff	accepted	psyq-sig:config/psyq/x5.names.tsv:120	PSYQ.I: psyqident LIBSND.LIB/VM_DOFF.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005EB88	SpuSetNoiseVoice	accepted	psyq-sig:config/psyq/x5.names.tsv:122	PSYQ.I: psyqident LIBSPU.LIB/S_SNV.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005EE78	SpuGetNoiseVoice	accepted	psyq-sig:config/psyq/x5.names.tsv:124	PSYQ.I: psyqident LIBSPU.LIB/S_GNV.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005EED8	SpuSetReverbVoice	accepted	psyq-sig:config/psyq/x5.names.tsv:126	PSYQ.I: psyqident LIBSPU.LIB/S_SRV.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005EF08	SpuGetReverbVoice	accepted	psyq-sig:config/psyq/x5.names.tsv:127	PSYQ.I: psyqident LIBSPU.LIB/S_GRV.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005FCC8	_spu_setInTransfer	accepted	psyq-sig:config/psyq/x5.names.tsv:135	PSYQ.I: psyqident LIBSPU.LIB/S_IT.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005FCF0	_spu_getInTransfer	accepted	psyq-sig:config/psyq/x5.names.tsv:136	PSYQ.I: psyqident LIBSPU.LIB/S_IT.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80062238	SsSetMono	accepted	psyq-sig:config/psyq/x5.names.tsv:156	PSYQ.I: psyqident LIBSND.LIB/VS_MONO.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80062248	SsSetStereo	accepted	psyq-sig:config/psyq/x5.names.tsv:157	PSYQ.I: psyqident LIBSND.LIB/VS_MONO.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80063AD8	SetVideoMode	accepted	psyq-sig:config/psyq/x5.names.tsv:196	PSYQ.I: psyqident LIBETC.LIB/VMODE.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80063AEC	GetVideoMode	accepted	psyq-sig:config/psyq/x5.names.tsv:197	PSYQ.I: psyqident LIBETC.LIB/VMODE.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80064788	StUnSetRing	accepted	psyq-sig:config/psyq/x5.names.tsv:214	PSYQ.I: psyqident LIBCD.LIB/C_003.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80064B38	StSetMask	accepted	psyq-sig:config/psyq/x5.names.tsv:221	PSYQ.I: psyqident LIBCD.LIB/C_010.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80066CD8	CdLastCom	accepted	psyq-sig:config/psyq/x5.names.tsv:238	PSYQ.I: psyqident LIBCD.LIB/S_005.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80066D58	CdSync	accepted	psyq-sig:config/psyq/x5.names.tsv:240	PSYQ.I: psyqident LIBCD.LIB/S_012.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80066D78	CdReady	accepted	psyq-sig:config/psyq/x5.names.tsv:241	PSYQ.I: psyqident LIBCD.LIB/S_013.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80066D98	CdReadyCallback	accepted	psyq-sig:config/psyq/x5.names.tsv:242	PSYQ.I: psyqident LIBCD.LIB/S_015.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_800672B8	CdDataCallback	accepted	psyq-sig:config/psyq/x5.names.tsv:249	PSYQ.I: psyqident LIBCD.LIB/S_023.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067C88	CdStatus	accepted	psyq-sig:config/psyq/x5.names.tsv:257	PSYQ.I: psyqident LIBCD.LIB/S_003.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067C98	CdMode	accepted	psyq-sig:config/psyq/x5.names.tsv:258	PSYQ.I: psyqident LIBCD.LIB/S_004.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067CA8	CdLastPos	accepted	psyq-sig:config/psyq/x5.names.tsv:259	PSYQ.I: psyqident LIBCD.LIB/S_006.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067CB8	CdFlush	accepted	psyq-sig:config/psyq/x5.names.tsv:260	PSYQ.I: psyqident LIBCD.LIB/S_008.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067CD8	CdSyncCallback	accepted	psyq-sig:config/psyq/x5.names.tsv:261	PSYQ.I: psyqident LIBCD.LIB/S_014.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067CF8	CdGetSector2	accepted	psyq-sig:config/psyq/x5.names.tsv:262	PSYQ.I: psyqident LIBCD.LIB/S_022.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80067E08	CdDataSync	accepted	psyq-sig:config/psyq/x5.names.tsv:264	PSYQ.I: psyqident LIBCD.LIB/S_024.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_80068028	SetGeomOffset	accepted	psyq-sig:config/psyq/x5.names.tsv:269	PSYQ.I: psyqident LIBGTE.LIB/REG12.OBJ new:unique, SDK 4.7 object match, the one site in the vendor band
+function	main		func_80068048	SetGeomScreen	accepted	psyq-sig:config/psyq/x5.names.tsv:270	PSYQ.I: psyqident LIBGTE.LIB/REG13.OBJ new:unique, SDK 4.7 object match, the one site in the vendor band
+function	main		func_8006C188	_ExitCard	accepted	psyq-sig:config/psyq/x5.names.tsv:369	PSYQ.I: psyqident LIBCARD.LIB/END.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8006C210	puts	accepted	psyq-sig:config/psyq/x5.names.tsv:370	PSYQ.I: psyqident LIBC.LIB/A63.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8006C2D0	_96_remove	accepted	psyq-sig:config/psyq/x5.names.tsv:381	PSYQ.I: psyqident LIBAPI.LIB/C114.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8006C3B8	EnterCriticalSection	accepted	psyq-sig:config/psyq/x5.names.tsv:395	PSYQ.I: psyqident LIBAPI.LIB/A36.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8006C3C8	ExitCriticalSection	accepted	psyq-sig:config/psyq/x5.names.tsv:396	PSYQ.I: psyqident LIBAPI.LIB/A37.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8006CC68	DsReadyCallback	accepted	psyq-sig:config/psyq/x5.names.tsv:430	PSYQ.I: psyqident LIBDS.LIB/DSCB_2.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8006CC88	DsDataCallback	accepted	psyq-sig:config/psyq/x5.names.tsv:431	PSYQ.I: psyqident LIBDS.LIB/DSCB_4.OBJ new:reloc, SDK 4.7 object match, relocations checked
+function	main		func_8005E408	SsUtReverbOff	accepted	psyq-sig:config/psyq/x5.names.tsv:116	PSYQ.I: psyqident LIBSND.LIB/UT_ROFF.OBJ moved:reloc, SDK 4.7 object match, relocations checked; its SpuSetReverb jal decodes to S_SR's 0x8005E318; was misplaced at 0x8005A318 (now SpuInit)

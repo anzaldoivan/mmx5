@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+dmy_SsContNrpn2	addr	psyz/include/libsnd.h	void dmy_SsContNrpn2(void);	refs/psyz/psyz/include/libsnd.h:1448	void dmy_SsContNrpn2();	src/main/func_80015FAC.c:31	match
+dmy_SsContPanpot	addr	psyz/include/libsnd.h	void dmy_SsContPanpot(void);	refs/psyz/psyz/include/libsnd.h:1444	void dmy_SsContPanpot();	src/main/func_80015FAC.c:27	match
+dmy_SsContResetAll	addr	psyz/include/libsnd.h	void dmy_SsContResetAll(void);	refs/psyz/psyz/include/libsnd.h:1452	void dmy_SsContResetAll();	src/main/func_80015FAC.c:35	match

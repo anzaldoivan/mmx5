@@ -17,7 +17,8 @@ Categories (config/categories.tsv; ids are frozen once published): a PsyQ librar
 every other unit is `game` + `main`; a ROCK_X5.BIN unit is `game` + `rock` + `rock.<ovl>` (one id per overlay with code).
 build_base/build_target are false: objdiff-cli never runs make.
 
-  gen_objdiff.py [--out objdiff.json] [--categories-out config/categories.tsv]
+  [EXE=<exe>] gen_objdiff.py [--out objdiff.json] [--categories-out config/categories.tsv]
+EXE (build.yml's matrix exe) selects its version's config and build tree; unset is SLUS_013.34 (us).
 """
 import argparse
 import json
@@ -29,7 +30,24 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "build"))
 import layout  # noqa: E402
 
-EXE, ALIAS = "SLUS_013.34", layout.MAIN
+ALIAS = layout.MAIN
+
+
+def exe_version(exe):
+    """build.yml's join: the exe's serial in config/discs.tsv, then that serial's row in config/versions.tsv."""
+    rows = lambda f: [r.split("\t") for r in open(os.path.join(layout.ROOT, "config", f)).read().splitlines()
+                      if r and not r.startswith("#")]
+    serial = next((r[1] for r in rows("discs.tsv") if len(r) > 2 and r[2] == exe), None)
+    v = next((r[0] for r in rows("versions.tsv") if serial and len(r) > 1 and r[1] == serial), None)
+    if not v:
+        sys.exit("gen_objdiff: %s has no version in config/discs.tsv and config/versions.tsv" % exe)
+    return v
+
+
+# The job's exe (build.yml passes EXE to the Report step); no EXE is the default version's build
+EXE = os.environ.get("EXE") or "SLUS_013.34"
+if os.environ.get("EXE"):
+    layout.set_version(exe_version(EXE))
 SUB = re.compile(r"^\s*- \[0x([0-9A-Fa-f]+),\s*(c|asm)(?:,\s*([\w.]+))?\]")
 SEG = re.compile(r"^  - name: (\w+)")
 SDK = re.compile(r"^(LIB[A-Z0-9]+_|libgap_)")

@@ -10,8 +10,8 @@ extern void func_80013E14(void);
 extern void start_cd_read(s32, s32);
 extern void func_80013D94(void);
 extern void setup_file_load(s32, s32, s32);
-extern s32 func_80066D78(s32, s32);
-extern void* func_80066D98(void* func);
+extern s32 CdReady(s32, s32);
+extern void* CdReadyCallback(void* func);
 
 extern u8 D_80091D50;
 extern s32 D_80091D54;
@@ -56,7 +56,7 @@ void wait_for_file_load(s32 a0, s32 a1) {
                 u8 idx = D_800E5BE9;
                 s32 v = D_800E5BEC;
 
-                if (func_80066D78(1, 0) != 0) {
+                if (CdReady(1, 0) != 0) {
                     CdControlB(9, 0, 0);
                 }
                 if (D_8009811C != 0x80) {
@@ -78,7 +78,7 @@ void wait_for_file_load(s32 a0, s32 a1) {
                 setup_file_load(D_800E5BE9, D_800E5BEA, D_800E5BEC);
             }
         } else if (++D_800E5BF0 >= 0x259) {
-            func_80066D98(0);
+            CdReadyCallback(0);
             while (CdReset(0) == 0) {
             }
             while (CdControlB(0xE, (u8*)&sp18, 0) == 0) {

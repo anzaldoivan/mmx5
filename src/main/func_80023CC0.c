@@ -1,5 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_8002414C(u8*);
 extern u8* D_800E8514;
@@ -21,6 +23,12 @@ static inline void func_80023CC0_clr(u8** pp) {
         (*pp)[3] = 0;
     }
 }
+
+#if VERSION < VER_US
+#define FUNC_80023CC0_X6 (-0x78)
+#else
+#define FUNC_80023CC0_X6 (-0x5C)
+#endif
 
 void func_80023CC0(u8* o) {
     switch (o[0xD]) {
@@ -56,7 +64,7 @@ void func_80023CC0(u8* o) {
             } else {
                 D_800E8538 = 0;
                 o[0xC] = 1;
-                *(s16*)(o + 0x6) = -0x5C;
+                *(s16*)(o + 0x6) = FUNC_80023CC0_X6;
                 *(s16*)(o + 0x8) = 0x1D;
                 o[0xE]++;
                 func_8002414C(o);

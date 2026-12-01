@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "addr.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern u32* D_80098118;
 extern u8 D_800D1CAA;
@@ -16,6 +18,11 @@ static inline void func_800EFA84_ovl25_spawn(u8* obj) {
     }
 }
 
+#if VERSION >= VER_EU
+// clang-format off: splat reads the name after the comma, one line
+INCLUDE_ASM("asm/eu/rockx5/nonmatchings/ovl25/func_800EFA84_ovl25", func_800EFA84_ovl25);
+// clang-format on
+#else
 void func_800EFA84_ovl25(u8* obj) {
     s32 b;
     s32 n;
@@ -123,3 +130,4 @@ void func_800EFA84_ovl25(u8* obj) {
     }
     obj[0x15] = 0;
 }
+#endif

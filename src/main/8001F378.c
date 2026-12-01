@@ -2,6 +2,8 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void LoadImage(void*, void*);
 extern void func_80013288(int);
@@ -106,6 +108,14 @@ extern u8 D_8006FADC;
 extern u8 D_800D1F28[];
 extern u8 D_80071048[];
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#define CANCEL_MASK 0x40  /* JP backs out with cross */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#define CANCEL_MASK 0x10  /* US/EU back out with triangle */
+#endif
+
 void func_8001F608(u8* arg0) {
     u8 old;
     u8 t;
@@ -119,13 +129,13 @@ void func_8001F608(u8* arg0) {
     if (((s8*)b)[4] != 0) {
         return;
     }
-    if ((g_pad1_buttons[2] & 0x10) && D_8009A420[7] != 4) {
+    if ((g_pad1_buttons[2] & CANCEL_MASK) && D_8009A420[7] != 4) {
         func_800132F8(8);
         D_8009A420[7] = 5;
         arg0[1]++;
         return;
     }
-    if ((g_pad1_buttons[2] & 0x40) &&
+    if ((g_pad1_buttons[2] & CONFIRM_MASK) &&
         (D_8009A420[7] == 2 || D_8009A420[7] == 5)) {
         play_sound(0, 0x22, 0);
         func_800132F8(8);
@@ -134,12 +144,12 @@ void func_8001F608(u8* arg0) {
     }
     old = D_8009A420[7];
     func_800211C4(&D_8009A420[7], *(s16*)(arg0 + 8));
-    if ((g_pad1_buttons[2] & 0xA040) && D_8009A420[7] == 3) {
+    if ((g_pad1_buttons[2] & (0xA000 | CONFIRM_MASK)) && D_8009A420[7] == 3) {
         play_sound(0, 0xC, 0);
         D_800D1599 ^= 1;
         func_80016D1C(D_800D1599);
     }
-    if ((g_pad1_buttons[2] & 0xA040) && D_8009A420[7] == 1) {
+    if ((g_pad1_buttons[2] & (0xA000 | CONFIRM_MASK)) && D_8009A420[7] == 1) {
         play_sound(0, 0xC, 0);
         D_8006FADD ^= 1;
     }
@@ -162,7 +172,7 @@ void func_8001F608(u8* arg0) {
         }
     }
     d = g_pad1_buttons[2];
-    if ((d & 0xA050) && D_8009A420[7] == 4) {
+    if ((d & (0xA000 | CANCEL_MASK | CONFIRM_MASK)) && D_8009A420[7] == 4) {
         q = D_800D1F28;
         t = q[3];
         if (d & 0x8000) {
@@ -179,9 +189,9 @@ void func_8001F608(u8* arg0) {
             play_sound(0, 0xC, 0);
         }
         e = g_pad1_buttons[2];
-        if (e & 0x10) {
+        if (e & CANCEL_MASK) {
             func_80017D88();
-        } else if (e & 0x40) {
+        } else if (e & CONFIRM_MASK) {
             func_80017D88();
             func_800177B0(D_80071048[((s8*)r)[3]], 0x7F);
         }

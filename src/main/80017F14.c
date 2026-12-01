@@ -15,7 +15,7 @@ void func_80017F14(void) {
 
 #define M2C_UNK s32
 
-s8 func_80066D58(M2C_UNK, u8*);
+s8 CdSync(M2C_UNK, u8*);
 s32 CdControl(M2C_UNK, M2C_UNK, u8*);
 extern s8 D_800D1F3C;
 extern s32 D_800E8060;
@@ -24,7 +24,7 @@ extern u8 D_800E8088;
 void func_80017F30(void) {
     s8 temp_v0;
 
-    temp_v0 = func_80066D58(1, &D_800E8088);
+    temp_v0 = CdSync(1, &D_800E8088);
     if ((temp_v0 == 2) && !(D_800E8088 & 0x40) &&
         (CdControl(0x1B, 0, &D_800E8088) != 0)) {
         D_800D1F3C = temp_v0;
@@ -55,7 +55,7 @@ void func_80017FB4(void) {
 
 #define M2C_UNK s32
 
-s8 func_80066D58(M2C_UNK, u8*);
+s8 CdSync(M2C_UNK, u8*);
 s32 CdControl(M2C_UNK, M2C_UNK, u8*);
 extern u8 D_800A51A4;
 extern s8 D_800E805E;
@@ -67,7 +67,7 @@ extern s32 D_800E8094;
 void func_80018040(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80066D58(1, 0);
+    temp_v0 = CdSync(1, 0);
     if ((temp_v0 == 2) && (D_800E8094 != 0) && (D_800A51A4 == 0) &&
         (CdControl(0x1B, 0, &D_800E8088) != 0)) {
         D_800E8090 = 0;
@@ -81,7 +81,7 @@ void func_80018040(void) {
 
 #define M2C_UNK s32
 
-s8 func_80066D58(M2C_UNK, u8*);
+s8 CdSync(M2C_UNK, u8*);
 s32 CdControlB(M2C_UNK, M2C_UNK, u8*);
 void SsSetSerialAttr(M2C_UNK, M2C_UNK, M2C_UNK);
 void func_80017E98(u8 vol);
@@ -92,7 +92,7 @@ extern s32 D_800E8094;
 void func_800180DC(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80066D58(1, 0);
+    temp_v0 = CdSync(1, 0);
     if (temp_v0 == 2) {
         if (D_800E8094 == temp_v0) {
             if (CdControlB(9, 0, 0) == 0) {
@@ -117,7 +117,7 @@ void func_800180DC(void) {
 
 #define M2C_UNK s32
 
-s8 func_80066D58(M2C_UNK, u8*);
+s8 CdSync(M2C_UNK, u8*);
 s32 CdControl(M2C_UNK, M2C_UNK, u8*);
 s32 CdControlF(M2C_UNK, M2C_UNK*);
 extern s32 D_800E8060;
@@ -127,7 +127,7 @@ extern u8 D_800E80A8;
 void func_80018188(void) {
     s32 var_v0;
 
-    if (func_80066D58(1, 0) == 2) {
+    if (CdSync(1, 0) == 2) {
         if (D_800E80A8 == 0) {
             var_v0 = CdControl(0x15, &D_800E804C, 0);
         } else {
@@ -145,13 +145,13 @@ void func_80018188(void) {
 
 #define M2C_UNK s32
 
-s8 func_80066D58(M2C_UNK, u8*);
+s8 CdSync(M2C_UNK, u8*);
 s32 CdControl(M2C_UNK, M2C_UNK, u8*);
 extern s32 D_800E8060;
 extern M2C_UNK D_800E80AC;
 
 void func_80018208(void) {
-    if ((func_80066D58(1, 0) == 2) && (CdControl(0xD, &D_800E80AC, 0) != 0)) {
+    if ((CdSync(1, 0) == 2) && (CdControl(0xD, &D_800E80AC, 0) != 0)) {
         D_800E8060 = 5;
     }
 }
@@ -166,13 +166,13 @@ extern s8 D_800E805E;
 extern s32 D_800E8060;
 
 #define M2C_UNK s32
-s8 func_80066D58(M2C_UNK, u8*);
+s8 CdSync(M2C_UNK, u8*);
 s32 CdControl(M2C_UNK, M2C_UNK, u8*);
 void func_80018258(void) {
 
     u8 sp10;
 
-    if (((int (*)())func_80066D58)(1, 0) == 0x02) {
+    if (((int (*)())CdSync)(1, 0) == 0x02) {
         sp10 = 0x80 | 0x40 | 0x08;
         if (((int (*)())CdControl)(0x0e, &sp10, &D_800E8088) != 0) {
             VSync(3);

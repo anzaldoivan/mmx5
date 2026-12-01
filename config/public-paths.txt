@@ -25,6 +25,8 @@ docs/oracle/x6-systems.tsv
 docs/prior-art.md
 docs/progress.md
 docs/publish/contract.md
+extracted/eu/manifest.jsonl
+extracted/jp/manifest.jsonl
 extracted/us/manifest.jsonl
 include/
 mk/disc.mk
@@ -43,6 +45,7 @@ tools/bin/binutils-mipsel-linux-gnu.deb.sha256
 tools/bin/libsframe1.deb.sha256
 tools/bin/pcsx-redux.sha256
 tools/bootstrap.sh
+tools/build/aspsx_post.py
 tools/build/layout.py
 tools/build/splat_root.py
 tools/build/undef_by_name.py

@@ -1,8 +1,16 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
 extern s32 D_800D1CAC;
+
+#if VERSION >= VER_EU
+#define FRAMES_PER_HOUR 180000 /* the US 216000 (60 Hz) scaled to 50 Hz */
+#else
+#define FRAMES_PER_HOUR 216000
+#endif
 
 void func_800F2814_ovl20(u8* obj) {
     s32 t;
@@ -13,9 +21,9 @@ void func_800F2814_ovl20(u8* obj) {
     if (t < 0) {
         n = 0;
     } else {
-        q = t / 216000;
+        q = t / FRAMES_PER_HOUR;
         n = q;
-        if (t != q * 216000) {
+        if (t != q * FRAMES_PER_HOUR) {
             n++;
         }
     }

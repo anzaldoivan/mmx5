@@ -1,8 +1,16 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern u8 D_8009A427;
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
 
 void func_800EF74C_ovl24(u8* arg0) {
     s32 two = 2;
@@ -28,7 +36,7 @@ void func_800EF74C_ovl24(u8* arg0) {
             p[7] = v + 1;
         }
     }
-    if (g_pad1_buttons[2] & 0x40) {
+    if (g_pad1_buttons[2] & CONFIRM_MASK) {
         play_sound(0, 0x22, 0);
         switch (D_8009A427) {
         case 0:

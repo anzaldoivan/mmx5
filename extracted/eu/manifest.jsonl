@@ -1,0 +1,18 @@
+{"kind": "system", "lba": 0, "mode": "mixed", "path": "@system/area", "sectors": 16, "sha1": "8b5a5a859f876dd5a77e0a45f6289cf9f2a79998", "size": 37632}
+{"kind": "system", "lba": 16, "mode": "form1", "path": "@system/descriptors", "sectors": 2, "sha1": "02d5cf109df4c31c8cedca79dde88b8a068a30ad", "size": 4704}
+{"kind": "system", "lba": 18, "mode": "form1", "path": "@system/pathtable_l", "sectors": 1, "sha1": "f807e6ab16342c0ecfd97a22a127de83726e0c0d", "size": 2352}
+{"kind": "system", "lba": 19, "mode": "form1", "path": "@system/pathtable_l2", "sectors": 1, "sha1": "06bad3696e0f3784a1aa047196595240e750404f", "size": 2352}
+{"kind": "system", "lba": 20, "mode": "form1", "path": "@system/pathtable_m", "sectors": 1, "sha1": "30fde9fd94c3d86176647983e0ff575e2838971e", "size": 2352}
+{"kind": "system", "lba": 21, "mode": "form1", "path": "@system/pathtable_m2", "sectors": 1, "sha1": "561b74962a2fcbdf344afafa590ac3119ea70ab3", "size": 2352}
+{"kind": "dir", "lba": 22, "mode": "form1", "path": "/", "sectors": 1, "sha1": "77ed2b2daa90ce70abd5ab59ef7b83540bde9e79", "size": 2048}
+{"kind": "dir", "lba": 23, "mode": "form1", "path": "STR", "sectors": 1, "sha1": "68df68be7670dac4d8756bbf1bdc1d3ad2d71da7", "size": 2048}
+{"kind": "dir", "lba": 24, "mode": "form1", "path": "XA", "sectors": 1, "sha1": "4ac49756fabe4b3f74c3f17a1db14089b0283066", "size": 2048}
+{"kind": "file", "lba": 25, "mode": "form1", "path": "SYSTEM.CNF", "sectors": 1, "sha1": "38fdd7f6d3c4a0a546cb20e5cd060ea1edd0bed6", "size": 68}
+{"kind": "file", "lba": 26, "mode": "mixed", "path": "XA/BGM.XA", "sectors": 194328, "sha1": "e4c292c3337c44b790ca99dc4c3548c9efe1484f", "size": 397983744}
+{"kind": "file", "lba": 194354, "mode": "mixed", "path": "STR/CAPLOGO.STR", "sectors": 936, "sha1": "464cfefd1435522c9be8bd4066ac314e45bcf1f1", "size": 1916928}
+{"kind": "file", "lba": 195290, "mode": "mixed", "path": "STR/X5OP.STR", "sectors": 9984, "sha1": "be537137b8781385ef7aef97ff519b99736c98ed", "size": 20447232}
+{"kind": "file", "lba": 205274, "mode": "form1", "path": "SLES_035.57", "sectors": 261, "sha1": "26eb3377f5f9d64fa61493d97170d162bc8d5245", "size": 534528}
+{"kind": "file", "lba": 205535, "mode": "form1", "path": "ROCK_X5.BIN", "sectors": 676, "sha1": "042c474b79f7e75ac37b97d33ebe5ef8e78cdd09", "size": 1384448}
+{"kind": "file", "lba": 206211, "mode": "form1", "path": "ROCK_X5.DAT", "sectors": 23406, "sha1": "6715bdf37202d1dbf72f88bdaf7e31e5a0152548", "size": 47935488}
+{"content_sha1": "6b7d3dda0242e62c7bc1d32bd898e6f2b6bb0530", "kind": "file", "lba": 229617, "mode": "form1", "path": "ZNULL.DAT", "sectors": 18088, "size": 37044000, "trivial": true}
+{"kind": "coverage", "sectors_accounted": 247705, "sectors_total": 247855}

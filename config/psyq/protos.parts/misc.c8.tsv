@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+DecDCToutCallback	jal	psyz/include/libpress.h	DecDCCb DecDCToutCallback(DecDCCb func);	refs/psyz/psyz/include/libpress.h:177	void DecDCToutCallback(void* func);	src/main/func_8001A7A8.c:5,src/main/func_8001B10C.c:8	ret-mismatch
+DecDCTvlc	jal	psyz/include/libpress.h	int DecDCTvlc(u_long* bs, u_long* buf);	refs/psyz/psyz/include/libpress.h:229	void DecDCTvlc(u32* bs, u32* buf);	src/main/func_8001A7A8.c:15,src/main/func_8001AAE8.c:9	ret-mismatch
+SpuClearReverbWorkArea	jal	psyz/include/libsnd.h	long SpuClearReverbWorkArea(long rev_mode);	refs/psyz/psyz/include/libsnd.h:1484	s32 SpuClearReverbWorkArea(s32 mode);	src/main/func_80015FAC.c:8	match

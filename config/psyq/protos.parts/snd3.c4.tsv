@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+dmy_SsSetNrpnVabAttr17	addr	psyz/include/libsnd.h	void dmy_SsSetNrpnVabAttr17(void);	refs/psyz/psyz/include/libsnd.h:1470	void dmy_SsSetNrpnVabAttr17();	src/main/func_80015FAC.c:54	match
+dmy_SsSetNrpnVabAttr18	addr	psyz/include/libsnd.h	void dmy_SsSetNrpnVabAttr18(void);	refs/psyz/psyz/include/libsnd.h:1471	void dmy_SsSetNrpnVabAttr18();	src/main/func_80015FAC.c:55	match
+dmy_SsSetNrpnVabAttr19	addr	psyz/include/libsnd.h	void dmy_SsSetNrpnVabAttr19(void);	refs/psyz/psyz/include/libsnd.h:1472	void dmy_SsSetNrpnVabAttr19();	src/main/func_80015FAC.c:56	match

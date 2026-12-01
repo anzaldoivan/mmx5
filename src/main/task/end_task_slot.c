@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_8006C3B8();
+extern s32 EnterCriticalSection();
 extern s32 CloseTh(s32);
-extern s32 func_8006C3C8();
+extern s32 ExitCriticalSection();
 
 void end_task_slot(s32 idx) {
     u8* p;
@@ -10,8 +10,8 @@ void end_task_slot(s32 idx) {
     p = (u8*)((idx << 7) + 0x801F8100);
     if (*(u16*)p != 0) {
         *(s16*)p = 0;
-        func_8006C3B8();
+        EnterCriticalSection();
         CloseTh(*(s32*)(p + 8));
-        func_8006C3C8();
+        ExitCriticalSection();
     }
 }

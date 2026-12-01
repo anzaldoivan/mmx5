@@ -219,3 +219,5 @@ main 80014310 800FA000 -- real pointer, region B base as a C constant (lui/ori),
 main 80013528 800FA000 -- real pointer, region B base as a C constant (lui, ori at 8001356C past the scan window), a symbol loses the byte match, R96 (3.8 T2)
 rockx5 800F6B24 800FA000 -- ovl18 real pointer, region B base as a C constant (lui/ori), a symbol gives lui/addiu and loses the byte match, R96 (3.8 T2)
 rockx5 800F6C1C 800FA000 -- ovl18 real pointer, region B base as a C constant (lui/ori), a symbol gives lui/addiu and loses the byte match, R96 (3.8 T2)
+rockx5 80102000 00000002 -- ovl07 u8 table D_80101FF8_ovl07 (9 entries) + 3 pad bytes. EU pad A8 0E 80 reads 800EA802, not a pointer
+rockx5 800EE990 E7A00804 -- ovl21 10-byte Buf800EF2B8 D_800EE988_ovl21 + 2 pad bytes before text. EU pad 0E 80 reads 800E0804, not a pointer

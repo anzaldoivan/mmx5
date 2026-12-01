@@ -1,4 +1,6 @@
 # config/discs.tsv -- the README disc table's input (psxdecomp publish). source dump: the track hash equals the one
 # MegaManX5Recomp records for Redump #7437 (docs/prior-art.md, L1); not yet checked against Redump's own DAT.
 disc	serial	executable	track	source
-USA	SLUS-01334	SLUS_013.34		dump
+USA	SLUS-01334	SLUS_013.34	disks/Megaman X5 (U) [SLUS-01334].bin	dump
+Europe	SLES-03557	SLES_035.57	disks/Mega Man X5 (Europe)/Mega Man X5 (Europe).bin	dump
+Japan	SLPM-86666	SLPM_866.66	disks/Rockman X5 (Japan)/Rockman X5 (Japan).bin	dump

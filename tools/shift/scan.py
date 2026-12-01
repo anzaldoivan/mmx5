@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""scan.py — pointer scanner: every value pointing into SLUS_013.34's range or an overlay region that no relocation
+"""scan.py — pointer scanner: every value pointing into the version's exe range or an overlay region that no relocation
 symbolizes; directions exe->exe, exe->ovl, ovl->exe, ovl->ovl.
 
   [--exe ELF] [--ovl ELF] [--allow F] [--report F] [--no-plant] [--baseline]   scan both -q linked ELFs
@@ -12,7 +12,25 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "build"))
 import layout  # noqa: E402
 
-EXE_LO, IMAGE_END, OVL_VRAM, GP = 0x80010000, 0x80092000, 0x800EE970, 0x80091C30
+
+
+def version_consts():
+    """(exe name, EXE_LO, IMAGE_END, OVL_VRAM, GP) of this version from its splat.main.yaml: name, main vram, first
+    `type: bss` vram, that + bss_size (the overlay load base, as loadmap.ovl_base), gp_value."""
+    rel = layout.config_path("splat.main.yaml")
+    t = (layout.ROOT / rel).read_text()
+    get = lambda pat: re.search(pat, t, re.M)
+    m = [get(r"^name:\s*(\S+)"), get(r"^  - name: main\n(?:    .*\n)*?    vram:\s*(0x[0-9A-Fa-f]+)"),
+         get(r"type:\s*bss\s*,\s*vram:\s*(0x[0-9A-Fa-f]+)"), get(r"^\s*bss_size:\s*(0x[0-9A-Fa-f]+)"),
+         get(r"^\s*gp_value:\s*(0x[0-9A-Fa-f]+)")]
+    if not all(m):
+        raise SystemExit(f"shift-scan: {rel}: name, main vram, bss vram, bss_size or gp_value missing "
+                         f"(symport.py port --version {layout.VERSION})")
+    lo, img, size, gp = (int(x[1], 16) for x in m[1:])
+    return m[0][1], lo, img, img + size, gp
+
+
+EXE_NAME, EXE_LO, IMAGE_END, OVL_VRAM, GP = version_consts()
 SHF_ALLOC, SHF_EXEC, SHT_SYMTAB, SHT_NOBITS, SHT_REL, SHN_ABS = 2, 4, 2, 8, 9, 0xFFF1
 R32, R26, HI16, LO16, GPREL16 = 2, 4, 5, 6, 7
 STT_FUNC, STT_SECTION, STT_FILE = 2, 3, 4
@@ -264,9 +282,12 @@ def load_allow(path):
     return allow
 
 
-def translate_allow(allow, retail, exe):
-    """main allowlist sites keyed by retail vaddr -> the scanned exe's: retail symbol containing the site (largest
-    value <= site within size, else nearest preceding global) + offset, same name resolved in `exe`. Missing: exit 1."""
+def translate_allow(allow, retail, exe, retail_ovl=None, ovl=None):
+    """Allowlist sites keyed by retail vaddr -> the scanned ELFs': retail symbol containing the site (largest value <=
+    site within size, else nearest preceding global; rockx5: in-section symbol, else nearest preceding one) + offset,
+    same name resolved in `exe` (rockx5: in the same-named section of `ovl`). rockx5 sites share one vram across
+    overlays: the row's overlays are the retail sections whose word at the site is the value (or a lui of its high
+    half), one translated row each. rockx5 rows pass unchanged without retail_ovl. Missing or ambiguous: exit 1."""
     def named(elf):
         return [(v, z, n) for n, v, z, t, x in elf["syms"] if n and t not in (STT_SECTION, STT_FILE) and x not in (0, SHN_ABS)]
     rs = sorted(named(retail))
@@ -274,16 +295,46 @@ def translate_allow(allow, retail, exe):
     where = {}
     for v, _, n in named(exe):
         where.setdefault(n, set()).add(v)
+    if retail_ovl:
+        osyms, owhere = {}, {}
+        for n, v, z, t, x in retail_ovl["syms"]:
+            if n and t not in (STT_SECTION, STT_FILE) and x not in (0, SHN_ABS) and x < len(retail_ovl["secs"]):
+                osyms.setdefault(x, []).append((v, z, n))
+        for n, v, z, t, x in ovl["syms"]:
+            if n and t not in (STT_SECTION, STT_FILE) and x not in (0, SHN_ABS) and x < len(ovl["secs"]):
+                owhere.setdefault((ovl["secs"][x]["name"], n), set()).add(v)
+        osyms = {x: sorted(l) for x, l in osyms.items()}
     out = set()
     for al, site, val in allow:
         if al != layout.MAIN:
-            out.add((al, site, val))
+            if not retail_ovl:
+                out.add((al, site, val))
+                continue
+            his = {val >> 16, ((val + 0x8000) >> 16) & 0xFFFF}
+            hits = []
+            for x, s in enumerate(retail_ovl["secs"]):
+                if s["flags"] & SHF_ALLOC and s["bytes"] and s["addr"] <= site < s["addr"] + len(s["bytes"]) - 3:
+                    w, = struct.unpack_from("<I", s["bytes"], site - s["addr"])
+                    if w == val or (w >> 26 == 0x0F and w & 0xFFFF in his):
+                        hits.append(x)
+            if not hits:
+                raise SystemExit(f"shift-scan: allow {al} {site:08X} {val:08X}: no retail overlay holds it")
+            for x in hits:
+                sec, l = retail_ovl["secs"][x]["name"], osyms.get(x, [])
+                c = [(v, n) for v, z, n in l if v <= site < v + z] or [(v, n) for v, z, n in l if v <= site]
+                if not c:
+                    raise SystemExit(f"shift-scan: allow {al} {site:08X}: no retail {sec} symbol at or before it")
+                v, n = max(c)
+                if len(owhere.get((sec, n), ())) != 1:
+                    raise SystemExit(f"shift-scan: allow {al} {site:08X}: {sec} {n} "
+                                     f"{'missing' if (sec, n) not in owhere else 'ambiguous'} in the scanned rockx5")
+                out.add((al, next(iter(owhere[(sec, n)])) + site - v, val))
             continue
         hit = [(v, n) for v, z, n in rs if v <= site < v + z]
         if hit:
             v, n = max(hit)
         else:
-            k = bisect.bisect_right(glob, (site, "￿")) - 1
+            k = bisect.bisect_right(glob, (site, "\uffff")) - 1
             if k < 0:
                 raise SystemExit(f"shift-scan: allow {layout.MAIN} {site:08X}: no retail symbol at or before it")
             v, n = glob[k]
@@ -359,6 +410,17 @@ def selftest():
     if translate_allow({(layout.MAIN, T + 4, 1), (layout.MAIN, D + 8, 2), ("rockx5", O, 3)}, parse(elf), moved) != {
             (layout.MAIN, T + 0x44, 1), (layout.MAIN, D + 0x48, 2), ("rockx5", O, 3)}:
         raise SystemExit("shift-scan: selftest FAIL retail-exe allow translation")
+    # rockx5: `ovl` as the shifted ELF, its section 0x10 lower in a retail one; the row at the retail site of the raw
+    # ovl->ovl word O+8 moves with "o" to O+8 and hides it there; the untranslated row still lets it be caught
+    po = parse(ovl)
+    rsec = dict(po["secs"][1], addr=O - 0x10)
+    rovl = dict(secs=[po["secs"][0], rsec], syms=[("o", O - 0x10, 0, 1, 1)])
+    row = ("rockx5", O - 8, O + 4)
+    tr = translate_allow({row}, parse(elf), moved, rovl, po)
+    hidden = {("rockx5", "data", O + 8)} & {f[:3] for f in run(parse(elf), po, tr, None, False)[0]}
+    kept = {("rockx5", "data", O + 8)} & {f[:3] for f in run(parse(elf), po, {row}, None, False)[0]}
+    if tr != {("rockx5", O + 8, O + 4)} or hidden or not kept:
+        raise SystemExit(f"shift-scan: selftest FAIL rockx5 allow translation {tr} hidden {hidden} kept {kept}")
     print("shift-scan: control OK")
 
 
@@ -366,19 +428,21 @@ def main():
     if "--selftest" in sys.argv[1:]:
         return selftest()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--exe", default=str(layout.build_dir(layout.MAIN) / "SLUS_013.34.elf"))
+    ap.add_argument("--exe", default=str(layout.build_dir(layout.MAIN) / f"{EXE_NAME}.elf"))
     ap.add_argument("--ovl", default=str(layout.build_dir("rockx5") / "ROCK_X5.BIN.elf"))
     ap.add_argument("--allow", default=str(layout.config_path("shift/not_pointers.txt")))
     ap.add_argument("--report", default=".run/shift/scan.txt")
     ap.add_argument("--no-plant", action="store_true")
     ap.add_argument("--baseline", action="store_true")
     ap.add_argument("--retail-exe", help="retail-linked exe ELF: main allowlist sites translated by symbol+offset")
+    ap.add_argument("--retail-ovl", help="retail-linked rockx5 ELF (with --retail-exe): rockx5 sites translated too")
     a = ap.parse_args()
-    exe = load(a.exe)
+    exe, ovl = load(a.exe), load(a.ovl) if a.ovl else None
     allow = load_allow(a.allow)
     if a.retail_exe:
-        allow = translate_allow(allow, parse(Path(a.retail_exe).read_bytes()), exe)
-    found, rng, regs, plants = run(exe, load(a.ovl) if a.ovl else None, allow, a.report, not a.no_plant)
+        allow = translate_allow(allow, parse(Path(a.retail_exe).read_bytes()), exe,
+                                parse(Path(a.retail_ovl).read_bytes()) if a.retail_ovl and ovl else None, ovl)
+    found, rng, regs, plants = run(exe, ovl, allow, a.report, not a.no_plant)
     summary(found, rng, regs, plants, abs_in_data(exe, found))
     ok = not found and all(c for _, _, c in plants)
     return 0 if ok or a.baseline else 1

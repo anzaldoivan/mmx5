@@ -1,5 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
 #define D_800C931C_as_Pad800218E0 (*(Pad800218E0*)&g_pad1_buttons)
 
 void func_8001A628(s32 arg0, s32 arg1);
@@ -26,6 +27,12 @@ extern s8 D_800E80AD;
 extern s32 D_800E80B4;
 extern u8 g_draw_info_buffers[];
 
+#if VERSION < VER_US
+#define DISPLAY_FILE_ID 0xB4
+#else
+#define DISPLAY_FILE_ID 0xAC
+#endif
+
 void func_8001A30C(void) {
     Ovl50Pos rect = {0, 0, 0x1E0, 0xF0};
     s32 done;
@@ -44,8 +51,9 @@ void func_8001A30C(void) {
     func_8001B2E0(1);
     D_800E80AD = 1;
     p = D_80070C34;
-    done = func_8001B034(0xAC, 1, *(u16*)(p + 4), D_800E80C4, *(u16*)(p + 6),
-                         D_800E80BC, D_800E80C0, D_800E80B8, 1, 1);
+    done =
+        func_8001B034(DISPLAY_FILE_ID, 1, *(u16*)(p + 4), D_800E80C4,
+                      *(u16*)(p + 6), D_800E80BC, D_800E80C0, D_800E80B8, 1, 1);
     D_800E80B4 = 0;
     while (done == 0) {
         y = 0;

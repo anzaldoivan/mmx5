@@ -1,11 +1,12 @@
 #include "types.h"
+#include "mmx5/version.h"
 
-extern void func_8005A2D8(void);
+extern void SsInit(void);
 extern void SsSetTableSize(void* table, s32 l, s32 t);
 extern void SsSetTickMode(s32 mode);
 extern void SsUtSetReverbType(s32 type);
 extern s32 SpuClearReverbWorkArea(s32 mode);
-extern void func_8005E428(void);
+extern void SsUtReverbOn(void);
 extern void SsUtSetReverbDepth(s32 l, s32 r);
 
 extern u8 D_800E6B78;
@@ -53,6 +54,12 @@ extern void dmy_SsSetNrpnVabAttr16();
 extern void dmy_SsSetNrpnVabAttr17();
 extern void dmy_SsSetNrpnVabAttr18();
 extern void dmy_SsSetNrpnVabAttr19();
+
+#if VERSION >= VER_EU
+#define TICK_MODE 4 /* mmx4 55C4.c:237 */
+#else
+#define TICK_MODE 1
+#endif
 
 void func_80015FAC(void) {
     u8 i;
@@ -109,12 +116,12 @@ void func_80015FAC(void) {
     p[34] = dmy_SsSetNrpnVabAttr17;
     p[35] = dmy_SsSetNrpnVabAttr18;
     p[36] = dmy_SsSetNrpnVabAttr19;
-    func_8005A2D8();
+    SsInit();
     SsSetTableSize(D_800E6B88, 3, 10);
-    SsSetTickMode(1);
+    SsSetTickMode(TICK_MODE);
     SsUtSetReverbType(2);
     while (SpuClearReverbWorkArea(2) == -1) {
     }
-    func_8005E428();
+    SsUtReverbOn();
     SsUtSetReverbDepth(8, 8);
 }

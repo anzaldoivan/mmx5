@@ -17,7 +17,8 @@ Edits (planned in memory for every job; written only when nothing refuses; conte
   A run file (layout.run_file: a shared unit, named for its first body) never moves: renaming that first body leaves
   the `shared/<old>.c` path text alone everywhere (registry `body:`, sites' #include, docs); the rest is renamed.
   No symbol line: `<new> = 0x<VRAM>; // type:func [rom:0x<off>]` (data: no type:func) is inserted in address order.
-  config/names.tsv: the row of the same image whose new_name is <old> turns `rejected`, its reason gains
+  config/names.tsv: the row of the same image and address (old_name's hex; a row without one matches any address)
+  whose new_name is <old> turns `rejected`, its reason gains
   `; 3.7 T4: replaced by <new>` (or --reason, its `{new}` the new name). names.tsv is never token-rewritten.
   Changed .c/.h files are formatted with .venv/bin/clang-format --style=file.
 --from: every names.tsv row, not rejected, whose new_name config/us/symbols.<image>.txt does not carry; the address is
@@ -26,7 +27,8 @@ Edits (planned in memory for every job; written only when nothing refuses; conte
   splat label or src file: asm-only) is skipped (`rename: skipped <n> rows not in the build`). One refusal refuses the
   whole batch.
 Refusals (`rename: REFUSE <alias:vram> <why>`, exit 1, nothing written): unknown alias:vram, bad name,
-  <new> already defined, <new> rejected, wrong _ovlNN, define cycle a->b.
+  <new> already defined, <new> rejected (a rejected row of <new> at this address or with none), wrong _ovlNN,
+  define cycle a->b.
 Lines: `rename: <alias:vram> <old> -> <new>`, `rename: EDIT <path>`, `rename: MOVE <old> <new>`,
   `rename: LEFT <path> raw|generated (regen: <cmd>)|other`; last line
   `rename: <n> renamed, <e> files edited, <m> moved, <l> left (raw <r>, generated <g>, other <o>)`.
@@ -226,6 +228,12 @@ def names_rows(tree):
     return out
 
 
+def row_vram(c):
+    """The address of a names.tsv row: its old_name's hex, or None (no address: the row binds its name everywhere)."""
+    m = HEX.search(c[3])
+    return int(m.group(1), 16) if m else None
+
+
 def resolve(tree, alias, vram, new):
     """(old name, True when a symbols line carries it) or raise Refuse."""
     if alias not in aliases(tree) or vram is None:
@@ -269,7 +277,9 @@ def plan(tree, alias, vram, new, reason):
     if old == new:
         return None
     rows = names_rows(tree)
-    if any(row_alias(c[1]) == alias and c[4] == new and c[5] == "rejected" for _, c in rows):
+    # NAME1 rule 5 per (name, address): a name rejected at another address stays free here
+    if any(row_alias(c[1]) == alias and c[4] == new and c[5] == "rejected" and row_vram(c) in (None, vram)
+           for _, c in rows):
         raise Refuse(f"{new} rejected")
     taken(tree, new)
     # a run file named for old keeps its name (its other bodies' owners keep theirs): its path text stays
@@ -318,7 +328,7 @@ def plan(tree, alias, vram, new, reason):
         edits[rel] = "\n".join(lines)
     nl = (tree.text(NAMES) or "").split("\n")
     for i, c in rows:
-        if row_alias(c[1]) == alias and c[4] == old and c[5] != "rejected":
+        if row_alias(c[1]) == alias and c[4] == old and c[5] != "rejected" and row_vram(c) in (None, vram):
             note = reason.replace("{new}", new) if reason else f"3.7 T4: replaced by {new}"
             c[5], c[7] = "rejected", (f"{c[7]}; {note}" if c[7] else note)
             nl[i] = "\t".join(c)
@@ -629,7 +639,7 @@ def selftest():
         h = digest()
         for tag, job, want in [
             ("taken", (layout.MAIN, 0x80020100, "boot_main"), "boot_main already defined"),
-            ("rejected", (layout.MAIN, 0x80020100, "zeta_bad"), "zeta_bad rejected"),
+            ("rejected", (layout.MAIN, 0x80020300, "zeta_bad"), "zeta_bad rejected"),
             ("ovl other", ("rockx5", 0x80100200, "fx_spawn_ovl09"), "wrong _ovlNN"),
             ("ovl none", ("rockx5", 0x80100200, "fx_spawn"), "wrong _ovlNN"),
             ("ovl slus", (layout.MAIN, 0x80020100, "alpha_ovl05"), "wrong _ovlNN"),
@@ -788,6 +798,17 @@ def selftest():
         h = digest()
         rc, out = run_twin(scratch, run_rel, "zap_run", False)
         checks.append(("13 run file", rc == 1 and out == [f"rename: REFUSE {run_rel} run-file body"] and digest() == h))
+        cases += 1  # (14) NAME1 rule 5 per (name, address): zeta_bad is rejected at 0x80020300 only
+        fresh()
+        rc, out = go(layout.MAIN, 0x80020100, "zeta_bad")
+        checks.append(("14 other address", rc == 0 and "zeta_bad = 0x80020100;" in rd(cf(f"symbols.{layout.MAIN}.txt"))))
+        fresh()
+        other = "function\tmain\t\tfunc_80020600\talpha_load\tprovisional\tfix:10\tfixture row"
+        (scratch / NAMES).write_text(rd(NAMES) + other + "\n", encoding="utf-8")
+        rc, out = go(layout.MAIN, 0x80020100, "alpha_read")
+        nm = rd(NAMES)
+        checks.append(("14 reject by address", rc == 0 and other + "\n" in nm
+                       and "func_80020100\talpha_load\trejected\t" in nm))
     finally:
         shutil.rmtree(scratch, ignore_errors=True)
     bad = [n for n, ok in checks if not ok]

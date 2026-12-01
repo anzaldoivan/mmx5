@@ -9,7 +9,7 @@
 #           `make shift-scan` (mk/shift.mk, retail pair; a finding or a missed plant fails check). This public
 #           target runs no tools-health. The dev tier is `make dev-check` (mk/tools-dev.mk: check, then mk/tools-health.mk).
 # check-all: `make check VERSION=<v>` once per data row of config/versions.tsv (skip # lines and the header), in row
-#           order; then `check-all: <k> of <n> versions green (<v> ...)`; exit 0 iff every version is green.
+#           order; then `check-all: <k> of <n> versions green (<v>, ...)`; exit 0 iff every version is green.
 # expected: copy $(B)/<a>/<name> ($(CONFIG_V)/splat.<a>.yaml name:) to $(EXPECTED)/<a>/ (ignored).
 # compile-only: every COMPILE_SRC .c -> cpp, cc1, maspsx, as with mk/main.mk's C vars -> .run/compile-only/<path>.o
 #           (one path printed per object; every unit gets $(VERSION_CPPFLAGS), an ovlNN one -DOVL_ID=NN, as mk/rockx5.mk).
@@ -33,7 +33,7 @@ ALIASES := $(MAIN) rockx5
 COMPILE_SRC ?= $(shell find src -name '*.c')
 CO_DIR := .run/compile-only
 ST_DIR := .run/selftest
-SELFTESTS_PUBLIC := readability/scan:readability repack/rockx5:rockx5 shift/scan:shift-scan assets/assets:assets replay/replay:replay# layout: other-tree tools/<tool>.py names, not paths
+SELFTESTS_PUBLIC := readability/scan:readability repack/rockx5:rockx5 shift/scan:shift-scan assets/assets:assets replay/replay:replay build/aspsx_post:aspsx_post# layout: other-tree tools/<tool>.py names, not paths
 NOROM_STEPS := firewall-check format-check compile-only readability-check selftest
 # the list goes through a file: inlined, ~4100 paths pass MAX_ARG_STRLEN (128 KiB per sh -c arg)
 
@@ -79,13 +79,15 @@ check:
 # One `check` per registry row; the foreach expands the sub-make at make time, so `make -n check-all` names every version.
 check-all:
 	@n=$(words $(VERSIONS)); k=0; g=; \
-	$(foreach v,$(VERSIONS),if $(MAKE) --no-print-directory check VERSION=$(v) PY="$(PY)"; then k=$$((k+1)); g="$$g $(v)"; else echo "check-all: $(v) FAIL"; fi; ) \
-	echo "check-all: $$k of $$n versions green ($${g# })"; [ $$k -eq $$n ]
+	$(foreach v,$(VERSIONS),if $(MAKE) --no-print-directory check VERSION=$(v) PY="$(PY)"; then k=$$((k+1)); g="$$g, $(v)"; else echo "check-all: $(v) FAIL"; fi; ) \
+	echo "check-all: $$k of $$n versions green ($${g#, })"; [ $$k -eq $$n ]
 
-# check-<a>: always succeeds so siblings run to the end; the result is $(B)/<a>.check.rc.
+# check-<a>: always succeeds so siblings run to the end; the result is $(B)/<a>.check.rc. No hash list
+# ($(call CHECK_SHA,<a>)): build links unchecked and exits 0, so the rc here is set non-zero (FAIL).
 # split and build are separate sub-makes: one `split build` invocation could run them in parallel under -j.
 $(addprefix check-,$(ALIASES)): check-%:
-	@{ $(MAKE) --no-print-directory split BINARY=$* && $(MAKE) --no-print-directory build BINARY=$*; } \
+	@{ $(MAKE) --no-print-directory split BINARY=$* && $(MAKE) --no-print-directory build BINARY=$* && \
+	  { [ -f $(call CHECK_SHA,$*) ] || { echo 'check: $* not byte-checked: no $(call CHECK_SHA,$*)'; false; }; }; } \
 	  > $(B)/$*.check.log 2>&1; echo $$? > $(B)/$*.check.rc
 
 check-rockx5: check-$(MAIN)  # rockx5 splits against the built exe ELF (mk/rockx5.mk)
@@ -94,13 +96,15 @@ expected:
 	@for a in $(ALIASES); do n=$$(sed -n 's/^name: *//p' $(CONFIG_V)/splat.$$a.yaml); \
 	  mkdir -p $(EXPECTED)/$$a && cp $(B)/$$a/$$n $(EXPECTED)/$$a/ || exit 1; done
 
+# A unit is skipped when any asm/ file it includes is missing, whatever its version folder: the JP-only unit
+# includes asm/jp/ while VERSION=us (public CI red from 6e1c4f37f to b24eae04a).
 compile-only:
 	$(shell mkdir -p .run)$(file >$(CO_DIR).list,$(COMPILE_SRC))
 	@set -e; for c in $$(cat $(CO_DIR).list); do o=$(CO_DIR)/$${c%.c}.o; t=$${o%.o}; mkdir -p $$(dirname $$o); \
 	  d=$${c%/*}; d=$${d##*/}; case $$d in ovl[0-9]*) d=-DOVL_ID=$${d#ovl};; *) d=;; esac; \
 	  $(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; $(CC1) $(CFLAGS) < $$t.i > $$t.cc1.s; $(MASPSX) < $$t.cc1.s > $$t.maspsx.s; \
-	  if [ ! -d $(ASM) ] && grep -q '^\.include "$(ASM)/' $$t.maspsx.s; then \
-	    echo "$$t.maspsx.s (not assembled: it includes $(ASM)/, absent here)"; continue; fi; \
+	  m=$$(sed -n 's/^\.include "\(asm\/[^"]*\)"$$/\1/p' $$t.maspsx.s | while read f; do [ -f "$$f" ] || { echo "$$f"; break; }; done); \
+	  if [ -n "$$m" ]; then echo "$$t.maspsx.s (not assembled: it includes $$m, absent here)"; continue; fi; \
 	  $(AS) $(CC_ASFLAGS) -o $$o $$t.maspsx.s; echo $$o; done
 	@mkdir -p $(CO_DIR) && printf 'int f( { return 0; }\n' > $(CO_DIR)/control.c; \
 	  if $(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $(CO_DIR)/control.c 2> /dev/null | $(CC1) $(CFLAGS) > /dev/null 2>&1; then \

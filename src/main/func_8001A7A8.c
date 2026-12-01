@@ -20,7 +20,7 @@ void func_8001B25C(s32 arg0);
 void func_8001B268(u32 arg0);
 int CdPosToInt(void* p);
 void CdIntToPos(s32, u8*);
-s8 func_80066D58(s32, u8*);
+s8 CdSync(s32, u8*);
 void func_8001AD8C(void);
 void func_8001B360(void);
 extern s32 D_80070C4C;
@@ -72,7 +72,7 @@ s32 func_8001A7A8(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5,
         sp20 = 0x1C8;
     }
     for (;;) {
-        while (func_80066D58(0, 0) != 2) {
+        while (CdSync(0, 0) != 2) {
             do {
             } while (CdReset(0) == 0);
             VSync(3);

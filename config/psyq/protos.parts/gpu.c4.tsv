@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+PutDrawEnv	jal	psyz/include/libgpu.h	DRAWENV* PutDrawEnv(DRAWENV* env);	refs/psyz/psyz/include/libgpu.h:1240	void PutDrawEnv(void* env);	src/main/main.c:10	ret-mismatch
+ResetGraph	jal	psyz/include/libgpu.h	int ResetGraph(int mode);	refs/psyz/psyz/include/libgpu.h:1048	void ResetGraph(s32);	src/main/func_8001A628.c:7,src/main/func_jp_80011EB8.c:33,src/main/system/init_system.c:8	ret-mismatch
+SetDefDispEnv	jal	psyz/include/libgpu.h	DISPENV* SetDefDispEnv(DISPENV* env, int x, int y, int w, int h);	refs/psyz/psyz/include/libgpu.h:1260	void SetDefDispEnv(void*, s32, s32, s32, s32);	src/main/func_8001A628.c:11,src/main/func_jp_80011EB8.c:36,src/main/system/init_system.c:24	ret-mismatch

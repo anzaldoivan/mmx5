@@ -34,7 +34,9 @@ MASPSX := python3 refs/maspsx/maspsx.py --aspsx-version=2.86
 CPPFLAGS := -lang-c -D__GNUC__=2 -Dmips -D__mips__ -Dpsx -D__psx__ -D_MIPSEL -D__CHAR_UNSIGNED__ -D__OPTIMIZE__ -I include -I src
 CFLAGS := -O2 -G0 -quiet -w
 CC_ASFLAGS := -EL -march=r3000 -no-pad-sections -G0 -I $(ASM)/$(BINARY)/include
-B_C = $(shell find src/$(BINARY) -name '*.c' 2>/dev/null)
+# another version's units (a JP-only unit in a US build) are never built: their INCLUDE_ASM reads that version's asm
+B_OTHER_C := $(shell $(PY) tools/build/layout.py path version-only $(BINARY))
+B_C = $(filter-out $(B_OTHER_C),$(shell find src/$(BINARY) -name '*.c' 2>/dev/null))
 B_OBJ += $(patsubst %.c,$(B_DIR)/%.o,$(B_C))
 # DEPFILE: a recipe line, run after cpp wrote $@.dt (also used by mk/patches.mk).
 DEPFILE = sed '1s|^[^:]*:|$@:|' $@.dt > $(@:.o=.d) && sed 's/^[^:]*://; s/\\$$//' $@.dt | tr -s ' ' '\n' | grep . | tail -n +2 | sed 's/$$/:/' >> $(@:.o=.d); rm -f $@.dt
@@ -57,13 +59,30 @@ $(B_DIR)/$(ASM)/$(BINARY)/%.o: src/$(BINARY)/%.s
 	@mkdir -p $(dir $@)
 	$(AS) $(ASFLAGS) -o $@ $<
 
+# header.s .incbin's "retail.exe": $(S_DIR)/retail.exe links the version's exe ($(VERSION_EXE), config/discs.tsv).
+$(B_DIR)/$(ASM)/$(MAIN)/header.o: ASFLAGS += -I $(S_DIR)
+$(B_DIR)/$(ASM)/$(MAIN)/header.o: $(S_DIR)/retail.exe
+$(S_DIR)/retail.exe: $(EXTRACTED)/$(VERSION_EXE)
+	@mkdir -p $(dir $@)
+	ln -sfn $(abspath $<) $@
+
 # Depfile: the pinned cpp takes only `-MMD <file>` (-MT/-MF exit 33; stdout stays cmp-equal) and names the target
 # `<basename>.o`; sed retargets it to $@ into $(@:.o=.d), plus one empty rule per header/shared body (what -MP gives).
 # OVL_CPPFLAGS: mk/rockx5.mk (-DOVL_ID=NN of an ovlNN unit); undefined, so empty, for main.
 $(B_DIR)/%.o: %.c $(wildcard include/*.h)
 	@mkdir -p $(dir $@)
-	$(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $(OVL_CPPFLAGS) -MMD $@.dt $< | $(CC1) $(CFLAGS) | $(MASPSX) | $(AS) $(CC_ASFLAGS) -o $@
+	$(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $(OVL_CPPFLAGS) -MMD $@.dt $< | $(CC1) $(CFLAGS) | $(MASPSX) $(POST_MASPSX) | $(AS) $(CC_ASFLAGS) -o $@
 	@$(DEPFILE)
+
+# JP-only unit (US/EU never link it): gcc 2.7.2-psx, ladder L4, plus three ASPSX rules maspsx lacks (cookbook C0510,
+# docs/ops/compiler-pin.md ## Per-unit triple), bound by file name
+# (pattern-specific vars, the name is unique). POST_MASPSX: empty by default; `| <filter>` after maspsx.
+%/func_jp_80011EB8.o: CPP := tools/bin/cc/gcc-2.7.2-psx/cpp
+%/func_jp_80011EB8.o: CPPFLAGS += -undef
+%/func_jp_80011EB8.o: CC1 := tools/bin/cc/gcc-2.7.2-psx/cc1
+%/func_jp_80011EB8.o: CFLAGS := -O2 -G0 -g0 -msoft-float -funsigned-char -quiet -w
+%/func_jp_80011EB8.o: MASPSX += --expand-div
+%/func_jp_80011EB8.o: POST_MASPSX := | $(PY) tools/build/aspsx_post.py
 
 $(B_DIR)/%.o: %.bin
 	@mkdir -p $(dir $@)
@@ -79,6 +98,8 @@ build:
 # JUST_SYMS (rockx5): the exe ELF, --just-symbols; undef_by_name fails on an exe-range name it does not define.
 # exe_syms.ld (same names, assignments) overrides the sign-extended just-symbols values R_MIPS_26 rejects.
 # SHIFT=1: -T the tools/shift/pad_ld.py rewrite of the splat script, no sha gate (bytes differ by design).
+# No $(call CHECK_SHA,<alias>) (a version without its hash list): one `build: ... not byte-checked` line, exit 0;
+# fleet check-<alias> (mk/fleet.mk) still counts that alias FAIL.
 # LINK_SCRIPTS: extra -T scripts; main: OVL_SYMS, default $(CONFIG_V)/shift/ovl_syms.ld (rockx5 names its exe relocs use,
 # retail; ovlA/B_VRAM); the SHIFT rockx5 pass 2 relinks with $(SH)/ovl_syms.ld (mk/rockx5.mk).
 # LINK_POST: per-alias hook after the link (mk/rockx5.mk: SHIFT two-pass); empty by default.
@@ -88,14 +109,14 @@ LD_PAD ?= $(SHIFT_PAD)
 LD_SCRIPT = $(B_DIR)/$(B_NAME)$(if $(SHIFT),,$(if $(PAD_LD),.pad)).ld
 LINK_SCRIPTS = $(if $(filter $(MAIN),$(BINARY)),$(OVL_SYMS))
 link: $(B_OBJ) $(JUST_SYMS) $(LINK_DEPS) $(LINK_SCRIPTS)
-	$(PY) tools/build/undef_by_name.py $(if $(JUST_SYMS),--just-symbols $(JUST_SYMS)) $(B_DIR)/undef_by_name.ld $(B_OBJ)
+	$(PY) tools/build/undef_by_name.py $(if $(JUST_SYMS),--just-symbols $(JUST_SYMS)) $(foreach f,$(LINK_SCRIPTS),--ld $(f)) $(B_DIR)/undef_by_name.ld $(B_OBJ)
 	$(if $(SHIFT)$(PAD_LD),$(PY) tools/shift/pad_ld.py $(BINARY) $(S_DIR)/$(B_NAME).ld $(LD_SCRIPT) --pad $(LD_PAD) --objdir $(B_DIR))
 	for f in undefined_syms_auto undefined_funcs_auto; do \
 		sed -E 's/^([^ =]+) *= *([^;]+);/PROVIDE(\1 = \2);/' $(S_DIR)/$$f.txt > $(B_DIR)/$$f.provide.ld || exit 1; done
 	$(LD) -nostdlib -q --no-check-sections -T $(LD_SCRIPT) -T $(B_DIR)/undefined_syms_auto.provide.ld \
 		-T $(B_DIR)/undefined_funcs_auto.provide.ld -T $(B_DIR)/undef_by_name.ld $(foreach f,$(LINK_SCRIPTS),-T $(f)) $(if $(JUST_SYMS),-T $(B_DIR)/exe_syms.ld --just-symbols=$(JUST_SYMS)) -Map $(B_DIR)/$(B_NAME).map -o $(B_DIR)/$(B_NAME).elf
 	$(OBJCOPY) -O binary $(B_DIR)/$(B_NAME).elf $(B_DIR)/$(B_NAME)
-	$(if $(SHIFT),,$(if $(filter build,$(BUILD_ROOT)),sha1sum -c $(call CHECK_SHA,$(BINARY)),sed 's|  build/|  $(BUILD_ROOT)/|' $(call CHECK_SHA,$(BINARY)) | sha1sum -c -)) # layout: other-tree the check file spells the default build/ tree
+	$(if $(SHIFT),,$(if $(wildcard $(call CHECK_SHA,$(BINARY))),$(if $(filter build,$(BUILD_ROOT)),sha1sum -c $(call CHECK_SHA,$(BINARY)),sed 's|  build/|  $(BUILD_ROOT)/|' $(call CHECK_SHA,$(BINARY)) | sha1sum -c -),@echo 'build: $(B_DIR)/$(B_NAME) linked, not byte-checked: no $(call CHECK_SHA,$(BINARY))')) # layout: other-tree the check file spells the default build/ tree
 	$(LINK_POST)
 
 # clean: fleet-wide, mk/fleet.mk

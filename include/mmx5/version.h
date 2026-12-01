@@ -3,7 +3,7 @@
 #define MMX5_VERSION_H
 
 /* Ordered version numbers, gaps of 10: compare with `#if VERSION >= VER_US`, never `#ifdef VERSION_*` (style-check
- * refuses it). Only US is a build target; JP and EU reserve their numbers on the axis. */
+ * refuses it). US, EU and JP are registered (config/versions.tsv). */
 #define VER_JP 10
 #define VER_US 20
 #define VER_EU 30

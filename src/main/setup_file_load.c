@@ -1,10 +1,10 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s32 func_80066D78(s32, s32);
+extern s32 CdReady(s32, s32);
 extern s32 CdControlB(s32, s32, u8*);
 extern s32 SsVabClose(s32);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern void func_80014944(void);
 extern void func_80014A30(void);
 
@@ -34,7 +34,7 @@ void setup_file_load(s32 idx, u8 mode, s32 arg2) {
     u8 i;
     s32* p;
 
-    if (func_80066D78(1, 0) != 0) {
+    if (CdReady(1, 0) != 0) {
         CdControlB(9, 0, 0);
     }
     if (D_8009811C != 0x80) {
@@ -96,6 +96,6 @@ void setup_file_load(s32 idx, u8 mode, s32 arg2) {
     D_800E5A30 = 1;
     D_800E5A18 = p[1];
     D_800E5A24 = p[0];
-    func_80066D98(func_80014A30);
+    CdReadyCallback(func_80014A30);
     func_80014944();
 }

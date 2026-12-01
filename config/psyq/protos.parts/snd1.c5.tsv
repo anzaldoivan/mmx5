@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsSetMono	jal	psyz/include/libsnd.h	void SsSetMono(void);	refs/psyz/psyz/include/libsnd.h:883	void SsSetMono(void);	src/main/func_80016D1C.c:4	match
+SsSetSerialAttr	jal	psyz/include/libsnd.h	void SsSetSerialAttr(char s_num, char attr, char mode);	refs/psyz/psyz/include/libsnd.h:910	void SsSetSerialAttr(s32, s32, s32);	src/main/80017F14.c:86,src/main/8001AF60.c:14,src/main/func_80016CD0.c:6,src/main/func_800177B0.c:7,src/main/func_80017D88.c:4,src/main/func_8001AE84.c:3	other:ret-and-arg
+SsSetSerialVol	jal	psyz/include/libsnd.h	void SsSetSerialVol(char s_num, short voll, short volr);	refs/psyz/psyz/include/libsnd.h:928	M2C_UNK SsSetSerialVol(M2C_UNK, M2C_UNK, M2C_UNK);	src/main/func_80016CD0.c:9	ret-mismatch

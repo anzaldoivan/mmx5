@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        exe: ["SLUS_013.34"]
+        exe: ["SLUS_013.34", "SLES_035.57", "SLPM_866.66"]
     env:
       EXE: ${{ matrix.exe }}
       FORK: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository }}

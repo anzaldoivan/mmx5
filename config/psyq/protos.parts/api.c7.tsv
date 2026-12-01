@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+InitCARD	jal	psyz/include/libapi.h	void InitCARD(long val);	refs/psyz/psyz/include/libapi.h:26	void InitCARD(s32);	src/main/system/init_system.c:12	match
+StartCARD	jal	psyz/include/libapi.h	long StartCARD(void);	refs/psyz/psyz/include/libapi.h:34	void StartCARD(void);	src/main/system/init_system.c:13	ret-mismatch
+_card_clear	jal	psyz/include/libapi.h	long _card_clear(long chan);	refs/psyz/psyz/include/libapi.h:92	s32 _card_clear(s32);	src/main/func_8001D90C.c:4	match

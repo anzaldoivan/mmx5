@@ -3,6 +3,8 @@
 #include "mmx5/ovl25.h"
 #include "addr.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 #define D_800F0CF4_ovl25_as_Blk200 (*(Blk200*)D_800F0CF4_ovl25)
 #define D_800F10F4_ovl25_as_Blk200 (*(Blk200*)D_800F10F4_ovl25)
@@ -17,6 +19,12 @@ extern void func_8002906C(void);
 extern s32 func_80027238(void);
 extern void func_800177B0(s32, s32);
 extern void func_80013288(s32);
+
+#if VERSION < VER_US
+#define BGM_TRACK_INDEX 0x1F /* JP BGM track */
+#else
+#define BGM_TRACK_INDEX 0x1C /* US/EU BGM track */
+#endif
 
 void func_800EE99C_ovl25(u8* arg0) {
     u8 i;
@@ -51,7 +59,7 @@ void func_800EE99C_ovl25(u8* arg0) {
         arg0[1]++;
         *(s16*)(arg0 + 4) = 0;
         arg0[2] = 0;
-        func_800177B0(0x1C, 0x73);
+        func_800177B0(BGM_TRACK_INDEX, 0x73);
     } while (0); // !FAKE: loop notes weight arg0's refs so it takes s0
     func_80013288(8);
 }

@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+firstfile	jal	psyz/include/libapi.h	struct DIRENTRY* firstfile(char* name, struct DIRENTRY* dir);	refs/psyz/psyz/include/libapi.h:382	void* firstfile(u8* name, void* dir);	src/main/save/8001D6BC.c:11	match
+format	jal	psyz/include/libapi.h	long format(char* fs);	refs/psyz/psyz/include/libapi.h:355	long format(u8*);	src/main/save/8001D6BC.c:54	match
+nextfile	jal	psyz/include/libapi.h	struct DIRENTRY* nextfile(struct DIRENTRY* dir);	refs/psyz/psyz/include/libapi.h:396	void* nextfile(void* dir);	src/main/save/8001D6BC.c:10	match

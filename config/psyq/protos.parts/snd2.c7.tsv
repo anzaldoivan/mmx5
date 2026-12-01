@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+_SsContMainVol	addr	-	-	-	void _SsContMainVol();	src/main/func_80015FAC.c:26	missing-in-psyz
+_SsContRpn1	addr	-	-	-	void _SsContRpn1();	src/main/func_80015FAC.c:32	missing-in-psyz
+_SsNoteOn	addr	-	-	-	void _SsNoteOn();	src/main/func_80015FAC.c:20	missing-in-psyz

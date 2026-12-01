@@ -1,8 +1,15 @@
 #include "types.h"
 #include "mmx5/ovl24.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
 
 extern s32 D_800F4ED0_ovl24[][2];
+
+#if VERSION >= VER_EU
+#define TIME_STEP 180000 /* 1 h in 50 Hz frames */
+#else
+#define TIME_STEP 216000 /* 1 h in 60 Hz frames */
+#endif
 
 s32 func_800EFAF8_ovl24(u8* arg0, s8 arg1) {
     s32 i;
@@ -20,7 +27,7 @@ s32 func_800EFAF8_ovl24(u8* arg0, s8 arg1) {
         return 0;
     }
     g = g_playthrough_state.u;
-    lim = *(s32*)(g + 0xB0) + 0x34BC0;
+    lim = *(s32*)(g + 0xB0) + TIME_STEP;
     if (lim >= t) {
         *slot = 0;
         if ((u8)arg1 < 0x10) {

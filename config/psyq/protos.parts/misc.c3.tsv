@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+InitGeom	jal	psyz/include/libgte.h	void InitGeom(void);	refs/psyz/psyz/include/libgte.h:236	void InitGeom(void);	src/main/system/init_system.c:9	match
+SetGeomOffset	jal	psyz/include/libgte.h	void SetGeomOffset(long ofx, long ofy);	refs/psyz/psyz/include/libgte.h:393	void SetGeomOffset(s32, s32);	src/main/system/init_system.c:10	match
+SetGeomScreen	jal	psyz/include/libgte.h	void SetGeomScreen(long h);	refs/psyz/psyz/include/libgte.h:402	void SetGeomScreen(s32);	src/main/system/init_system.c:11	match

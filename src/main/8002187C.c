@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_8002002C(s32);
 extern void func_80013288(s32);
@@ -23,6 +25,12 @@ void func_8002187C(Obj80021650* arg0) {
 #define D_800C931C_as_Pad800218E0 (*(Pad800218E0*)&g_pad1_buttons)
 
 extern void func_800132F8(s8 arg);
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
 
 void func_800218E0(Arg800218E0* a) {
     s16 lim;
@@ -47,7 +55,7 @@ void func_800218E0(Arg800218E0* a) {
                 (*p)++;
             }
         }
-        if (D_800C931C_as_Pad800218E0.unk4 & 0x40) {
+        if (D_800C931C_as_Pad800218E0.unk4 & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             if (D_8009A420_as_Sel800218E0.unk7.u != 0) {
                 func_800132F8(8);

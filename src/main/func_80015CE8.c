@@ -7,8 +7,8 @@ typedef unsigned char X4_u_char;
 #define NULL ((void*)0)
 #define M2C_UNK s32
 s32 CdControlB(M2C_UNK, M2C_UNK, u8*);
-void (*func_80066D98(void (*func)(X4_u_char, X4_u_char*)))(X4_u_char,
-                                                           X4_u_char*);
+void (*CdReadyCallback(void (*func)(X4_u_char, X4_u_char*)))(X4_u_char,
+                                                             X4_u_char*);
 extern u8* D_800E5BD8;
 extern u8 D_8009811C;
 extern u8* D_800E5A1C;
@@ -20,7 +20,7 @@ void func_80015CE8(void) {
         D_800E5A1C = D_800E5BD8;
     }
     if (func_80014464() == -1) {
-        func_80066D98(0);
+        CdReadyCallback(0);
         CdControlB(CdlPause, NULL, NULL);
         D_8009811C = 0x80;
     }

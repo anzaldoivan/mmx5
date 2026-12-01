@@ -21,12 +21,12 @@ shift-oversize:
 	$(PY) tools/shift/pad_ld.py rockx5 $(B)/rockx5/ROCK_X5.BIN.ld $(OVERSIZE_DIR)/ROCK_X5.BIN.ld --pad 0x2000
 	@if $(LD) -nostdlib -q --no-check-sections -T $(OVERSIZE_DIR)/ROCK_X5.BIN.ld -T $(SB)/undefined_syms_auto.provide.ld \
 	  -T $(SB)/undefined_funcs_auto.provide.ld -T $(SB)/undef_by_name.ld -T $(SB)/exe_syms.ld \
-	  --just-symbols=$(B)/shift/$(MAIN)/SLUS_013.34.just.elf -o $(OVERSIZE_DIR)/ROCK_X5.BIN.elf 2> $(OVERSIZE_DIR)/ld.err; then \
+	  --just-symbols=$(B)/shift/$(MAIN)/$(VERSION_EXE).just.elf -o $(OVERSIZE_DIR)/ROCK_X5.BIN.elf 2> $(OVERSIZE_DIR)/ld.err; then \
 	  echo "shift-oversize: link succeeded, region-bound ASSERT did not fire"; exit 1; fi; \
 	o=$$(grep -o 'region bound: ovl[0-9]*' $(OVERSIZE_DIR)/ld.err | head -1 | sed 's/.* //'); \
 	if [ -z "$$o" ]; then echo "shift-oversize: link failed otherwise:"; tail -5 $(OVERSIZE_DIR)/ld.err; exit 1; fi; \
 	echo "shift-oversize: link failed as planted ($$o)"
 
 shift-scan:
-	$(PY) tools/shift/scan.py --exe $(B)/$(if $(SHIFT),shift/)$(MAIN)/SLUS_013.34.elf --ovl $(B)/$(if $(SHIFT),shift/)rockx5/ROCK_X5.BIN.elf \
-	  $(if $(SHIFT),--retail-exe $(B)/$(MAIN)/SLUS_013.34.elf) $(SCAN_FLAGS)
+	$(PY) tools/shift/scan.py --exe $(B)/$(if $(SHIFT),shift/)$(MAIN)/$(VERSION_EXE).elf --ovl $(B)/$(if $(SHIFT),shift/)rockx5/ROCK_X5.BIN.elf \
+	  $(if $(SHIFT),--retail-exe $(B)/$(MAIN)/$(VERSION_EXE).elf --retail-ovl $(B)/rockx5/ROCK_X5.BIN.elf) $(SCAN_FLAGS)

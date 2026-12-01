@@ -57,18 +57,19 @@ format-check:
 # plant unconditionally (trap). Second control: plants game-free text as a .cue (FW_IMG), requires the audit to FAIL
 # naming it by the disc-image path rule. Third: the fixture under patches/ (a published path), must FAIL naming it.
 # Fourth: game-free text under assets/ (FW_ASSET), must FAIL naming it by the assets/ purge rule.
-# Fifth: game-free text in a version folder that is not US (FW_VER) under each of build/, asm/, assets/, expected/ and
-# extracted/, must FAIL naming its purge rule (extracted/: the version-folder glob). Empty plant folders are removed.
+# Fifth: game-free text in each version folder (FW_VER: every registered version) under each of build/, asm/,
+# assets/, expected/ and extracted/, must FAIL naming its purge rule (extracted/: the version-folder glob). Empty plant
+# folders are removed; rmdir leaves a populated one (extracted/us/) in place.
 # Then requires the real tree audit to pass.
 FW_PLANT := .run/firewall-control/planted.bin
 FW_IMG := .run/firewall-control/planted.cue
 FW_PATCH := patches/firewall-planted.bin
 FW_ASSET := $(ASSETS)/firewall-planted.bin
 FW_ASSET_RULE := purge path (assets/)# layout: other-tree the firewall rule name, not a build path
-FW_VER := jp# a version folder that is not US
+FW_VER = $(sort $(VERSIONS))# every registered version (mk/fleet.mk VERSIONS)
 FW_VER_ROOTS := build asm assets expected extracted# layout: other-tree the firewall's roots, not build paths
-FW_VER_DIRS := $(addsuffix /$(FW_VER),$(FW_VER_ROOTS))
-FW_VER_PLANTS := $(addsuffix /firewall-planted.bin,$(FW_VER_DIRS))
+FW_VER_DIRS = $(foreach r,$(FW_VER_ROOTS),$(addprefix $(r)/,$(FW_VER)))
+FW_VER_PLANTS = $(addsuffix /firewall-planted.bin,$(FW_VER_DIRS))
 FW_VER_EXT_RULE := glob:extracted/??/[!m]*# layout: other-tree the firewall rule name, not a build path
 firewall-check:
 	@set -u; trap 'rm -f $(FW_PLANT) $(FW_IMG) $(FW_PATCH) $(FW_ASSET) $(FW_VER_PLANTS); rmdir patches $(FW_VER_DIRS) 2>/dev/null; true' EXIT; \
@@ -106,11 +107,16 @@ firewall-check:
 	$(PY) tools/audit_public.py >/dev/null || { echo "firewall-check: tree audit failed"; exit 1; }; \
 	echo "firewall-check: OK (control caught, tree clean)"
 
-# extract: CUE/BIN -> $(OUT)/<disc path> + $(OUT)/manifest.jsonl (docs/formats.md). CUE defaults to .run/dump-cue
-# (written by bootstrap.sh), else the one disks/*.cue.
-CUE ?= $(shell cat .run/dump-cue 2>/dev/null)
+# extract: CUE/BIN -> $(OUT)/<disc path> + $(OUT)/manifest.jsonl (docs/formats.md). CUE defaults to the cue that
+# bootstrap.sh recorded for the version: .run/dump-cue for us, .run/dump-cue.<v> for another. Only us falls back to
+# the one disks/*.cue. extract.py refuses a disc whose root lacks the version's executable (config/discs.tsv).
+CUE_FILE := .run/dump-cue$(if $(filter-out us,$(VERSION)),.$(VERSION))
+CUE ?= $(shell cat '$(CUE_FILE)' 2>/dev/null)
+VERSION_EXE := $(shell awk -F'\t' -v s='$(word 1,$(VERSION_ROW))' '$$2 == s { print $$3; exit }' config/discs.tsv)
 extract:
-	$(PY) tools/extract/extract.py --out "$(OUT)" $(if $(CUE),--cue "$(CUE)")
+	@if [ -z '$(CUE)' ] && [ '$(VERSION)' != us ]; then \
+	  echo "extract: VERSION=$(VERSION) has no cue. Pass CUE=<dump.cue>, or run bash bootstrap.sh <dump.cue> $(VERSION) once."; exit 2; fi
+	$(PY) tools/extract/extract.py --out "$(OUT)" --exe "$(VERSION_EXE)" $(if $(CUE),--cue "$(CUE)")
 
 # The executable binary's alias (layout.MAIN): the mk files name its build dirs and BINARY by it.
 MAIN := main

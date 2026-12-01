@@ -1,10 +1,10 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s32 func_80066D78(s32, s32);
+extern s32 CdReady(s32, s32);
 extern int CdGetSector(void* madr, int size);
 extern int CdPosToInt(void* p);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern s32 CdControlB(s32, s32, u8*);
 extern s32 CdControl(s32, u8*, u8*);
 
@@ -41,9 +41,9 @@ void func_80014A30(void) {
     if (D_8009811C == 0x80) {
         return;
     }
-    r = func_80066D78(1, 0);
+    r = CdReady(1, 0);
     if (r != 1) {
-        func_80066D98(0);
+        CdReadyCallback(0);
         CdControlB(9, 0, 0);
         D_8009811C = 0x80;
     } else {
@@ -51,7 +51,7 @@ void func_80014A30(void) {
             D_800E5A28 = D_800E6368;
             CdGetSector(&D_800E5BF8, 3);
             if (CdPosToInt(&D_800E5BF8) != D_800E5A24) {
-                func_80066D98(0);
+                CdReadyCallback(0);
                 CdControlB(9, 0, 0);
                 D_8009811C = 0x80;
                 return;
@@ -86,7 +86,7 @@ void func_80014A30(void) {
         }
         D_800E5A40++;
         if (D_800E5A34 == 0) {
-            func_80066D98(0);
+            CdReadyCallback(0);
             D_8009811C = 0;
             while (CdControl(9, 0, 0) == 0) {
             }

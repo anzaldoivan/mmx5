@@ -1,8 +1,16 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s8 D_800D1C2C;
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
 
 void func_800F08D8_ovl20(u8* arg0) {
     u16 pad = D_800C9320.h;
@@ -17,7 +25,7 @@ void func_800F08D8_ovl20(u8* arg0) {
                 p[0x2C] = 0;
             }
         }
-    } else if (pad & 0x840) {
+    } else if (pad & (0x800 | CONFIRM_MASK)) {
         play_sound(5, 1, 0);
         v = D_800D1C2C;
         if (v != 0) {

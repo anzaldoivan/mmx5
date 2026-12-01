@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+StSetRing	jal	psyz/include/libcd.h	void StSetRing(u_long* ring_addr, u_long ring_size1);	refs/psyz/psyz/include/libcd.h:606	void StSetRing(u32* base, s32 size);	src/main/func_8001A7A8.c:12	match
+StSetStream	jal	psyz/include/libcd.h	void StSetStream(u_long mode, u_long start_frame, u_long end_frame, void (*func1)(), void (*func2)());	refs/psyz/psyz/include/libcd.h:553	void StSetStream(s32 mode, s32 start, s32 end, void* func1, void* func2);	src/main/func_8001A7A8.c:13	match
+StUnSetRing	jal	psyz/include/libcd.h	void StUnSetRing(void);	refs/psyz/psyz/include/libcd.h:613	void StUnSetRing(void);	src/main/func_8001B10C.c:9	match

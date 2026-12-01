@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+TestEvent	jal	psyz/include/libapi.h	long TestEvent(long event);	refs/psyz/psyz/include/libapi.h:644	s32 TestEvent(s32);	src/main/8001DF18.c:7,src/main/8001DF18.c:25,src/main/8001DF18.c:37,src/main/func_8001D3A8.c:3,src/main/func_8001D90C.c:3,src/main/func_8001DA18.c:5,src/shared/func_8001D7E8.c:3	match
+_bu_init	jal	psyz/include/libapi.h	void _bu_init(void);	refs/psyz/psyz/include/libapi.h:53	void _bu_init(void);	src/main/system/init_system.c:14	match
+close	jal	psyz/include/libapi.h	int close(int fd);	refs/psyz/psyz/include/libapi.h:287	void close(s32 fd);	src/main/save/memcard_read_save_file.c:9,src/rockx5/ovl24/memcard_write_save_file_ovl24.c:12	ret-mismatch
