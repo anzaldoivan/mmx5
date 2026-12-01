@@ -1,5 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8001DC04.c, AGPL-3.0 (THIRD_PARTY.md). */
 
@@ -32,7 +34,11 @@ void func_8001EFF0(u8* p) {
 
     t = --*(s16*)(p + 4);
     flag = 0;
+#if VERSION >= VER_EU
+    if (t < 251) {
+#else
     if (t < 301) {
+#endif
         flag = (D_800C9320.h & 0x8F0) != 0;
     }
     if (t <= 0) {

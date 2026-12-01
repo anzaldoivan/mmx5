@@ -1,0 +1,2 @@
+# name via header psyz psyz_cite game game_cite class
+SsUtKeyOnV	jal	psyz/include/libsnd.h	short SsUtKeyOnV(short voice, short vabId, short prog, short tone, short note, short fine, short voll, short volr)	refs/psyz/psyz/include/libsnd.h:1069	s32 SsUtKeyOnV(s32, s32, s16, s16, s32, s32, s32, s32)	src/main/sound/key_on_sfx_voices.c:7	other:ret-and-arg

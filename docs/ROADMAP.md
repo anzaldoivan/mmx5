@@ -7,13 +7,13 @@ planned work, item by item.
 
 The census counts 7647 game functions. The numbers come from [docs/progress.md](progress.md).
 
-- 7552 functions have the status finished: they are in C, and the build is byte-identical. That is 98.8%.
-- 95 functions are open: they are still in assembly, and each one has a ledger row. That is 1.2%.
+- 7553 functions have the status finished: they are in C, and the build is byte-identical. That is 98.8%.
+- 94 functions are open: they are still in assembly, and each one has a ledger row. That is 1.2%.
 - 100 functions have a name. That is 1.3%.
 
-The current work is Generation 4, the clean final repository. Its goal is to complete the C and to leave a clean
-repository. Each file must be a compile unit, with one declaration for each symbol. The public repository must ship
-only what a person needs to build, check, mod and contribute. Both binaries stay byte-identical from a clean rebuild.
+The current work is Generation 5, the other regions of the game. Generation 4 left a clean final repository. Each file
+is a compile unit, with one declaration for each symbol. Both binaries of each version stay byte-identical from a clean
+rebuild.
 
 ## Generation 4
 
@@ -109,13 +109,41 @@ only what a person needs to build, check, mod and contribute. Both binaries stay
 
 ### 4.10: Validation: the clean repository
 
-- Status: next
+- Status: done
 - What and why: This phase proves the final tree from a clean rebuild. A fresh clone builds and checks with the
   commands of the README alone. The README, the progress page and the badges get the final numbers.
 - Result: The build contract record is current. The check of the decomp.dev report prints `REPORT OK (0 errors)`.
+  After `make clean`, `make check` prints `check: 2 of 2 green, 0 failed`. The census counts 7647 game functions:
+  7552 are in C, 95 have a ledger row, and 0 are stubs. The link check prints `links: 0 unresolved`.
+- Code: The readability scan reads the symbol files of each version under `config/<v>/`. The progress note of the
+  README cites no file that the public repository does not ship.
 
-## After Generation 4
+## Generation 5
 
-Generation 5 goes beyond the disc. Its subjects are a native port or a recompilation from the source, and tools for a
-randomizer. It also covers the other regions of the game: `SLPM-86666`, `SLPM-87021` and `SLES-03557`. These
-subjects depend on the shiftable build.
+Generation 5 adds the other regions of the game: `SLES-03557`, `SLPM-86666` and `SLPM-87021`. Its later subjects are a
+native port or a recompilation from the source, and tools for a randomizer. These subjects depend on the shiftable
+build.
+
+### 5.1: EU parity
+
+- Status: done
+- What and why: The European version `SLES-03557` builds from the shared source beside US. The X4 tables use mmx4 at
+  `4010f6d`. A release check runs the workflow of the base branch before a release PR opens.
+- Result: After `make clean`, `make check-all PY=PY` prints `check-all: 2 of 2 versions green (us, eu)`. The EU census
+  counts 7647 game functions: 7552 are in C, 95 have a ledger row, and 0 are stubs. The shift scan finds 0
+  unsymbolized pointers in each version. The base check prints `base-check: OK` on the release tree.
+- Code: The file `config/versions.tsv` has the rows `us` and `eu`. Address-bound EU config is under `config/eu/`. A port tool
+  writes it from `config/us/`. C code selects an EU difference with `#if VERSION >= VER_EU`.
+
+### 5.2: JP parity
+
+- Status: done
+- What and why: The Japanese version `SLPM-86666` builds from the shared source beside US and EU. The disc
+  `SLPM-87021` gets no row, because no image of it is on disk.
+- Result: After `make clean`, `make check-all PY=PY` prints `check-all: 3 of 3 versions green (us, eu, jp)`. The JP
+  census counts 7656 game functions: 7560 are in C, 96 have a ledger row, and 0 are stubs. The shift scan finds 0
+  unsymbolized pointers in each version. The US shifted build also finds 0. The base check prints `base-check: OK`.
+- Code: The file `config/versions.tsv` has the rows `us`, `eu` and `jp`. Address-bound JP config is under `config/jp/`.
+  C code selects a JP difference with `#if VERSION >= VER_US` and puts JP under `#else`. A JP-only function is named
+  `func_jp_<address>`. Its census row keys by its own JP address. The JP-only unit `src/main/func_jp_80011EB8.c` builds
+  with gcc 2.7.2.

@@ -1,0 +1,10 @@
+# symport: config/eu/symbols.rockx5.manual.txt -- manual rows for config/eu/symbols.rockx5.txt, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
+# symport: Fill an EU value only from evidence. Then run symport.py port again.
+D_800EE988_ovl24	0x800EE988	0x800EE9E0	# EU ovl24 lui/imm pair at the port of US 800F38C4 reads 800EE9E0 (+0x58 = A dest offset)
+D_800EE98C_ovl24	0x800EE98C	0x800EE9E4	# EU ovl24 lui/imm pair at the port of US 800F2C74 reads 800EE9E4 (+0x58 = A dest offset)
+D_800F4FD0_ovl24	0x800F4FD0	0x800F501C	# EU +0x4c at 1 ported ref site, 0 disagree: ovl24 pair 800EEB30
+D_800F4FF8_ovl24	0x800F4FF8	0x800F5044	# EU +0x4c at 1 ported ref site, 0 disagree: ovl24 pair 800EFF20
+D_800F5024_ovl24	0x800F5024	0x800F5070	# EU +0x4c at 1 ported ref site, 0 disagree: ovl24 pair 800EFFC0
+D_800F5F84_ovl24	0x800F5F84	0x800F5FD0	# EU +0x4c at 5 ported ref sites, 0 disagree, e.g. ovl24 pair 800F1150, 800F1638 (the run reads +0x58: ovl24 refs >= 800F5000 are all +0x4c)
+D_800F5F84_ovl24.rom	0xC5614	0xC5608	# D_800F5F80_ovl24 rom 0xC5604 (+0x4c run) + 4, the same +0x4c

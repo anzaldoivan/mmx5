@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+memcpy	jal	psyz/include/libc.h	void* memcpy(unsigned char*, unsigned char*, int);	refs/psyz/psyz/include/libc.h:8	void memcpy(void* dst, void* src, s32 n);	src/main/graphics/load_palette.c:6	ret-mismatch
+memset	jal	psyz/include/libc.h	void* memset(unsigned char*, unsigned char, int);	refs/psyz/psyz/include/libc.h:9	void memset(void* dst, s32 c, s32 n);	src/main/save/8001D6BC.c:8,src/main/save/memcard_read_save_file.c:5,src/rockx5/ovl24/memcard_write_save_file_ovl24.c:8	other:ret-and-arg
+strcpy	jal	psyz/include/libc.h	char* strcpy(char*, char*);	refs/psyz/psyz/include/libc.h:6	u8* strcpy(u8* dst, u8* src);	src/main/save/8001D6BC.c:9	match

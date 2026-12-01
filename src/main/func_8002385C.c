@@ -2,6 +2,8 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "addr.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern u8 D_80091C38[];
 extern u8* D_800E8514;
@@ -28,6 +30,14 @@ static inline void func_8002385C_tail(u8* g) {
     }
     g[0xD] = 0;
 }
+
+#if VERSION < VER_US
+#define ID_OFFSET(id) ((u16*)D_1F800048)[id]
+#define OBJ_START_Y (-0x78)
+#else
+#define ID_OFFSET(id) ((s32*)D_1F800048)[id]
+#define OBJ_START_Y (-0x5C)
+#endif
 
 void func_8002385C(s32 a0, s32 a1, s32 a2) {
     u16 id = a0;
@@ -143,9 +153,9 @@ void func_8002385C(s32 a0, s32 a1, s32 a2) {
             }
         }
     }
-    *(u8**)g = D_1F800048 + ((s32*)D_1F800048)[id];
+    *(u8**)g = D_1F800048 + ID_OFFSET(id);
     *(u16*)(g + 4) = **(u16**)g;
-    *(s16*)(g + 6) = -0x5C;
+    *(s16*)(g + 6) = OBJ_START_Y;
     *(s16*)(g + 8) = 0x1D;
     g[0xF] = 1;
     D_800E8538 = 0;

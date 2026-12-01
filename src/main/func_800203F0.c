@@ -1,5 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
+#include "include_asm.h"
 
 extern void func_80013288(s32);
 extern void load_stage_ovl_b(void);
@@ -25,7 +27,13 @@ extern s32 D_8009A758;
 extern u8 D_800D1598;
 extern s8 D_800D1C1D;
 
-u8 D_80091C30[8] = {0};
+#if VERSION < VER_US
+// JP: D_80091C30 is 80093100 and D_80091C38 is 80093118 (reference sites): the first object spans 0x18 bytes
+#define HEAD_BYTES 24
+#else
+#define HEAD_BYTES 8
+#endif
+u8 D_80091C30[HEAD_BYTES] = {0};
 u8 D_80091C38[12] = {0};
 u8 D_80091C44 = 0;
 u8 D_80091C45 = 0;
@@ -37,8 +45,30 @@ X4_P_TAG* D_80091C50[2][4][8] = {0};
 u8 D_80091D50 = 0;
 s32 D_80091D54 = 0;
 u16 g_tilemap_layer_stride = 0;
+#if VERSION >= VER_EU
+// EU: this data starts at 80091C88, 4 bytes above _gp (the word at _gp is 602B8 data, EU yaml row): every name
+// sits +0x58 and the array, which still ends at bss, is 0x58 bytes shorter
+#define TAIL_WORDS 146
+#elif VERSION >= VER_US
+#define TAIL_WORDS 168
+#else
+// JP: D_80091D60 is 80093240, and the next object is D_80092090 at 80093570 (US bss, JP data: splat.main.manual.txt)
+#define TAIL_WORDS 204
+#endif
 // aligned(8): pads the gap after g_tilemap_layer_stride; the array ends where bss starts
-u32* D_80091D60[168] __attribute__((aligned(8))) = {0};
+u32* D_80091D60[TAIL_WORDS] __attribute__((aligned(8))) = {0};
+
+#if VERSION >= VER_EU
+#define FRAME_RATE 50
+#else
+#define FRAME_RATE 60
+#endif
+
+#if VERSION < VER_US
+#define STAGE_FILE_ID 0x5C
+#else
+#define STAGE_FILE_ID 0x57
+#endif
 
 void func_800203F0(u8* arg0) {
     u32 i;
@@ -51,7 +81,7 @@ void func_800203F0(u8* arg0) {
     i = 0;
     if (*(s8*)(arg0 + 0xC) == 0xC) {
         if ((*(s32*)(arg0 + 0x1C) & 0xFFFF00) == 0xFF0A00) {
-            setup_file_load(0x57, 4, D_8009A758);
+            setup_file_load(STAGE_FILE_ID, 4, D_8009A758);
             pump_file_loads();
         }
     }
@@ -98,5 +128,5 @@ void func_800203F0(u8* arg0) {
     func_80013288(8);
     arg0[0] = 0xA;
     D_80091D54 = 1;
-    D_8009A41A = 0x3C;
+    D_8009A41A = FRAME_RATE;
 }

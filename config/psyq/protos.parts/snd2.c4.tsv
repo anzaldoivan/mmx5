@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsUtReverbOff	jal	psyz/include/libsnd.h	void SsUtReverbOff(void);	refs/psyz/psyz/include/libsnd.h:1279	void SsUtReverbOff(void);	src/main/func_80016294.c:5	match
+SsUtReverbOn	jal	psyz/include/libsnd.h	void SsUtReverbOn(void);	refs/psyz/psyz/include/libsnd.h:1274	void SsUtReverbOn(void);	src/main/func_80015FAC.c:9	match
+SsUtSetReverbDepth	jal	psyz/include/libsnd.h	void SsUtSetReverbDepth(short ldepth, short rdepth);	refs/psyz/psyz/include/libsnd.h:1287	void SsUtSetReverbDepth(s32 l, s32 r);	src/main/func_80015FAC.c:10,src/main/func_80016294.c:7	arg-mismatch

@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+ClearImage	jal	psyz/include/libgpu.h	int ClearImage(RECT* rect, u_char r, u_char g, u_char b);	refs/psyz/psyz/include/libgpu.h:1108	void ClearImage(Ovl50Pos*, s32, s32, s32);	src/main/func_8001A028.c:15,src/main/func_8001A30C.c:16,src/main/func_8001A628.c:10,src/main/system/init_system.c:21	other:ret-and-arg
+ClearOTagR	jal	psyz/include/libgpu.h	OT_TYPE* ClearOTagR(OT_TYPE* ot, int n);	refs/psyz/psyz/include/libgpu.h:1232	void ClearOTagR(void* ot, s32 n);	src/main/func_80012B70.c:5,src/main/main.c:12	ret-mismatch
+DrawOTag	jal	psyz/include/libgpu.h	void DrawOTag(OT_TYPE* p);	refs/psyz/psyz/include/libgpu.h:719	void DrawOTag(void* ot);	src/main/main.c:11	match

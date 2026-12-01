@@ -50,7 +50,7 @@ paths (`refs/`, `.venv/`, `.run/`). They are never committed. Our tools invoke t
 - decomp-permuter: https://github.com/simonlindholm/decomp-permuter at `059609d4aec73eb0650726772954e1ad575825f8`,
   MIT. The dev setup stages it into `refs/decomp-permuter/`. Our own
   wrapper drives it. The wrapper has no permuter code in it.
-- mmx4: https://github.com/sozud/mmx4 at `4e16dfc7c06597fd5719dd112654d8cf85d343c2`, AGPL-3.0 (copyleft).
+- mmx4: https://github.com/sozud/mmx4 at `4010f6d3d291f14857b9d5e073016946ab2e56bd`, AGPL-3.0 (copyleft).
   The signature tool (L8, `build-foreign`) compiles `refs/mmx4/src/main/**/*.c` into an ignored scratch folder only. It does
   so to compare leaf-function signatures. It cites mmx4's build flags (`build.py` line references) and copies no
   mmx4 code (sig.py:276). Nothing from mmx4 is in a tracked file, so nothing is attributed as adapted.

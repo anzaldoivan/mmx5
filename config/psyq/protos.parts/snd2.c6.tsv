@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsVabOpenHeadSticky	jal	psyz/include/libsnd.h	short SsVabOpenHeadSticky(u_char* addr, short vabid, u_long sbaddr);	refs/psyz/psyz/include/libsnd.h:388	s32 SsVabOpenHeadSticky(u8* addr, s32 vabid, s32 sbaddr);	src/main/80014D00.c:140,src/main/func_800169C4.c:4	other:ret-and-arg
+SsVabTransBodyPartly	jal	psyz/include/libsnd.h	short SsVabTransBodyPartly(u_char* addr, u_long bufsize, short vabid);	refs/psyz/psyz/include/libsnd.h:411	s32 SsVabTransBodyPartly(s32, s32, s32);	src/main/func_800153FC.c:5,src/main/func_800169C4.c:5	other:ret-and-arg
+SsVabTransCompleted	jal	psyz/include/libsnd.h	short SsVabTransCompleted(short immediateFlag);	refs/psyz/psyz/include/libsnd.h:420	s32 SsVabTransCompleted(s32);	src/main/func_800153FC.c:4,src/main/func_800169C4.c:6	other:ret-and-arg

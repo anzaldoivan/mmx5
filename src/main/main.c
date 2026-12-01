@@ -1,6 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "addr.h"
+#include "mmx5/version.h"
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 extern void init_system(void);
@@ -28,12 +29,25 @@ extern u8 g_draw_info_buffers[];
 extern u8 D_800D5188[];
 extern u8 D_800D51C8[];
 
+#if VERSION < VER_US
+extern s32 CdInit(void);
+extern void func_jp_80011EB8(void);
+extern void func_jp_80011F24(s32);
+#endif
+
 void main(void) {
     s32 idx;
     u8* e;
     u32* q;
     u32 t;
 
+#if VERSION < VER_US
+    while (CdInit() != 1) {
+    }
+    VSync(3);
+    func_jp_80011EB8();
+    func_jp_80011F24(0);
+#endif
     init_system();
     while (1) {
         VSync(0);

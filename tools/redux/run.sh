@@ -4,18 +4,27 @@
 #   tools/redux/run.sh <script.lua> [extra emulator args]
 #
 # Env: REDUX_ADDR (default 0x80010000), REDUX_EXPECT_ADDR (file slice compared; default REDUX_ADDR),
-#      REDUX_FRAMES, REDUX_TIMEOUT (s, default 120), REDUX_CUE (disc cue; default the retail disc; relative = repo root),
+#      REDUX_FRAMES, REDUX_TIMEOUT (s, default 120), VERSION (default us; config/versions.tsv row: its disc's cue is the
+#      config/discs.tsv track with .cue, its exe extracted/<v>/<executable>), REDUX_CUE (overrides the cue; relative = repo root),
 #      REDUX_BIOS (default disks/bios/SCPH1001.BIN, USA SCPH-1001; sha256 pinned in tools/bin/scph1001.sha256). Exit = the script's PCSX.quit(code); 124 = timed out.
 # Output (stdout of the emulator) goes to .run/redux/<script>.log. Pin: tools/bin/pcsx-redux.sha256.
 set -u
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP="$ROOT/tools/bin/PCSX-Redux-ff4033ac-x86_64.AppImage"
-CUE="${REDUX_CUE:-$ROOT/disks/Megaman X5 (U) [SLUS-01334].cue}"
+V="${VERSION:-us}"
+SERIAL="$(awk -F'\t' -v v="$V" '!/^#/ && $1 == v { print $2 }' "$ROOT/config/versions.tsv")"
+[ -n "$SERIAL" ] || { echo "redux: version '$V' has no row in config/versions.tsv"; exit 2; }
+TRACK="$(awk -F'\t' -v s="$SERIAL" '!/^#/ && $2 == s { print $4 }' "$ROOT/config/discs.tsv")"
+EXE_NAME="$(awk -F'\t' -v s="$SERIAL" '!/^#/ && $2 == s { print $3 }' "$ROOT/config/discs.tsv")"
+[ -n "$TRACK" ] && [ -n "$EXE_NAME" ] || { echo "redux: serial $SERIAL has no track in config/discs.tsv"; exit 2; }
+CUE="${REDUX_CUE:-$ROOT/${TRACK%.bin}.cue}"
 case "$CUE" in /*) ;; *) CUE="$ROOT/$CUE" ;; esac  # relative = repo root (we cd to .run/redux below)
-EXE="$ROOT/extracted/us/SLUS_013.34"
+EXE="$ROOT/extracted/$V/$EXE_NAME"
 BIOS="${REDUX_BIOS:-$ROOT/disks/bios/SCPH1001.BIN}"
 SCRIPT="$(realpath "${1:?usage: run.sh <script.lua> [args]}")"; shift
 OUT="$ROOT/.run/redux"; mkdir -p "$OUT"
+[ -f "$CUE" ] || { echo "redux: missing disc cue $CUE"; exit 2; }
+[ -f "$EXE" ] || { echo "redux: missing $EXE (make extract VERSION=$V)"; exit 2; }
 [ -x "$APP" ] || { echo "redux: missing $APP (fetch: docs/ops/oracles.md)"; exit 2; }
 [ -f "$BIOS" ] || { echo "redux: missing BIOS $BIOS (SCPH-1001; docs/ops/oracles.md)"; exit 2; }
 BIOS_PIN="$(cut -d' ' -f1 "$ROOT/tools/bin/scph1001.sha256")"

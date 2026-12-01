@@ -19,8 +19,14 @@ with their own dump can rebuild the binaries from this README alone.
 | Disc | Serial | Executable | SHA-1 of the data track |
 |---|---|---|---|
 | USA | SLUS-01334 | `SLUS_013.34` | `10709231f857636b5ccd3cd9acebc91458dcb5fd` |
+| Europe | SLES-03557 | `SLES_035.57` | `59acd61199db314b16f043e342ce20cd1fe3d37f` |
+| Japan | SLPM-86666 | `SLPM_866.66` | `6cd2e6b1c845fd7dc6f9acd4e265d1adc787ce31` |
 
 The target `SLUS_013.34` has SHA-1 `476e55ff4ac698a1ee0654c0f08804a5837bd2f3` (`config/check.us.main.sha`). Every build checks its rebuild against it.
+
+The target `SLES_035.57` has SHA-1 `26eb3377f5f9d64fa61493d97170d162bc8d5245` (`config/check.eu.main.sha`). Every build checks its rebuild against it.
+
+The target `SLPM_866.66` has SHA-1 `5b4651a8e35b27009a75ddd2e3147c12be7aecd6` (`config/check.jp.main.sha`). Every build checks its rebuild against it.
 <!-- psxdecomp:disc:end -->
 
 > [!IMPORTANT]

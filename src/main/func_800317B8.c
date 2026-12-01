@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern u8 D_800C9318;
 extern s32 func_8002E274(u8* a0, u8* a1);
@@ -22,9 +24,11 @@ s32 func_800317B8(u8* a0) {
     s8 k;
     s8 x;
 
+#if VERSION >= VER_US
     if (D_800C9318 != 0) {
         return 0;
     }
+#endif
     p = g_Player;
     if (((s8*)p)[0x7A] == 1) {
         return 0;

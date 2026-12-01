@@ -1,5 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern void func_8002CF20(void);
 extern s32 load_stage(void);
@@ -41,6 +44,9 @@ void func_8001F1B0(u8* a0) {
     u8* obj;
     u32 i;
 
+#if VERSION < VER_US
+    play_sound(5, 0x1E, 0);
+#endif
     for (i = 0; i < 1; i++) {
         obj = func_8002D27C();
         if (obj != 0) {

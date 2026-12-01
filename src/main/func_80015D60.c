@@ -1,10 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-#define D_800EEC60_ovl00 func_80015D58
-#include "shared/D_800EEC60_ovl00.c"
-#undef D_800EEC60_ovl00
-
 /* Adapted from mmx6 @a8f96d1 src/SLUS_013.95/8001651C.c, AGPL-3.0 (THIRD_PARTY.md). */
 
 extern void LoadImage(void*, void*);

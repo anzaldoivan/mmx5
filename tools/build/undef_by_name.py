@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Write an ld script defining every symbol the objects reference but nothing defines, at the vram in its name.
 
-usage: undef_by_name.py [--just-symbols <exe.elf>] <out.ld> <obj>...   (readelf from tools/bin/binutils; nm hides `.L` names)
+usage: undef_by_name.py [--just-symbols <exe.elf>] [--ld <script>]... <out.ld> <obj>...   (readelf from tools/bin/binutils; nm hides `.L` names)
        undef_by_name.py exe-syms <exe.elf> <out.txt>   splat symbol_addrs of the exe's globals (rockx5 split),
                                                        and <out>.ld: the same names as ld assignments
 --just-symbols: names that ELF defines are skipped; any other undefined name whose vram is in the exe range
-[0x80010000, 0x800EE970) is listed and the exit is non-zero (it needs an exe label, config/us/symbols.main.txt).
+[0x80010000, g_ovl_a_vram) is listed and the exit is non-zero (it needs an exe label, config/<v>/symbols.main.txt).
+VERSION not us: an address name a C object references and its sources spell (its depfile), that no
+config/<v>/symbols.*.txt row, --ld script or C object defines, holds a US auto address: undefined, only its name
+gives it; defined by asm, it is the version's auto name for another object. Each is listed and the exit is
+non-zero: name it in config/us/symbols.*.txt, then symport.py port (5.1 T9.c3). Asm refs are the version's own names.
 All-asm overlay splits leave splat-named refs unresolved where spimdisasm typed a target as data inside text
 (e.g. `.L800EEB40_ovl00` inside `D_800EEB14_ovl00`) or as a func in another naming (`func_800EEB64` vs `D_`).
 Names are `<prefix><8 hex vram>[_<seg>]`, so the address is exact; bytes only depend on it. Unparseable names are
@@ -15,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import layout  # noqa: E402
@@ -25,7 +30,17 @@ if not os.path.exists(READELF):  # system binutils (bootstrap links as/ld/objcop
     READELF = "mipsel-linux-gnu-readelf"
 ENV = dict(os.environ, LD_LIBRARY_PATH=f"{BU}/lib/x86_64-linux-gnu")
 ADDR = re.compile(r"^(?:\.L|L|D_|func_|jtbl_)([0-9A-F]{8})(?:_\w+)?$")
-EXE_LO, EXE_HI = 0x80010000, 0x800EE970  # exe image + bss; ovl vram starts at EXE_HI
+
+
+def _ovl_a_vram():  # this version's region A base, g_ovl_a_vram in config/<v>/symbols.main.txt (us 0x800EE970)
+    p = Path(__file__).resolve().parents[2] / layout.config_path("symbols.main.txt")
+    m = re.search(r"^g_ovl_a_vram = (0x[0-9A-Fa-f]+);", p.read_text(), re.M)
+    if not m:
+        sys.exit(f"undef_by_name: no `g_ovl_a_vram = 0x...;` line in {p}")
+    return int(m.group(1), 16)
+
+
+EXE_LO, EXE_HI = 0x80010000, _ovl_a_vram()  # exe image + bss; ovl vram starts at EXE_HI
 LINKER_SYM = re.compile(r"_[A-Z_]*(VRAM|START|END|SIZE)$")  # splat segment-boundary symbols
 
 
@@ -72,17 +87,37 @@ def main():
     just = None
     if args[0] == "--just-symbols":
         just, args = args[1], args[2:]
+    scripts = []  # --ld <script>: the link's other -T scripts; their assignments count for the non-us check only
+    while args[0] == "--ld":
+        scripts, args = scripts + [args[1]], args[2:]
     out, objs = args[0], args[1:]
-    undef, defined = set(), set()
+    undef, defined, c_spelled, c_defined = set(), set(), set(), set()
+    named = version_named(out)  # non-us: names config/<v>/symbols.*.txt give; us: None (no check)
     for o in objs:
+        und, defs = set(), set()
         for _, _, _, b, x, n in symbols(o):
             if x == "UND":
-                undef.add(n)
+                und.add(n)
             elif b in ("GLOBAL", "WEAK"):
-                defined.add(n)
+                defs.add(n)
+        undef |= und
+        defined |= defs
+        if named is not None and (cn := c_names(o)) is not None:
+            c_spelled |= und & cn
+            c_defined |= defs
     if just:
-        defined |= {n for _, _, _, b, x, n in symbols(just) if x != "UND" and b in ("GLOBAL", "WEAK")}
-    lines, exe = [], []
+        js = {n: v for v, _, _, b, x, n in symbols(just) if x != "UND" and b in ("GLOBAL", "WEAK")}
+        defined |= set(js)
+        if named is not None:  # an exe name away from its name's address is a US-identity name (C or ported)
+            c_defined |= {n for n, v in js.items() if (m := ADDR.match(n)) and int(m.group(1), 16) != v}
+    lines, exe, by_name = [], [], []
+    if named is not None:
+        for s in scripts:
+            named |= set(re.findall(r"^\s*(\w+)\s*=", open(s, encoding="utf-8").read(), re.M))
+        # src/ spells a US auto name that no config row and no C object gives: undefined, it takes its name's
+        # address; defined by asm, it is the version's own auto name for another object (C0488)
+        by_name = sorted(n for n in c_spelled - named - c_defined if ADDR.match(n)
+                         and not (just and n not in defined and EXE_LO <= int(ADDR.match(n).group(1), 16) < EXE_HI))
     for name in sorted(undef - defined):
         m = ADDR.match(name)
         if m:
@@ -92,9 +127,42 @@ def main():
     open(out, "w", encoding="utf-8").write("".join(lines))
     for name in exe:
         print(f"undef_by_name: exe-range name not in {just}: {name}", file=sys.stderr)
+    for name in by_name:
+        print(f"undef_by_name: {layout.version()}: address from its name only: {name}", file=sys.stderr)
     if exe:
         sys.exit(f"undef_by_name: {len(exe)} exe-range undefined names "
                  f"(label them in {layout.config_path('symbols.%s.txt' % layout.MAIN)})")
+    if by_name:
+        sys.exit(f"undef_by_name: {layout.version()}: {len(by_name)} names src/ spells hold a US auto address "
+                 "(name them in the us symbols.*.txt, then symport.py port)")
+
+
+def version_named(out):
+    """Non-us: the names config/<v>/symbols.main.txt and symbols.<binary>.txt give (binary: the folder of `out`);
+    us: None."""
+    if layout.version() == "us":
+        return None
+    names = set()
+    for b in {layout.MAIN, os.path.basename(os.path.dirname(os.path.abspath(out)))}:
+        p = Path(__file__).resolve().parents[2] / layout.config_path(f"symbols.{b}.txt")
+        if not p.is_file():
+            sys.exit(f"undef_by_name: no {p}: run `symport.py port --version {layout.version()}`")
+        names |= set(re.findall(r"^(\w+) = 0x", p.read_text(), re.M))
+    return names
+
+
+def c_names(obj):
+    """The address names a C object's sources spell (its depfile: the .c, shared bodies, headers); None for asm."""
+    d = os.path.splitext(obj)[0] + ".d"
+    if not os.path.exists(d):
+        if "/src/" in obj and os.path.exists("src/" + os.path.splitext(obj.split("/src/", 1)[1])[0] + ".c"):
+            sys.exit(f"undef_by_name: no depfile {d} for a C object: rebuild it (`make build`)")
+        return None
+    srcs = {w for w in open(d, encoding="utf-8").read().replace("\\\n", " ").split() if w.endswith((".c", ".h"))}
+    found = set()
+    for s in srcs:
+        found |= set(re.findall(r"\b(?:D_|func_|jtbl_)[0-9A-F]{8}(?:_\w+)?\b", open(s, encoding="utf-8").read()))
+    return found
 
 
 if __name__ == "__main__":

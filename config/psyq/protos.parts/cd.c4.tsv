@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+CdPosToInt	jal	psyz/include/libcd.h	int CdPosToInt(CdlLOC* p);	refs/psyz/psyz/include/libcd.h:479	int CdPosToInt(void* p);	src/main/file/load_rock_dat_file_table.c:6,src/main/file/read_rock_bin_toc.c:5,src/main/func_80014464.c:6,src/main/func_80014A30.c:6,src/main/func_80017C94.c:4,src/main/func_8001A7A8.c:21	match
+CdRead	jal	psyz/include/libcd.h	int CdRead(int sectors, u_long* buf, int mode);	refs/psyz/psyz/include/libcd.h:502	s32 CdRead(s32, u32*, s32);	src/main/file/load_rock_dat_file_table.c:8,src/main/file/read_rock_bin_toc.c:7	match
+CdRead2	jal	psyz/include/libcd.h	int CdRead2(long mode);	refs/psyz/psyz/include/libcd.h:533	s32 CdRead2(s32 mode);	src/main/func_8001A7A8.c:14	match

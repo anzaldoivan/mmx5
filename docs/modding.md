@@ -12,11 +12,19 @@ bash tools/modding_check.sh
 
 ## VERSION=
 
-`VERSION=<version>` selects the game version. It defaults to `us`, the only version that builds now.
+`VERSION=<version>` selects the game version. It defaults to `us`. The versions `us`, `eu` and `jp` all build.
 The version must have a row in `config/versions.tsv`. If it has no row, make stops.
 
+```sh
+make split build VERSION=eu BINARY=main
+make split build VERSION=jp BINARY=main
+```
+
+Before the first JP build, extract the Japanese disc once with `bash bootstrap.sh <cue> jp`.
+To check one version, run `make check VERSION=<version>`. To check every version, run `make check-all`.
+
 The outputs of the version go to `build/<version>/`. Its hash lists are `config/check.<version>.<binary>.sha`.
-`VERSION=` combines with every toggle on this page.
+`VERSION=` combines with every toggle on this page. The toggles, for example `SHIFT=1`, are tested on `us` only.
 
 ## BINARY=
 

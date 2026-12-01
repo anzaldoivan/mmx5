@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 void func_800F1638_ovl20(u8* a0) {
     s32 i;
@@ -19,6 +21,12 @@ void func_800F1638_ovl20(u8* a0) {
     }
 }
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
+
 void func_800F16BC_ovl20(u8* a0) {
     if (D_800C9320.h & 0x5000) {
         u8* p;
@@ -27,7 +35,7 @@ void func_800F16BC_ovl20(u8* a0) {
         if (++((s8*)p)[0x31] >= 2) {
             p[0x31] = 0;
         }
-    } else if (D_800C9320.h & 0x840) {
+    } else if (D_800C9320.h & (0x800 | CONFIRM_MASK)) {
         u8* p;
         play_sound(5, 1, 0);
         p = g_playthrough_state.u;

@@ -3,6 +3,8 @@
 #include "mmx5/sound.h"
 #include "mmx5/object.h"
 #include "addr.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
@@ -190,6 +192,12 @@ extern s8 D_8009A424;
 extern u16 D_800733C4[][6];
 extern u8* D_800E9538[];
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20
+#else
+#define CONFIRM_MASK 0x40
+#endif
+
 void func_80034508(u8* obj) {
     u8* p;
     s32 i;
@@ -291,7 +299,7 @@ void func_80034508(u8* obj) {
                 g_playthrough_state.u[0x1B8]++;
             }
         }
-        if (g_pad1_buttons[2] & 0x40) {
+        if (g_pad1_buttons[2] & CONFIRM_MASK) {
             obj[6]++;
         }
         if (g_pad1_buttons[2] & 0x10) {

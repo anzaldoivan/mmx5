@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+DecDCTReset	jal	psyz/include/libpress.h	void DecDCTReset(int mode);	refs/psyz/psyz/include/libpress.h:210	void DecDCTReset(s32 mode);	src/main/func_8001A7A8.c:4,src/main/func_8001AAE8.c:6	match
+DecDCTin	jal	psyz/include/libpress.h	void DecDCTin(u_long* runlevel, int mode);	refs/psyz/psyz/include/libpress.h:121	void DecDCTin(u32* buf, s32 mode);	src/main/func_8001AAE8.c:7	match
+DecDCTout	jal	psyz/include/libpress.h	void DecDCTout(u_long* cell, int size);	refs/psyz/psyz/include/libpress.h:163	void DecDCTout(u32* buf, s32 size);	src/main/func_8001AAE8.c:8,src/main/func_8001AD8C.c:8	match

@@ -1,11 +1,18 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
 
 extern s32 func_8001D7E8(u8);
 extern s32 func_800F3968_ovl24(u8*, u8, s32);
 extern void func_800F3988_ovl24(u8*);
 extern u8 D_8009A427;
 extern Rgb800F3884 D_800EE988_ovl24;
+
+#if VERSION >= VER_EU
+#define COLOR_B 0x11 /* US 0x13 less 2 */
+#else
+#define COLOR_B 0x13
+#endif
 
 void func_800F3884_ovl24(u8* obj) {
     u8 id;
@@ -20,7 +27,7 @@ void func_800F3884_ovl24(u8* obj) {
         *p++ = 0;
     }
     *(Rgb800F3884*)*(u8**)obj = D_800EE988_ovl24;
-    (*(u8**)obj)[2] = 0x13;
+    (*(u8**)obj)[2] = COLOR_B;
     obj[8] = func_8001D7E8(id);
     if (obj[8] == 0) {
         func_800F3988_ovl24(obj);

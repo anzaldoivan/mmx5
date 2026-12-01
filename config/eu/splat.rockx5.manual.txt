@@ -1,0 +1,19 @@
+# symport: config/eu/splat.rockx5.manual.txt -- manual rows for config/eu/splat.rockx5.yaml, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
+# symport: Fill an EU value only from evidence. Then run symport.py port again.
+pad02.start	0x1CB01	0x1CB01	# EU TOC end of ovl01 0x1CB01 (EU ROCK_X5.BIN TOC row)
+pad05.start	0x4372E	0x4372E	# EU TOC end of ovl04 0x4372E (EU ROCK_X5.BIN TOC row)
+pad06.start	0x4A7F6	0x4A7F6	# EU TOC end of ovl05 0x4A7F6 (EU ROCK_X5.BIN TOC row)
+pad08.start	0x6EEB6	0x6EEB6	# EU TOC end of ovl07 0x6EEB6 (EU ROCK_X5.BIN TOC row)
+pad10.start	0x81512	0x81512	# EU TOC end of ovl09 0x81512 (EU ROCK_X5.BIN TOC row)
+pad11.start	0x8F05A	0x8F05A	# EU TOC end of ovl10 0x8F05A (EU ROCK_X5.BIN TOC row)
+pad12.start	0x9AEF7	0x9AEF7	# EU TOC end of ovl11 0x9AEF7 (EU ROCK_X5.BIN TOC row)
+pad13.start	0x9E792	0x9E792	# EU TOC end of ovl12 0x9E792 (EU ROCK_X5.BIN TOC row)
+pad15.start	0xA2736	0xA2736	# EU TOC end of ovl14 0xA2736 (EU ROCK_X5.BIN TOC row)
+pad26.start	0xC9385	0xC937D	# EU TOC end of ovl25 0xC937D (EU ROCK_X5.BIN TOC row)
+pad29.start	0xF58ED	0xF58ED	# EU TOC end of ovl28 0xF58ED (EU ROCK_X5.BIN TOC row)
+pad30.start	0x101CE2	0x101CE2	# EU TOC end of ovl29 0x101CE2 (EU ROCK_X5.BIN TOC row)
+pad35.start	0x11D172	0x11D172	# EU TOC end of ovl34 0x11D172 (EU ROCK_X5.BIN TOC row)
+pad36.start	0x1234BA	0x1234BA	# EU TOC end of ovl35 0x1234BA (EU ROCK_X5.BIN TOC row)
+pad37.start	0x1286A2	0x1286A2	# EU TOC end of ovl36 0x1286A2 (EU ROCK_X5.BIN TOC row)
+pad38.start	0x12C49B	0x12C49B	# EU TOC end of ovl37 0x12C49B (EU ROCK_X5.BIN TOC row)

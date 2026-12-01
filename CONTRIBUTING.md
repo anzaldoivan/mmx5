@@ -85,6 +85,46 @@ Code that differs between game versions compares ordered numbers.
 Include `mmx5/version.h` and write `#if VERSION >= VER_US`.
 The numbers are `VER_JP` 10, `VER_US` 20 and `VER_EU` 30.
 The build passes `-DVERSION=VER_US` to each C file of the US version.
+The EU build passes `-DVERSION=VER_EU` to each C file of the EU version.
+The JP build passes `-DVERSION=VER_JP` to each C file of the JP version.
+
+Write one macro for each difference, above one shared body.
+
+```c
+#if VERSION >= VER_EU
+#define FRAME_RATE 50
+#else
+#define FRAME_RATE 60
+#endif
+```
+
+When a version adds or removes statements, put an ordered `#if VERSION` branch around them inside the shared body.
+
+A JP difference tests `#if VERSION < VER_US`, or puts JP under the `#else` of `#if VERSION >= VER_US`.
+This example is from `src/main/func_8002385C.c`.
+
+```c
+#if VERSION < VER_US
+#define OBJ_START_Y (-0x78)
+#else
+#define OBJ_START_Y (-0x5C)
+#endif
+```
+
+When EU differs too, test the highest version first.
+
+```c
+#if VERSION >= VER_EU
+/* the EU form */
+#elif VERSION >= VER_US
+/* the US form */
+#else
+/* the JP form */
+#endif
+```
+
+If JP still builds a function from its own assembly, put the `INCLUDE_ASM` line of `asm/jp/` under `#if VERSION < VER_US`.
+
 Do not write `#ifdef VERSION_US`, `#ifndef VERSION_US` or `defined(VERSION_US)`.
 `make style-check` refuses these forms in `src/`, `include/` and `patches/`.
 

@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+PadGetState	jal	psyz/include/libetc.h	int PadGetState(int port);	refs/psyz/psyz/include/libetc.h:331	s32 PadGetState(s32);	src/main/func_8001255C.c:5	match
+PadInfoMode	jal	psyz/include/libetc.h	int PadInfoMode(int port, int term, int offs);	refs/psyz/psyz/include/libetc.h:383	s32 PadInfoMode(s32, s32, s32);	src/main/func_8001255C.c:4,src/main/func_80012824.c:4,src/main/system/start_pad_vibration.c:4	arg-mismatch
+PadInitDirect	jal	psyz/include/libetc.h	void PadInitDirect(unsigned char* pad1, unsigned char* pad2);	refs/psyz/psyz/include/libetc.h:242	void PadInitDirect(u8*, u8*);	src/main/system/init_system.c:16	match

@@ -5,8 +5,8 @@
 
 s32 OpenEvent(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK EnableEvent(s32);
-M2C_UNK func_8006C3B8();
-M2C_UNK func_8006C3C8();
+M2C_UNK EnterCriticalSection();
+M2C_UNK ExitCriticalSection();
 extern s32 D_800E81B8;
 extern s32 D_800E81BC;
 extern s32 D_800E81C0;
@@ -16,7 +16,7 @@ extern s32 D_800E81CC;
 extern s32 D_800E81D0;
 
 void func_8001D220(void) {
-    func_8006C3B8();
+    EnterCriticalSection();
     D_800E81B8 = OpenEvent(0xF4000001, 4, 0x2000, 0);
     D_800E81BC = OpenEvent(0xF4000001, 0x100, 0x2000, 0);
     D_800E81C0 = OpenEvent(0xF4000001, 0x2000, 0x2000, 0);
@@ -24,7 +24,7 @@ void func_8001D220(void) {
     D_800E81C8 = OpenEvent(0xF0000011, 4, 0x2000, 0);
     D_800E81CC = OpenEvent(0xF0000011, 0x100, 0x2000, 0);
     D_800E81D0 = OpenEvent(0xF0000011, 0x8000, 0x2000, 0);
-    func_8006C3C8();
+    ExitCriticalSection();
     EnableEvent(D_800E81B8);
     EnableEvent(D_800E81BC);
     EnableEvent(D_800E81C0);

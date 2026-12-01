@@ -1,0 +1,21 @@
+# symport: config/jp/shift/ovl_syms.manual.txt -- manual rows for config/jp/shift/ovl_syms.ld, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <JP value or -> TAB # <why>.
+# symport: Fill a JP value only from evidence. Then run symport.py port again.
+D_800EEE64_ovl13	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl13 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61EC0)
+D_800EEE64_ovl15	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl15 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61EC8)
+D_800EEE64_ovl17	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl17 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61ED0)
+D_800EEE64_ovl19	0x800EEE64	0x800F032C	# JP D_800EEE64_ovl19 at 800F032C: 1 reloc words agree (fill: gap +14C8, JP word 800F032C at main 0x61ED8)
+D_800EF16C_ovl22	0x800EF16C	0x800F0634	# JP D_800EF16C_ovl22 at 800F0634: 1 reloc words agree (fill: gap +14C8, JP word 800F0634 at main 0x61EE4)
+D_800EF330_ovl23	0x800EF330	0x800F07F8	# JP lui/addiu at JP 80029C74/7C, the port of the US main reloc site 80028810; as symbols.rockx5.manual.txt (T4.c1)
+D_800EF848_ovl23	0x800EF848	0x800F0D10	# JP D_800EF848_ovl23 at 800F0D10: 1 reloc words agree (fill: gap +14C8, JP word 800F0D10 at main 0x61EE8)
+D_800F0234_ovl21	0x800F0234	0x800F1718	# JP D_800F0234_ovl21 at 800F1718: 1 reloc words agree (T8.c1 by hand: unbracketed, run below +14E4, JP word 800F1718 at main 0x61EE0)
+D_800F0C98_ovl25	0x800F0C98	0x800F2160	# JP D_800F0C98_ovl25 at 800F2160: 1 reloc words agree (fill: gap +14C8, JP word 800F2160 at main 0x61EF0)
+D_800F1B18_ovl14	0x800F1B18	0x800F2FF4	# JP D_800F1B18_ovl14 at 800F2FF4: 1 reloc words agree (fill: gap +14DC, JP word 800F2FF4 at main 0x61EC4)
+D_800F1B74_ovl12	0x800F1B74	0x800F3050	# JP D_800F1B74_ovl12 at 800F3050: 1 reloc words agree (fill: gap +14DC, JP word 800F3050 at main 0x61EBC)
+D_800F25A4_ovl16	0x800F25A4	0x800F3A6C	# JP D_800F25A4_ovl16 at 800F3A6C: 1 reloc words agree (fill: gap +14C8, JP word 800F3A6C at main 0x61ECC)
+D_800F398C_ovl08	0x800F398C	0x800F4E54	# JP D_800F398C_ovl08 at 800F4E54: 1 reloc words agree (fill: gap +14C8, JP word 800F4E54 at main 0x61EA4)
+D_800F42D0_ovl02	0x800F42D0	0x800F5798	# JP D_800F42D0_ovl02 at 800F5798: 1 reloc words agree (fill: gap +14C8, JP word 800F5798 at main 0x61E84)
+D_800F4D40_ovl05	0x800F4D40	0x800F6208	# JP D_800F4D40_ovl05 at 800F6208: 1 reloc words agree (fill: gap +14C8, JP word 800F6208 at main 0x61E94)
+D_800F5F28_ovl24	0x800F5F28	0x800F7450	# JP D_800F5F28_ovl24 at 800F7450: 1 reloc words agree (T8.c1 by hand: unbracketed, run below +1528, JP word 800F7450 at main 0x61EEC)
+D_800F5F94_ovl20	0x800F5F94	0x800F7468	# JP D_800F5F94_ovl20 at 800F7468: 1 reloc words agree (fill: gap +14D4, JP word 800F7468 at main 0x61EDC)
+D_800F70EC_ovl18	0x800F70EC	0x800F85B4	# JP D_800F70EC_ovl18 at 800F85B4: 1 reloc words agree (fill: gap +14C8, JP word 800F85B4 at main 0x61E1C)

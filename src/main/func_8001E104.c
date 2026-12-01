@@ -1,6 +1,8 @@
 #include "types.h"
 #include "addr.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
+#include "include_asm.h"
 
 extern void func_80027288(void);
 extern void func_80017D88(void);
@@ -11,6 +13,18 @@ extern void pump_file_loads(void);
 extern void func_800176B0(void);
 extern void func_80013288(s32, u8*);
 extern s8 D_80070EA0;
+
+#if VERSION >= VER_EU
+#define TIMER_FRAMES 500 /* 10 s at 50 Hz */
+#else
+#define TIMER_FRAMES 600 /* 10 s at 60 Hz */
+#endif
+
+#if VERSION < VER_US
+#define FILE_LOAD_ID 0xB3
+#else
+#define FILE_LOAD_ID 0xAB
+#endif
 
 void func_8001E104(u8* a0) {
     u8* p;
@@ -24,7 +38,7 @@ void func_8001E104(u8* a0) {
     silence_sound(0xFF, 0);
     func_8002C50C();
     func_8002D004();
-    setup_file_load(0xAB, 0, 0);
+    setup_file_load(FILE_LOAD_ID, 0, 0);
     pump_file_loads();
     func_800176B0();
     p = (u8*)func_8002D27C();
@@ -82,7 +96,7 @@ void func_8001E104(u8* a0) {
         p[0x15] = 0;
         p[0x16] = 0;
     }
-    *(s16*)(a0 + 4) = 0x258;
+    *(s16*)(a0 + 4) = TIMER_FRAMES;
     func_80013288(8, p);
     a0[1]++;
     D_80070EA0 = one;

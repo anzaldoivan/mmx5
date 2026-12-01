@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s32 D_800F51F0_ovl20[];
 extern u8 D_800F5230_ovl20[];
@@ -63,6 +65,14 @@ void func_800F03C4_ovl20(u8* obj) {
 
 extern s32 D_800F51F0_ovl20[];
 extern s8 D_800F5238_ovl20[];
+
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#define CANCEL_MASK 0x40  /* JP backs out with cross */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#define CANCEL_MASK 0x10  /* US/EU back out with triangle */
+#endif
 
 void func_800F05A0_ovl20(u8* obj) {
     s32 w;
@@ -128,7 +138,7 @@ void func_800F05A0_ovl20(u8* obj) {
                 }
             }
         }
-        if (g_pad1_buttons[2] & 0x840) {
+        if (g_pad1_buttons[2] & (0x800 | CONFIRM_MASK)) {
             tbl = D_800F51F0_ovl20;
             idx = g_playthrough_state.s[0x32];
             have = *(s32*)(obj + 0x84);
@@ -162,7 +172,7 @@ void func_800F05A0_ovl20(u8* obj) {
             }
         }
     }
-    if (g_pad1_buttons[2] & 0x10) {
+    if (g_pad1_buttons[2] & CANCEL_MASK) {
         play_sound(5, 1, 0);
         obj[1] = 5;
         obj[2] = 3;

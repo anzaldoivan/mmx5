@@ -597,6 +597,7 @@ rom:0x100548 reloc:MIPS_32 symbol:func_800F367C_ovl29 addend:0xC8 // ovl29 800F8
 rom:0x10056C reloc:MIPS_32 symbol:func_800EEF84_ovl29 addend:0x2C // ovl29 800F8EDC -> 800EEFB0 c1 coresident
 rom:0x10057C reloc:MIPS_32 symbol:func_800F67EC_ovl29 addend:0x11C // ovl29 800F8EEC -> 800F6908 c1 coresident
 rom:0x1005B8 reloc:MIPS_32 symbol:func_800EF190_ovl29 addend:0xDC // ovl29 800F8F28 -> 800EF26C c1 coresident
+rom:0x1005D8 reloc:MIPS_32 symbol:func_800F0640_ovl29 addend:0xB8 // ovl29 800F8F48 -> 800F06F8 c1 coresident (EU word 800F0748 as the other 25 ports of 800F06F8, not EU func_800F06F8_ovl29)
 rom:0x10061C reloc:MIPS_32 symbol:func_800EEE6C_ovl29 addend:0xCC // ovl29 800F8F8C -> 800EEF38 c1 coresident
 rom:0x100620 reloc:MIPS_32 symbol:func_800EEE6C_ovl29 addend:0x108 // ovl29 800F8F90 -> 800EEF74 c1 coresident
 // T3.1.1.1 ovltrace forced per-type calls (logs/T3.1.1.1.c1.md): unique ok k -> owner overlay symbol

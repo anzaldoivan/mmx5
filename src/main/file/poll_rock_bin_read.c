@@ -1,11 +1,11 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s32 func_80066D78(s32, s32);
+extern s32 CdReady(s32, s32);
 extern s32 CdControlB(s32, u8*, u8*);
 extern s32 get_cd_status(void);
 extern void start_cd_read(s32, s32);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern s32 CdReset(s32);
 extern int VSync(int mode);
 
@@ -44,7 +44,7 @@ s32 poll_rock_bin_read(void) {
         buf = 0x800FA000;
         D_800E6360 = D_800BE9A8.w;
         D_800E6364 = D_800E5BE4;
-        if (func_80066D78(1, 0) != 0) {
+        if (CdReady(1, 0) != 0) {
             CdControlB(9, 0, 0);
         }
         if (D_8009811C != 0x80) {
@@ -66,7 +66,7 @@ s32 poll_rock_bin_read(void) {
         return 0;
     }
     if (++D_800E5BF0 >= 0x259) {
-        func_80066D98(0);
+        CdReadyCallback(0);
         while (CdReset(0) == 0) {
         }
         while (CdControlB(0xE, &sp10, 0) == 0) {

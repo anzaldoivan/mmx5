@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s32 func_80066D78(s32, s32);
+extern s32 CdReady(s32, s32);
 extern s32 CdControlB(s32, s32, u8*);
 extern s32 get_cd_status(void);
 extern void start_cd_read(s32, s32);
@@ -27,7 +27,7 @@ void read_rock_bin_member(s32 idx, s32 buf) {
 
     D_800E6360 = D_800BE9A8.w;
     D_800E6364 = D_800E5BE4;
-    if (func_80066D78(1, 0) != 0) {
+    if (CdReady(1, 0) != 0) {
         CdControlB(9, 0, 0);
     }
     if (D_8009811C != 0x80) {

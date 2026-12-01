@@ -6,8 +6,8 @@
 s32 OpenTh(s32, s32, s32);
 s32 CloseTh(s32);
 void ChangeTh(s32);
-M2C_UNK func_8006C3B8();
-M2C_UNK func_8006C3C8();
+M2C_UNK EnterCriticalSection();
+M2C_UNK ExitCriticalSection();
 extern s32 D_8006FC2C;
 extern s32 D_800D51E0;
 
@@ -31,12 +31,12 @@ void func_80012C34(void) {
             ChangeTh(*(s32*)(SLOT_PTR + 8));
             if (D_8006FC2C != 0) {
                 D_8006FC2C = 0;
-                func_8006C3B8();
+                EnterCriticalSection();
                 CloseTh(*(s32*)(SLOT_PTR + 8));
                 *(s32*)(SLOT_PTR + 8) =
                     OpenTh(D_800D51E0, *(s32*)(SLOT_PTR + 0x10),
                            *(s32*)(SLOT_PTR + 0x44));
-                func_8006C3C8();
+                ExitCriticalSection();
             }
             break;
         }

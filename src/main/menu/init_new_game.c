@@ -1,10 +1,17 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/version.h"
 
 extern s32 load_stage(void);
 extern u8 D_8006FADB;
 extern u8 D_8006FADC;
 extern u8 D_8009A428;
+
+#if VERSION >= VER_EU
+#define TIME_LIMIT 0x2BF200 /* 16 h in 50 Hz frames */
+#else
+#define TIME_LIMIT 0x34BC00 /* 16 h in 60 Hz frames */
+#endif
 
 void init_new_game(u8* obj) {
     u8* p;
@@ -14,7 +21,7 @@ void init_new_game(u8* obj) {
     obj[0x48] = 0x20;
     obj[0x53] = 0x30;
     obj[0x54] = 0x30;
-    *(s32*)(obj + 0xAC) = 0x34BC00;
+    *(s32*)(obj + 0xAC) = TIME_LIMIT;
     obj[0xAA] = 5;
     obj[0xAB] = 3;
     obj[0xC2] = 1;

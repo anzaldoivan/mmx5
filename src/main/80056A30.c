@@ -1,5 +1,6 @@
 #include "types.h"
 #include "mmx5/object.h"
+#include "mmx5/version.h"
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80052CC0.c, AGPL-3.0 (THIRD_PARTY.md). */
 
@@ -20,8 +21,14 @@ void func_80056A30(void* arg0) {
 extern s32 D_80091D54;
 extern s16 D_8009A41A;
 
+#if VERSION >= VER_EU
+#define FRAME_RATE 50
+#else
+#define FRAME_RATE 60
+#endif
+
 void func_80056A6C(u8* obj) {
     D_80091D54 = 1;
-    D_8009A41A = 0x3C;
+    D_8009A41A = FRAME_RATE;
     clear_object_slot(obj);
 }

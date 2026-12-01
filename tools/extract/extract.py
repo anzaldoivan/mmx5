@@ -135,6 +135,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cue")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--exe", help="the version's boot file (config/discs.tsv); refuse a disc whose root lacks it")
     a = ap.parse_args(argv)
     cue = a.cue
     if not cue:
@@ -144,7 +145,6 @@ def main(argv=None):
                      "Pass --cue, or run bash bootstrap.sh <dump.cue> once to set .run/dump-cue.")
         cue = cues[0]
     disc = Disc(parse_cue(cue))
-    os.makedirs(a.out, exist_ok=True)
 
     pvd = disc.user(16)
     if pvd[:6] != b"\x01CD001":
@@ -163,6 +163,9 @@ def main(argv=None):
     root = pvd[156:190]
     rlba, rsize = u32(root, 2), u32(root, 10)
     entries = [("/", rlba, rsize, True)] + list(walk(disc, rlba, rsize, ""))
+    if a.exe and not any(p == a.exe and not d for p, _, _, d in entries):
+        sys.exit(f"extract: {cue} has no {a.exe} at its root: not this version's disc; nothing written to {a.out}")
+    os.makedirs(a.out, exist_ok=True)
     for path, lba, size, isdir in entries:
         if isdir:
             if path != "/":

@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+dmy_SsContBankChange	addr	psyz/include/libsnd.h	void dmy_SsContBankChange(void);	refs/psyz/psyz/include/libsnd.h:1441	void dmy_SsContBankChange();	src/main/func_80015FAC.c:25	match
+dmy_SsContDamper	addr	psyz/include/libsnd.h	void dmy_SsContDamper(void);	refs/psyz/psyz/include/libsnd.h:1446	void dmy_SsContDamper();	src/main/func_80015FAC.c:29	match
+dmy_SsContDataEntry	addr	psyz/include/libsnd.h	void dmy_SsContDataEntry(void);	refs/psyz/psyz/include/libsnd.h:1442	void dmy_SsContDataEntry();	src/main/func_80015FAC.c:36	match

@@ -1,0 +1,3 @@
+# name via header psyz psyz_cite game game_cite class
+_card_info	jal	psyz/include/libapi.h	long _card_info(long chan);	refs/psyz/psyz/include/libapi.h:73	s32 _card_info(s32);	src/shared/func_8001D7E8.c:4	match
+_card_load	jal	psyz/include/libapi.h	long _card_load(long chan);	refs/psyz/psyz/include/libapi.h:116	s32 _card_load(s32);	src/main/func_8001D3A8.c:5	match

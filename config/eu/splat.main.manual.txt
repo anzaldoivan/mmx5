@@ -1,0 +1,18 @@
+# symport: config/eu/splat.main.manual.txt -- manual rows for config/eu/splat.main.yaml, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
+# symport: Fill an EU value only from evidence. Then run symport.py port again.
+options.ld_gp_expression:D_80091C30	0x80091C30	0x80091C88	# the label: EU +0x58 at 3 __start sites (symbols.main.manual.txt); EU _gp stays 80091C84 (lui/addiu gp at 80058A20/24)
+main.bss_size	0x5C970	0x5C9C8	# EU bss 80092000..800EE9C8: EU __start 800589A8/AC clear-loop end lui/addiu 800EE9C8, bss start = EU t_addr+t_size
+main.row:0x8A0	0x8A0	0x8A0	# EU bytes 0x890..0x8B4 hold BESLES-03557 and bu00:BESLES-03557, same lengths as US; next run starts 800100B4 +0
+main.row:0x82430	0x82430	0x82488	# D_80091C30 is EU 80091C88 (+0x58, 3 __start sites), the tail's first object; the zero word at _gp 80091C84 goes to 602B8 data
+main.vram:0x80092000	0x80092000	0x80092000	# EU header t_addr 80010000 + t_size 0x82000 (same as US): bss starts at the image end
+main.vram:0x8009A0A6	0x8009A0A6	0x8009A0FE	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 8004BAC8
+main.vram:0x8009A0A8	0x8009A0A8	0x8009A100	# EU +0x58 at 39 ported ref sites, 0 disagree, e.g. ovl00 pair 800F028C, ovl01 pair 800F0814
+main.vram:0x8009A3B8	0x8009A3B8	0x8009A410	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 8002489C
+main.vram:0x8009A418	0x8009A418	0x8009A470	# EU +0x58 at 4 ported ref sites, 0 disagree, e.g. slus pair 80017920, slus pair 80017ADC
+main.vram:0x8009E798	0x8009E798	0x8009E7F0	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 80016AE0, slus word 80070344
+main.vram:0x8009E7A0	0x8009E7A0	0x8009E7F8	# EU +0x58 at 8 ported ref sites, 0 disagree, e.g. slus pair 800223E8, slus pair 8002C6F0
+main.vram:0x800CD598	0x800CD598	0x800CD5F0	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 800173A8
+main.vram:0x800D1598	0x800D1598	0x800D15F0	# EU +0x58 at 7 ported ref sites, 0 disagree, e.g. ovl20 pair 800EEDB4, slus pair 80013664
+main.vram:0x800D5120	0x800D5120	0x800D5178	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80012128
+main.vram:0x800D5180	0x800D5180	0x800D51D8	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 800129CC

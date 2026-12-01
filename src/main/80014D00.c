@@ -4,7 +4,7 @@
 extern s32 CdControlB(s32, s32, u8*);
 extern void SsSepClose(s32);
 extern s32 SsSepOpenJ(u8*, s32, s32);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern s8 D_80093E60[];
 extern s8 D_80093E6C[];
 extern u8 D_8009811C;
@@ -23,7 +23,7 @@ void func_80014D00(void) {
         D_800E5A1C = D_800E5BD8;
     }
     if (func_80014464() == -1) {
-        func_80066D98(0);
+        CdReadyCallback(0);
         CdControlB(9, 0, 0);
         D_8009811C = 0x80;
         return;
@@ -39,7 +39,7 @@ void func_80014D00(void) {
     }
 }
 
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern s32 CdControlB(s32, s32, u8*);
 
 extern u16 D_800E5A44;
@@ -77,7 +77,7 @@ void func_80014DEC(void) {
         D_800E5A1C = D_800D5208.u + D_800E5209 * 0x800;
         if (func_80014464() == -1) {
         fail:
-            func_80066D98(0);
+            CdReadyCallback(0);
             CdControlB(9, 0, 0);
             D_8009811C = 0x80;
             return;
@@ -139,7 +139,7 @@ void func_80014DEC(void) {
 
 extern s32 SsVabOpenHeadSticky(u8* addr, s32 vabid, s32 sbaddr);
 extern void SpuSetTransferMode(s32 mode);
-extern void* func_80066D98(void* func);
+extern void* CdReadyCallback(void* func);
 extern s32 CdControlB(s32, s32, u8*);
 
 extern u16 D_800E5A44;
@@ -169,7 +169,7 @@ void func_80015068(void) {
 
     D_800E5A46.u++;
     if (D_800E5A46.u - D_800E5A44 >= 0x20) {
-        func_80066D98(0);
+        CdReadyCallback(0);
         CdControlB(9, 0, 0);
         D_8009811C = 0x80;
         return;
@@ -185,7 +185,7 @@ void func_80015068(void) {
         D_8009A730[slot] = vab;
         D_80093E60[slot] = SsVabOpenHeadSticky(vab, vabid, D_800E5BE4);
         if (D_80093E60[slot] == -1) {
-            func_80066D98(0);
+            CdReadyCallback(0);
             CdControlB(9, 0, 0);
             D_8009811C = 0x80;
             return;
@@ -199,7 +199,7 @@ void func_80015068(void) {
     }
     D_800E5A1C = D_800D5208.u + (D_800E5209 << 11);
     if (func_80014464() == -1) {
-        func_80066D98(0);
+        CdReadyCallback(0);
         CdControlB(9, 0, 0);
         D_8009811C = 0x80;
     } else {

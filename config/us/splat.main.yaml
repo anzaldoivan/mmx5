@@ -151,7 +151,8 @@ segments:
       - {start: 0x63CC, type: c, name: get_cd_status, dir: file}  # carve
       - [0x6400, c, func_80015C00]  # carve was: - [0x6400, asm, game_80015C00]  # carve
       - [0x64E8, c, func_80015CE8]  # carve
-      - [0x6558, c, 80015D58]
+      - [0x6558, c, func_80015D58]
+      - [0x6560, c, func_80015D60]
       - {start: 0x65DC, type: c, name: read_rock_bin_toc, dir: file}  # carve
       - {start: 0x66B4, type: c, name: read_rock_bin_member, dir: file}  # carve
       - [0x67AC, c, func_80015FAC]  # carve
@@ -379,9 +380,6 @@ segments:
       - [0x1ACE4, c, 8002A4E4]
       - [0x1ADC4, c, 8002A5C4]
       - [0x1AE3C, c, 8002A63C]
-      - [0x1AF20, c, func_8002A720]  # carve was: - [0x1AF20, asm, game_8002A720]  # carve
-      - [0x1AF70, c, func_8002A770]  # carve
-      - [0x1AFE0, c, func_8002A7E0]  # carve was: - [0x1AFE0, asm, game_8002A7E0]  # carve
       - [0x1B030, c, func_8002A830]  # carve
       - [0x1B0A0, c, 8002A8A0]
       - [0x1B108, c, 8002A908]

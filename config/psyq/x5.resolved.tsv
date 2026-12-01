@@ -1,0 +1,4 @@
+# vram name library object basis verdict
+0x8005e408	SsUtReverbOff	LIBSND.LIB	UT_ROFF.OBJ	jal decodes to SpuSetReverb 0x8005e318 (S_SR.OBJ ok), as in UT_REV and UT_RON. SSINIT_C calls SpuInit at 0x8005a318, so S_I sits there.	named
+0x80066cd8	CdLastCom	LIBCD.LIB	S_005.OBJ	loads 0x8007fbe5, which is CD_com in BIOS_1.OBJ .data. CD_mode is at 0x8007fbe4. The caller tests CD commands 0x11 and 0x1b.	named
+0x800672b8	CdDataCallback	LIBCD.LIB	S_023.OBJ	CdDataCallback relocations in CDREAD2, C_003 and CDR_1 decode to this address. DsDataCallback in C_003 decodes to 0x8006cc88.	named

@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+CdDataCallback	jal	psyz/include/libcd.h	void(*CdDataCallback(void (*func)()));	refs/psyz/psyz/include/libcd.h:458	void CdDataCallback(s32);	src/main/func_8001B10C.c:6	other:ret-and-arg
+CdGetSector	jal	psyz/include/libcd.h	int CdGetSector(void* madr, int size);	refs/psyz/psyz/include/libcd.h:437	int CdGetSector(void* madr, int size);	src/main/func_80014464.c:5,src/main/func_80014A30.c:5	match
+CdInit	jal	psyz/include/libcd.h	int CdInit(void);	refs/psyz/psyz/include/libcd.h:250	s32 CdInit(void);	src/main/func_80015A00.c:4,src/main/main.c:33	match

@@ -2,6 +2,8 @@
 #include "mmx5/ovl24.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 #define D_800D1C28_as_u8 (*(u8*)&D_800D1C28)
 
@@ -43,6 +45,12 @@ extern void func_800F0C00_ovl24(s32 a0, u8 a1, s8 a2);
 extern u8 D_8009A427;
 extern s8 D_800F5F7A_ovl24;
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
+
 void func_800EF028_ovl24(s32 arg0) {
     u16* pad;
 
@@ -54,7 +62,7 @@ void func_800EF028_ovl24(s32 arg0) {
     }
     pad = g_pad1_buttons;
     if (D_800F5F80_ovl24_as_s8 != 0) {
-        if (!(pad[2] & 0x40)) {
+        if (!(pad[2] & CONFIRM_MASK)) {
             return;
         }
         play_sound(0, 0x22, 0);

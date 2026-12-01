@@ -1,6 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 extern s16 func_8001FF18(void*, s32);
 extern u8 D_80070F8C[];
@@ -17,9 +19,15 @@ extern s32 func_800132F8(s8 arg);
 extern s16 func_8001FF18(void*, s32);
 extern u8 D_80070F5C[];
 
+#if VERSION < VER_US
+#define CONFIRM_MASK 0x20 /* JP confirms with circle */
+#else
+#define CONFIRM_MASK 0x40 /* US/EU confirm with cross */
+#endif
+
 void func_800F3694_ovl24(u8* arg0) {
     func_800211C4(&D_8009A420[7], *(s16*)(arg0 + 8));
-    if (D_800C9320.h & 0x40) {
+    if (D_800C9320.h & CONFIRM_MASK) {
         play_sound(0, 0x22, 0);
         if (D_8009A420[7] == 0) {
             func_800132F8(8);
@@ -39,7 +47,7 @@ extern s32 func_800132F8(s8 arg);
 
 void func_800F3754_ovl24(u8* arg0) {
     func_800211C4(&D_8009A420[7], *(s16*)(arg0 + 8));
-    if (D_800C9320.h & 0x40) {
+    if (D_800C9320.h & CONFIRM_MASK) {
         play_sound(0, 0x22, 0);
         if (D_8009A420[7] == 0) {
             func_800132F8(8);

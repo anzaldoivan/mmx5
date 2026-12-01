@@ -1,0 +1,4 @@
+# name via header psyz psyz_cite game game_cite class
+SsEnd	jal	psyz/include/libsnd.h	void SsEnd(void);	refs/psyz/psyz/include/libsnd.h:304	void SsEnd(void);	src/main/func_80016294.c:8	match
+SsInit	jal	psyz/include/libsnd.h	void SsInit(void);	refs/psyz/psyz/include/libsnd.h:271	void SsInit(void);	src/main/func_80015FAC.c:4	match
+SsIsEos	jal	psyz/include/libsnd.h	short SsIsEos(short access_num, short seq_num);	refs/psyz/psyz/include/libsnd.h:751	-	-	no-game-decl

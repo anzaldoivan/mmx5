@@ -1,9 +1,24 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "include_asm.h"
+#include "mmx5/version.h"
 
 void func_800F4D50_ovl24(u8* arg0, s16 arg1, s16 arg2, u8 arg3);
 extern s32 D_800D1CB0;
 extern s16 D_800F5954_ovl24[];
+
+#if VERSION >= VER_EU
+#define FRAMES_PER_SEC 50 /* the US 60 (60 Hz) scaled to 50 Hz */
+#define FRAMES_PER_MIN 3000
+#define TIMER_MAX 299999 /* the US 359999 (100 minutes at 60 Hz) at 50 Hz */
+/* EU takes the seconds modulo the frame rate, not modulo the minute */
+#define SECONDS_OFFSET (sec / FRAMES_PER_SEC * FRAMES_PER_SEC)
+#else
+#define FRAMES_PER_SEC 60
+#define FRAMES_PER_MIN 3600
+#define TIMER_MAX 359999
+#define SECONDS_OFFSET (min * 60)
+#endif
 
 void func_800F3EEC_ovl24(u8* arg0) {
     s32 t;
@@ -16,7 +31,7 @@ void func_800F3EEC_ovl24(u8* arg0) {
     t = D_800D1CB0;
     func_800F4D50_ovl24(arg0, 0, 0, 0x1B);
     func_800F4D50_ovl24(arg0, 0, 0, 0x1C);
-    if (t > 359999) {
+    if (t > TIMER_MAX) {
         func_800F4D50_ovl24(arg0, D_800F5954_ovl24[0], D_800F5954_ovl24[1],
                             0x89);
         func_800F4D50_ovl24(arg0, D_800F5954_ovl24[2], D_800F5954_ovl24[3],
@@ -43,11 +58,11 @@ void func_800F3EEC_ovl24(u8* arg0) {
         func_800F4D50_ovl24(arg0, D_800F5954_ovl24[10], D_800F5954_ovl24[11],
                             0x80);
     } else {
-        min = t / 3600;
-        sec = t / 60;
-        sec -= min * 60;
-        frm = t / 60;
-        frm = t - frm * 60;
+        min = t / FRAMES_PER_MIN;
+        sec = t / FRAMES_PER_SEC;
+        sec -= SECONDS_OFFSET;
+        frm = t / FRAMES_PER_SEC;
+        frm = t - frm * FRAMES_PER_SEC;
         if (min >= 100) {
             min = 99;
         }
@@ -74,7 +89,7 @@ void func_800F3EEC_ovl24(u8* arg0) {
         func_800F4D50_ovl24(arg0, D_800F5954_ovl24[6], D_800F5954_ovl24[7],
                             lo + 0x80);
         if (frm != 0) {
-            frm = frm * 100 / 60;
+            frm = frm * 100 / FRAMES_PER_SEC;
             hi = frm / 10;
             lo = frm % 10;
         } else {
@@ -195,6 +210,12 @@ void func_800F4DD0_ovl24(u8* obj, s16 x, s16 y, u8 kind, u8 arg4);
 extern s32 D_800D1CAC;
 extern s16 D_800F5984_ovl24[];
 
+#if VERSION >= VER_EU
+#define FRAMES_PER_HOUR 180000 /* the US 216000 (60 Hz) scaled to 50 Hz */
+#else
+#define FRAMES_PER_HOUR 216000
+#endif
+
 void func_800F4840_ovl24(u8* obj) {
     s32 n;
     s32 q;
@@ -204,8 +225,8 @@ void func_800F4840_ovl24(u8* obj) {
     if (v <= 0) {
         n = 0;
     } else {
-        n = v / 216000;
-        if (v != n * 216000) {
+        n = v / FRAMES_PER_HOUR;
+        if (v != n * FRAMES_PER_HOUR) {
             n += 1;
         }
     }
