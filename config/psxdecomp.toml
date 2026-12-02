@@ -63,6 +63,7 @@ matcher = ".claude/skills/wave-draft-coders"
 # [delivered]: the sha256 of each owned file as psxdecomp last wrote it. A copy edited here since then is
 # never overwritten unasked (`/psxdecomp:upgrade apply --take <action>`).
 [delivered]
+# Historical framework delivery only; the publisher is now maintained locally.
 "tools/psxd_publish.py" = "746c1d9ca09eafe09b57ac2613adec1ed8e3183b59549df5a4d125f200ba6b15"
 ".github/workflows/psxdecomp-readme.yml" = "e9d3f804fafd86930432b25af7c83f54f21fb81929750f5e84cec680585dfb35"
 "tools/psxd_floor.py" = "3ccd1b57f098cae929d97574ff153bedb7b2dfcf1290203ba92c532e77c5b67a"
