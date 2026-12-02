@@ -38,6 +38,8 @@ raise protected 2 2026-11-30 5.2 T11: build.yml matrix adds SLPM_866.66, the JP 
 raise protected 1 2026-12-01 5.2 T19: README lint off in the floor gate state() (R545)
 raise protected 1 2026-12-01 5.2 T19: render_disc drops the target-SHA lines; README Versions table (R545)
 raise protected 1 2026-12-02 RET-01: owner-authorized one-time transfer of tools/psxd_floor.py to repository-local governance
+raise protected 2 2026-12-02 CI-01: owner-authorized floor workflow and pinned compiler fetch script changes
+raise protected 1 2026-12-02 local-tool tools/psxd_publish.py 156d08afc71f86f3781d8e788b4b19be2627ab6a65e4cfc35f6d4c05cedb5677 BM-02: owner-authorized public ByteMatch publisher transition
 raise asm 2 2026-10-26 first public release with the floor: header.s and game_80013348.s were already counted in dev's baseline
 raise asm 2 2026-10-26 first public release with the floor: header.s and game_80013348.s were already counted in dev's baseline
 75 pin

@@ -13,8 +13,12 @@ while read -r name url sha; do
         continue
     fi
     echo "fetch: $name"
-    curl -fsSL -o "$tgz" "$url"
-    echo "$sha  $tgz" | sha256sum -c --quiet
+    tmp=$(mktemp "$tgz.XXXXXX")
+    trap 'rm -f "$tmp"' EXIT
+    curl -fsSL --retry 3 --retry-all-errors --retry-max-time 120 --connect-timeout 15 --max-time 90 -o "$tmp" "$url"
+    echo "$sha  $tmp" | sha256sum -c --quiet
+    mv -f "$tmp" "$tgz"
+    trap - EXIT
     rm -rf "${dst:?}/$name"
     mkdir -p "$dst/$name"
     tar xzf "$tgz" -C "$dst/$name"
