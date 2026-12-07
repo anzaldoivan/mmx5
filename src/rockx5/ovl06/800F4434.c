@@ -13,7 +13,7 @@ void func_800F4434_ovl06(u8* a0) {
     }
 }
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 
 void func_800F44AC_ovl06(u8* obj) {
     if (*(s8*)(obj + 0x45) == 7) {
@@ -22,7 +22,7 @@ void func_800F44AC_ovl06(u8* obj) {
     obj[0x89]++;
     obj[0x89] %= 120;
     move_object(obj);
-    if (*(s16*)(obj + 0xA) - D_8009A202 >= 0x51) {
+    if (*(s16*)(obj + 0xA) - g_camera_x >= 0x51) {
         *(s32*)(obj + 8) = *(s32*)(obj + 0x18);
     }
 }

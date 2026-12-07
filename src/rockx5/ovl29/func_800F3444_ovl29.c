@@ -53,5 +53,5 @@ void func_800F3444_ovl29(ObjF3444* obj) {
     obj->unk67 = 0;
     obj->unk5 = 2;
     obj->unk4++;
-    func_8003D29C(0x14, 0x40);
+    start_player_event(0x14, 0x40);
 }

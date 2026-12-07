@@ -32,7 +32,7 @@ void func_800FA4F8_ovl01(u8* obj) {
 
     animate_object(obj);
     apply_object_motion(obj);
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         below = *(s16*)(obj + 0xE) < 177;
     } else {
         below = *(s16*)(obj + 0xE) < -47;
@@ -52,7 +52,7 @@ void func_800FA564_ovl01(u8* obj) {
     u16 v;
 
     base = 0x1F0;
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         base = 0x24F0;
     }
     if (--*(s16*)(obj + 0x7C) == 0) {
@@ -74,7 +74,7 @@ extern u8 D_800FD60C_ovl01[];
 void func_800FA648_ovl01(u8* obj) {
     s32 limit = 0x40;
 
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         limit = 0x120;
     }
     animate_object(obj);

@@ -4,7 +4,7 @@
 #include "include_asm.h"
 #include "mmx5/version.h"
 
-extern void func_800132F8(s32);
+extern void start_fade_out(s32);
 extern s32 func_80017D88(void);
 extern s8 D_8009A424;
 
@@ -40,7 +40,7 @@ void func_8001E2E4(u8* obj) {
         }
         if (g_pad1_buttons[2] & (0x800 | CONFIRM_MASK)) {
             play_sound(0, 0x22, 0);
-            func_800132F8(8);
+            start_fade_out(8);
             func_80017D88();
             obj[1]++;
         }
@@ -48,7 +48,7 @@ void func_8001E2E4(u8* obj) {
             *(u16*)(obj + 4) += 1;
             if (*(s16*)(obj + 4) > IDLE_TIMEOUT) {
                 func_80017D88();
-                func_800132F8(8);
+                start_fade_out(8);
                 *(u16*)(obj + 4) = 0;
                 obj[1] += 2;
             }

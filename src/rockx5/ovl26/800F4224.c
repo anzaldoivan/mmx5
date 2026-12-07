@@ -45,7 +45,7 @@ void func_800F4318_ovl26(u8* obj) {
         }
     }
     if (((s8*)obj)[0x45] == 1) {
-        obj[5] = (((s8*)obj)[0x5C] >= D_800D1CA2 / 2 ||
+        obj[5] = (((s8*)obj)[0x5C] >= g_boss_bar_size / 2 ||
                   (u32)(random_byte() & 0xF) < 8)
                      ? 5
                      : 10;

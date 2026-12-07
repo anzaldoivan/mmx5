@@ -27,7 +27,7 @@ void func_800F2A9C_ovl09(u8* obj) {
             *(s32*)(obj + 0x20) *= 3;
             *(s32*)(obj + 0x24) *= 3;
             obj[6]++;
-            if (D_800D1C0C.s != 0xC) {
+            if (g_stage.s != 0xC) {
                 slot = alloc_class3_slot();
                 if (slot != 0) {
                     slot[0] = 1;

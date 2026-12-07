@@ -103,7 +103,7 @@ void func_80043FA4(u8* obj) {
 extern void func_8003A94C(void);
 extern void (*D_80074D64[])(Obj440A8*);
 
-void func_800440A8(Obj440A8* obj) {
+void update_f_splasher(Obj440A8* obj) {
     if (obj->unkD3 != 0) {
         func_8003A94C();
         return;

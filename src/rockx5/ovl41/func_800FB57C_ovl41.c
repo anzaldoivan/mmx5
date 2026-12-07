@@ -20,7 +20,7 @@ void func_800FB57C_ovl41(UnkObj* e) {
     if (++e->unk4 >= 10) {
         *(s16*)(p + 0xA) = 0x1F0;
         p[0x4C] = 1;
-        func_8002385C(0xB, 0xFF, 0);
+        open_message_box(0xB, 0xFF, 0);
         e->unk1++;
     }
 }

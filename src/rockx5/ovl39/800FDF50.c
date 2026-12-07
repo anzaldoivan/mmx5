@@ -9,7 +9,7 @@ void func_800FDF50_ovl39(u8* obj) {
     animate_object(obj);
     *(u16*)(obj + 0xA) =
         *(u16*)(*(u8**)(obj + 0x7C) + 0xA) + *(u16*)(obj + 0x90);
-    func_800317B8(obj);
+    damage_player(obj);
     p = *(u8**)(obj + 0x7C);
     if (*(s8*)(p + 4) == 2 || *(s8*)(p + 6) >= 10) {
         obj[5]++;
@@ -23,7 +23,7 @@ void func_800FDFCC_ovl39(u8* obj) {
 
 void func_800FE004_ovl39(EntFE004* obj) {
     animate_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     move_object(obj);
     ((s32(*)())func_8002F8FC)(obj);
     if (obj->flags & 8) {
@@ -38,7 +38,7 @@ void func_800FE004_ovl39(EntFE004* obj) {
 
 void func_800FE130_ovl39(EntFE004* obj) {
     animate_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     move_object(obj);
     ((s32(*)())func_8002F8FC)(obj);
     if (obj->flags & 7) {
@@ -53,7 +53,7 @@ void func_800FE130_ovl39(EntFE004* obj) {
 
 void func_800FE250_ovl39(EntFE250* obj) {
     animate_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     move_object(obj);
     ((s32(*)())func_8002F8FC)(obj);
     if (obj->flags != 0) {
@@ -101,7 +101,7 @@ void func_800FE3A0_ovl39(u8* a0) {
     u8* p;
 
     if ((*(u8**)(a0 + 0x7C))[0x47] == 0) {
-        func_800317B8(a0);
+        damage_player(a0);
     }
     p = *(u8**)(a0 + 0x7C);
     if (((s8*)p)[2] == 0) {

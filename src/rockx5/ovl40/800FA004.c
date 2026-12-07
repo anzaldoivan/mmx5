@@ -31,7 +31,7 @@ void func_800FA004_ovl40(u8* arg0) {
 void func_800FA154_ovl40(Ovl45State* s) {
     D_8009A1F8.tB0.unkB0 += 0x10000;
     if (++s->unk4 >= 0xC0) {
-        func_8002385C(0, 0xFF, 0);
+        open_message_box(0, 0xFF, 0);
         ((s16*)&D_8009A1F8.tB0.unkB0)[1] = 0xC0;
         s->unk4 = 0;
         s->unk1++;
@@ -92,7 +92,7 @@ void func_800FA310_ovl40(Ovl45State* a0) {
     u8* p;
 
     if (a0->unk4 == 0) {
-        func_8002385C(1, 0xFF, 0);
+        open_message_box(1, 0xFF, 0);
         a0->unk1++;
         p = D_8009A1F8.u;
         D_800FA688_ovl40 = 0x700000;

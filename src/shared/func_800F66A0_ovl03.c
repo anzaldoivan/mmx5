@@ -11,7 +11,7 @@ void func_800F66A0_ovl03(Obj66A0* o) {
 
     vx = 0x14000;
     vy = 0x8000;
-    r = func_800317B8(o);
+    r = damage_player(o);
     o->unk42 &= 0x7FFF;
     if (func_80031DD0(o) < 0) {
         func_8004FD24(o);

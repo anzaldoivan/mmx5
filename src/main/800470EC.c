@@ -19,7 +19,7 @@ void func_800470EC(u8* arg0) {
     }
 }
 
-void func_80047138(void* arg0) {
+void end_dark_hold(void* arg0) {
     g_Player[0xF7] = 0;
     D_800C9310.b = 1;
     g_Player[0x98]--;

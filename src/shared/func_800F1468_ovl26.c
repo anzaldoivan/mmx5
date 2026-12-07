@@ -6,7 +6,7 @@
 
 extern u8 D_800750C0[];
 extern u8 D_800F95A0_ovl26[];
-extern u8 D_800D1C4A;
+extern u8 g_unlock_flags;
 
 void func_800F1468_ovl26(Ent1468* o) {
     Plr1468* plr = &g_Player_as_Plr1468;
@@ -30,7 +30,7 @@ void func_800F1468_ovl26(Ent1468* o) {
         } else {
             D_1F80004C.scr84->unk85 = 0;
         }
-    } else if ((D_800D1C4A & 0x10) || (plr->unkFC & 0x400)) {
+    } else if ((g_unlock_flags & 0x10) || (plr->unkFC & 0x400)) {
         D_1F80004C.scr84->unk85 = 1;
     } else {
         D_1F80004C.scr84->unk85 = 0;

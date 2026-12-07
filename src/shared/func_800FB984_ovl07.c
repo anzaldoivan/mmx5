@@ -6,12 +6,12 @@
 #include "mmx5/object.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800FB984_ovl07(Obj3DD4* a) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -98,7 +98,7 @@ void func_800FBC2C_ovl07(u8* arg0) {
         D_80093E68 -= 0x400;
         D_800C9310.b |= 1;
         if (D_800D50DE < 0xB) {
-            if (D_800D1C0C.s != 0xC) {
+            if (g_stage.s != 0xC) {
                 D_8009A220[1] = 0x440;
             }
             func_80044DD0(0);

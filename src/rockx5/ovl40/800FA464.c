@@ -40,7 +40,7 @@ void func_800FA4D0_ovl40(Ovl45State* a0) {
     q = &D_8009A1F8.t8;
     ((u8*)q)[0x4C] = 1;
     if (a0->unk4 == 0) {
-        func_8002385C(3, 0xFF, 0);
+        open_message_box(3, 0xFF, 0);
         ((s16*)&q->unk8)[1] = 0x220;
         a0->unk1++;
     }

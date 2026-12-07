@@ -220,7 +220,7 @@ extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
 extern void func_800EE9BC_ovl08(u8* a0);
 extern void func_800EEC98_ovl08(u8* a0);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800F3B14_ovl08[];
 extern void* D_800F3B18_ovl08[];
 
@@ -228,7 +228,7 @@ void func_800EF100_ovl08(u8* a0) {
     s32 r;
     u8 f;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
         *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
         /* the definition takes a pointer, this call passes none */
@@ -237,7 +237,7 @@ void func_800EF100_ovl08(u8* a0) {
         func_800EEC98_ovl08(a0);
         ((void (*)(u8*))D_800F3B18_ovl08[*(s8*)(a0 + 5)])(a0);
     }
-    func_800317B8(a0);
+    damage_player(a0);
     r = func_80031DD0(a0);
     if (r < 0) {
         func_8004FD24(a0);

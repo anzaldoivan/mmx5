@@ -4,7 +4,7 @@
 extern u8 D_800D1D10;
 extern void silence_sound(s32, s32);
 extern void clear_flash_palette(u8* obj);
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 
 void func_8003F35C(void) {
     u8* p = g_Player;
@@ -27,6 +27,6 @@ void func_8003F35C(void) {
         p[0x9C] = 0;
         p[0x9D] = 0;
         p[0x9E] = 0;
-        func_8003C5D8(p);
+        refresh_player_palette(p);
     }
 }

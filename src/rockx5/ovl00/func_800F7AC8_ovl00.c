@@ -44,7 +44,7 @@ void func_800F7AC8_ovl00(u8* obj) {
     }
     animate_object(obj);
     apply_object_motion(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     if (is_off_screen(obj, 0x20, 0x20) == 0) {
         func_8002D9EC(obj, 0x10, 0x10);
     } else {

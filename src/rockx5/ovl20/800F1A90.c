@@ -1,13 +1,13 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 D_800D1C27;
+extern u8 g_report_kind;
 
 void func_800F1A90_ovl20(u8* o) {
-    func_8002385C(7, 0xFF, 0);
+    open_message_box(7, 0xFF, 0);
     o[3] = 0;
     o[2]++;
-    D_800D1C27 = 0x20;
+    g_report_kind = 0x20;
 }
 
 #define func_800F18E4_ovl20 func_800F1ADC_ovl20

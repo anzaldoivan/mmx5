@@ -21,12 +21,12 @@ void func_800FC214_ovl39(u8* arg0) {
 }
 
 extern u8* alloc_class3_slot(void);
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800FC2CC_ovl39(Obj3DD4* a) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -39,9 +39,9 @@ void func_800FC2CC_ovl39(Obj3DD4* a) {
 
 void func_800FC338_ovl39(u8* a0) {
     if (D_8009A0AA >= 0x1211) {
-        func_8003D29C(0x1D, 0);
+        start_player_event(0x1D, 0);
     } else {
-        func_8003D29C(0x1D, 0x40);
+        start_player_event(0x1D, 0x40);
     }
     a0[6]++;
 }
@@ -51,7 +51,7 @@ void func_800FC394_ovl39(u8* a0) {
 
     if ((p[0x15] == 0 && *(s16*)(p + 0xA) < 0x1211) ||
         (p[0x15] == 0x40 && *(s16*)(p + 0xA) >= 0x1210)) {
-        ((s32(*)())func_8003D29C)(0x14, g_Player[0x15]);
+        ((s32(*)())start_player_event)(0x14, g_Player[0x15]);
         a0[6]++;
     }
 }
@@ -69,7 +69,7 @@ void func_800FC41C_ovl39(u8* arg0) {
 
 void func_800FC468_ovl39(u8* obj) {
     u8* p = g_playthrough_state.u;
-    func_8002385C(0x49, 0xFF, p[0x2F]);
+    open_message_box(0x49, 0xFF, p[0x2F]);
     p[0x2F] = 1;
     obj[6]++;
 }
@@ -110,7 +110,7 @@ void func_800FC580_ovl39(u8* arg0) {
 
 void func_800FC624_ovl39(u8* obj) {
     u8* p = g_playthrough_state.u;
-    func_8002385C(0x54, 0xFF, p[0x30]);
+    open_message_box(0x54, 0xFF, p[0x30]);
     p[0x30] = 1;
     obj[6]++;
 }

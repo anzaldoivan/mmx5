@@ -1,8 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern void func_800177B0(s32, s32);
-extern void func_8003B28C(u8* obj);
+extern void start_xa_bgm(s32, s32);
+extern void start_player_beam_out(u8* obj);
 extern void func_8003CE64(u8* obj);
 extern void set_stand_animation_by_hp(u8* obj);
 extern void func_8003EC00(u8* obj);
@@ -21,9 +21,9 @@ void func_8003B1A8(u8* obj) {
         set_stand_animation_by_hp(obj);
         func_8003ED10(obj);
         if (((s8*)obj)[2] == 0) {
-            func_800177B0(0, 0x7F);
+            start_xa_bgm(0, 0x7F);
         } else {
-            func_800177B0(1, 0x7F);
+            start_xa_bgm(1, 0x7F);
             obj[0x93] = 0;
         }
         obj[5] = 0x19;
@@ -41,5 +41,5 @@ void func_8003B1A8(u8* obj) {
     if (((s8*)obj)[2] != 0) {
         obj[0x93] = 0;
     }
-    func_8003B28C(obj);
+    start_player_beam_out(obj);
 }

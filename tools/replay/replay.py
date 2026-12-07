@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
 """replay.py -- run a .pad script through PCSX-Redux N times and compare checkpoints (T1 phase 2.2; README.md).
 
-  replay.py run [--cue C] [--plant A:W@F] --pad P --runs N --out DIR   one serial run per DIR/run<i>/
+  replay.py run [--cue C] [--plant A:W@F] [--poke A:B[+A:B]@FN[,FN]] --pad P --runs N --out DIR   one serial run per DIR/run<i>/
                                                       (checkpoints.jsonl, stdout.txt, redux.log, PNGs)
   replay.py compare A B                                 `replay: <k> checkpoints, <d> divergences`; exit 1 if d > 0
-  replay.py compare ORIG PATCHED --from CP              patch verdict, PATCHED/run1..runN (mk/replay.mk replay-patch);
-                                                      exit 0 only on PASS
+  replay.py compare ORIG PATCHED --from CP --control C patch verdict, PATCHED/run1..runN (mk/replay.mk replay-patch);
+                                                      C = a run without the change, must fail; exit 0 only on PASS
   replay.py check                                       original x3, rebuilt x1, plant x1 (plants.txt) on intro.pad
   replay.py --selftest                                  parser + compare + plant verdict on synthetic records
 
 Memcards: both slots on a fresh repo-local card, .run/replay/cards/card1.mcd, deleted before every run (README.md).
 """
-import argparse, json, os, re, shutil, subprocess, sys, time
+import argparse, contextlib, io, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,6 +34,22 @@ def end_frame(pad):
     return ends[0]
 
 
+def poke_spec(spec, cue):
+    """A:B[+A:B..]@f1,f2 -> REDUX_POKE A:B[+A:B..]@<hexpc>,..; names resolve in <cue>/../../main/*.map (the cue's own build)."""
+    head, _, funcs = spec.partition('@')
+    maps = sorted((Path(cue).resolve().parent.parent / 'main').glob('*.map')) if cue else []
+    pcs = []
+    for f in funcs.split(','):
+        if re.fullmatch(r'[0-9A-Fa-f]{8}', f):
+            pcs.append(f)
+            continue
+        hit = maps and re.search(r'^\s+0x([0-9a-f]+)\s+' + re.escape(f) + r'$', maps[0].read_text(), re.M)
+        if not hit:
+            sys.exit(f'replay: poke function {f} not in a main map beside {cue} (make disc SHIFT=1 ...)')
+        pcs.append(hit.group(1)[-8:].upper())
+    return f"{head}@{','.join(pcs)}"
+
+
 def run(a):
     pad, out = Path(a.pad).resolve(), Path(a.out).resolve()
     env = dict(os.environ, REDUX_PAD=str(pad), REDUX_TIMEOUT=str(end_frame(pad) // 30 + 60))
@@ -41,8 +57,12 @@ def run(a):
         env['REDUX_CUE'] = str(Path(a.cue).resolve())
     if a.plant:
         env['REDUX_PLANT'] = a.plant
+    extra = []
+    if getattr(a, 'poke', None):
+        env['REDUX_POKE'], extra = poke_spec(a.poke, a.cue), ['-debugger']
     bad = 0
     for i in range(1, a.runs + 1):
+        print(f'PROGRESS: runs {i}/{a.runs}', flush=True)  # pa_guard statusline
         d = out / f'run{i}'
         shutil.rmtree(d, ignore_errors=True)
         d.mkdir(parents=True)
@@ -52,7 +72,7 @@ def run(a):
         t0 = time.time()
         # Redux 298 sets Mcd2 from -memcard1's value too; both flags given so neither slot falls back to ~/.config
         p = subprocess.run(['bash', str(ROOT / 'tools/redux/run.sh'), str(ROOT / 'tools/replay/replay.lua'),
-                            '-memcard1', card, '-memcard2', card],
+                            '-memcard1', card, '-memcard2', card] + extra,
                            env=dict(env, REDUX_OUT=str(d)), capture_output=True, text=True)
         (d / 'stdout.txt').write_text(p.stdout)
         log = ROOT / '.run/redux/replay.log'
@@ -99,12 +119,21 @@ def patch_rule(names, dv, runs_same, at):
     return None
 
 
+# The control is a real run of the same disc without the change. It must fail the patch rule.
+CONTROL_CMD = {'replay-patch': 'make disc-assets SHIFT=1 PY=PY && make replay-shift PY=PY',
+               'replay-asset': 'make replay-check PY=PY'}
+
+
 def compare_patch(a):
-    """Pass iff the patched runs are identical, diverge from ORIG, never before --from; control: --from moved past
-    the first divergence must fail."""
+    """Pass iff the patched runs are identical, diverge from ORIG, never before --from, and the control run
+    (--control, the build without the change) fails the same rule."""
+    label = getattr(a, 'label', 'replay-patch')
+    ctl = getattr(a, 'control', None)
+    if not ctl or not (Path(ctl) / 'checkpoints.jsonl').exists():
+        sys.exit(f'replay: no control run {ctl or "(--control DIR)"}. Make it with: '
+                 f'{CONTROL_CMD.get(label, CONTROL_CMD["replay-patch"])}')
     runs = sorted(Path(a.b).glob('run*/checkpoints.jsonl'), key=lambda p: int(p.parent.name[3:]))
     pr = [load(p.parent) for p in runs]
-    label = getattr(a, 'label', 'replay-patch')
     name = Path(a.b).name.removeprefix('patch-').removeprefix('asset-')
     dv = diff(load(a.a), pr[0])[1] if pr else []
     names = [c['name'] for c in load(a.a)]  # intro order: ORIG's, then patched-only cps
@@ -115,11 +144,14 @@ def compare_patch(a):
         rule = f'declared cp {a.from_cp} unknown'
     else:
         rule = patch_rule(names, dv, same, names.index(a.from_cp))
-        if rule is None:  # control: same evaluation, declared one cp after the first divergence
-            if patch_rule(names, dv, same, names.index(first) + 1) is None:
+        if rule is None:  # control: the run without the change, judged by the same rule, must fail
+            cdv = diff(load(a.a), load(ctl))[1]
+            cnames = names + [n for n in cdv if n not in names]
+            crule = patch_rule(cnames, cdv, True, cnames.index(a.from_cp))
+            if crule is None:
                 rule = 'control not caught'
             else:
-                print('replay: control caught')
+                print(f'replay: control caught ({crule}, {ctl})')
     print(f'replay: patch {name} {len(dv)} divergences, first {first}, declared {a.from_cp}, '
           f'runs {len(pr)} {"identical" if same else "NOT identical"}: ' + ('PASS' if rule is None else f'FAIL ({rule})'))
     if rule is None:  # PASS implies the control was caught (else rule = 'control not caught')
@@ -195,14 +227,27 @@ def selftest():
     (st / 'orig').mkdir(parents=True)
     (st / 'orig/checkpoints.jsonl').write_text(''.join(json.dumps(x) + '\n' for x in c))
     late = c[:2] + [dict(c[2], vram_sha1=h1)]
-    def verdict(p, cp):
-        return compare_patch(argparse.Namespace(a=st / 'orig', b=p, from_cp=cp))
-    assert verdict(patched('patch-pass', late, late, late), 'title') == 0
-    assert verdict(patched('patch-early', b + c[2:], b + c[2:]), 'late') == 1
-    assert verdict(patched('patch-none', c, c), 'title') == 1
-    assert verdict(patched('patch-nondet', late, c[:2] + [dict(c[2], vram_sha1='c' * 40)]), 'title') == 1
-    shutil.rmtree(st)
+    clean = patched('ctrl-clean', c) / 'run1'  # control without the change: no divergence
+    def verdict(p, cp, ctl=clean):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = compare_patch(argparse.Namespace(a=st / 'orig', b=p, from_cp=cp, control=ctl))
+        return rc, out.getvalue()
+    rc, out = verdict(patched('patch-pass', late, late, late), 'title')
+    assert rc == 0 and 'replay: control caught (no divergence' in out and 'control caught)' in out, out
+    assert verdict(patched('patch-early', b + c[2:], b + c[2:]), 'late')[0] == 1
+    assert verdict(patched('patch-none', c, c), 'title')[0] == 1
+    assert verdict(patched('patch-nondet', late, c[:2] + [dict(c[2], vram_sha1='c' * 40)]), 'title')[0] == 1
     print('replay: selftest OK')
+    # planted control: it diverges like the patch, so the verdict must be FAIL (control not caught)
+    rc, out = verdict(st / 'patch-pass', 'title', patched('ctrl-like', late) / 'run1')
+    assert rc == 1 and 'FAIL (control not caught)' in out and ' OK (' not in out, out
+    try:  # a missing control run stops with the command that makes it
+        verdict(st / 'patch-pass', 'title', st / 'ctrl-missing')
+        raise AssertionError('missing control passed')
+    except SystemExit as e:
+        assert 'make replay-shift' in str(e), e
+    shutil.rmtree(st)
     print('replay: control OK')
     return 0
 
@@ -218,10 +263,12 @@ def main():
     r.add_argument('--runs', type=int, default=1)
     r.add_argument('--out', required=True)
     r.add_argument('--plant', help='REDUX_PLANT <hexaddr>:<hexword>@<frame> (plants.txt)')
+    r.add_argument('--poke', help='<hexaddr>:<hexbyte>[+<hexaddr>:<hexbyte>]@<func>[,<func>]: bytes set only inside those calls (names from the cue build\'s main map)')
     c = sub.add_parser('compare')
     c.add_argument('a')
     c.add_argument('b')
     c.add_argument('--from', dest='from_cp', help='patch verdict: B holds run1..runN; first cp the patch may change')
+    c.add_argument('--control', help='patch verdict: a run dir of the build without the change; it must fail')
     c.add_argument('--label', default='replay-patch', help='prefix of the OK line (replay-asset for make replay-asset)')
     sub.add_parser('check')
     a = ap.parse_args()

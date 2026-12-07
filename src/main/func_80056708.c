@@ -14,7 +14,7 @@ extern u8 D_8007D764;
 extern u8 D_8007D76A;
 extern u8 D_80091D50;
 extern u8 D_8009811C;
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 extern s32 D_8009A758;
 extern u8 D_800D1598;
 extern u8 D_800D1F3C;
@@ -22,15 +22,15 @@ extern u32 D_800E95A0;
 extern s32 D_800E95A4;
 
 #if VERSION < VER_US
-#define D_8007D764_A 0x90
-#define D_8007D764_B 0x91
-#define D_8007D76A_A 0x95
-#define D_8007D76A_B 0x94
+#define ID_7D764_A 0x90
+#define ID_7D764_B 0x91
+#define ID_7D76A_A 0x95
+#define ID_7D76A_B 0x94
 #else
-#define D_8007D764_A 0x88
-#define D_8007D764_B 0x89
-#define D_8007D76A_A 0x8D
-#define D_8007D76A_B 0x8C
+#define ID_7D764_A 0x88
+#define ID_7D764_B 0x89
+#define ID_7D76A_A 0x8D
+#define ID_7D76A_B 0x8C
 #endif
 
 void func_80056708(u8* arg0) {
@@ -58,9 +58,9 @@ void func_80056708(u8* arg0) {
                 break;
             }
             if (((s8*)p)[0x31] == 1) {
-                D_8007D764 = D_8007D764_A;
+                D_8007D764 = ID_7D764_A;
             } else {
-                D_8007D764 = D_8007D764_B;
+                D_8007D764 = ID_7D764_B;
             }
             g_playthrough_state.u[0x32] = g_playthrough_state.u[0x31];
             D_800D1598 = 0;
@@ -72,16 +72,16 @@ void func_80056708(u8* arg0) {
         }
         q = g_playthrough_state.u;
         if (((s8*)q)[0xC] == 0x12) {
-            if (D_8009A0A2 == 0) {
-                D_8007D76A = D_8007D76A_A;
+            if (g_player_character == 0) {
+                D_8007D76A = ID_7D76A_A;
             } else {
-                D_8007D76A = D_8007D76A_B;
+                D_8007D76A = ID_7D76A_B;
             }
         }
         break;
     case 1:
         D_800E95A4 = D_800BE9A8.w;
-        setup_file_load(D_8007D758[D_800D1C0C.s], 4, D_8009A758);
+        setup_file_load(D_8007D758[g_stage.s], 4, D_8009A758);
         D_800E95A0 = 0;
         arg0[5]++;
         break;
@@ -94,7 +94,7 @@ void func_80056708(u8* arg0) {
                 D_800BE9A8.w = D_800E95A4;
             }
         } else if (D_8009811C & 0xC0) {
-            setup_file_load(D_8007D758[D_800D1C0C.s], 4, D_8009A758);
+            setup_file_load(D_8007D758[g_stage.s], 4, D_8009A758);
             D_800E95A0 = 0;
         } else if (++D_800E95A0 >= 0x259) {
             CdReadyCallback(0);

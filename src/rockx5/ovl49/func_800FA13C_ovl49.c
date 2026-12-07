@@ -27,7 +27,7 @@ void func_800FA13C_ovl49(u8* arg0) {
         q[0xAB] = one;
         q[0xF4] = one;
         play_sound(2, 0x6C, 0, one);
-        func_8002385C(0x2E, 0xFF, 0);
+        open_message_box(0x2E, 0xFF, 0);
         arg0[1]++;
     }
 }

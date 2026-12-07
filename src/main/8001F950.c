@@ -4,7 +4,7 @@
 #include "addr.h"
 
 extern void LoadImage(void*, void*);
-extern void func_80013288(int);
+extern void start_fade_in(int);
 extern u8 D_80070C54;
 extern u8 D_8009A427;
 extern u8 D_80070FB8;
@@ -65,7 +65,7 @@ void func_8001F950(u8* arg0) {
     D_8009A1F8.u[0x57] = 0;
     D_8009A1F8.u[0xAB] = 0;
     LoadImage(&D_80071040, addr);
-    func_80013288(8);
+    start_fade_in(8);
 }
 
 extern void create_task(s32, void (*)(void));

@@ -41,9 +41,9 @@ void func_800EFC54_ovl08(u8* obj) {
             } else {
                 *(s32*)(obj + 0x50) = D_800F4004_ovl08;
             }
-            ((void (*)())func_800317B8)(obj);
+            ((void (*)())damage_player)(obj);
             *(s32*)(obj + 0x50) = D_800F400C_ovl08;
-            ((void (*)())func_800317B8)(obj);
+            ((void (*)())damage_player)(obj);
         }
         if (obj[0x8B] == 0) {
             *(u8**)(obj + 0x58) = D_80074EE0;

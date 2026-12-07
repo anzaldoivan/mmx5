@@ -128,7 +128,7 @@ void func_800F104C_ovl02(u8* obj) {
             }
         }
     }
-    ((void (*)())func_800317B8)(obj);
+    ((void (*)())damage_player)(obj);
     mode = D_1F80004C.bytes[0x82];
     if (mode != 0) {
         if (mode == 1) {

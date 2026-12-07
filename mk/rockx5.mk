@@ -21,7 +21,8 @@ PAD_LD := 1
 LD_PAD = $(if $(SHIFT),$(SHIFT_OVL_PAD),0)
 # SHIFT=1: link against the shifted exe (JUST_SYMS + exe_syms.ld from it); the split keeps the unshifted names.
 JUST_SYMS := $(if $(SHIFT),$(SH),$(B))/$(MAIN)/$(VERSION_EXE).just.elf
-LINK_DEPS := $(if $(SHIFT),$(SH)/rockx5/exe_syms.txt)
+# Same-size (PATCHES, no SHIFT; mk/patches.mk): the matching exe (same size, same addresses); exe_syms into PR.
+LINK_DEPS := $(if $(SHIFT),$(SH)/rockx5/exe_syms.txt,$(if $(PATCHES),$(PR)/rockx5/exe_syms.txt))
 SPLIT_DEPS := $(B)/rockx5/exe_syms.txt
 SPLIT_POST = for f in undefined_syms_auto undefined_funcs_auto; do \
 	awk '!($$3 >= "0x80010000;" && $$3 < "$(OVL_A_VRAM);")' $(B)/rockx5/$$f.txt > $(B)/rockx5/$$f.tmp && \
@@ -64,5 +65,9 @@ $(B)/rockx5/exe_syms.txt: $(B)/$(MAIN)/$(VERSION_EXE).elf
 	$(PY) tools/build/undef_by_name.py exe-syms $< $@
 
 $(SH)/rockx5/exe_syms.txt: $(SH)/$(MAIN)/$(VERSION_EXE).elf
+	@mkdir -p $(dir $@)
+	$(PY) tools/build/undef_by_name.py exe-syms $< $@
+
+$(PR)/rockx5/exe_syms.txt: $(B)/$(MAIN)/$(VERSION_EXE).elf
 	@mkdir -p $(dir $@)
 	$(PY) tools/build/undef_by_name.py exe-syms $< $@

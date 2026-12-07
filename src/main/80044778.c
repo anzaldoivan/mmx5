@@ -20,12 +20,12 @@ void func_80044778(u8* arg0) {
     }
 }
 
-extern void func_8003A9AC(void);
+extern void land_player(void);
 extern s32 func_800439A8(u8* obj);
 
 void func_80044810(u8* arg0) {
     if (arg0[0x89] & 8) {
-        func_8003A9AC();
+        land_player();
         return;
     }
     apply_object_motion(arg0);

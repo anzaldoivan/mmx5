@@ -23,7 +23,7 @@ extern void func_8002AE50(void);
 extern void func_8002BD8C(void);
 extern void func_8002C2C0(void);
 extern void func_8002F338(u16 v, u8* p, s32 n);
-extern void func_80035040(void);
+extern void apply_slow_motion(void);
 
 void run_demo_frame(void) {
     u8* p = g_Player;
@@ -51,7 +51,7 @@ void run_demo_frame(void) {
     } while (0); // !FAKE: fence keeps the a1 copy after the store
     func_8002F338(v, p, n);
     func_80022960();
-    func_80035040();
+    apply_slow_motion();
     func_80022084();
     update_layer_objects();
     func_80021F64();

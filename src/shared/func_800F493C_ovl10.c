@@ -15,7 +15,7 @@ void func_800F493C_ovl10(u8* obj) {
     s8 t;
 
     lim = 0xC0;
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         lim = 0x480;
     }
     animate_object(obj);

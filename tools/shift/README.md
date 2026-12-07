@@ -149,7 +149,11 @@ The link recipe runs `pad_ld.py <alias> <in.ld> <out.ld> [--pad N] [--objdir DIR
   the data overlays 13/15/17/19 or pad/toc. It also emits the region-bound ASSERTs above.
 - For main only, `.main` becomes `. += N`, TEXT, `. += N`, DATA minus the tail object, `. += N`, RODATA,
   `ASSERT(. <= 0x80091C30)`, advance to 0x80091C30, tail (func_800203F0.o .data, 0x3D0), `ASSERT(. <= 0x80092000)`. The script
-  also puts `. = 0x80092000` before `.main_bss`.
+  also puts `. = 0x80092000` before `.main_bss`. These are the US values.
+- The script reads the tail and the bss start from the version's splat.main.yaml. The tail is the `zero tail` .data
+  row, and the bss start is the first `type: bss` row. EU pins 0x80091C88 and JP 0x80093100, with bss at 0x80092000
+  and 0x80093800. In EU and JP, `gp_value` is one word below the tail, and the script asserts that gap. JP keeps its
+  data segment after the tail (83D70) pinned with the tail.
 
 The free trailing fill is 0, so the script reorders `.main` and does not pad it. Every address below the tail moves
 (text/data -0x1DC8, rodata +0x7FE68). Size and t_size stay unchanged. Any N > 0 fails the ASSERT. The section "Exe

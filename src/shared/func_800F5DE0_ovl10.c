@@ -12,7 +12,7 @@ void func_800F5DE0_ovl10(u8* obj) {
     }
 }
 
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 
 void func_800F5E54_ovl10(u8* arg0) {
     u8* p;
@@ -49,7 +49,7 @@ void func_800F5E54_ovl10(u8* arg0) {
     arg0[6] = 4;
     arg0[0x87] = 0;
     *(s16*)(arg0 + 0x7E) = 0;
-    if (D_8009A0A2 != 0) {
+    if (g_player_character != 0) {
         *(s16*)(arg0 + 0x7E) = 0x3C;
     }
 }

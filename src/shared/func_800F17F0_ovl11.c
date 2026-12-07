@@ -63,7 +63,7 @@ void func_800F17F0_ovl11(X4_Obj* self) {
     M2C_FIELD(self, s32*, 0x8C) = 0;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern s32 D_800F9934_ovl11[];
 
 void func_800F1958_ovl11(u8* obj) {
@@ -72,7 +72,7 @@ void func_800F1958_ovl11(u8* obj) {
     s32 x;
     s32 st;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         animate_object(obj);
         apply_object_motion(obj);
         if (--*(s32*)(obj + 0x84) == 0 && obj[0x17] != 4) {
@@ -99,7 +99,7 @@ void func_800F1958_ovl11(u8* obj) {
         obj[4] = st;
         return;
     } else {
-        func_800317B8(obj);
+        damage_player(obj);
         if ((st = obj[0x70]) != 0 ||
             (func_8002F8FC(obj), (st = obj[0x70]) != 0)) {
             func_8004FD24(obj);

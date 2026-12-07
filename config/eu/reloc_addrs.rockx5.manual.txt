@@ -1,0 +1,6 @@
+# symport: config/eu/reloc_addrs.rockx5.manual.txt -- manual rows for config/eu/reloc_addrs.rockx5.txt, kept by tools/build/symport.py port.
+# symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
+# symport: Fill an EU value only from evidence. Then run symport.py port again.
+rom:0xC53A4.addend	0x68	0x68	# symbol complete_upgrade_timer_ovl24: no US address in the name (5.4 T17: was func_800EFAF8_ovl24 addend 0x68); EU retail word 0x800EFBB8
+rom:0xC53B8.addend	0x14C	0x14C	# symbol add_part_report_lines_ovl24: no US address in the name (5.4 T17: was func_800EF14C_ovl24 addend 0x14C); EU retail word 0x800EF2F0
+rom:0xC5578.addend	0x120	0x120	# symbol add_part_report_lines_ovl24: no US address in the name (5.4 T17: was func_800EF14C_ovl24 addend 0x120); EU retail word 0x800EF2C4

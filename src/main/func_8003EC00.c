@@ -2,7 +2,7 @@
 
 extern void player_reset_charge(u8* p);
 extern void func_8003F4C4(u8* p, s32 arg);
-extern void func_8003DF20(u8* p);
+extern void spawn_weapon_visuals(u8* p);
 
 void func_8003EC00(u8* p) {
     u8 kind;
@@ -41,6 +41,6 @@ void func_8003EC00(u8* p) {
                 func_8003F4C4(p, 1);
             }
         }
-        func_8003DF20(p);
+        spawn_weapon_visuals(p);
     }
 }

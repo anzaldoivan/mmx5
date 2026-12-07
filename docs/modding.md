@@ -124,6 +124,18 @@ make replay-patch PATCHES=halfdmg PY=...
 The example patch set is [patches/halfdmg](../patches/halfdmg/README.md). On success, the replay prints
 `replay-patch: halfdmg OK (first divergence clear >= declared mid_stage, 3 of 3 deterministic, control caught)`.
 
+A patch set can have an optional `poke` file. Its first line that is not a comment is a spec,
+`<hexaddr>:<hexbyte>@<func>[,<func>]`. The replay writes that byte when a named function starts. It restores the old
+value when that call returns, so other code never sees the byte. The names come from the map of each disc's build.
+
+With a poke, `replay-patch` runs the unpatched shifted disc two times with the poke. The first run is the baseline,
+and the second run is the control. The three patched runs get the same poke.
+
+If `build/us/shift/disc/mmx5.cue` is missing, run `make disc SHIFT=1` first.
+
+The poke can crash the unpatched disc. Then the two unpatched runs end without `end`, and `replay-patch` ignores
+their exit code. The compare still judges them, so run2 must equal run1. The patched runs keep the exit code check.
+
 ## ASSET_EDIT= and replay-asset
 
 `ASSET_EDIT=<name>` builds a disc with an edited data asset from `asset-edits/<name>/`. The disc goes into
@@ -209,7 +221,8 @@ build. If you set `ASSET_EDIT=` with `SHIFT=1`, the build stops before it starts
 
 A patch file without a twin is an error. The declared checkpoint must be one of the replay checkpoints. The replay
 passes when it finds at least one divergence and no divergence before the declared checkpoint. The 3 runs must be
-identical, and the replay must catch its control.
+identical, and the replay must catch its control. The control is the run of the unpatched shifted build from
+`make replay-shift`. The patch rule must fail on that run.
 
 A name that starts with `_` is a test fixture
 (`patches/_plant`). `patches/halfdmg` is an example.

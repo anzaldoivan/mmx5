@@ -2,11 +2,11 @@
 #include "mmx5/globals.h"
 #include "mmx5/system.h"
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern void player_clear_dash(u8*);
 extern void func_8003CF74(u8*, s32);
 extern void func_80041EF8(u8* obj);
-extern u8 D_800D1DBA;
+extern u8 g_zbuster_unlocked;
 
 s32 func_80041A54(u8* o) {
     s8 st;
@@ -18,7 +18,7 @@ s32 func_80041A54(u8* o) {
         return 0;
     }
     if (((s8*)o)[0x93] == 3 && ((s8*)o)[0xA6] == 0) {
-        s32 r = func_8003E6FC(o, 3);
+        s32 r = get_weapon_energy_cost(o, 3);
         if (*(s16*)(o + 0xAE) >= r) {
             return 0;
         }
@@ -33,7 +33,7 @@ s32 func_80041A54(u8* o) {
     if (((s8*)o)[0x8E] != 0) {
         return 0;
     }
-    if (D_800D1DBA == 0) {
+    if (g_zbuster_unlocked == 0) {
         return 0;
     }
     if (st == 1) {

@@ -59,18 +59,18 @@ void func_800F1210_ovl11(void* arg0) {
     M2C_FIELD(arg0, s8*, 0x8C) = M2C_FIELD(arg0, s8*, 2) * 0x14 + 0x1E;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800F9918_ovl11[])(u8*);
 
 void func_800F136C_ovl11(u8* a0) {
     *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
     *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         D_800F9918_ovl11[*(s8*)(a0 + 5)](a0);
         animate_object(a0);
         apply_object_motion(a0);
     }
-    func_800317B8(a0);
+    damage_player(a0);
     if (func_80031DD0(a0) < 0 ||
         ((*(u8*)(a0 + 0x70) != 0 ||
           (((s32(*)())func_8002FB58)(a0), *(u8*)(a0 + 0x70) != 0)) &&

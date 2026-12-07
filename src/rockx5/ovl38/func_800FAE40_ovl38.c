@@ -49,7 +49,7 @@ void func_800FAE40_ovl38(u8* arg0) {
         *(u8**)(arg0 + 0x54) = D_800FD598_ovl38;
         *(u8**)(arg0 + 0x50) = D_800FD594_ovl38;
     }
-    func_800317B8(arg0);
+    damage_player(arg0);
     if (func_80031DD0(arg0) < 0) {
         v = *(s8*)(arg0 + 2);
         switch (v) {

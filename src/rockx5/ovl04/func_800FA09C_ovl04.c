@@ -22,7 +22,7 @@ void func_800FA09C_ovl04(u8* obj) {
     } else if (*(u16*)(parent + 0x42) & 0x8000) {
         *(u16*)(obj + 0x42) |= 0x8000;
     }
-    func_800317B8(obj);
+    damage_player(obj);
     func_8002D9EC(obj, 0x40, 0x20);
     if (g_playthrough_state.u[0x2A] & 4) {
         g_playthrough_state.u[0x2A] |= obj[0x92];

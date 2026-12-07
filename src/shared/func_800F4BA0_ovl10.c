@@ -4,7 +4,7 @@
 
 void func_800F4BA0_ovl10(u8* a0) {
     g_Player[0xCA] = 0;
-    func_8003D29C(0x14, g_Player[0x15]);
+    start_player_event(0x14, g_Player[0x15]);
     a0[5] = 1;
     *(u16*)(a0 + 0x42) &= 0x7FFF;
     set_animation(a0, 0x14);

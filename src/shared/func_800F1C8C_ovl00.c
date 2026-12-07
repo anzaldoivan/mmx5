@@ -6,7 +6,7 @@
 
 extern void func_80054440(u8* a0, s32 a1);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void* D_800FAD10_ovl00[];
 extern u8 D_80074EE0[];
 extern u8 D_800FAA1C_ovl00[];
@@ -20,7 +20,7 @@ void func_800F1C8C_ovl00(u8* arg0) {
     u8 m;
     u8* t;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x8);
         *(s32*)(arg0 + 0x1C) = *(s32*)(arg0 + 0xC);
         animate_object(arg0);
@@ -33,7 +33,7 @@ void func_800F1C8C_ovl00(u8* arg0) {
         *(u8**)(arg0 + 0x58) = D_80074EE0;
         *(u8**)(arg0 + 0x50) = t;
         r = func_80031DD0(arg0);
-        func_800317B8(arg0);
+        damage_player(arg0);
         if (r != 0) {
             goto test; // !FAKE: goto kept for the matching branch layout
         }
@@ -42,7 +42,7 @@ void func_800F1C8C_ovl00(u8* arg0) {
     *(u8**)(arg0 + 0x50) = D_800FAA20_ovl00;
     *(u8**)(arg0 + 0x58) = D_80075200;
     r = func_80031DD0(arg0);
-    func_800317B8(arg0);
+    damage_player(arg0);
     if (r < 0) {
         func_80054440(arg0, 0x12);
         goto fail; // !FAKE: goto kept for the matching branch layout
@@ -71,14 +71,14 @@ test:
 }
 
 extern void func_800F2F40_ovl00(u8* a0);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800FAD34_ovl00[])(u8*);
 
 void func_800F1E5C_ovl00(u8* arg0) {
     s32 r;
     u8* p;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x8);
         *(s32*)(arg0 + 0x1C) = *(s32*)(arg0 + 0xC);
         D_800FAD34_ovl00[*(s8*)(arg0 + 5)](arg0);
@@ -88,7 +88,7 @@ void func_800F1E5C_ovl00(u8* arg0) {
     *(u16*)(arg0 + 0xE) = *(u16*)(*(u8**)(D_1F80004C.bytes + 0x80) + 0xE);
     func_800F2F40_ovl00(arg0);
     r = func_80031DD0(arg0);
-    func_800317B8(arg0);
+    damage_player(arg0);
     if (r < 0) {
         if (*(s8*)(arg0 + 2) == 0x10) {
             if (arg0[0x15] == 0) {

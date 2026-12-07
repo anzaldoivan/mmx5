@@ -5,7 +5,7 @@
 #include "include_asm.h"
 #include "mmx5/version.h"
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern void func_800211C4(void*, s32);
 
 #if VERSION < VER_US
@@ -23,12 +23,12 @@ void func_80020164(u8* arg0) {
         if (D_800C9320.h & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             if (p[7] != 1) {
-                func_800132F8(8);
+                start_fade_out(8);
             }
             arg0[1]++;
             *(s16*)(arg0 + 0xA) = p[7];
         } else if (D_800C9320.h & CANCEL_MASK) {
-            func_800132F8(8);
+            start_fade_out(8);
             *(s16*)(arg0 + 0xA) = 2;
             arg0[1]++;
         } else {
@@ -37,7 +37,7 @@ void func_80020164(u8* arg0) {
     }
 }
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 void func_80020230(u8* arg0) {
     u8* p = D_8009A420;
@@ -46,12 +46,12 @@ void func_80020230(u8* arg0) {
         if (D_800C9320.h & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             if (p[7] != 0) {
-                func_800132F8(8);
+                start_fade_out(8);
             }
             arg0[1]++;
             *(s16*)(arg0 + 0xA) = p[7];
         } else if (D_800C9320.h & CANCEL_MASK) {
-            func_800132F8(8);
+            start_fade_out(8);
             *(s16*)(arg0 + 0xA) = 2;
             arg0[1]++;
         }

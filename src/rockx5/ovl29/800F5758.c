@@ -3,7 +3,7 @@
 #include "mmx5/graphics.h"
 #include "mmx5/object.h"
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F5758_ovl29(u8* obj) {
     *(s16*)(obj + 0x7C) = 0x7F;
@@ -12,7 +12,7 @@ void func_800F5758_ovl29(u8* obj) {
     obj[5]++;
     *(u16*)(obj + 0x42) &= 0x7FFF;
     set_animation(obj, 0xD);
-    func_8003D29C(0x14, D_8009A0B5);
+    start_player_event(0x14, g_player_facing);
     func_8002D9EC(obj, 0x40, 0x40);
 }
 

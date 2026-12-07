@@ -8,7 +8,7 @@ extern void init_checkpoint_positions(void);
 extern void func_8002906C(void);
 extern s32 func_80027238(void);
 extern void func_8002C1C8(void);
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 extern u8 D_80093E66;
 extern u8 D_8009A42C;
@@ -24,7 +24,7 @@ void func_800FA18C_ovl46(u8* arg0) {
     D_8009A42C = 0;
     D_800D50DC = 0;
     func_8002C1C8();
-    func_80013288(8);
+    start_fade_in(8);
     arg0[1]++;
 }
 
@@ -76,7 +76,7 @@ void func_800FA2D8_ovl46(u8* arg0) {
         D_80093E68 += 0x400;
     }
     if (D_800D50DE >= 0x1F) {
-        func_8002385C(0x1A, 0xFF, 0);
+        open_message_box(0x1A, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -120,7 +120,7 @@ void func_800FA368_ovl46(u8* arg0) {
 
 void func_800FA43C_ovl46(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
-        func_8002385C(0x1B, 0xFF, 0);
+        open_message_box(0x1B, 0xFF, 0);
         D_8009A1F8.u[0x57] = 1;
         *(s32*)(D_8009A1F8.u + 0x5C) = 0;
         *(s32*)(D_8009A1F8.u + 0x60) = 0;
@@ -185,7 +185,7 @@ void func_800FA654_ovl46(Ovl45State* e) {
     if (++e->unk4 == 4) {
         func_80028B18(1, 0xD0, 0x60, D_800FABD0_ovl46);
         D_8009A298.u = 1;
-        func_8002385C(0x1C, 0xFF, 0);
+        open_message_box(0x1C, 0xFF, 0);
         e->unk4 = 0;
         e->unk1++;
     }
@@ -207,7 +207,7 @@ void func_800FA74C_ovl46(u8* e) {
     *(s32*)(p + 0x60) = a;
     *(s32*)(p + 0xB4) = b;
     if (a > 0xFFFFFF) {
-        func_8002385C(0x1D, 0xFF, 0);
+        open_message_box(0x1D, 0xFF, 0);
         *(s32*)(p + 0x60) = 0x1000000;
         *(s32*)(p + 0xB4) = 0x2000000;
         e[1]++;
@@ -246,7 +246,7 @@ void func_800FA890_ovl46(UnkObj* e) {
     u8* p;
 
     if (e->unk4 == 0) {
-        func_8002385C(0x1E, 0xFF, 0);
+        open_message_box(0x1E, 0xFF, 0);
         p = D_8009A1F8.u;
         p[0xAB] = 1;
         *(s16*)(p + 0xB2) = 0x200;
@@ -328,7 +328,7 @@ void func_800FAA4C_ovl46(UnkObj* e) {
     *(s32*)(p + 8) += -0xCCCCC;
     if (*(s32*)(p + 8) <= 0x2C00000) {
         *(s32*)(p + 8) = 0x2C00000;
-        func_8002385C(0x1F, 0xFF, 0);
+        open_message_box(0x1F, 0xFF, 0);
         e->unk4 = 0;
         e->unk1++;
     }

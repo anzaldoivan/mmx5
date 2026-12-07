@@ -3,7 +3,7 @@
 #include "mmx5/version.h"
 #include "include_asm.h"
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern void load_stage_ovl_b(void);
 extern void setup_file_load(s32, s32, s32);
 extern void pump_file_loads(void);
@@ -20,12 +20,12 @@ extern void init_checkpoint_positions(void);
 extern void func_8002B474(void);
 extern void func_8002B520(void);
 extern void func_8002D004(void);
-extern void func_8003BAC8(void);
+extern void spawn_player(void);
 extern u8 D_8006FADD;
 extern s16 D_8009A41A;
 extern s32 D_8009A758;
 extern u8 D_800D1598;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 #if VERSION < VER_US
 // JP: D_80091C30 is 80093100 and D_80091C38 is 80093118 (reference sites): the first object spans 0x18 bytes
@@ -75,7 +75,7 @@ void func_800203F0(u8* arg0) {
     u8* p;
     u8* q;
 
-    if (func_80020F44() != 0 && D_800D1598 != D_800D1C1D) {
+    if (func_80020F44() != 0 && D_800D1598 != g_checkpoint) {
         load_stage_ovl_b();
     }
     i = 0;
@@ -99,7 +99,7 @@ void func_800203F0(u8* arg0) {
     func_8002A440();
     func_8002A4E4();
     func_8002A554();
-    func_8003BAC8();
+    spawn_player();
     func_8002B474();
     func_8002B520();
     arg0[0x1C] = 1;
@@ -125,7 +125,7 @@ void func_800203F0(u8* arg0) {
     } else {
         func_80020A3C();
     }
-    func_80013288(8);
+    start_fade_in(8);
     arg0[0] = 0xA;
     D_80091D54 = 1;
     D_8009A41A = FRAME_RATE;

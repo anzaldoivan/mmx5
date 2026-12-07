@@ -12,7 +12,7 @@ void func_800EFB70_ovl12(Obj3DD4* a) {
             D_8009A1F8.h[0x13] = D_8009A1F8.h[0x12] - 0x10;
         }
         if (--a->unk7C == 0) {
-            func_8003D29C(0x14, 0x40);
+            start_player_event(0x14, 0x40);
         }
         if (**(s8**)((u8*)a + 0x80) == 0) {
             play_sound(2, 0x47, a);

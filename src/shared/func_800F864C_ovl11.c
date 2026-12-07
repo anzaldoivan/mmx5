@@ -12,15 +12,15 @@ void func_800F864C_ovl11(u8* obj) {
     }
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800FA02C_ovl11[])(u8*);
 
 void func_800F869C_ovl11(u8* obj) {
     if (*(signed char*)(obj + 2) == 0) {
         func_80031DD0(obj);
     }
-    ((void (*)())func_800317B8)(obj);
-    if (D_8009A197 == 0) {
+    ((void (*)())damage_player)(obj);
+    if (g_player_dark_hold_state == 0) {
         D_800FA02C_ovl11[*(signed char*)(obj + 5)](obj);
     }
     func_8002D9EC(obj, 0x60, 0x60);

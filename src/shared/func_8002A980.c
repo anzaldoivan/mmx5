@@ -5,5 +5,5 @@
 
 M2C_UNK func_8002A980(s16* arg0) {
     s32 f = (u16)arg0[0x21];
-    arg0[7] = (D_8009A206.s >> 1) + f;
+    arg0[7] = (g_camera_y.s >> 1) + f;
 }

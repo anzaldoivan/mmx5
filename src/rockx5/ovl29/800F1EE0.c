@@ -108,7 +108,7 @@ void func_800F1EE0_ovl29(u8* obj) {
     obj[6] = 0;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800F96D8_ovl29[])(u8*);
 extern u8 D_800F96B8_ovl29[];
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
@@ -117,13 +117,13 @@ extern void func_8005446C(u8* a0, s32 a1, s16 a2, s16 a3);
 void func_800F2144_ovl29(u8* obj) {
     s32 r;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_800F96D8_ovl29[((s8*)obj)[5]](obj);
     }
     if (*(s32*)(obj + 0x90) != 0) {
-        ((void (*)())func_800317B8)(obj);
+        ((void (*)())damage_player)(obj);
         *(s32*)(obj + 0x94) = ((s8*)obj)[5];
         if (func_80031DD0(obj) < 0) {
             func_8004FD24(obj);

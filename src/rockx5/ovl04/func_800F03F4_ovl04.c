@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern const s16 D_80102FD4_ovl04;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800F03F4_ovl04(u8* p) {
     u16 t;
@@ -20,7 +20,7 @@ void func_800F03F4_ovl04(u8* p) {
     *(u16*)(p + 0x22) = t;
     *(u16*)(p + 0x2A) = t + 0xF0;
     *(u16*)(p + 0x32) = t + 0xF0;
-    if (D_800D1C1D >= 6) {
+    if (g_checkpoint >= 6) {
         r = D_800D50DE + 0x11;
         g = D_8009A42E + 0x2A0;
         b = D_80093E68 + 0x6000;

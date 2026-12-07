@@ -2,14 +2,14 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 extern Ent800F43E8 D_800FD5F8_ovl27[];
 extern void func_800F7C20_ovl27(Obj800EFA30*);
 
 void func_800F78F4_ovl27(Obj800EFA30* o) {
     s32 idx;
 
-    if (D_8009A202 + 0x1A0 < o->xA) {
+    if (g_camera_x + 0x1A0 < o->xA) {
         idx = (D_8009A0AA - 0xD67) / 320;
         switch (idx) {
         case 0:

@@ -14,11 +14,11 @@ void func_800F35F0_ovl03(u8* obj) {
         p = (s8*)g_playthrough_state.u;
         if (p[0xC] != 0xC) {
             if (get_launch_variant() == 0) {
-                func_8002385C(0x6B, 0xFF, p[0x2E]);
+                open_message_box(0x6B, 0xFF, p[0x2E]);
             } else if (get_launch_variant() == 1) {
-                func_8002385C(0x30, 0xFF, p[0x2E]);
+                open_message_box(0x30, 0xFF, p[0x2E]);
             } else {
-                func_8002385C(0x62, 0xFF, p[0x2E]);
+                open_message_box(0x62, 0xFF, p[0x2E]);
             }
             g_playthrough_state.u[0x2E] = 1;
         }

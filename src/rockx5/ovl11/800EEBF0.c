@@ -6,7 +6,7 @@
 #include "addr.h"
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800F95F0_ovl11[];
 extern void* D_800F967C_ovl11[];
 
@@ -19,13 +19,13 @@ void func_800EEBF0_ovl11(u8* arg0) {
         arg0[4] = 2;
         return;
     }
-    if (D_8009A197 == 0 && *(s16*)(arg0 + 0x84) != 0) {
+    if (g_player_dark_hold_state == 0 && *(s16*)(arg0 + 0x84) != 0) {
         ((void (*)(u8*))D_800F967C_ovl11[*(s8*)(arg0 + 5)])(arg0);
     }
     if (*(s8*)(arg0 + 0x45) == 4) {
         play_sound(5, 0x19, arg0);
     }
-    func_800317B8(arg0);
+    damage_player(arg0);
     if (*(s8*)(arg0 + 5) == 2) {
         func_8002D89C(arg0);
     } else {
@@ -83,10 +83,10 @@ void func_800EED38_ovl11(u8* a0) {
                 *(u32*)(r + 0x30) = *(u32*)(a0 + 0x30);
                 *(u8**)(r + 0x7C) = a0;
             }
-            func_800317B8(a0);
+            damage_player(a0);
         } else {
             *(u8**)(a0 + 0x50) = D_800F9618_ovl11;
-            func_800317B8(a0);
+            damage_player(a0);
         }
         if (((s8*)a0)[2] < 5) {
             i = ((s8*)a0)[2];

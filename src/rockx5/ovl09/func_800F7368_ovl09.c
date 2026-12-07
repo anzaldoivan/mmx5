@@ -6,7 +6,7 @@
 extern s32 func_8002B5B4(s32);
 extern u8 D_800767E0[];
 extern u32* D_80098118;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern u8 D_800FB278_ovl09[];
 extern u8 D_800FB2AC_ovl09[];
 extern u8 D_800FB2B0_ovl09[];
@@ -35,13 +35,13 @@ void func_800F7368_ovl09(u8* p) {
     set_animation(p, 0);
     mode = ((s8*)p)[2];
     if (mode & 0x80) {
-        if (D_800D1C1D != 0) {
+        if (g_checkpoint != 0) {
             p[4] = 3;
         } else {
             clear_object_slot(p);
             return;
         }
-    } else if (D_800D1C1D < mode) {
+    } else if (g_checkpoint < mode) {
         p[4] = 1;
     } else {
         clear_object_slot(p);

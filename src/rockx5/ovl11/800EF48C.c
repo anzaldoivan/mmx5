@@ -12,7 +12,7 @@ void func_800EF48C_ovl11(Obj800EF48C* arg0) {
 }
 
 void func_800EF4B0_ovl11(u8* a0) {
-    func_800317B8(a0);
+    damage_player(a0);
     a0[4] = 2;
 }
 

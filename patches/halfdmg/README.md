@@ -7,7 +7,7 @@ How: the player damage scaler `func_80031670` halves a positive hit when
 Retail X along intro.pad always takes that arm (traced: `a0[0xFA]` = 1 on every hit,
 T4.1). This patch makes that arm quarter the damage instead (`dmg >> 2`), i.e. half of
 retail's `dmg / 2`. The other arm is unchanged. Callers that route through it:
-- `func_800317B8`: contact hits
+- `damage_player`: contact hits
 - `func_8003D010`: scripted damage
 
 Unchanged:

@@ -16,7 +16,7 @@ void func_800FEED0_ovl07(u8* obj) {
         obj[0x15] = 0;
         d = (u8)(((u32(*)())random_byte)() % 48) + 0xFFE8;
         *(u16*)(obj + 0xA) += d;
-        if (D_800D1C0C.s != 0xC) {
+        if (g_stage.s != 0xC) {
             *(s16*)(obj + 0xE) = 0x480;
         } else {
             *(s16*)(obj + 0xE) = 0x40;

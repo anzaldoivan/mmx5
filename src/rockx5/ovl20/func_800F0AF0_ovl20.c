@@ -19,7 +19,7 @@ void func_800F0AF0_ovl20(u8* arg0) {
         idx = ((s8*)arg0)[3];
         n = D_800F5300_ovl20[idx];
         if (idx == 4) {
-            func_8002385C(0xC, 0xFF, 0);
+            open_message_box(0xC, 0xFF, 0);
             arg0[2]++;
             return;
         }
@@ -39,7 +39,7 @@ void func_800F0AF0_ovl20(u8* arg0) {
             p[1] = 1;
             p[2] = n;
         }
-        func_8002385C(D_800F5310_ovl20[((s8*)arg0)[3]][0], 0xFF, 0);
+        open_message_box(D_800F5310_ovl20[((s8*)arg0)[3]][0], 0xFF, 0);
         arg0[3]++;
     }
 }

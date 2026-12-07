@@ -19,12 +19,12 @@ void func_800EFF4C_ovl05(ObjEFF4C* arg0) {
     arg0->unk6++;
 }
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 extern u8 D_800F52C4_ovl05[];
 
 void func_800EFFCC_ovl05(u8* arg0) {
     if (!(random_byte() & 1)) {
-        if (D_800D1C44 == 0) {
+        if (g_character == 0) {
             if (D_1F80004C.scr84->unk84 != 0) {
                 arg0[5] = 6;
             } else {

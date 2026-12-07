@@ -56,7 +56,7 @@ void func_8004DF74(void* arg0) {
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80048380.c, AGPL-3.0 (THIRD_PARTY.md). */
 
-extern s8 D_800D1C1E;
+extern s8 g_spawn_kind;
 extern u16 D_800E9568[];
 
 #define F8(p, o) (*(s8*)((u8*)(p) + (o)))
@@ -101,7 +101,7 @@ void func_8004E08C(void* arg0) {
         F32(arg0, 0x24) = 0;
         F16(arg0, 0xA) = 0xA0;
         F16(arg0, 0xE) = 0x78;
-        D_800D1C1E = 1;
+        g_spawn_kind = 1;
         return;
     }
     apply_object_motion(arg0);

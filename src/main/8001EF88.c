@@ -26,7 +26,7 @@ void func_8001EF88(void* arg0) {
 }
 #undef M2C_FIELD
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 void func_8001EFF0(u8* p) {
     s16 t;
@@ -46,7 +46,7 @@ void func_8001EFF0(u8* p) {
     }
     if (flag) {
         p[1]++;
-        func_800132F8(8);
+        start_fade_out(8);
     }
 }
 

@@ -20,7 +20,7 @@ void func_800F28FC_ovl09(u8* arg) {
             *(s16*)(w + 0x26) = *(s16*)(w + 0x24) - 0x10;
         }
         if (--*(s16*)(arg + 0x7C) == 0) {
-            func_8003D29C(0x14, 0x40);
+            start_player_event(0x14, 0x40);
         }
         if (**(s8**)(arg + 0x80) == 0) {
             D_800D50DC = 1;

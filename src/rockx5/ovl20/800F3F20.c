@@ -5,7 +5,7 @@
 
 extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
 extern u32* D_80098118;
-extern s8 D_800D1C2A;
+extern s8 g_select_slot;
 extern u8 D_800F58CC_ovl20[];
 
 void func_800F3F20_ovl20(u8* o) {
@@ -22,7 +22,7 @@ void func_800F3F20_ovl20(u8* o) {
         ((u16*)o)[5] = 0x2F0;
         ((u16*)o)[7] = 0xD0;
         ((u8**)o)[0xF] = p;
-        set_animation_frame(o, 6, D_800D1C2A);
+        set_animation_frame(o, 6, g_select_slot);
         r = 2;
     } else {
         if (g_playthrough_state.s[0x2A] == 5) {

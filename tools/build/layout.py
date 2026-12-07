@@ -326,6 +326,10 @@ def version_only_units(alias, root=ROOT):
             if (n, s) not in seen:
                 seen.add((n, s))
                 out.append((n, s, ln))
+    if out:  # a row another version names that locates to this version's own file (a member of a unit this
+        # version joined, 5.3 T2.c1) is not version-only: mk/main.mk would filter the joined file out of the build
+        own = {locate(alias, n, root, s) for n, s, _ in _yaml(alias, root).units}
+        out = [r for r in out if locate(alias, r[0], root, r[1]) not in own]
     return out
 
 
@@ -2403,6 +2407,16 @@ def join_selftest():
             join(tree, alias, name, homes)
             if not (tree / locate(alias, name, tree)).is_file():
                 fails.append(f"{name}: locate after join finds no file ({locate(alias, name, tree)})")
+            # a second version whose yaml still names the split rows: the joined file is not version-only (5.3 T2.c1)
+            yv = tree / config_path(f"splat.{alias}.yaml", "zz")
+            yv.parent.mkdir(parents=True, exist_ok=True)
+            yv.write_bytes(s1[str(_yaml_file(alias, tree).relative_to(tree))])
+            (tree / "config/versions.tsv").write_text(f"version\tserial\ttriple\n{VERSION}\t-\t-\nzz\t-\t-\n")
+            vo = {locate(alias, n, tree, s) for n, s, _ in version_only_units(alias, tree)}
+            if locate(alias, name, tree) in vo:
+                fails.append(f"{name}: joined file {locate(alias, name, tree)} listed version-only")
+            shutil.rmtree(yv.parent)
+            (tree / "config/versions.tsv").unlink()
         except ValueError as e:
             fails.append(f"{name}: {e}")
             continue

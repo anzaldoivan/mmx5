@@ -39,7 +39,7 @@ with their own dump can rebuild the binaries from this README alone.
 
 Each version builds both code binaries: its executable and `ROCK_X5.BIN`. Every build checks each binary against
 its checksum file. All units compile with gcc 2.95.2. The one exception is the JP-only unit
-`src/main/func_jp_80011EB8.c`, which compiles with gcc 2.7.2 (see `docs/ops/compiler-pin.md`).
+`src/main/func_jp_80011EB8.c`, which compiles with gcc 2.7.2.
 
 ## Progress
 

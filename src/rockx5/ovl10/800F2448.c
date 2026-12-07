@@ -10,7 +10,7 @@
 #undef func_800EEA80_ovl05
 #undef D_800F4844_ovl05
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FB758_ovl10[];
 extern void (*D_800FB790_ovl10[])(u8*);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
@@ -19,13 +19,13 @@ void func_800F2484_ovl10(u8* obj) {
     s32 t;
     s32 v;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_800FB790_ovl10[*(signed char*)(obj + 5)](obj);
         animate_object(obj);
     }
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0 || (v = *(s32*)(obj + 0x8C), t = v, v--,
                                    *(s32*)(obj + 0x8C) = v, t == 0)) {
         func_8004D4F4(3, D_800FB758_ovl10, obj);

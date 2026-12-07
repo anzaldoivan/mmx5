@@ -10,7 +10,7 @@ static inline u8 func_800F62DC_ovl10_check(u8* obj) {
     u8* d = g_Player;
 
     if (((s8*)d)[0xCA] == 0) {
-        if (func_800317B8(obj) == 0) {
+        if (damage_player(obj) == 0) {
             return 0;
         }
         if (((s8*)d)[0xCA] != 0) {

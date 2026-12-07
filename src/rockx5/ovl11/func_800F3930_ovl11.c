@@ -5,7 +5,7 @@
 
 extern void silence_sound(s32, s32);
 extern s32 func_8002A5C4(s32, s32, s32);
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern u8 D_800F9BE8_ovl11[];
 
 void func_800F3930_ovl11(u8* a0) {
@@ -36,7 +36,7 @@ void func_800F3930_ovl11(u8* a0) {
             t = a0[0x85] + 1;
             a0[0x85] = t;
             c = *(u16*)(h + 0x28);
-            if ((s16)c > 0x5A0 && D_800D1C1D == 2) {
+            if ((s16)c > 0x5A0 && g_checkpoint == 2) {
                 if (!(t & 1)) {
                     *(s16*)(h + 0x28) = c - 1;
                 }
@@ -50,7 +50,7 @@ void func_800F3930_ovl11(u8* a0) {
             t = a0[0x85] + 1;
             a0[0x85] = t;
             c = *(u16*)(h + 0x28);
-            if ((s16)c > 0x5A0 && D_800D1C1D == 2) {
+            if ((s16)c > 0x5A0 && g_checkpoint == 2) {
                 if (!(t & 1)) {
                     *(s16*)(h + 0x28) = c - 1;
                 }

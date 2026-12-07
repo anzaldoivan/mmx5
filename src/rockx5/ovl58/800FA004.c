@@ -50,7 +50,7 @@ void func_800FA2F8_ovl58(u8* arg0) {
     if (++*(s16*)(arg0 + 4) >= 60) {
         *(s16*)(p + 0x62) = 0x4E0;
         p[0xA0] = 1;
-        func_8002385C(0x77, 0xFF, 0);
+        open_message_box(0x77, 0xFF, 0);
         *(s16*)(arg0 + 4) = 0;
         arg0[1]++;
         func_8002C1C8();

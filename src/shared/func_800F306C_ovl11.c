@@ -79,7 +79,7 @@ void func_800F3230_ovl11(u8* obj) {
         animate_object(obj);
         apply_object_motion(obj);
     }
-    if (func_800317B8(obj) != 0) {
+    if (damage_player(obj) != 0) {
         goto inc; // !FAKE: goto kept for the matching branch layout
     }
     if (func_8002E274(obj, g) != 0) {

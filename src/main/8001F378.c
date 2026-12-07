@@ -6,12 +6,12 @@
 #include "mmx5/version.h"
 
 extern void LoadImage(void*, void*);
-extern void func_80013288(int);
+extern void start_fade_in(int);
 extern u8 D_80070FE8[];
 extern u8 D_8009A427;
 extern u8 D_80071040;
 
-void func_8001F378(u8* arg0) {
+void enter_title_options(u8* arg0) {
     u8* o;
     u8* obj;
     u8* p;
@@ -93,15 +93,15 @@ void func_8001F378(u8* arg0) {
     D_8009A1F8.u[0x57] = 0;
     D_8009A1F8.u[0xAB] = 0;
     LoadImage(&D_80071040, D_801F3000 + D_801F3004);
-    func_80013288(8);
+    start_fade_in(8);
     arg0[1] = arg0[1] + 1;
 }
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern void func_800211C4(void*, s32);
 extern void func_80016D1C(u8 arg0);
 extern s32 func_80017D88(void);
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 extern u8 D_800D1599;
 extern u8 D_8006FADD;
 extern u8 D_8006FADC;
@@ -116,7 +116,7 @@ extern u8 D_80071048[];
 #define CANCEL_MASK 0x10  /* US/EU back out with triangle */
 #endif
 
-void func_8001F608(u8* arg0) {
+void cancel_pad_config(u8* arg0) {
     u8 old;
     u8 t;
     u16 c;
@@ -130,7 +130,7 @@ void func_8001F608(u8* arg0) {
         return;
     }
     if ((g_pad1_buttons[2] & CANCEL_MASK) && D_8009A420[7] != 4) {
-        func_800132F8(8);
+        start_fade_out(8);
         D_8009A420[7] = 5;
         arg0[1]++;
         return;
@@ -138,7 +138,7 @@ void func_8001F608(u8* arg0) {
     if ((g_pad1_buttons[2] & CONFIRM_MASK) &&
         (D_8009A420[7] == 2 || D_8009A420[7] == 5)) {
         play_sound(0, 0x22, 0);
-        func_800132F8(8);
+        start_fade_out(8);
         arg0[1]++;
         return;
     }
@@ -193,7 +193,7 @@ void func_8001F608(u8* arg0) {
             func_80017D88();
         } else if (e & CONFIRM_MASK) {
             func_80017D88();
-            func_800177B0(D_80071048[((s8*)r)[3]], 0x7F);
+            start_xa_bgm(D_80071048[((s8*)r)[3]], 0x7F);
         }
     }
     if (D_8009A420[7] != 4 && old == 4) {

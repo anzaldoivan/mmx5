@@ -26,13 +26,13 @@ void func_800EEACC_ovl11(u8* a0) {
 
 void func_800EEACC_ovl11(u8* a0);
 extern s8 D_8009A243;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800EEB74_ovl11(u8* a0) {
     *(s32*)(a0 + 0x14) = 0x18000;
     a0[4]++;
     func_800EEACC_ovl11(a0);
-    if (D_800D1C1D == 3) {
+    if (g_checkpoint == 3) {
         D_8009A243 = 6;
     }
 }

@@ -15,7 +15,7 @@ void func_800F367C_ovl29(u8* obj) {
     }
     r = random_byte() & 0xF;
     obj[0x8E] = 0;
-    if (D_800D1CA2 / 2 < *(s8*)(obj + 0x5C)) {
+    if (g_boss_bar_size / 2 < *(s8*)(obj + 0x5C)) {
         if (r < 7) {
             obj[0x8D] = 0;
         } else {

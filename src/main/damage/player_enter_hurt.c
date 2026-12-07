@@ -10,7 +10,7 @@ extern void clear_flash_palette(u8* obj);
 extern u8 D_8007476C[];
 extern s32 D_80074778[][4];
 extern u8 D_80074818[];
-extern u8 D_800D1C4A;
+extern u8 g_unlock_flags;
 
 void player_enter_hurt(u8* obj) {
     s8 kind;
@@ -36,7 +36,7 @@ void player_enter_hurt(u8* obj) {
         *(s32*)(obj + 0x2C) = D_80074778[kind][3];
         hit = 0;
         if ((*(s32*)(obj + 0xFC) & 0x20000) ||
-            (*(s8*)(obj + 2) != 0 && (D_800D1C4A & 0x10))) {
+            (*(s8*)(obj + 2) != 0 && (g_unlock_flags & 0x10))) {
             hit = 1;
         }
         if (hit != 0 && ((u32)(kind - 1) < 2 || kind == 4)) {

@@ -133,7 +133,7 @@ extern void silence_sound(s32, s32);
 extern void func_8002A600(s32, s32, s32);
 
 extern u8 D_8009A244;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern u8 D_800F9BD8_ovl11[];
 extern u8 D_800F9BE0_ovl11[];
 extern u16 D_800F9C40_ovl11[];
@@ -268,7 +268,7 @@ void func_800F3F88_ovl11(u8* o) {
 
     if (*(s16*)(o + 0xE) == 0xD0) {
         o[5] = 8;
-        if (D_800D1C1D < 4) {
+        if (g_checkpoint < 4) {
             u8* q = D_8009A1F8.u;
             if (*(s16*)(q + 0x2A) == *(s16*)(q + 0x28)) {
                 silence_sound(5, 0x1D);

@@ -2,13 +2,13 @@
 #include "mmx5/globals.h"
 
 extern s32 func_8002D800(u8* a0);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void* D_800FAB5C_ovl09[];
 
 void func_800F0F98_ovl09(u8* o) {
     u8 f;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(o + 0x18) = *(s32*)(o + 0x8);
         *(s32*)(o + 0x1C) = *(s32*)(o + 0xC);
         ((void (*)(u8*))D_800FAB5C_ovl09[*(s8*)(o + 5)])(o);
@@ -29,7 +29,7 @@ void func_800F0F98_ovl09(u8* o) {
         *(s32*)(o + 0x8) = *(s32*)(o + 0x18);
         *(s32*)(o + 0xC) = *(s32*)(o + 0x1C);
     }
-    ((void (*)())func_800317B8)(o);
+    ((void (*)())damage_player)(o);
     *(u16*)(o + 0x42) &= 0x7FFF;
     if (func_80031DD0(o) < 0) {
         *(s32*)(o + 0x54) = 0;

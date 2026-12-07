@@ -5,7 +5,7 @@
 #include "shared/func_8002979C.c"
 #undef func_8002979C
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 
 void func_80029E78(Obj29E78* o) {
     s16 x;
@@ -13,7 +13,7 @@ void func_80029E78(Obj29E78* o) {
     s32 t;
 
     t = o->unk40;
-    x = (D_8009A202 >> 1) + t;
+    x = (g_camera_x >> 1) + t;
     o->unkA = x;
     d = x - o->unk16;
     if (d >= 0) {

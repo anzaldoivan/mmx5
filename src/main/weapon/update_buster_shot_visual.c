@@ -7,10 +7,10 @@
 
 void func_8004F1FC(X4_Obj*);
 M2C_UNK func_8004F6DC(void*, void*);
-extern s8 D_8009A0A5;
+extern s8 g_player_action;
 
 void update_buster_shot_visual(void* arg0) {
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         clear_object_slot(arg0, arg0);
         return;
     }

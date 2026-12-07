@@ -35,6 +35,10 @@ class is `adapt`, or `copyleft` when licence-compatible with AGPL-3.0.
   The pin was `a8f96d1d6377e8566e77089dcd25ceac877893f2` from 2026-11-14 to 2026-11-15. Drafts adapted in that time
   name `a8f96d1d` in their attribution line. Those drafts keep that pin.
 
+- dcb_decomp: https://github.com/ReGame-Labs/dcb_decomp at `6c9caf124450cafa1b5f402d03d82b90bb02d16e`, MIT,
+  Copyright (c) 2026 ReGame Labs. The PsyQ library unit `src/main/SpuClearReverbWorkArea.c` adapts its
+  `dcb_decomp:src/main/psyq/libspu_s_crwa.c`. The unit uses this game's symbol names. Its first line names the source.
+
 ## Used at build or analysis time, not included
 
 `tools/bootstrap.sh`, `tools/refs_fetch.sh`, `tools/toolchain/fetch.sh` or `pip` fetches these sources into ignored

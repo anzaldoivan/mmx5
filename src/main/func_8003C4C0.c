@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_8003C5D8();
+extern void refresh_player_palette();
 extern void func_8003CEDC(u8* arg0, s32 arg1);
 
 void func_8003C4C0(u8* p) {
@@ -20,7 +20,7 @@ void func_8003C4C0(u8* p) {
     if (*(s8*)(p + 0xA2) != 0) {
         p[0xA2] = p[0xA2] - 1;
         if ((*(s8*)(p + 0xA2) << 24) == 0) {
-            func_8003C5D8();
+            refresh_player_palette();
         }
     }
     if (*(s8*)(p + 0xA4) < 0) {
@@ -44,7 +44,7 @@ void func_8003C4C0(u8* p) {
             if (*(s8*)(p + 0xA0) == 0) {
                 func_8003CEDC(p, a1);
             } else {
-                func_8003C5D8(p);
+                refresh_player_palette(p);
             }
             p[0x9F] = 1;
             p[0xA0] ^= 1;

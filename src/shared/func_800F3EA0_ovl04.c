@@ -25,7 +25,7 @@ void func_800F3EA0_ovl04(u8* arg0) {
         }
         if (D_800D1C00_as_Glb800F3EA0.unkC != 0xC &&
             *(s16*)(arg0 + 0x7C) < 0x104) {
-            func_8003D29C(0x14, 0x40);
+            start_player_event(0x14, 0x40);
         }
         if (--*(s16*)(arg0 + 0x7C) == 0 && **(s8**)(arg0 + 0x80) == 0) {
             if (D_800D1C00_as_Glb800F3EA0.unkC != 0xC) {

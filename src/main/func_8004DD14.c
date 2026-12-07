@@ -3,7 +3,7 @@
 #include "mmx5/graphics.h"
 #include "addr.h"
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 extern u8 D_8007B4FC[];
 extern u8 D_8007B524[];
 extern u16 D_8007B52C[];
@@ -18,7 +18,7 @@ void func_8004DD14(u8* obj) {
     u16* src;
     u32 i;
 
-    if (D_800D1C44 == 0) {
+    if (g_character == 0) {
         *(u8**)(obj + 0x3C) = D_1F80001C.bytes + D_1F80001C.s32s[9];
     } else {
         *(u8**)(obj + 0x3C) = D_1F80001C.bytes + D_1F80001C.s32s[4];

@@ -69,7 +69,7 @@ void func_80037CB4(u8* obj) {
     }
 }
 
-extern void func_8003B28C(u8* obj);
+extern void start_player_beam_out(u8* obj);
 extern u8 D_800D1F3C;
 
 void func_80037D68(u8* obj) {
@@ -86,7 +86,7 @@ void func_80037D68(u8* obj) {
         }
         if (*(s8*)(obj + 0x46) == 0) {
             func_8003B33C(obj, 0x28);
-            func_8003B28C(obj);
+            start_player_beam_out(obj);
         }
     }
 }

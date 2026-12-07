@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s32 func_80038850(u8* self);
+extern s32 try_air_dash(u8* self);
 extern s32 func_800390A4(u8* p);
 extern s32 try_enter_wall_cling(void* self);
 extern s32 try_grab_ladder_from_air(u8* obj);
@@ -23,7 +23,7 @@ void update_wall_jump_rise(u8* arg0) {
     }
     if (func_8003EFE0(arg0) == 0 && func_80043904(arg0) == 0 &&
         try_grab_ladder_from_air(arg0) == 0 && func_800390A4(arg0) == 0 &&
-        try_enter_wall_cling(arg0) == 0 && func_80038850(arg0) == 0) {
+        try_enter_wall_cling(arg0) == 0 && try_air_dash(arg0) == 0) {
         animate_object(arg0);
         func_8003D120(arg0);
         func_8003D344(arg0);

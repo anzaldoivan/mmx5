@@ -45,7 +45,7 @@ void func_800EF0C8_ovl02(Obj0C8* o) {
         }
     }
     func_800326BC(o);
-    if (D_800D1C0C.s != 4) {
+    if (g_stage.s != 4) {
         func_8003258C(o);
     }
     if (o->unk72 & 8) {

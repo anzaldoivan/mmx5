@@ -46,7 +46,7 @@ void func_800F5A38_ovl04(u8* obj) {
 }
 
 extern u8 D_80074EE0[];
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern void* D_80101C0C_ovl04[];
 
 void func_800F5B20_ovl04(u8* arg0) {
@@ -61,12 +61,12 @@ void func_800F5B20_ovl04(u8* arg0) {
         arg0[4] = 2;
         arg0[5] = 0;
         *(u16*)(arg0 + 0x42) &= 0x7FFF;
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         return;
     }
     animate_object(arg0);
     ((void (*)(u8*))D_80101C0C_ovl04[*(s8*)(arg0 + 7)])(arg0);
-    func_800317B8(arg0);
+    damage_player(arg0);
     func_8002D9EC(arg0, 0x80, 0x80);
 }
 
@@ -75,10 +75,10 @@ void func_800F5BEC_ovl04(u8* arg0) {
     arg0[6] = 0;
 }
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F5BF8_ovl04(u8* obj) {
-    func_8003D29C(0x14, D_8009A0B5);
+    start_player_event(0x14, g_player_facing);
     obj[5]++;
     set_animation(obj, 0x1C);
     *(s16*)(obj + 0x7C) = 0x7F;

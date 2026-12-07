@@ -11,11 +11,11 @@ void func_800F5038_ovl04(u8* obj) {
         d = g_playthrough_state.u;
         if (*(s8*)(d + 0xC) != 0xC) {
             if (get_launch_variant() == 0) {
-                func_8002385C(0x2E, 0xFF, *(s8*)(d + 0x2E));
+                open_message_box(0x2E, 0xFF, *(s8*)(d + 0x2E));
             } else if (get_launch_variant() == 1) {
-                func_8002385C(0x60, 0xFF, *(s8*)(d + 0x2E));
+                open_message_box(0x60, 0xFF, *(s8*)(d + 0x2E));
             } else {
-                func_8002385C(0x60, 0xFF, *(s8*)(d + 0x2E));
+                open_message_box(0x60, 0xFF, *(s8*)(d + 0x2E));
             }
             g_playthrough_state.u[0x2E] = 1;
         }

@@ -23,7 +23,7 @@ void func_800FA004_ovl43(u8* arg0) {
 }
 
 extern void func_800FA078_ovl43(u8*);
-extern void func_800FA0F8_ovl43(u8*);
+extern void start_virus_scene_bgm_ovl43(u8*);
 extern void func_800FA128_ovl43(u8*);
 extern void func_800FA1B0_ovl43(u8*);
 extern void func_800FA230_ovl43(u8*);
@@ -31,7 +31,7 @@ extern void func_800FA2C0_ovl43(u8*);
 extern void func_800FA30C_ovl43(u8*);
 
 void (*D_800FA38C_ovl43[])(u8*) = {
-    func_800FA078_ovl43, func_800FA0F8_ovl43, func_800FA128_ovl43,
-    func_800FA1B0_ovl43, func_800FA230_ovl43, func_800FA2C0_ovl43,
+    func_800FA078_ovl43, start_virus_scene_bgm_ovl43, func_800FA128_ovl43,
+    func_800FA1B0_ovl43, func_800FA230_ovl43,         func_800FA2C0_ovl43,
     func_800FA30C_ovl43,
 };

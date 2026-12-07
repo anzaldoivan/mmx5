@@ -13,7 +13,7 @@ void func_800F6BB8_ovl03(u8* arg0) {
     u8* base;
     u8* base2;
 
-    func_800317B8(arg0);
+    damage_player(arg0);
     *(u16*)(arg0 + 0x42) &= 0x7FFF;
     if (func_80031DD0(arg0) < 0) {
         func_8004FD24(arg0);
@@ -118,7 +118,7 @@ void func_800F6EE4_ovl03(Obj66A0* o) {
 
     vx = 0x14000;
     vy = 0x8000;
-    r = func_800317B8(o);
+    r = damage_player(o);
     o->unk42 &= 0x7FFF;
     if (func_80031DD0(o) < 0) {
         func_8004FD24(o);

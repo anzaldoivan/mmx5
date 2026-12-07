@@ -3,10 +3,10 @@
 #include "mmx5/globals.h"
 
 extern u32* D_800730AC[];
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern s32 D_800E9550;
 
-void func_80046CAC(u8* arg0) {
+void start_dark_hold(u8* arg0) {
     u8* obj;
     u8* dst;
     u32* p;
@@ -37,7 +37,7 @@ void func_80046CAC(u8* arg0) {
         if (p != 0) {
             *p &= ~0x19FFFF;
         }
-        D_8009A197 = 1;
+        g_player_dark_hold_state = 1;
         arg0[4]++;
     }
     v = *(s8*)(obj + 2);
@@ -53,7 +53,7 @@ void func_80046CAC(u8* arg0) {
     }
 }
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 
 void func_80046DBC(u8* arg0) {
     s8 arg;
@@ -78,11 +78,11 @@ void func_80046DBC(u8* arg0) {
     arg = (((s8*)obj)[2] != 0) ? 1 : ((s8*)arg0)[1];
     tbl = obj + 0xA8;
     p = (s16*)(tbl + ((s8*)obj)[0x93] * 2);
-    if (func_8003E6FC(obj, arg) > *p) {
+    if (get_weapon_energy_cost(obj, arg) > *p) {
         arg0[4] = 3;
         return;
     }
-    r = func_8003E6FC(obj, arg);
+    r = get_weapon_energy_cost(obj, arg);
     q = (s16*)(tbl + ((s8*)obj)[0x93] * 2);
     *q -= r;
     kind = ((s8*)arg0)[1];

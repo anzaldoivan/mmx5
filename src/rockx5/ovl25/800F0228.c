@@ -48,11 +48,11 @@ void func_800F0264_ovl25(u8* arg0) {
     }
 }
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 void func_800F035C_ovl25(u8* arg0) {
     if (D_800C9320.h != 0) {
-        func_800132F8(8);
+        start_fade_out(8);
         arg0[1] = 10;
     } else if (--*(s16*)(arg0 + 4) == 0) {
         arg0[1]++;
@@ -99,7 +99,7 @@ void func_800F049C_ovl25(u8* arg0) {
     }
 }
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 void func_800F056C_ovl25(Ovl25State* arg0) {
     D_8009A1F8_t* p = &D_8009A1F8.t;
@@ -109,7 +109,7 @@ void func_800F056C_ovl25(Ovl25State* arg0) {
         *(s32*)((u8*)p + 0x5C) += 0x8000;
     }
     if (D_800C9320.h != 0) {
-        func_800132F8(8);
+        start_fade_out(8);
         ((u8*)arg0)[1] = 10;
     }
 }

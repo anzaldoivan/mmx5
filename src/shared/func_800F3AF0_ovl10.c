@@ -10,7 +10,7 @@ void func_800F3AF0_ovl10(u8* obj) {
     s32 d;
     s32 v;
 
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         hi = 0x20000000;
         lo = 0x1F800000;
     } else {

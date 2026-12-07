@@ -6,7 +6,7 @@
 #include "mmx5/ovl03.h"
 
 extern void func_80047184(s32 arg0);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 
 void func_800F7F98_ovl03(u8* obj) {
     if (*(u16*)(obj + 0x7C) & 1) {
@@ -23,7 +23,7 @@ void func_800F7F98_ovl03(u8* obj) {
     if (++*(s16*)(obj + 0x7C) == 9) {
         set_animation(obj, 1);
         func_80047184(1);
-        D_8009A197 = 1;
+        g_player_dark_hold_state = 1;
         *(u16*)(obj + 0x7C) = 0;
         obj[6]++;
     }
@@ -32,7 +32,7 @@ void func_800F7F98_ovl03(u8* obj) {
 }
 
 extern u8 D_800F9E6C_ovl03[];
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 
 void func_800F8084_ovl03(Obj8084* e) {
     s16 t;
@@ -40,7 +40,7 @@ void func_800F8084_ovl03(Obj8084* e) {
     t = ++e->unk7C;
     if (t == 100) {
         e->unk54 = D_800F9E6C_ovl03;
-        D_8009A197 = 0;
+        g_player_dark_hold_state = 0;
         D_800D1C10.u = 0;
     } else if (t == 180) {
         u8 v;

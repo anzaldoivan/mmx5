@@ -17,6 +17,6 @@ void func_800FA608_ovl44(Ovl45State* arg0) {
         p[0xF4] = 1;
         arg0->unk4 = 0;
         arg0->unk1++;
-        func_8002385C(0x13, 0xFF, 0);
+        open_message_box(0x13, 0xFF, 0);
     }
 }

@@ -16,7 +16,7 @@ s32 func_8002AFB4(D80101480_t* rec, s16 arg1, s16 arg2, s16 arg3) {
     s32 hi;
 
     n = rec->b[3] & 0xF;
-    if (n >= 3 || (g = D_800D1CA0.b) == 3) {
+    if (n >= 3 || (g = g_difficulty.b) == 3) {
         return 0;
     }
     if (g < n) {

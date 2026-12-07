@@ -14,7 +14,7 @@ void func_800FB5A4_ovl06(ObjFB5A4* obj) {
         obj->timer = 60;
         obj->b7++;
     } else if (s == 1) {
-        func_800317B8(obj);
+        damage_player(obj);
         if (obj->timer & 1) {
             obj->b3 = 0;
         } else {

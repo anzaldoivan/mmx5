@@ -9,10 +9,10 @@ void func_800FBEF8_ovl04(u8* o) {
     s32 v;
 
     if (func_800F033C_ovl04() != 0) {
-        if (D_8009A206.s == 0x170 || D_8009A206.s == 0x320) {
+        if (g_camera_y.s == 0x170 || g_camera_y.s == 0x320) {
             *(s8*)(o + 0x8C) = 1;
             *(s16*)(o + 0x88) = (((u32(*)())random_byte)() & 1) + 8;
-        } else if (D_8009A206.s == 0x280) {
+        } else if (g_camera_y.s == 0x280) {
             *(s8*)(o + 0x8C) = -1;
             *(s16*)(o + 0x88) = (u8)(((u32(*)())random_byte)() % 50) + 0x28;
         }

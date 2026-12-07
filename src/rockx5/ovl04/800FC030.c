@@ -26,7 +26,7 @@ void func_800FC030_ovl04(u8* o) {
     }
     r = g_playthrough_state.u;
     if (r[0x26] & 2) {
-        ((s32(*)())func_8003D29C)(0x14, 0x40);
+        ((s32(*)())start_player_event)(0x14, 0x40);
         o[5]++;
         o[0x8D] = 0x78;
         o[0x90] = 0x40;
@@ -45,7 +45,7 @@ extern u8 D_80074EE0[];
 extern u8 D_80102A9C_ovl04[];
 extern u8 D_80102AA0_ovl04[];
 extern u8 D_800755C0[];
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 extern s8 D_8009A23C[];
 extern u8* D_8010308C_ovl04;
 extern u8 D_80102B50_ovl04[][2];
@@ -168,7 +168,7 @@ void func_800FC144_ovl04(u8* o) {
     if ((g_playthrough_state.u[0x2A] & 3) == 3) {
         start_pad_vibration(10);
         g_playthrough_state.u[0x2A] |= 4;
-        func_8003D29C(0x14, D_8009A0B5);
+        start_player_event(0x14, g_player_facing);
         h = *(u16*)(o + 0x42);
         o[5] += 1;
         h &= 0x7FFF;

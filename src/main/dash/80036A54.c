@@ -53,7 +53,7 @@ extern void func_8003A874(u8*);
 extern s32 func_8004387C(u8* arg0);
 extern s32 func_800398E8(u8* obj);
 extern void func_8003AB50(u8* arg0);
-extern void func_8003D200(u8* obj);
+extern void spawn_dash_burst(u8* obj);
 extern void func_8003C8B8(void* arg0);
 extern void func_8003CD60(u8* obj);
 
@@ -87,7 +87,7 @@ void func_80036B50(u8* obj) {
     v = obj[0x45];
     if (v & 0x40) {
         obj[0x45] = v & 0xF;
-        func_8003D200(obj);
+        spawn_dash_burst(obj);
     }
     if (!(obj[0x85] & 3)) {
         func_8003C8B8(obj);

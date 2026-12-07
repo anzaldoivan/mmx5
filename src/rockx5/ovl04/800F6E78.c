@@ -42,7 +42,7 @@ void func_800F6E78_ovl04(Ob6E78* o) {
     if (((Ob6E78*)o->x7C)->x90 > 0) {
         set_animation(o, 0x12);
         o->x68 = &D_80101D60_ovl04[o->x82][o->x2].v;
-        if (D_800D1C0C.s != 12) {
+        if (g_stage.s != 12) {
             o->xE = D_80101D60_ovl04[o->x82][o->x2].h;
         } else {
             o->xE = D_80101D60_ovl04[o->x82][o->x2].h + 16;
@@ -153,7 +153,7 @@ void func_800F6E78_ovl04(Ob6E78* o) {
     } else {
         set_animation(o, 0x16);
         o->x68 = &D_80101D60_ovl04[o->x82][o->x2].v;
-        if (D_800D1C0C.s != 12) {
+        if (g_stage.s != 12) {
             o->xE = D_80101D60_ovl04[o->x82][o->x2].h;
         } else {
             o->xE = D_80101D60_ovl04[o->x82][o->x2].h + 16;

@@ -71,7 +71,7 @@ void func_800FD54C_ovl04(u8* arg0) {
         }
     }
     func_800FD484_ovl04(arg0);
-    *(s16*)(arg0 + 0xE) = D_8009A206.s + 0xB0;
+    *(s16*)(arg0 + 0xE) = g_camera_y.s + 0xB0;
 }
 
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)

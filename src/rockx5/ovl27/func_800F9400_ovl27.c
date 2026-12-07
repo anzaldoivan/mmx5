@@ -14,8 +14,8 @@ extern u8 D_800FDB6C_ovl27[];
 extern u8 D_800FDB70_ovl27[];
 extern u8 D_800767E0[];
 extern u8 D_800FDB74_ovl27[];
-extern s8 D_8009A0A2;
-extern u8 D_800D1C49;
+extern s8 g_player_character;
+extern u8 g_armor_id;
 extern u8 D_800FDB7C_ovl27[];
 extern u8 D_800FDB80_ovl27[];
 extern u8 D_800FDB88_ovl27[];
@@ -103,7 +103,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(s32*)(obj + 0x50) = 0;
         *(s32*)(obj + 0x24) = 0;
         obj[6] = u;
-        if (D_8009A0A2 == 0 && D_800D1C49 == 3) {
+        if (g_player_character == 0 && g_armor_id == 3) {
             *(u8**)(obj + 0x68) = D_800FDB7C_ovl27;
             func_800FB308_ovl27(obj, 2);
         }
@@ -127,7 +127,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(s32*)(obj + 0x50) = 0;
         *(s32*)(obj + 0x24) = 0;
         obj[6] = u;
-        if (D_8009A0A2 == 0 && D_800D1C49 == 3) {
+        if (g_player_character == 0 && g_armor_id == 3) {
             *(u8**)(obj + 0x68) = D_800FDB88_ovl27;
             func_800FB308_ovl27(obj, 2);
         }
@@ -149,7 +149,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(s32*)(obj + 0x20) = 0;
         *(s32*)(obj + 0x24) = 0;
         obj[6] = u;
-        if (D_8009A0A2 == 0 && D_800D1C49 == 3) {
+        if (g_player_character == 0 && g_armor_id == 3) {
             *(u8**)(obj + 0x68) = D_800FDB94_ovl27;
             func_800FB308_ovl27(obj, 3);
         }

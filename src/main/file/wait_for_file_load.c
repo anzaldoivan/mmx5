@@ -5,7 +5,7 @@ extern s32 CdControlB(s32, s32, u8*);
 extern s32 CdReset(s32);
 extern int VSync(int mode);
 extern void task_yield(s32);
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern void func_80013E14(void);
 extern void start_cd_read(s32, s32);
 extern void func_80013D94(void);
@@ -47,7 +47,7 @@ void wait_for_file_load(s32 a0, s32 a1) {
     D_80091D54 = 0;
     while (D_8009811C != 2 || D_80091D50 != 0) {
         if (D_800E5BE8 == 0 && arg1 == 0 && D_8009A424 == 0) {
-            ((void (*)(s32))func_80013288)(8);
+            ((void (*)(s32))start_fade_in)(8);
             D_800E5BE8++;
         }
         ((void (*)())func_80013D94)(arg0);

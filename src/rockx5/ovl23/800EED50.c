@@ -6,8 +6,8 @@ extern void func_8002D004(void);
 extern void init_checkpoint_positions(void);
 extern void func_8002906C(void);
 extern s32 func_80027238(void);
-extern void func_800177B0(s32, s32);
-extern void func_80013288(s32);
+extern void start_xa_bgm(s32, s32);
+extern void start_fade_in(s32);
 extern s32 D_800EF894_ovl23[];
 
 void func_800EED50_ovl23(u8* arg0) {
@@ -29,7 +29,7 @@ void func_800EED50_ovl23(u8* arg0) {
     D_8009A1F8.u[3] = 0;
     D_8009A1F8.u[0x57] = 0;
     D_8009A1F8.u[0xAB] = 1;
-    func_800177B0(0x15, 0x70);
+    start_xa_bgm(0x15, 0x70);
     for (i = 2; i < 8; i++) {
         p = func_8002D27C();
         if (p != 0) {
@@ -39,7 +39,7 @@ void func_800EED50_ovl23(u8* arg0) {
         }
     }
     arg0[0x4A] = 0;
-    func_80013288(8);
+    start_fade_in(8);
     arg0[0x44] = 0;
     arg0[2] = 0;
     *(s16*)(arg0 + 0xA) = 3;

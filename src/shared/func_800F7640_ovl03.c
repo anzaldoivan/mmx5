@@ -17,7 +17,7 @@ void func_800F7640_ovl03(u8* arg0) {
         }
         *(s16*)(arg0 + 0x7C) = *(u16*)(arg0 + 0x7C) - 1;
         if (*(s16*)(arg0 + 0x7C) == 0) {
-            func_8003D29C(0x14, 0x40);
+            start_player_event(0x14, 0x40);
         }
         if (**(s8**)(arg0 + 0x80) == 0) {
             arg0[7] = 0;

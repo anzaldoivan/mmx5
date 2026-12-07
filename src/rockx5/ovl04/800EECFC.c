@@ -37,7 +37,7 @@ void func_800EECFC_ovl04(u8* arg0) {
 }
 
 extern void func_800F0260_ovl04(void);
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800EEE00_ovl04(u8* arg0) {
     s32 flag;
@@ -69,7 +69,7 @@ void func_800EEE00_ovl04(u8* arg0) {
         *(s16*)(arg0 + 0x1A) = 0xF0;
         *(s16*)(arg0 + 0x14) = 0;
         arg0[6]++;
-        D_800D1C1D = 2;
+        g_checkpoint = 2;
     }
     q = D_8009A1F8.u;
     *(s16*)(q + 0x26) = *(s16*)(arg0 + 0x16);

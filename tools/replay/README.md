@@ -33,6 +33,14 @@ Proof: boot.pad with recycle every 100 = T1 cps. intro.pad runs past 32736 with 
 addr, invalidates the CPU cache, prints `redux: plant addr=.. word=.. frame=..`. `plants.txt`: `<spec> <declared cp>`
 (main-exe code only, authored word, why in its comments).
 
+`run --poke <hexaddr>:<hexbyte>[+<hexaddr>:<hexbyte>]@<func>[,<func>]` resolves each name in the main map beside `--cue`.
+It sets `REDUX_POKE=<hexaddr>:<hexbyte>[+<hexaddr>:<hexbyte>]@<hexpc>[,<hexpc>]` and `-debugger`. replay.lua sets an Exec
+breakpoint at each entry. There it saves every listed byte and writes the new ones. A breakpoint at that call's `ra`
+restores the old bytes, so no other code sees them. The first entry prints `redux: poke bytes=.. at=.. ra=..`. The first
+restore prints `redux: poke restored ..`.
+
+A poke forces game state that the pad script cannot reach. If `patches/<n>/poke` has a spec, `make replay-patch` uses it, as in the next section.
+
 `make replay-check` = `replay.py check` (~65 min, builds
 `build/disc/mmx5.cue` if missing). It runs intro.pad original x3 (`.run/replay/original/run{1,2,3}`), rebuilt x1
 (`rebuilt/run1`) and plant x1 (`plant/run1`). The plant run's rc is ignored: the plant halts the CPU and the run ends by timeout. It prints
@@ -49,8 +57,26 @@ from the first non-# line of `asset-edits/<n>/checkpoint`. It prints `replay-ass
 <cp>, 3 of 3 deterministic, control caught)`. `compare --label` (default `replay-patch`) only renames the OK line's prefix.
 B's dir name loses `patch-` / `asset-`.
 
+The control is a real run of the same disc without the change. `compare --from` needs `--control <run dir>`, and the
+patch rule must fail on that run. Only then does the tool print `replay: control caught (<rule>, <dir>)`. If the
+control run passes the rule, the verdict is `FAIL (control not caught)`.
+
+`make replay-patch` gives `shifted/run1`
+(the unpatched shifted build, made by `make replay-shift`). It stops when that run is older than
+`build/shift/disc/mmx5.cue`.
+
+If `patches/<n>/poke` has a spec (first line that is not `#` or blank),
+`make replay-patch` runs `build/shift/disc/mmx5.cue` x2 with `--poke` into `.run/replay/poke-<n>/run{1,2}`. Then run1 is the
+baseline and run2 is the control, and the 3 patched runs also get `--poke`.
+The poke can crash the unpatched disc. Then the 2 poke runs end without `end`, and make ignores their rc. The compare
+still judges them (run2 must equal run1). The patched runs keep the rc check.
+
+`make replay-asset` gives `rebuilt/run1` (made by `make replay-check`). The hash gate
+of `make disc` makes that image the asset disc without the edit. If the control run is missing, the compare stops and
+names the command that makes it.
+
 ## Env (replay.lua)
-`REDUX_PAD`: .pad path (absolute: run.sh cwd is `.run/redux`). `REDUX_OUT`: PNG dir (default cwd). `REDUX_PLANT`: above. replay.py sets both,
+`REDUX_PAD`: .pad path (absolute: run.sh cwd is `.run/redux`). `REDUX_OUT`: PNG dir (default cwd). `REDUX_PLANT`, `REDUX_POKE`: above. replay.py sets them,
 plus `REDUX_TIMEOUT` = end_frame/30 + 60 s and `REDUX_CUE` from `--cue` (default: run.sh's retail cue).
 
 ## Report lines
@@ -79,3 +105,24 @@ holds emulated RAM).
 Probe (scratch `.run/replay/ss_probe.lua`): save at frame 4900, straight run to 5000 → title
 `vram_sha1=f44fc02b…`. Load from slice, 100 more vsyncs → same hash. Load from file → same hash. Loading inside the
 `GPU::Vsync` listener works. Caveat: one checkpoint, on the title's 2-state blink loop (frame 4900 hashes differently).
+
+Resume: `REDUX_SAVE=<dir>` writes `<cp>.sstate` at each cp. `REDUX_RESUME=<file>@<frame>` loads a state at vsync 360, after the BIOS.
+A load at the first vsync crashes the game a few frames later (C0029). After the load, replay.lua sets the frame count to `<frame>`.
+
+Lua pad overrides are not in a state, so replay.lua holds again each button that the .pad holds at `<frame>`.
+With either variable set, each cp also prints `redux: ram <cp> sha1=<h> player_sha1=<h>`.
+
+The RAM hash zeroes 5 bytes that differ between two straight runs (`RAM_MASK`). The player hash covers g_Player, 0x8009A0A0 to 0x8009A1A0.
+A resume from stage_start gives the same mid_stage cp and ram lines as the straight run.
+
+## Probes
+`probe.py states --pad P` saves each cp of P to `.run/replay/states/<padstem>/`. It also writes `states.txt` with the cp and ram lines.
+`probe.py run --state CP --frames N --bp KIND:ADDR[:W][:once|:n=N] --name X` resumes at CP and runs N frames under `bpprobe.lua`.
+The run writes `.run/replay/probes/X/hits.tsv` with the columns pc, ra, frame, address and value.
+If you give `--cue C` to `states` or `run`, the tool uses disc C and the folder `.run/replay/states/<cuestem>/<padstem>/`.
+
+For a Write bp, the value is the rt register of the store. For a Read bp, the value is the memory that the load reads.
+A bp with `once` or `n=N` stops after that number of hits. If the state is missing, the run stops and names `probe.py states`.
+
+`probe.py verify --pad P` resumes from stage_start to mid_stage and compares the lines with `states.txt`. It prints OK or the difference.
+`probe.py reach --pad P` runs P from boot with an Exec bp on each main function. It writes the private reach table with each first frame and caller.

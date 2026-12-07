@@ -8,7 +8,7 @@ void func_800FA88C_ovl58(UnkObj* arg0) {
     *(s32*)&p->pad0[8] += 0x160000;
     arg0->unk4++;
     if (arg0->unk4 >= 16) {
-        func_8002385C(0x61, 0xFF, 0);
+        open_message_box(0x61, 0xFF, 0);
         p->unkA = 0x160;
         p->pad49[0x4C - 0x49] = 1;
         arg0->unk1++;

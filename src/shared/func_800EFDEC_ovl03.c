@@ -38,10 +38,10 @@ void func_800EFDEC_ovl03(void* arg0) {
     set_animation(arg0, 2);
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 
 void func_800EFE78_ovl03(u8* a0) {
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         animate_object();
         apply_object_motion(a0);
     }
@@ -50,7 +50,7 @@ void func_800EFE78_ovl03(u8* a0) {
         a0[4]++;
         return;
     }
-    if (func_800317B8(a0) != 0) {
+    if (damage_player(a0) != 0) {
         ((s32(*)())func_8004FD24)(a0);
         a0[4] = 2;
         return;

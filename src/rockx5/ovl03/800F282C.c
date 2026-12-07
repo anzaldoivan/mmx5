@@ -104,7 +104,7 @@ void func_800F282C_ovl03(u8* arg0) {
 
 extern void func_8002C1C8(void);
 extern void func_800F2E3C_ovl03(s32);
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 
 void func_800F2AE0_ovl03(u8* a0) {
     Obj8002CD14* p;
@@ -114,7 +114,7 @@ void func_800F2AE0_ovl03(u8* a0) {
     a0[0x7D]++;
     if (a0[0x7D] >= 10) {
         func_8002C1C8();
-        (&D_8009A0A2)[1] = 1;
+        (&g_player_character)[1] = 1;
         func_800F2E3C_ovl03(0);
         mask = ~8;
         D_800FA238_ovl03.u = 0;

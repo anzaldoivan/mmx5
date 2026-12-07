@@ -3,18 +3,18 @@
 #include "mmx5/globals.h"
 #include "mmx5/title.h"
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FCF80_ovl01[];
 extern void (*D_800FD244_ovl01[])(Obj6298*);
 extern void func_8004D4F4(s32 a0, void* a1, Obj6298* a2);
 
 void func_800F6298_ovl01(Obj6298* obj) {
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         obj->unk18 = obj->x_pos;
         obj->unk1C = obj->y_pos;
         D_800FD244_ovl01[obj->unk5](obj);
     }
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         func_8004FD24(obj);
         func_8004D4F4(2, D_800FCF80_ovl01, obj);
@@ -28,11 +28,11 @@ void func_800F6298_ovl01(Obj6298* obj) {
     }
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800FD258_ovl01[])(u8*);
 
 void func_800F6360_ovl01(u8* a0) {
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
         *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
         D_800FD258_ovl01[*(s8*)(a0 + 5)](a0);

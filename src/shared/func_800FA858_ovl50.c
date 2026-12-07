@@ -7,7 +7,7 @@ void func_800FA858_ovl50(Ovl45State* arg0) {
     arg0->unk4++;
     if (arg0->unk4 >= 10) {
         *(s32*)(D_8009A1F8.u + 0xC) = 0xF80000;
-        func_8002385C(0x2A, 0xFF, 0);
+        open_message_box(0x2A, 0xFF, 0);
         arg0->unk1++;
     }
 }

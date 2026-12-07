@@ -2,13 +2,13 @@
 #include "mmx5/globals.h"
 #include "mmx5/movement.h"
 
-extern void func_8003A9AC(void);
+extern void land_player(void);
 extern s32 func_800439A8(u8* obj);
 extern void func_8003D344(void* arg0);
 
 void func_80036E60(u8* obj) {
     if (obj[0x89] & 8) {
-        func_8003A9AC();
+        land_player();
         return;
     }
     if (func_800439A8(obj)) {

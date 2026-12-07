@@ -35,13 +35,13 @@ void func_8002E0F8(s32* arg0, s32* arg1, u8 arg2) {
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8002D4F4.c, AGPL-3.0 (THIRD_PARTY.md). */
 
-extern u16 D_8009A120;
+extern u16 g_player_pad_pressed;
 
 s32 func_8002E198(void) {
     s32 var_v0;
 
-    var_v0 = (D_8009A120 & 0xF) != 0;
-    if (D_8009A120 & 0x1B0) {
+    var_v0 = (g_player_pad_pressed & 0xF) != 0;
+    if (g_player_pad_pressed & 0x1B0) {
         var_v0 += 1;
     }
     return var_v0;

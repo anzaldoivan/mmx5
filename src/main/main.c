@@ -13,7 +13,7 @@ extern void ClearOTagR(void* ot, s32 n);
 extern void func_800120F8(void);
 extern void func_80017C94(void);
 extern s32 func_800178C8(void);
-extern void func_8001255C(void);
+extern void read_pads(void);
 extern void func_8001728C(void);
 extern void func_80012C34(void);
 extern void func_80015B78(void);
@@ -75,7 +75,7 @@ void main(void) {
                             ((u32)(D_800D5188 + D_1F800000 * 12) & 0xFFFFFF);
         func_80017C94();
         func_800178C8();
-        func_8001255C();
+        read_pads();
         func_8001728C();
         D_8009A420_as_s32++;
         func_80012C34();

@@ -18,7 +18,7 @@ void func_800F7AB8_ovl28(u8* obj) {
         *(s16*)(p + 0x26) = *(s16*)(p + 0x24) - 0x10;
     }
     if (--*(s16*)(obj + 0x7C) == 0) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
     }
     if (**(s8**)(obj + 0x80) != 0) {
         return;

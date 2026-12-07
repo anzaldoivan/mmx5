@@ -14,7 +14,7 @@ void func_800F3C90_ovl10(u8* obj) {
     u8 t;
     s32 r;
 
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         lim = 0x2000;
         x = 0x1F80;
     } else {

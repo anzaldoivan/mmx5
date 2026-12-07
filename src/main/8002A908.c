@@ -13,5 +13,5 @@ void func_8002A908(X4_BackgroundObj* arg0) {
 #undef D_800EEC60_ovl00
 
 void func_8002A944(u8* p) {
-    *(s16*)(p + 0xE) = D_8009A206.s + *(s16*)(p + 0x42);
+    *(s16*)(p + 0xE) = g_camera_y.s + *(s16*)(p + 0x42);
 }

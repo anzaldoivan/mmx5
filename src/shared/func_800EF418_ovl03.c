@@ -8,7 +8,7 @@
 M2C_UNK func_8002D7A0(void*, void*);
 
 void func_800EF418_ovl03(void* arg0) {
-    if ((D_800D1C0C.h == 2) || (M2C_FIELD(arg0, s8*, 4) == 3)) {
+    if ((g_stage.h == 2) || (M2C_FIELD(arg0, s8*, 4) == 3)) {
         func_8002D7A0(arg0, arg0);
         return;
     }

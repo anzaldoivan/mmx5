@@ -6,7 +6,7 @@
 
 extern u8 D_800AA9A8[];
 extern u8 D_800C9588[];
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern void func_800176B0(void);
 extern void func_80013C04(s32);
 extern void task_yield(s32);
@@ -20,7 +20,7 @@ void func_80013E14(void) {
     s8* q;
     u8 i;
 
-    func_800132F8(0x10);
+    start_fade_out(0x10);
     p = (s8*)&D_8009A420_as_s32;
     if (p[4] != 0) {
         do {

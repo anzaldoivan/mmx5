@@ -6,7 +6,7 @@
 #include "mmx5/globals.h"
 
 extern void func_800FCB98_ovl07(u8* obj, s32 x, s32 y, s32 mode);
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800FBFE8_ovl07(u8* obj) {
     set_animation(obj, 2);
@@ -16,7 +16,7 @@ void func_800FBFE8_ovl07(u8* obj) {
     *(s32*)(obj + 0x28) = 0;
     *(s32*)(obj + 0x24) = 0;
     *(s32*)(obj + 0x2C) = 0;
-    if (D_800D1C44 == 0) {
+    if (g_character == 0) {
         func_800FC9E0_ovl07(obj);
         if (D_1F80004C.bytes[0x8F] == 0) {
             *(s32*)(obj + 0x24) = -0x2000;

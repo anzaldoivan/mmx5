@@ -8,7 +8,7 @@ extern void func_80054F90(u8* a0);
 extern s32 func_800549E8(u8* a0);
 extern void func_8002CF70(void);
 extern s8 D_800D1C1C;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern s8 D_800D1C26;
 
 void func_80054C00(u8* a0, s32 a1, u8* a2) {
@@ -40,7 +40,7 @@ void func_80054C00(u8* a0, s32 a1, u8* a2) {
     }
     if (((s8*)a0)[2] == 6) {
         u8* q = D_8009A1F8.u;
-        D_800D1C1D = 2;
+        g_checkpoint = 2;
         *(s16*)(q + 0x2A) = 0x4B0;
     }
     p = D_8009A1F8.u;
@@ -100,8 +100,8 @@ void func_80054D9C(u8* obj, s32 arg1, u8* other) {
 
 extern s16 D_8009A220[];
 extern s8 D_800D1C1C;
-extern s8 D_800D1C1D;
-extern s8 D_800D1C27;
+extern s8 g_checkpoint;
+extern s8 g_report_kind;
 extern s32 D_800E92F8;
 
 void func_80054E84(u8* obj) {
@@ -119,12 +119,12 @@ void func_80054E84(u8* obj) {
         obj[4] = 2;
         obj[5] = 0;
         if (kind == 1) {
-            D_800D1C1D = 3;
+            g_checkpoint = 3;
         } else if (kind == 3) {
             D_800E92F8 = 1;
             D_8009A220[0] = 0;
         } else if (kind == 8) {
-            D_800D1C27 = 1;
+            g_report_kind = 1;
         }
         p = g_Player;
         if (((s8*)p)[0xD0] == 0 && ((s8*)p)[0xD4] == 0) {

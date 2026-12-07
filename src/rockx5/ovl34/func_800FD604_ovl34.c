@@ -106,7 +106,7 @@ void func_800FD604_ovl34(Obj800FD23C* o) {
         break;
     }
 
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         o->unk84[0] = 0;
         o->unk84[1] = 0;
     } else {

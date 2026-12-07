@@ -2,10 +2,10 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C01;
+extern s8 g_scene_page;
 
 void func_800F06A8_ovl25(u8* arg0) {
-    if (D_800D1C01 >= 7) {
+    if (g_scene_page >= 7) {
         arg0[4]++;
     }
 }

@@ -6,7 +6,7 @@ void func_800F3560_ovl00(Obj3560* obj) {
     s8 t;
 
     if (state == 0) {
-        func_800317B8(obj);
+        damage_player(obj);
         func_8002D89C(obj);
         animate_object(obj);
         t = obj->unk45;

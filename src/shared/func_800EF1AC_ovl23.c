@@ -3,10 +3,10 @@
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800EF1AC_ovl23(void* arg0) {
-    if (D_800D1C44 == 0) {
+    if (g_character == 0) {
         M2C_FIELD(arg0, s8*, 3) = 1;
         return;
     }

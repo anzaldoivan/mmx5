@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern u8* func_8002C938();
-extern s8 D_8009A0A5;
+extern s8 g_player_action;
 
 void func_800EF908_ovl04(u8* arg0) {
     u8* base = g_playthrough_state.u;
@@ -19,7 +19,7 @@ void func_800EF908_ovl04(u8* arg0) {
         }
         base[0x26] = 0;
         arg0[6] = 6;
-    } else if (D_8009A0A5 == 20) {
+    } else if (g_player_action == 20) {
         one = 1;
         p = func_8002C938();
         if (p != 0) {
@@ -29,8 +29,8 @@ void func_800EF908_ovl04(u8* arg0) {
         }
         base[0x26] = 0;
         arg0[6]++;
-    } else if (D_8009A0A5 == 2) {
-        func_8003D29C(0x14, 0);
+    } else if (g_player_action == 2) {
+        start_player_event(0x14, 0);
     }
 }
 
@@ -78,13 +78,13 @@ void func_800EFAC8_ovl04(u8* a0) {
     }
 }
 
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 extern s8 D_800D1C26;
 
 void func_800EFB50_ovl04(u8* a0) {
     u8* d;
 
-    if (D_8009A0A5 == 2) {
+    if (g_player_action == 2) {
         D_800D1C26 = 1;
         d = D_8009A1F8.u;
         a0[6] = 3;

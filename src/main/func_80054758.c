@@ -53,32 +53,32 @@ void func_80054758(u8* obj, u8* arg1) {
         *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) + 0x130;
     } break;
     case 7:
-        if (D_800D1C0C.s == 0x10) {
+        if (g_stage.s == 0x10) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x26) = *(u16*)(obj + 0xA) - 0x60;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) - 0x60;
             *(s32*)(obj + 0x84) = 0x14800;
-        } else if (D_800D1C0C.s == 0x11) {
+        } else if (g_stage.s == 0x11) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x26) = *(u16*)(obj + 0xA) - 0x70;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) - 0x70;
             *(s32*)(obj + 0x84) = 0x14800;
-        } else if (D_800D1C0C.s == 0x12) {
+        } else if (g_stage.s == 0x12) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) + 0x150;
-        } else if (D_800D1C0C.s == 0xC) {
+        } else if (g_stage.s == 0xC) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) + 0x290;
         }
         break;
     case 8:
-        if (D_800D1C0C.s == 0x10) {
+        if (g_stage.s == 0x10) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) + 0x90;
-        } else if (D_800D1C0C.s == 0x11) {
+        } else if (g_stage.s == 0x11) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) + 0x10;
-        } else if (D_800D1C0C.s == 0x12) {
+        } else if (g_stage.s == 0x12) {
             u8* p = D_8009A1F8.u;
             *(s16*)(p + 0x24) = *(u16*)(obj + 0xA) + 0x30;
         }

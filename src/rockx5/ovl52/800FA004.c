@@ -106,7 +106,7 @@ void func_800FA2DC_ovl52(u8* arg0) {
                   0x78 - *(s16*)(arg0 + 4), 0x78);
     ((s32(*)())load_palette)(0x70, D_800FB760_ovl52, 0x10);
     if (*(s16*)(arg0 + 4) >= 0x78) {
-        func_8002385C(0x49, 0xFF, 0);
+        open_message_box(0x49, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -145,7 +145,7 @@ void func_800FA404_ovl52(u8* arg0) {
         *(s16*)(p + 0xB6) = 0x300;
         p[0xF4] = 1;
         play_sound(2, 0x6C, 0);
-        func_8002385C(0x4A, 0xFF, 0);
+        open_message_box(0x4A, 0xFF, 0);
         arg0[1]++;
     }
 }

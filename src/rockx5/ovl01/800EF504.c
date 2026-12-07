@@ -28,12 +28,12 @@ void func_800EF504_ovl01(u8* arg0) {
     arg0[4]++;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 
 void func_800EF604_ovl01(u8* obj) {
     u8* p;
 
-    if (D_8009A197 != 0) {
+    if (g_player_dark_hold_state != 0) {
         u8* q = D_8009A1F8.u;
         s32 d = *(s32*)(q + 8) - *(s32*)(q + 0x14);
         d += d / 4;

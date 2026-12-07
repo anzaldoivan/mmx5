@@ -24,12 +24,12 @@ void func_800F9E98_ovl27(u8* a0) {
     }
 }
 
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800F9F20_ovl27(u8* a0) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         if ((*(s8**)(D_1F80004C.bytes + 0x80))[1] != 0x18) {
             p = g_playthrough_state.u;
             p[0x2A] = 1;

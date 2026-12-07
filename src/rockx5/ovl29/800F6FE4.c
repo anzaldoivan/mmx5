@@ -14,7 +14,7 @@ void func_800F6FE4_ovl29(u8* obj) {
     u8* g;
 
     sub = *(u8**)(obj + 0x7C);
-    func_800317B8(obj);
+    damage_player(obj);
     move_object(obj);
     animate_object(obj);
     if (*(s8*)(obj + 3) == 0) {
@@ -55,10 +55,10 @@ void func_800F70E0_ovl29(u8* arg0) {
         *(s16*)(arg0 + 0x88) = u - 1;
         func_8002A600(0x78, 4, 2);
     }
-    func_800317B8(arg0);
+    damage_player(arg0);
     move_object(arg0);
     animate_object(arg0);
-    if (D_800D1C0C.s == 0xC) {
+    if (g_stage.s == 0xC) {
         if (*(s16*)(arg0 + 0xE) >= 0x6C9) {
             set_animation(arg0, 0x20);
             *(s16*)(arg0 + 0xE) = 0x6C8;

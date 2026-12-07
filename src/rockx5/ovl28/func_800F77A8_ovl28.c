@@ -5,7 +5,7 @@
 
 extern u8 D_80074EE0[];
 extern u8 D_80076560[];
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_800FE37C_ovl28[];
 extern u8 D_800FE380_ovl28[];
 extern u8 D_800FE384_ovl28[];
@@ -48,7 +48,7 @@ void func_800F77A8_ovl28(u8* o) {
         *(u8**)(o + 0x50) = D_800FE37C_ovl28;
         *(u8**)(o + 0x54) = D_800FE380_ovl28;
     }
-    func_800317B8(o);
+    damage_player(o);
     if (*(s8*)(o + 5) == 7) {
         *(u8**)(o + 0x58) = D_80074EE0;
     }
@@ -58,7 +58,7 @@ void func_800F77A8_ovl28(u8* o) {
         o[5] = 0;
         o[6] = 0;
         *(u16*)(o + 0x42) &= 0x7FFF;
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         func_8002D9EC(o, 0x30, 0x30);
         return;
     }

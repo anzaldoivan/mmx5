@@ -25,10 +25,10 @@ void func_80055798(u8* obj) {
         }
         set_animation(obj, 0xA);
         if (*(s32*)(p + 8) - *(s32*)(obj + 8) > 0) {
-            func_8003D29C(0x14, 0);
+            start_player_event(0x14, 0);
             obj[0x15] = 0x40;
         } else {
-            func_8003D29C(0x14, 0x40);
+            start_player_event(0x14, 0x40);
             obj[0x15] = 0;
         }
         obj[6] = 0;
@@ -37,10 +37,10 @@ void func_80055798(u8* obj) {
 }
 
 extern s32 func_80017E54(s32);
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 extern u8 D_800D1F3C;
 
-void func_8005589C(u8* obj) {
+void start_capsule_scene_bgm(u8* obj) {
     if (((s8*)obj)[6] == 0) {
         if (((s8*)obj)[0x45] != 0) {
             func_80017E54(3);
@@ -48,7 +48,7 @@ void func_8005589C(u8* obj) {
             obj[6]++;
         }
     } else if (D_800D1F3C == 0) {
-        func_800177B0(0x13, 0x7F);
+        start_xa_bgm(0x13, 0x7F);
         obj[6] = 0;
         obj[5]++;
     }
@@ -56,18 +56,18 @@ void func_8005589C(u8* obj) {
 
 extern u8 D_800D1F3C;
 extern u8 D_8007C3B0[];
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 
 void func_80055920(u8* obj) {
     if (D_800D1F3C == 2) {
         if (((s8*)obj)[2] == 8) {
-            if (D_8009A0A2 < 0) {
-                func_8002385C(0x55, 0xFF, 0);
+            if (g_player_character < 0) {
+                open_message_box(0x55, 0xFF, 0);
             } else {
-                func_8002385C(0x55, 0xFF, 0);
+                open_message_box(0x55, 0xFF, 0);
             }
         } else {
-            func_8002385C(D_8007C3B0[((s8*)obj)[2]], 0xFF, 0);
+            open_message_box(D_8007C3B0[((s8*)obj)[2]], 0xFF, 0);
         }
         obj[5]++;
     }
@@ -84,7 +84,7 @@ void func_800559A8(u8* obj) {
 }
 
 extern s32 func_80017E54(s32);
-extern void func_80017B84(void);
+extern void play_stage_bgm(void);
 extern u8 D_800D1F3C;
 extern u8 D_80091C44;
 
@@ -95,7 +95,7 @@ void func_800559F4(u8* obj) {
             obj[6]++;
         }
     } else if (D_800D1F3C == 0) {
-        func_80017B84();
+        play_stage_bgm();
         set_animation(obj, 12);
         obj[6] = 0;
         obj[5]++;
@@ -118,7 +118,7 @@ void func_80055AD0(u8* obj) {
     if (obj[0x72] & 8) {
         set_animation(obj, 1);
         g = g_Player;
-        func_8003D29C(0x18, g[0x15]);
+        start_player_event(0x18, g[0x15]);
         p = find_free_visual_obj();
         if (p != 0) {
             p[0] = 0x41;
@@ -233,8 +233,8 @@ void func_80055CEC(void* arg0) {
 }
 #undef M2C_FIELD
 
-extern void func_8003C5D8(u8* obj);
-extern u8 D_800D1C4B;
+extern void refresh_player_palette(u8* obj);
+extern u8 g_ultimate_unlocked;
 extern u8 D_8007C370[];
 
 void func_80055D24(u8* obj) {
@@ -245,10 +245,10 @@ void func_80055D24(u8* obj) {
     set_animation(obj, 0xD);
     if (((s8*)obj)[2] == 8) {
         if (((s8*)player)[2] == 0) {
-            D_800D1C4B = 1;
+            g_ultimate_unlocked = 1;
         } else {
             g_playthrough_state.u[0x4A] |= 0x10;
-            func_8003C5D8(player);
+            refresh_player_palette(player);
         }
     } else {
         g_playthrough_state.u[0xA1] |= D_8007C370[((s8*)obj)[2]];

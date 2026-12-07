@@ -26,7 +26,7 @@ void func_800FA004_ovl42(u8* arg0) {
 #include "shared/func_800FA078_ovl40.c"
 #undef func_800FA078_ovl40
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_800FA0E4_ovl42(u8* arg0) {
     u8* p;
@@ -40,18 +40,18 @@ void func_800FA0E4_ovl42(u8* arg0) {
         p[0x36] = 0x22;
         p[2] = 0;
     }
-    func_80013288(8);
+    start_fade_in(8);
     arg0[1]++;
 }
 
 extern signed char D_8009A424;
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
 void func_800FA150_ovl42(Ovl45State* s) {
     if (D_8009A424 == 0) {
         s->unk4 = 0;
         s->unk1++;
-        func_800177B0(0xF, 0x7F);
+        start_xa_bgm(0xF, 0x7F);
     }
 }
 
@@ -73,7 +73,7 @@ void func_800FA1C0_ovl42(u8* arg0) {
         *(s32*)(p + 0x5C) += 0x700000;
         p[0xA0] = 1;
         p[0x57] = 1;
-        func_8002385C(0xC, 0xFF, 0);
+        open_message_box(0xC, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -99,7 +99,7 @@ void func_800FA280_ovl42(UnkObj* arg0) {
         D_8009A1F8.u[0xA0] = 1;
         if (arg0->unk4 == 0) {
             *(s16*)(D_8009A1F8.u + 0x5E) = 0x200;
-            func_8002385C(0xD, 0xFF, 0);
+            open_message_box(0xD, 0xFF, 0);
             arg0->unk1++;
         }
     }
@@ -112,7 +112,7 @@ void func_800FA280_ovl42(UnkObj* arg0) {
 extern u8 D_800D1F3C;
 extern signed char D_8009A424;
 
-void func_800FA394_ovl42(u8* arg0) {
+void end_dynamo_scene_ovl42(u8* arg0) {
     s32 i;
     u8* p;
 

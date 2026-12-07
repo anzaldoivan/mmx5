@@ -8,7 +8,7 @@ void player_clear_dash(u8* arg0) {
     }
 }
 
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 
 void player_clear_attack(u8* obj) {
     obj[0x8E] = 0;
@@ -17,5 +17,5 @@ void player_clear_attack(u8* obj) {
     obj[0x91] = 0;
     obj[0x92] = 0;
     obj[0xA2] = 0;
-    func_8003C5D8(obj);
+    refresh_player_palette(obj);
 }

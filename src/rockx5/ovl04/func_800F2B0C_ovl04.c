@@ -7,7 +7,7 @@ s32 func_8002E198(void);
 void func_800F2B0C_ovl04(u8* a0) {
     s16 old = D_1F80004C.scr80->unk80;
 
-    if (D_8009A0FC.u & 0x7F) {
+    if (g_player_hp.u & 0x7F) {
         D_1F80004C.scr80->unk80 += func_8002E198();
     }
     if (old != D_1F80004C.scr80->unk80) {

@@ -6,15 +6,15 @@
 #include "mmx5/movement.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 extern u8 D_8009A23F;
 
 void func_800F8D08_ovl28(Obj3DD4* a) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         D_8009A23F = 2;
-        ((s32(*)())func_8003D29C)(0x1D, 0x40);
+        ((s32(*)())start_player_event)(0x1D, 0x40);
         a->unk7C = 0x28;
         p = alloc_class3_slot();
         if (p != 0) {
@@ -46,7 +46,7 @@ void func_800F8DCC_ovl28(u8* obj) {
     }
     if (*(s8*)(obj + 0x46) == 0) {
         u8* p = g_playthrough_state.u;
-        func_8002385C(0x44, 0xFF, ((s8*)p)[0x2E]);
+        open_message_box(0x44, 0xFF, ((s8*)p)[0x2E]);
         p[0x2E] = 1;
         set_animation(obj, 2);
         *(s16*)(obj + 0x7C) = 3;
@@ -70,7 +70,7 @@ void func_800F8EF0_ovl28(Ent8EF0* obj) {
     }
     D_8009A1F8.t.unk26 = obj->unk94;
     D_8009A1F8.t.unk2A = D_8009A1F8.t.unk28;
-    if (obj->unk5C < D_800D1CA2) {
+    if (obj->unk5C < g_boss_bar_size) {
         if (--obj->unk7C == 0) {
             play_sound(0, 0xE, 0);
             obj->unk7C = 3;
@@ -100,7 +100,7 @@ void func_800F8FF0_ovl28(u8* obj) {
         if (v == 1) {
             obj[6] += 2;
         } else {
-            func_8002385C(0x46, 0xFF, v);
+            open_message_box(0x46, 0xFF, v);
             g[0x2E] = 1;
             *(s32*)(obj + 0x2C) = -0x2000;
             *(s16*)(obj + 0x7C) = 0;

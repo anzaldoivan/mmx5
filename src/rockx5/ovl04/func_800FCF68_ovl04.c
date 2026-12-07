@@ -24,7 +24,7 @@ void func_800FCF68_ovl04(s32 arg0, s32 arg1) {
     kind = 7;
     if (!(in & 4)) {
         kind = 8;
-        if (D_8009A206.s < 0x41) {
+        if (g_camera_y.s < 0x41) {
             kind = 7;
         }
     }

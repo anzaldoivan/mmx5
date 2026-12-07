@@ -2,7 +2,7 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800FBA84_ovl01(u8* obj) {
     u8* g = g_Player;
@@ -13,7 +13,7 @@ void func_800FBA84_ovl01(u8* obj) {
         }
         func_8002D9EC(obj, 0xF0, 0x20);
     }
-    if (D_800D1C1D == 4) {
+    if (g_checkpoint == 4) {
         obj[4]++;
     }
 }

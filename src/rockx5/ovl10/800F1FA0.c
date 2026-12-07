@@ -122,7 +122,7 @@ void func_800F21D4_ovl10(u8* o) {
         ((void (*)(u8*))D_800FB7CC_ovl10[*(s8*)(o + 5)])(o);
     } else {
         o[0x62] = 0;
-        func_800317B8(o);
+        damage_player(o);
     }
     p = *(u8**)(o + 0x7C);
     if (*(s8*)(p + 4) != 1) {

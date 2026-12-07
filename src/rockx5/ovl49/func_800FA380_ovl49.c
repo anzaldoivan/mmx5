@@ -20,7 +20,7 @@ void func_800FA380_ovl49(Ovl45State* arg0) {
         D_8009A24C[0].unk3 = 0;
         ((s32(*)())load_palette)(0xA0, D_800FB9C4_ovl49.u, 0x10);
         ((s32(*)())load_palette)(0xE0, D_800FBDC4_ovl49.u, 0x10);
-        func_8002385C(0x34, 0xFF, 0);
+        open_message_box(0x34, 0xFF, 0);
         arg0->unk1++;
     }
 }

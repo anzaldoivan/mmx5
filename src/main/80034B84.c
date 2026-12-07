@@ -2,12 +2,12 @@
 #include "mmx5/globals.h"
 
 extern void silence_sound(s32, s32);
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern s32 func_800272B4(void);
 
-void func_80034B84(u8* arg0) {
+void leave_stage_play(u8* arg0) {
     silence_sound(0xFF, 0);
-    func_800132F8(8);
+    start_fade_out(8);
     func_800272B4();
     arg0[5] = 1;
 }

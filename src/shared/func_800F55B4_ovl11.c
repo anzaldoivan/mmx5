@@ -11,7 +11,7 @@ void func_800F55B4_ovl11(u8* obj) {
 
     t = --*(s16*)(obj + 0x7C);
     if (t == 0) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
     } else if (t == 0xA0) {
         u8* a = D_8009A1F8.u;
 

@@ -3,7 +3,7 @@
 #include "mmx5/graphics.h"
 
 extern void silence_sound(s32, s32);
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F657C_ovl09(Ent657C* e) {
     silence_sound(2, 0x26);
@@ -13,6 +13,6 @@ void func_800F657C_ovl09(Ent657C* e) {
     e->unk61 = 0x19;
     e->unk42 &= 0x7FFF;
     e->unk5++;
-    func_8003D29C(0x14, D_8009A0B5);
+    start_player_event(0x14, g_player_facing);
     func_8002D9EC(e, 0xFF, 0xFF);
 }

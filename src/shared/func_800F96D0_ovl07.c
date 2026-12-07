@@ -82,7 +82,7 @@ void func_800F96D0_ovl07(u8* o) {
 
 #define SCR D_1F80004C.bytes
 extern void (*D_80101C24_ovl07[])(u8*);
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_80075D40[];
 extern void func_800FB3A4_ovl07(u8* a0);
@@ -101,10 +101,10 @@ void func_800F991C_ovl07(u8* obj) {
     if (SCR[0x89] == 0) {
         return;
     }
-    func_800317B8(obj);
+    damage_player(obj);
     r = func_80031DD0(obj);
     if (r < 0) {
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         obj[4] = 2;
         obj[5] = 0;
         return;

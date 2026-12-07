@@ -1,17 +1,17 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern s32 D_800E92F8;
 
 void func_800F15E0_ovl07(u8* arg0) {
     arg0[4]++;
-    if (D_800D1C1D == 0) {
+    if (g_checkpoint == 0) {
         arg0[5] = 0;
         return;
     }
     D_800E92F8 = 1;
-    if (D_800D1C1D != 4) {
+    if (g_checkpoint != 4) {
         D_8009A1F8.u[0xAC] = 1;
         *(s16*)(D_8009A1F8.u + 0xE8) = 0xC80;
         *(s16*)(D_8009A1F8.u + 0xEA) = 0xF0;

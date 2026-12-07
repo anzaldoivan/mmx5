@@ -4,12 +4,12 @@
 #include "mmx5/graphics.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800F80F4_ovl00(Obj3DD4* a) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -22,13 +22,13 @@ void func_800F80F4_ovl00(Obj3DD4* a) {
     }
 }
 
-extern s8 D_800D1C2E;
+extern s8 g_rematch_progress;
 
 void func_800F8170_ovl00(u8* arg0) {
     u8* p;
 
     if (**(s8**)(arg0 + 0x80) == 0) {
-        if (D_800D1C2E != 0) {
+        if (g_rematch_progress != 0) {
             arg0[6] += 3;
         } else {
             p = func_8002D27C();
@@ -48,7 +48,7 @@ void func_800F8224_ovl00(u8* a0) {
     u8* p = g_playthrough_state.u;
 
     if (((s8*)p)[0x28] != 0) {
-        func_8002385C(0, 0xFF, p[0x2E]);
+        open_message_box(0, 0xFF, p[0x2E]);
         p[0x16] = 1;
         p[0x13] = 1;
         p[0x19] = 1;

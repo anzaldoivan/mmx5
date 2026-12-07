@@ -13,7 +13,7 @@ void func_800FB4BC_ovl06(ObjFB4BC* obj) {
     func_8002D9EC(obj, 16, 16);
     animate_object(obj);
     D_800FF6C4_ovl06[obj->b5](obj);
-    func_800317B8(obj);
+    damage_player(obj);
     if (obj->b2 < 4) {
         if (obj->b2 >= 0 && func_80031DD0(obj) < 0) {
             func_8004FC64(obj);

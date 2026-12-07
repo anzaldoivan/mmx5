@@ -29,16 +29,16 @@ void func_800F2DF0_ovl02(u8* p) {
     p[4] = c;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern X4_BackgroundObj D_8009A24C[3];
-extern u8 D_800D1C27;
+extern u8 g_report_kind;
 void func_80032CEC();
 
 void func_800F2E48_ovl02(u8* a0) {
     u16 c;
 
-    if (D_8009A197 != 0 || D_8009A24C[0].unk3 == 0 ||
-        (c = (s8)D_800D1C27) == 0) {
+    if (g_player_dark_hold_state != 0 || D_8009A24C[0].unk3 == 0 ||
+        (c = (s8)g_report_kind) == 0) {
         a0[3] = 0;
     } else {
         *(u16*)(a0 + 0x34) = c | (c << 5) | (c << 10);

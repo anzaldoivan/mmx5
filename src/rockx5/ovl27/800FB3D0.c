@@ -8,7 +8,7 @@ extern void* D_800FDBA4_ovl27[];
 
 void func_800FB3D0_ovl27(u8* o) {
     ((void (*)(u8*))D_800FDBA4_ovl27[*(s8*)(o + 6)])(o);
-    func_800317B8(o);
+    damage_player(o);
     if (func_80031DD0(o) < 0) {
         func_8004FD24(o);
         goto inc; // !FAKE: goto kept for the matching branch layout

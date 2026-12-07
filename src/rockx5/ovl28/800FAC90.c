@@ -8,7 +8,7 @@ void func_800FAC90_ovl28(u8* obj) {
     u8* p;
 
     if (*(u32*)(obj + 0x94) >= 4) {
-        func_800317B8(obj);
+        damage_player(obj);
     }
     if (*(s8*)(obj + 2) == 9) {
         *(s16*)(obj + 0xE) =

@@ -24,19 +24,19 @@ void func_800EFFF8_ovl24(u8* a0) {
     a0[2]++;
 }
 
-extern s32 func_800177B0(s32, s32);
+extern s32 start_xa_bgm(s32, s32);
 
 void func_800F009C_ovl24(u8* arg0) {
-    func_800177B0(0x19, 0x7F);
+    start_xa_bgm(0x19, 0x7F);
     arg0[2]++;
 }
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern u8 D_800D1F3C;
 
 void func_800F00D4_ovl24(u8* arg0) {
     if (D_800D1F3C == 2) {
-        func_80013288(8);
+        start_fade_in(8);
         arg0[2]++;
     }
 }

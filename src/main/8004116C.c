@@ -55,7 +55,7 @@ void func_80041330(u8* obj) {
     }
 }
 
-#define animate_object func_8003C5D8
+#define animate_object refresh_player_palette
 #define move_object func_8003AA4C
 
 s32 func_8003AA4C(s32);

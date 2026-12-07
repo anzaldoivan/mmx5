@@ -21,7 +21,7 @@ void func_800F8084_ovl06(u8* arg0) {
     if (*(s8*)(g + 0xF) == 0) {
         t = --*(s16*)(arg0 + 0x7C);
         if (t == 0) {
-            func_8003D29C(0x14, 0x40);
+            start_player_event(0x14, 0x40);
         } else if (t == 0x32) {
             q = D_8009A1F8.u;
             *(s32*)(arg0 + 0x8C) = *(s16*)(q + 0x26);

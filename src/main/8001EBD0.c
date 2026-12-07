@@ -7,7 +7,7 @@ extern void silence_sound(s32, s32);
 extern void func_8002D004(void);
 extern void func_80013BD4(void);
 extern void func_800176B0(void);
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_8001EBD0(u8* arg0) {
     u8* p;
@@ -39,19 +39,19 @@ void func_8001EBD0(u8* arg0) {
         *(s16*)(p + 0xE) = 0x78;
     }
     *(s16*)(arg0 + 4) = 0x12C;
-    func_80013288(8);
+    start_fade_in(8);
     arg0[1]++;
 }
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8001D8A0.c, AGPL-3.0 (THIRD_PARTY.md). */
 /* Adapted from sozud/mmx4 @29b62af src/main/game_info.c:func_8001D64C, AGPL-3.0; proven shared with X6 by exact signature 370ee8910a36 (see THIRD_PARTY.md). */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
-void func_800132F8(s32);
+void start_fade_out(s32);
 
 void func_8001ECBC(struct X4_GameInfo* arg0) {
     if (--M2C_FIELD(arg0, s16*, 0x4) == 0) {
         arg0->mode++;
-        func_800132F8(8);
+        start_fade_out(8);
     }
 }
 #undef M2C_FIELD

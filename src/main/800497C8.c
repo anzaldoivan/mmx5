@@ -27,7 +27,7 @@ void func_800497C8(u8* obj) {
         obj[0x64] = 1;
         *(u8**)(obj + 0x3C) = s;
         *(u16*)(obj + 0xA) = *(u16*)(p + 0xA);
-        *(s16*)(obj + 0xE) = D_8009A206.s - 0x50;
+        *(s16*)(obj + 0xE) = g_camera_y.s - 0x50;
         *(s32*)(obj + 0x20) = 0;
         *(s32*)(obj + 0x24) = 0xFFE80000;
         set_animation(obj, 6, p);

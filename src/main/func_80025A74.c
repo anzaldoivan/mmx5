@@ -3,9 +3,9 @@
 
 void func_80026080(s32, u8);
 void func_800266D4(s32, s32, s16, s32, s32, s32, s32);
-s32 func_8003E6FC(void*, s8);
+s32 get_weapon_energy_cost(void*, s8);
 extern u8 D_8007182C[];
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 #define D_800D1C00_as_D1C00 (*(D1C00*)&g_playthrough_state)
 
 void func_80025A74(HudObj* arg0) {
@@ -18,7 +18,7 @@ void func_80025A74(HudObj* arg0) {
         func_80026080(4, val % 10 + 0x3B);
     } else {
         val = arg0->unkA8[arg0->unk93];
-        val = (s16)(val / func_8003E6FC(arg0, arg0->unk94));
+        val = (s16)(val / get_weapon_energy_cost(arg0, arg0->unk94));
         func_80026080(0xB, val / 100 + 0x3B);
         func_80026080(0xC, (s16)(val % 100) / 10 + 0x3B);
         func_80026080(0xD, val % 10 + 0x3B);
@@ -43,7 +43,7 @@ void func_80025A74(HudObj* arg0) {
             }
         }
     }
-    val = (D_800D1C00_as_D1C00.unk47[D_8009A0A2] - 0x20) / 2 + 0x88;
+    val = (D_800D1C00_as_D1C00.unk47[g_player_character] - 0x20) / 2 + 0x88;
     if (val >= 0x99) {
         val = 0x98;
     }

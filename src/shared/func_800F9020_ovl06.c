@@ -20,13 +20,13 @@ void func_800F9020_ovl06(u8* obj) {
     *(u8**)(obj + 0x54) = D_800FF1D0_ovl06;
     *(u8**)(obj + 0x50) = D_800FF1CC_ovl06;
     if (obj[0x15] == 0) {
-        if (D_800D1C0C.s != 0xC) {
+        if (g_stage.s != 0xC) {
             func_80028B18(0, 0x11B0, 0x10, D_800FF508_ovl06);
         } else {
             func_80028B18(0, (s16)(D_800FF94C_ovl06 + 0x11B0),
                           (s16)(D_800FF94E_ovl06 + 0x10), D_800FF528_ovl06);
         }
-    } else if (D_800D1C0C.s != 0xC) {
+    } else if (g_stage.s != 0xC) {
         func_80028B18(0, 0x1300, 0x10, D_800FF518_ovl06);
     } else {
         func_80028B18(0, (s16)(D_800FF94C_ovl06 + 0x1300),

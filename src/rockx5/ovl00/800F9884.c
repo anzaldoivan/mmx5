@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F9884_ovl00(Ent657C* e) {
     e->unk7C = 0x7F;
@@ -10,12 +10,12 @@ void func_800F9884_ovl00(Ent657C* e) {
     e->unk61 = 0x19;
     e->unk42 &= 0x7FFF;
     e->unk5++;
-    func_8003D29C(0x14, D_8009A0B5);
+    start_player_event(0x14, g_player_facing);
     func_8002D9EC(e, 0xFF, 0xFF);
 }
 
 extern u8* alloc_class3_slot(void);
-extern u8 D_800D1C27;
+extern u8 g_report_kind;
 
 #define S16(p, o) (*(s16*)((p) + (o)))
 #define U16(p, o) (*(u16*)((p) + (o)))
@@ -36,7 +36,7 @@ void func_800F98F0_ovl00(u8* obj) {
             *(u8**)(obj + 0x80) = child;
         }
         obj[5]++;
-        D_800D1C27 = 1;
+        g_report_kind = 1;
     }
     if (S16(obj, 0x7E)-- == 0) {
         U16(obj, 0x42) ^= 0x8000;

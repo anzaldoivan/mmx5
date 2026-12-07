@@ -95,7 +95,7 @@ void func_800F86D4_ovl28(u8* obj) {
     s8 v;
     u8* p;
 
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         ((s32(*)())func_8004FD24)(obj);
         obj[4] = 2;

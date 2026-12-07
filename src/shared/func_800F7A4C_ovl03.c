@@ -9,7 +9,7 @@ void func_800F7A4C_ovl03(u8* arg0) {
 
     r = random_byte() & 0xF;
     arg0[0x93] = 0;
-    if (D_800D1CA2 / 2 < (s8)arg0[0x5C]) {
+    if (g_boss_bar_size / 2 < (s8)arg0[0x5C]) {
         if (r < 12) {
             arg0[0x92] = 0;
         } else {

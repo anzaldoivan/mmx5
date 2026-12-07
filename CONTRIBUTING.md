@@ -101,7 +101,7 @@ Write one macro for each difference, above one shared body.
 When a version adds or removes statements, put an ordered `#if VERSION` branch around them inside the shared body.
 
 A JP difference tests `#if VERSION < VER_US`, or puts JP under the `#else` of `#if VERSION >= VER_US`.
-This example is from `src/main/func_8002385C.c`.
+This example is from `src/main/open_message_box.c`.
 
 ```c
 #if VERSION < VER_US
@@ -124,6 +124,9 @@ When EU differs too, test the highest version first.
 ```
 
 If JP still builds a function from its own assembly, put the `INCLUDE_ASM` line of `asm/jp/` under `#if VERSION < VER_US`.
+
+Write each `INCLUDE_ASM` path as `asm/<version>/<alias>/nonmatchings/...`.
+The build maps this path to the tree of `BUILD_ROOT`.
 
 Do not write `#ifdef VERSION_US`, `#ifndef VERSION_US` or `defined(VERSION_US)`.
 `make style-check` refuses these forms in `src/`, `include/` and `patches/`.

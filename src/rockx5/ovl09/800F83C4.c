@@ -2,17 +2,17 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 extern u8 D_800FB47C_ovl09[];
 
 void func_800F83C4_ovl09(u8* arg0) {
     u8* p = g_Player;
 
     if (*(s8*)(p + 5) == 0x14) {
-        if (*(s16*)(p + 0xA) - D_8009A202 < 0xA0) {
-            func_8003D29C(0x1D, 0x40);
+        if (*(s16*)(p + 0xA) - g_camera_x < 0xA0) {
+            start_player_event(0x1D, 0x40);
         } else {
-            func_8003D29C(0x1D, 0);
+            start_player_event(0x1D, 0);
         }
         func_80028B18(0, 0x660, 0x870, D_800FB47C_ovl09);
         func_80028B18(0, 0x6B0, 0x870, D_800FB47C_ovl09 + 8);
@@ -25,21 +25,21 @@ void func_800F83C4_ovl09(u8* arg0) {
     }
 }
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 
 void func_800F84B8_ovl09(u8* a0) {
     u8* p = g_Player;
 
     if (p[0x15] == 0) {
-        if (*(s16*)(p + 0xA) - D_8009A202 > 0xA0) {
+        if (*(s16*)(p + 0xA) - g_camera_x > 0xA0) {
             return;
         }
     } else {
-        if (*(s16*)(p + 0xA) - D_8009A202 < 0xA0) {
+        if (*(s16*)(p + 0xA) - g_camera_x < 0xA0) {
             return;
         }
     }
-    func_8003D29C(0x14, 0x40);
+    start_player_event(0x14, 0x40);
     D_1F80004C.bytes[0x86] = 1;
     *(s16*)(a0 + 0x7C) = 3;
     a0[5]++;

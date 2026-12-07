@@ -41,7 +41,7 @@ void func_800F4FCC_ovl11(u8* arg0) {
     D_1F80004C.bytes[0x8D] = 0;
     arg0[0x60] = 4;
     arg0[0x62] = 0;
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         ((u16*)arg0)[0x20] = (*D_80098118 >> 7) + 0xB0;
     } else {
         ((u16*)arg0)[0x20] = (*D_80098118 >> 7) + 0x210;
@@ -66,7 +66,7 @@ void func_800F4FCC_ovl11(u8* arg0) {
     ((u8**)arg0)[0x16] = D_80075F20;
     arg0[0x61] = 0;
     arg0[0x14] = b;
-    func_8003D29C(0x14, 0x40, b);
+    start_player_event(0x14, 0x40, b);
     i = 0;
     ((s32*)arg0)[0x8] = 0;
     ((s32*)arg0)[0x9] = 0;

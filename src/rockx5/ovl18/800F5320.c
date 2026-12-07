@@ -38,15 +38,15 @@ void func_800F5320_ovl18(Ent5320* obj) {
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern int func_8002D7A0();
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void* D_800F7ED0_ovl18[];
 extern u8 D_800F7EBC_ovl18[];
 
 void func_800F53EC_ovl18(u8* o) {
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         ((void (*)(u8*))D_800F7ED0_ovl18[*(s8*)(o + 5)])(o);
     }
-    func_800317B8(o);
+    damage_player(o);
     if (func_80031DD0(o) < 0) {
         o[5] = 0;
         o[4]++;

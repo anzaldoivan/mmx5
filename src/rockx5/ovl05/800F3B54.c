@@ -3,7 +3,7 @@
 #include "mmx5/object.h"
 
 extern s32 func_8002B5B4(s32);
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern u8 D_800F5648_ovl05[];
 extern u8 D_800F5668_ovl05[];
 extern s16 D_800F595C_ovl05;
@@ -15,7 +15,7 @@ void func_800F3B54_ovl05(u8* arg0) {
     s16 t;
     u16 a;
 
-    if (D_800D1C1D == 2) {
+    if (g_checkpoint == 2) {
         p = D_8009A1F8.u;
         a = *(u16*)(p + 0xA);
         *(s16*)(arg0 + 0xE) = 0xB40;

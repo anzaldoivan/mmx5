@@ -76,12 +76,12 @@ segments:
       - [0x142C, rodata, 133C]  # carve
       - [0x1430, .rodata, func_80031508]  # carve
       - [0x1450, .rodata, func_80031630]  # carve was: - [0x1360, rodata, 1360]  # carve
-      - [0x1544, .rodata, func_800317B8]  # carve was: - [0x1454, rodata, 1454]  # carve
+      - [0x1544, .rodata, damage_player]  # carve was: - [0x1454, rodata, 1454]  # carve
       - [0x156C, .rodata, func_80031F60]  # carve
-      - [0x173C, .rodata, func_800321EC]  # carve was: - [0x164C, rodata, 164C]  # carve
+      - [0x173C, .rodata, play_hit_sound]  # carve was: - [0x164C, rodata, 164C]  # carve
       - [0x1750, .rodata, 80034140]
       - [0x176C, rodata, 167C]  # carve
-      - [0x1770, .rodata, func_80034C28]  # carve
+      - [0x1770, .rodata, leave_to_pad_config]  # carve
       - [0x1784, rodata, 1694]  # carve
       - [0x1788, .rodata, func_80034D18]  # carve
       - [0x179C, .rodata, func_8003A418]  # carve was: - [0x16AC, rodata, 16AC]  # carve
@@ -99,7 +99,7 @@ segments:
       - [0x3C0C, c, func_80011FD4]  # carve was: - [0x27D4, asm, game_80011FD4]  # carve
       - [0x3D30, c, func_800120F8]  # carve
       - {start: 0x3F7C, type: c, name: init_system, dir: system}  # carve was: - [0x2B44, asm, game_80012344]  # carve
-      - [0x4194, c, func_8001255C]  # carve
+      - [0x4194, c, read_pads]  # carve
       - [0x445C, c, func_80012824]  # carve was: - [0x3024, asm, game_80012824]  # carve
       - {start: 0x45A4, type: c, name: start_pad_vibration, dir: system}  # carve was: - [0x316C, asm, game_8001296C]  # carve
       - [0x46BC, c, func_80012A84]  # carve was: - [0x3284, asm, game_80012A84]  # carve
@@ -118,13 +118,14 @@ segments:
       - [0x4C0C, c, 80012FD4]
       - [0x4C1C, c, func_80012FE4]  # carve was: - [0x37E4, asm, game_80012FE4]  # carve
       - [0x4C74, asm, game_8001303C]  # carve
-      - [0x4EC0, c, func_80013288]  # carve
-      - [0x4F30, c, func_800132F8]
+      - [0x4EC0, c, start_fade_in]  # carve
+      - [0x4F30, c, start_fade_out]
       - [0x4F80, asm, game_80013348]
       - [0x4FC0, c, func_80013388]  # carve was: - [0x3B88, asm, game_80013388]
       - [0x4FE0, c, func_800133A8]  # carve was: - [0x3BA8, asm, game_800133A8]  # carve
       - [0x5018, c, func_800133E0]  # carve was: - [0x3BE0, asm, game_800133E0]  # carve
-      - [0x5070, asm, game_80013438]  # carve
+      - [0x5070, c, func_80013438]  # carve was: - [0x3C38, asm, game_80013438]  # carve
+      - [0x5084, asm, game_8001344C]  # carve
       - [0x5090, c, select_file_load]  # carve
       - {start: 0x515C, type: c, name: load_stage_ovl_b, dir: stage}  # carve
       - [0x52AC, c, load_stage]  # carve was: - [0x3E74, asm, game_80013674]  # carve
@@ -181,12 +182,12 @@ segments:
       - [0x92D8, c, 80017668]
       - [0x934C, c, func_800176DC]  # carve
       - [0x93D8, c, func_80017768]  # carve
-      - [0x9420, c, func_800177B0]  # carve was: - [0x7FB0, asm, game_800177B0]  # carve
+      - [0x9420, c, start_xa_bgm]  # carve was: - [0x7FB0, asm, game_800177B0]  # carve
       - [0x9538, c, func_800178C8]  # carve
       - [0x96EC, c, func_80017A7C]  # carve was: - [0x827C, asm, game_80017A7C]  # carve
       - [0x9770, c, 80017B00]
       - [0x97CC, c, func_80017B5C]  # carve was: - [0x835C, asm, game_80017B5C]  # carve
-      - [0x97F4, c, func_80017B84]  # carve was: - [0x8384, asm, game_80017B84]  # carve
+      - [0x97F4, c, play_stage_bgm]  # carve was: - [0x8384, asm, game_80017B84]  # carve
       - [0x9864, c, func_80017BF4]  # carve
       - [0x9904, c, func_80017C94]  # carve was: - [0x8494, asm, game_80017C94]  # carve
       - [0x99F8, c, func_80017D88]  # carve was: - [0x8588, asm, game_80017D88]  # carve
@@ -321,7 +322,7 @@ segments:
       - [0x15408, c, func_80023788]  # carve
       - [0x15488, c, func_80023808]  # carve was: - [0x14008, asm, game_80023808]  # carve
       - [0x154D4, c, func_80023854]  # carve
-      - [0x154DC, c, func_8002385C]  # carve was: - [0x1405C, asm, game_8002385C]  # carve
+      - [0x154DC, c, open_message_box]  # carve was: - [0x1405C, asm, game_8002385C]  # carve
       - [0x15940, c, func_80023CC0]  # carve
       - [0x15DCC, asm, game_8002414C]  # carve
       - [0x161AC, c, func_80024548]  # carve
@@ -499,11 +500,11 @@ segments:
       - [0x231E0, c, func_8003157C]  # carve
       - [0x23294, c, func_80031630]  # carve was: - [0x21E30, asm, game_80031630]  # carve
       - [0x232D4, c, func_80031670]  # carve
-      - [0x2341C, c, func_800317B8]  # carve was: - [0x21FB8, asm, game_800317B8]  # carve
+      - [0x2341C, c, damage_player]  # carve was: - [0x21FB8, asm, game_800317B8]  # carve
       - [0x2388C, c, func_80031C38]  # carve
       - [0x23A24, c, func_80031DD0]  # carve was: - [0x225D0, asm, game_80031DD0]  # carve
       - [0x23BB4, c, func_80031F60]  # carve
-      - [0x23E40, c, func_800321EC]  # carve was: - [0x229EC, asm, game_800321EC]  # carve
+      - [0x23E40, c, play_hit_sound]  # carve was: - [0x229EC, asm, game_800321EC]  # carve
       - [0x24060, c, func_8003240C]  # carve was: - [0x22C0C, asm, game_8003240C]  # carve
       - [0x241D0, c, func_8003258C]  # carve was: - [0x22D8C, asm, game_8003258C]  # carve
       - [0x24300, c, func_800326BC]  # carve
@@ -515,16 +516,16 @@ segments:
       - [0x24C68, c, func_80033024]  # carve was: - [0x23824, asm, game_80033024]  # carve
       - [0x24D08, c, func_800330C4]  # carve was: - [0x238C4, asm, game_800330C4]  # carve
       - [0x24DA4, c, func_80033160]  # carve was: - [0x23960, asm, game_80033160]  # carve
-      - [0x24E70, c, func_8003322C]  # carve was: - [0x23A2C, asm, game_8003322C]  # carve
+      - [0x24E70, c, setup_pause_weapon_slots]  # carve was: - [0x23A2C, asm, game_8003322C]  # carve
       - [0x25318, asm, game_800336D4]  # carve
       - [0x25D74, c, 80034140]
       - [0x26638, c, func_80034A04]  # carve
       - [0x2667C, c, 80034A48]
       - [0x267B8, c, 80034B84]
-      - [0x2685C, c, func_80034C28]  # carve was: - [0x25428, asm, game_80034C28]  # carve
+      - [0x2685C, c, leave_to_pad_config]  # carve was: - [0x25428, asm, game_80034C28]  # carve
       - [0x2694C, c, func_80034D18]  # carve
       - [0x26A40, c, 80034E0C]
-      - [0x26C74, c, func_80035040]  # carve was: - [0x25840, asm, game_80035040]  # carve
+      - [0x26C74, c, apply_slow_motion]  # carve was: - [0x25840, asm, game_80035040]  # carve
       - [0x26E34, c, func_800352A8]  # carve was: - [0x25AA8, asm, game_800352A8]  # carve
       - {start: 0x26FF4, type: c, name: 80035468, dir: player}
       - {start: 0x27280, type: c, name: update_dash_stop, dir: dash}  # carve
@@ -536,7 +537,7 @@ segments:
       - [0x284AC, c, func_80036920]  # carve was: - [0x27120, asm, game_80036920]  # carve
       - [0x28580, c, func_800369F4]  # carve
       - {start: 0x285E0, type: c, name: 80036A54, dir: dash}
-      - [0x287E4, c, func_80036C58]  # carve was: - [0x27458, asm, game_80036C58]  # carve
+      - [0x287E4, c, update_air_dash]  # carve was: - [0x27458, asm, game_80036C58]  # carve
       - [0x288B8, c, 80036D2C]
       - [0x28AAC, c, func_80036F20]  # carve
       - [0x28AF4, c, 80036F68]
@@ -560,7 +561,7 @@ segments:
       - [0x29F14, c, func_80038388]  # carve
       - [0x2A014, c, func_80038488]  # carve was: - [0x28C88, asm, game_80038488]  # carve
       - [0x2A2D4, c, func_80038748]  # carve
-      - [0x2A3DC, c, func_80038850]  # carve was: - [0x29050, asm, game_80038850]  # carve
+      - [0x2A3DC, c, try_air_dash]  # carve was: - [0x29050, asm, game_80038850]  # carve
       - [0x2A574, c, func_800389E8]  # carve was: - [0x291E8, asm, game_800389E8]  # carve
       - {start: 0x2A8D0, type: c, name: player_enter_hurt, dir: damage}  # carve
       - {start: 0x2AAA4, type: c, name: snap_to_tile_slope, dir: collision}  # carve
@@ -603,7 +604,7 @@ segments:
       - [0x2C3B8, c, func_8003A82C]  # carve was: - [0x2B02C, asm, game_8003A82C]  # carve
       - [0x2C400, c, func_8003A874]  # carve was: - [0x2B074, asm, game_8003A874]  # carve
       - [0x2C4D8, c, func_8003A94C]  # carve
-      - [0x2C538, c, func_8003A9AC]  # carve
+      - [0x2C538, c, land_player]  # carve
       - [0x2C5D8, c, func_8003AA4C]  # carve was: - [0x2B24C, asm, game_8003AA4C]  # carve
       - [0x2C6DC, c, func_8003AB50]  # carve
       - {start: 0x2C75C, type: c, name: player_enter_air_dash, dir: dash}  # carve was: - [0x2B3D0, asm, game_8003ABD0]  # carve
@@ -620,18 +621,18 @@ segments:
       - [0x2CC78, c, func_8003B0EC]  # carve
       - [0x2CCD4, c, func_8003B148]  # carve
       - [0x2CD34, c, func_8003B1A8]  # carve was: - [0x2B9A8, asm, game_8003B1A8]  # carve
-      - [0x2CE18, c, func_8003B28C]  # carve
+      - [0x2CE18, c, start_player_beam_out]  # carve
       - [0x2CE70, c, func_8003B2E4]  # carve was: - [0x2BAE4, asm, game_8003B2E4]  # carve
       - [0x2CEC8, c, func_8003B33C]  # carve
       - {start: 0x2D058, type: c, name: player_set_animation_frame, dir: graphics}  # carve was: - [0x2BCCC, asm, game_8003B4CC]  # carve
       - [0x2D1E8, c, func_8003B65C]  # carve was: - [0x2BE5C, asm, game_8003B65C]  # carve
       - [0x2D3B8, c, func_8003B82C]  # carve
-      - [0x2D654, c, func_8003BAC8]  # carve was: - [0x2C2C8, asm, game_8003BAC8]  # carve
+      - [0x2D654, c, spawn_player]  # carve was: - [0x2C2C8, asm, game_8003BAC8]  # carve
       - [0x2DC78, c, func_8003C0EC]  # carve
       - [0x2DD98, c, func_8003C20C]  # carve
       - [0x2DF34, c, func_8003C3A8]  # carve was: - [0x2CBA8, asm, game_8003C3A8]  # carve
       - [0x2E04C, c, func_8003C4C0]  # carve was: - [0x2CCC0, asm, game_8003C4C0]  # carve
-      - [0x2E164, c, func_8003C5D8]  # carve
+      - [0x2E164, c, refresh_player_palette]  # carve
       - {start: 0x2E310, type: c, name: player_spawn_dash_spark, dir: dash}  # carve
       - [0x2E444, c, func_8003C8B8]  # carve was: - [0x2D0B8, asm, game_8003C8B8]  # carve
       - {start: 0x2E5D0, type: c, name: spawn_wall_jump_visual, dir: cling}  # carve
@@ -651,9 +652,9 @@ segments:
       - [0x2EBC0, c, func_8003D010]  # carve
       - {start: 0x2EC50, type: c, name: set_stand_animation_by_hp, dir: graphics}  # carve was: - [0x2D8A0, asm, game_8003D0A0]  # carve
       - [0x2ECD0, c, func_8003D120]  # carve
-      - [0x2EDB0, c, func_8003D200]  # carve
+      - [0x2EDB0, c, spawn_dash_burst]  # carve
       - {start: 0x2EE00, type: c, name: spawn_dust, dir: effect}  # carve
-      - [0x2EE4C, c, func_8003D29C]  # carve was: - [0x2DA9C, asm, game_8003D29C]  # carve
+      - [0x2EE4C, c, start_player_event]  # carve was: - [0x2DA9C, asm, game_8003D29C]  # carve
       - [0x2EE74, c, func_8003D2C4]  # carve
       - [0x2EEAC, c, func_8003D2FC]  # carve
       - [0x2EEF4, c, func_8003D344]  # carve
@@ -661,7 +662,7 @@ segments:
       - [0x2EFE0, c, func_8003D430]  # carve was: - [0x2DC30, asm, game_8003D430]  # carve
       - {start: 0x2F070, type: c, name: player_spawn_visual, dir: effect}  # carve was: - [0x2DCC0, asm, game_8003D4C0]  # carve
       - [0x2F0F8, c, func_8003D548]  # carve was: - [0x2DD48, asm, game_8003D548]  # carve
-      - [0x2F190, c, func_8003D5E0]  # carve
+      - [0x2F190, c, load_player_armor]  # carve
       - {start: 0x2F238, type: c, name: map_buttons, dir: system}  # carve was: - [0x2DE88, asm, game_8003D688]  # carve
       - [0x2F2DC, c, 8003D72C]
       - [0x2F418, c, 8003D868]
@@ -669,18 +670,18 @@ segments:
       - [0x2F6A4, c, func_8003DAF4]  # carve was: - [0x2E2F4, asm, game_8003DAF4]  # carve
       - [0x2F73C, c, func_8003DB8C]  # carve was: - [0x2E38C, asm, game_8003DB8C]  # carve
       - [0x2F8EC, c, func_8003DD3C]  # carve
-      - [0x2FAD0, c, func_8003DF20]  # carve was: - [0x2E720, asm, game_8003DF20]  # carve
+      - [0x2FAD0, c, spawn_weapon_visuals]  # carve was: - [0x2E720, asm, game_8003DF20]  # carve
       - [0x2FC70, c, func_8003E0C0]  # carve
       - [0x2FD58, c, func_8003E1A8]  # carve was: - [0x2E9A8, asm, game_8003E1A8]  # carve
       - [0x2FFC4, c, func_8003E414]  # carve
-      - [0x302AC, c, func_8003E6FC]  # carve was: - [0x2EEFC, asm, game_8003E6FC]  # carve
+      - [0x302AC, c, get_weapon_energy_cost]  # carve was: - [0x2EEFC, asm, game_8003E6FC]  # carve
       - [0x3040C, c, func_8003E85C]  # carve was: - [0x2F05C, asm, game_8003E85C]  # carve
       - [0x3051C, c, func_8003E96C]  # carve
       - [0x30648, asm, game_8003EA98]  # carve
       - [0x307B0, c, func_8003EC00]  # carve
       - [0x308C0, c, func_8003ED10]  # carve
       - [0x30944, c, func_8003ED94]  # carve
-      - [0x309E8, c, func_8003EE38]  # carve was: - [0x2F638, asm, game_8003EE38]  # carve
+      - [0x309E8, c, select_buster_shots]  # carve was: - [0x2F638, asm, game_8003EE38]  # carve
       - [0x30AD8, c, func_8003EF28]  # carve
       - [0x30B90, c, func_8003EFE0]  # carve was: - [0x2F7E0, asm, game_8003EFE0]  # carve
       - {start: 0x30C44, type: c, name: player_check_ladder_shoot, dir: ladder}  # carve
@@ -706,7 +707,7 @@ segments:
       - [0x31780, c, func_8003FBD0]  # carve
       - [0x31840, c, func_8003FC90]  # carve was: - [0x30490, asm, game_8003FC90]  # carve
       - {start: 0x31870, type: c, name: player_set_charge_flash, dir: weapon}  # carve
-      - [0x318D4, c, func_8003FD24]  # carve was: - [0x30524, asm, game_8003FD24]  # carve
+      - [0x318D4, c, update_buster_charge]  # carve was: - [0x30524, asm, game_8003FD24]  # carve
       - [0x319B4, c, func_8003FE04]  # carve
       - [0x31A1C, c, func_8003FE6C]  # carve was: - [0x3066C, asm, game_8003FE6C]  # carve
       - [0x31C54, c, func_800400A4]  # carve was: - [0x308A4, asm, game_800400A4]  # carve
@@ -725,12 +726,12 @@ segments:
       - [0x32BA4, c, 80040FF4]
       - [0x32CCC, c, func_8004111C]  # carve
       - [0x32D1C, c, 8004116C]
-      - [0x330A0, c, func_800414F0]  # carve was: - [0x31CF0, asm, game_800414F0]  # carve
+      - [0x330A0, c, try_start_f_splasher]  # carve was: - [0x31CF0, asm, game_800414F0]  # carve
       - [0x331D8, c, func_80041628]  # carve
       - [0x33324, c, func_80041774]  # carve
       - [0x3348C, c, func_800418DC]  # carve
       - [0x33604, c, func_80041A54]  # carve was: - [0x32254, asm, game_80041A54]  # carve
-      - [0x33734, c, func_80041B84]  # carve was: - [0x32384, asm, game_80041B84]  # carve
+      - [0x33734, c, try_fire_special_weapon]  # carve was: - [0x32384, asm, game_80041B84]  # carve
       - [0x33830, c, func_80041C80]  # carve
       - [0x33960, c, func_80041DB0]  # carve
       - [0x33AA8, c, 80041EF8]
@@ -1053,7 +1054,7 @@ segments:
       - [0x4A4F4, c, __main]  # carve was: - [0x49144, asm, 2MBYTE_2MBYTE]
       - [0x4A4FC, asm, game_8005894C]  # carve
       - [0x4A5A8, textbin]  # hand-edit: 16 bytes of invalid words after stup0, read as data (__start disassembles)
-      - [0x4A5B8, asm, LIBSPU_S_CRWA]
+      - [0x4A5B8, c, SpuClearReverbWorkArea]
       - [0x4A758, asm, LIBSPU_SPU]
       - [0x4B298, asm, LIBSPU_S_INI]
       - [0x4B3F8, asm, libgap_80059848]

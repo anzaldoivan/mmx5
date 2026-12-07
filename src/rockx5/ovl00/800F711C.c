@@ -97,7 +97,7 @@ void func_800F741C_ovl00(u8* obj) {
             p[0] = 0x41;
             p[1] = 0x37;
         }
-        func_8002385C(1, 0xFF, g_playthrough_state.u[0x2E]);
+        open_message_box(1, 0xFF, g_playthrough_state.u[0x2E]);
         g_playthrough_state.u[0x2E] = 1;
         g_playthrough_state.u[0x16] = 1;
         g_playthrough_state.u[0x13] = 1;

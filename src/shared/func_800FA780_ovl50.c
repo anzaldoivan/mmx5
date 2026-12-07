@@ -19,7 +19,7 @@ void func_800FA780_ovl50(Ovl45State* arg0) {
         D_800FBC88_ovl50_as_AB->unk36 = 2;
         arg0->unk4 = 0;
         D_8009A1F8.tAB.unk3 = 0;
-        func_8002385C(0x29, 0xFF, 0);
+        open_message_box(0x29, 0xFF, 0);
         arg0->unk1++;
     }
 }

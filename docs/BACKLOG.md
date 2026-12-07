@@ -14,6 +14,9 @@ and the fresh-clone check accepts no finding. Phase 4.10 met B3: the selftest st
 the codegen stage script left the public tree. Phase 4.10 met B8: the operations docs tell the reader to set `PY`
 before the contract script runs.
 
+Phase 5.4 removed one item, because its check passes. Phase 5.4 met B10: the recipe of `S_CRWA` pads its
+object, and its C file holds no inline assembly.
+
 Each item has these fields:
 
 - Kind: `defect` or `work`.

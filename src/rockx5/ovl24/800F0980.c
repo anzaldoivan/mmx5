@@ -5,7 +5,7 @@
 #include "mmx5/version.h"
 
 extern void func_8002002C(s32);
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern s16 func_8001FF18(void*, s32);
 extern u8 D_8009A427;
 extern u8 D_80070F5C[];
@@ -16,13 +16,13 @@ void func_800F0980_ovl24(Obj800F0980* arg0) {
     func_8002002C(0);
     arg0->unk1F = 0;
     arg0->unk24 = 0;
-    func_80013288(8);
+    start_fade_in(8);
     arg0->unk8 = func_8001FF18(D_80070F5C, 1);
     arg0->unk2++;
 }
 
 extern void func_800211C4(void*, s32);
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 #if VERSION < VER_US
 #define CONFIRM_MASK 0x20 /* JP confirms with circle */
@@ -37,7 +37,7 @@ void func_800F09E8_ovl24(u8* arg0) {
         func_800211C4(p + 7, *(s16*)(arg0 + 8));
         if (D_800C9320.h & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
-            func_800132F8(8);
+            start_fade_out(8);
             arg0[2]++;
         }
     }

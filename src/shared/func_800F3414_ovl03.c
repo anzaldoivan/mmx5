@@ -14,7 +14,7 @@ void func_800F3414_ovl03(u8* obj) {
 
     p = g_Player;
     if (*(signed char*)(p + 0xCA) == 0) {
-        obj[0x8D] = func_800317B8(obj);
+        obj[0x8D] = damage_player(obj);
         if (obj[0x8D] != 0) {
             if (*(signed char*)(p + 0xCA) != 0) {
                 obj[0x8D] = 0xFF;

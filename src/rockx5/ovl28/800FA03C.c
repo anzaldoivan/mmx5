@@ -8,7 +8,7 @@ extern s32 D_8009A0A8;
 void func_800FA03C_ovl28(u8* obj) {
     s32 d = D_8009A0A8;
 
-    func_8003D29C(0x14, (*(s32*)(obj + 8) >= d) << 6);
+    start_player_event(0x14, (*(s32*)(obj + 8) >= d) << 6);
     obj[5] = 1;
     *(u16*)(obj + 0x42) &= 0x7FFF;
     set_animation(obj, 8);
@@ -96,13 +96,13 @@ void func_800FA1F0_ovl28(u8* a0) {
     }
 }
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800FA294_ovl28(u8* obj) {
     animate_object(obj);
     func_8002D9EC(obj, 0x48, 0x48);
     if (D_800D50DE == 0x1F) {
-        func_8003D29C(0x48, D_8009A0B5);
+        start_player_event(0x48, g_player_facing);
         set_animation(obj, 9);
         obj[5] = 4;
     }
@@ -113,9 +113,9 @@ void func_800FA2FC_ovl28(u8* obj) {
     func_8002D9EC(obj, 0x30, 0x30);
     if (((s8*)obj)[0x45] == 1 && D_800D50DE == 0) {
         if (((s8*)obj)[2] == 0) {
-            func_8002385C(0x45, 0xFF, 0);
+            open_message_box(0x45, 0xFF, 0);
         } else {
-            func_8002385C(0x47, 0xFF, 0);
+            open_message_box(0x47, 0xFF, 0);
         }
         obj[5] = 5;
     }

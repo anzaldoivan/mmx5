@@ -16,7 +16,7 @@ void func_800F4094_ovl28(u8* a0) {
     s8 t;
 
     if (is_off_screen(a0, 0x20, 0x14) == 0) {
-        if (func_800317B8(a0) == 0) {
+        if (damage_player(a0) == 0) {
             animate_object(a0);
             move_object(a0);
             func_8002D9EC(a0, 0x20, 0x14);
@@ -86,7 +86,7 @@ void func_800F42F8_ovl28(u8* obj) {
 
     if (is_off_screen(obj, 0x20, 0x14) == 0) {
         animate_object(obj);
-        func_800317B8(obj);
+        damage_player(obj);
         if (D_8009A420_as_s32 & 1) {
             load_palette(
                 0x13E,

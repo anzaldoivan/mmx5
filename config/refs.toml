@@ -429,7 +429,7 @@ licence  = "unstated (archive.org rights empty; readme states no terms)"
 topics   = ["ram-map", "disc-toc", "rock_x5-bin", "rock_x5-dat", "bin-to-ram", "entity-tables", "damage-tables", "asm-notes"]
 covers   = "the clean USA retail disc (patch base Redump #7437), workbook 2022.07.19 (sha1 179ebbbc1544d5d07257f2b1e26712645ebbc6de); hack-only sheets (TOC_PS-EXE custom code, *_Mod, OtherHacks_*) describe the patched game"
 used_by  = "S4 lead L13 2026-10-03 (named by the developer; research/maps-addendum.md)"
-note     = "Facts only. The developer holds a local copy of patch v2.1.4 (an xdelta and its readme, dated 2023-07-26) and of the workbook 2022.07.19. The copy is never applied, copied or committed. Phase 3.7 T6 indexes the workbook addresses against our census (docs/prior-art.md L13)."
+note     = "Facts only. The developer holds a local copy of patch v2.1.4 (an xdelta and its readme, dated 2023-07-26) and of the workbook 2022.07.19. The patch is applied only in ignored game-data paths (disks/, extracted/, ghidra/) for private study (R232). The copy and the patched image are never copied or committed. Phase 3.7 T6 indexes the workbook addresses against our census (docs/prior-art.md L13)."
 
 # ---- added by /psxdecomp:upgrade 2026-10-13 ----
 [[ref]]

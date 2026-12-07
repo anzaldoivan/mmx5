@@ -4,10 +4,10 @@
 #include "addr.h"
 #include "mmx5/object.h"
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800FB550_ovl38(u8* obj) {
-    func_8003D29C(0x14, D_8009A0B5);
+    start_player_event(0x14, g_player_facing);
     obj[5]++;
     *(u16*)(obj + 0x42) &= 0x7FFF;
     set_animation(obj, 0x13);
@@ -60,7 +60,7 @@ void func_800FB5C8_ovl38(u8* obj) {
 #undef U16
 #undef S8
 
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 
 #define S16(p, o) (*(s16*)((p) + (o)))
 #define U16(p, o) (*(u16*)((p) + (o)))
@@ -84,7 +84,7 @@ void func_800FB6D0_ovl38(u8* obj) {
         g = g_playthrough_state.u;
         g[0x24] = 0;
         *(s32*)(g + 0x20) = 0;
-        D_8009A11A = 0;
+        g_player_no_damage = 0;
         obj[5]++;
     }
 }
@@ -113,7 +113,7 @@ void func_800FB7C8_ovl38(u8* a0) {
     } else {
         D_800FD978_ovl38[(s8)a0[5]](a0);
         if ((s8)a0[2] == 4 && ((s8*)a0)[3] != 0) {
-            func_800317B8(a0);
+            damage_player(a0);
         }
     }
 }

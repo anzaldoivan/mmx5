@@ -187,7 +187,7 @@ void func_800F3014_ovl00(u8* obj) {
     obj[4]++;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800FADCC_ovl00[])(u8* obj);
 extern u8 D_800FADB8_ovl00[];
 
@@ -196,11 +196,11 @@ void func_800F3224_ovl00(u8* obj) {
     s32 off;
     s32 r;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         D_800FADCC_ovl00[(s8)obj[5]](obj);
         animate_object(obj);
     }
-    func_800317B8(obj);
+    damage_player(obj);
     r = 2; /* r holds the 2: a literal is cse-reused across the calls (phantom $s1) */
     if ((s8)obj[2] != r && (r = func_80031DD0(obj)) < 0) {
         goto dead; // !FAKE: early exit joins the target's shared death block

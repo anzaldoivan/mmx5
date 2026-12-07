@@ -19,7 +19,7 @@ void func_800F3CBC_ovl04(u8* obj) {
     s32 i;
     s32 j;
 
-    ((s32(*)())func_8003D29C)(0x14, 0x40);
+    ((s32(*)())start_player_event)(0x14, 0x40);
     *(u8**)(obj + 0x54) = D_801017EC_ovl04;
     *(u8**)(obj + 0x50) = D_801017E8_ovl04;
     obj[5]++;

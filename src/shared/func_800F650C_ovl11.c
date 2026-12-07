@@ -9,7 +9,7 @@ extern u8 D_800F9EEC_ovl11[][5];
 void func_800F650C_ovl11(u8* obj) {
     u32 r = random_byte() & 0xF;
 
-    if (D_800D1CA2 / 2 < *(signed char*)(obj + 0x5C)) {
+    if (g_boss_bar_size / 2 < *(signed char*)(obj + 0x5C)) {
         if (r < 7) {
             G[0x8E] = 0;
         } else if (r < 12) {

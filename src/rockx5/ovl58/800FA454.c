@@ -7,11 +7,11 @@
 #include "shared/func_800FA454_ovl58.c"
 
 extern signed char D_8009A424;
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
 void func_800FA4C8_ovl58(Actor50* a) {
     if (D_8009A424 == 0) {
-        func_800177B0(0x1B, 0x7F);
+        start_xa_bgm(0x1B, 0x7F);
         a->step++;
     }
 }
@@ -40,7 +40,7 @@ void func_800FA558_ovl58(UnkObj* arg0) {
     *(s32*)(p + 0x60) += 0x22222;
     if (++arg0->unk4 >= 60) {
         *(s32*)(p + 0x60) = 0x800000;
-        func_8002385C(0x5E, 0xFF, 0);
+        open_message_box(0x5E, 0xFF, 0);
         arg0->unk4 = 0;
         func_8002C3CC(D_800FBC00_ovl58, D_800FBA00_ovl58.u, 0x100, 0x3C, 0x3C);
         ((s32(*)())load_palette)(0x60, D_800FBC00_ovl58, 0x10);
@@ -65,7 +65,7 @@ void func_800FA680_ovl58(Ovl45State* arg0) {
     ((s32(*)())load_palette)(0x60, D_800FBC00_ovl58, 0x10);
     if (arg0->unk4 >= 0x3C) {
         arg0->unk1++;
-        func_8002385C(0x5F, 0xFF, 0);
+        open_message_box(0x5F, 0xFF, 0);
     }
 }
 
@@ -89,7 +89,7 @@ void func_800FA7A8_ovl58(UnkObj* arg0) {
     p->unkA0 = 1;
     arg0->unk4++;
     if (arg0->unk4 >= 30) {
-        func_8002385C(0x60, 0xFF, 0);
+        open_message_box(0x60, 0xFF, 0);
         p->unk62 = 0x178;
         p->unkA0 = 1;
         arg0->unk4 = 0;
@@ -112,7 +112,7 @@ void func_800FA928_ovl58(UnkObj* arg0) {
         func_80028B18(1, 0x70, 0x230, D_800FB554_ovl58);
         D_8009A1F8.t.unkA0 = 1;
         arg0->unk4 = 0;
-        func_8002385C(0x62, 0xFF, 0);
+        open_message_box(0x62, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -138,7 +138,7 @@ void func_800FAAF4_ovl58(UnkObj* arg0) {
         D_800D50DC = 0;
         func_8002C1C8();
         D_80093DE4 = 0xFFFF0000;
-        func_8002385C(0x63, 0xFF, 0);
+        open_message_box(0x63, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -214,7 +214,7 @@ void func_800FAFC4_ovl58(UnkObj* arg0) {
     if (arg0->unk4 >= 60) {
         p->unk5E = 0;
         p->unkA0 = 1;
-        func_8002385C(0x74, 0xFF, 0);
+        open_message_box(0x74, 0xFF, 0);
         arg0->unk4 = 0;
         arg0->unk1++;
     }
@@ -242,7 +242,7 @@ void func_800FB0A0_ovl58(UnkObj* arg0) {
     if (arg0->unk4 >= 60) {
         p->unkE = 0x160;
         p->pad49[0x4C - 0x49] = 1;
-        func_8002385C(0x75, 0xFF, 0);
+        open_message_box(0x75, 0xFF, 0);
         arg0->unk4 = 0;
         arg0->unk1++;
     }
@@ -270,7 +270,7 @@ void func_800FB180_ovl58(UnkObj* arg0) {
     if (arg0->unk4 >= 60) {
         *(s16*)&p->padA1[0xB2 - 0xA1] = 0xC0;
         p->unkF4 = 1;
-        func_8002385C(0x76, 0xFF, 0);
+        open_message_box(0x76, 0xFF, 0);
         arg0->unk4 = 0;
         arg0->unk1++;
     }
@@ -345,7 +345,7 @@ void func_800FB394_ovl58(Ovl45State* arg0) {
     ((s32(*)())load_palette)(0xD0, D_800FC040_ovl58, 0x10);
     if (arg0->unk4 >= 0x3C) {
         arg0->unk4 = 0;
-        func_8002385C(0x78, 0xFF, 0);
+        open_message_box(0x78, 0xFF, 0);
         arg0->unk1++;
     }
 }

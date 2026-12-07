@@ -11,7 +11,7 @@ void func_800FE070_ovl39(EntFE070* e) {
     s32 angle;
 
     animate_object(e);
-    func_800317B8(e);
+    damage_player(e);
     if (--e->timer == 0) {
         angle = ratan2(g_Player_as_EntFE070.y - e->y,
                        g_Player_as_EntFE070.x - e->x);

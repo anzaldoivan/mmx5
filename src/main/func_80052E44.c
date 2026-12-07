@@ -4,7 +4,7 @@
 
 extern u8 D_80075520[];
 extern u8 D_8007BD08[];
-extern u8 D_800D1C4A;
+extern u8 g_unlock_flags;
 
 void func_80052E44(u8* o) {
     u8* g;
@@ -28,7 +28,7 @@ void func_80052E44(u8* o) {
         } else {
             o[0x85] = 0;
         }
-    } else if ((D_800D1C4A & 0x10) || (*(s32*)(g + 0xFC) & 0x400)) {
+    } else if ((g_unlock_flags & 0x10) || (*(s32*)(g + 0xFC) & 0x400)) {
         o[0x85] = 1;
     } else {
         o[0x85] = 0;

@@ -2,7 +2,7 @@
 #include "addr.h"
 #include "mmx5/globals.h"
 
-extern u8 D_800D1C03;
+extern u8 g_mode_step;
 
 void func_8004EE7C(u8* p) {
     s32 t;
@@ -19,7 +19,7 @@ void func_8004EE7C(u8* p) {
         *(s16*)(p + 0x40) = 0x1F00;
         *(s16*)(p + 0x42) = 0x7800;
         *(s32*)(p + 0x3C) = x + 0x801F3000;
-        p[0x47] = D_800D1C03;
+        p[0x47] = g_mode_step;
         p[5] = 0;
         break;
     }

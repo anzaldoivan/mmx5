@@ -1,10 +1,10 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F3DEC_ovl26(u8* obj) {
-    func_8003D29C(0x14, D_8009A0B5);
+    start_player_event(0x14, g_player_facing);
     obj[5] = 1;
     *(s16*)(obj + 0x7C) = 0x7F;
     *(s16*)(obj + 0x7E) = 0x19;

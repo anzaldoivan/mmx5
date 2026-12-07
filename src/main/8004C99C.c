@@ -52,7 +52,7 @@ void func_8004CAB4(u8* obj) {
 }
 
 extern u8* func_8002D078();
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_8004CB24(u8* p) {
     u8* q;
@@ -70,7 +70,7 @@ void func_8004CB24(u8* p) {
             *(u8**)(q + 0x7C) = p;
         }
     }
-    if (D_8009A0A5 != 0x3B) {
+    if (g_player_action != 0x3B) {
         p[4]++;
     } else if (*(s8*)(p + 0x46) == 0) {
         p[5] = 1;

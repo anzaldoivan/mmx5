@@ -67,7 +67,7 @@ void func_800F660C_ovl10(u8* o) {
     o[0x5C] = 0x18;
     o[0x60] = 4;
     set_animation(o, 5);
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         y = *(s16*)(o + 0xA);
         if (y < 0x1F61) {
             *(s16*)(o + 0x88) = 0x32;
@@ -116,7 +116,7 @@ void func_800F6780_ovl10(u8* o) {
     s16 c;
 
     *(u16*)(o + 0x42) &= 0x7FFF;
-    func_800317B8(o);
+    damage_player(o);
     r = func_80031DD0(o);
     animate_object(o);
     x = *(s16*)(o + 0xA);
@@ -126,7 +126,7 @@ void func_800F6780_ovl10(u8* o) {
     } else {
         move_object(o);
     }
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         d = *(u16*)(o + 0xA) - 0x1F71;
     } else {
         d = *(u16*)(o + 0xA) - 0xA71;
@@ -166,7 +166,7 @@ void func_800F6924_ovl10(u8* o) {
     animate_object(o);
     ((s32(*)())func_8002FB58)(o);
     *(u16*)(o + 0x42) &= 0x7FFF;
-    func_800317B8(o);
+    damage_player(o);
     f = o[0x70];
     if ((f & 2) || (f & 1)) {
         play_sound(2, 0x2E, o);
@@ -213,7 +213,7 @@ void func_800F6AAC_ovl10(u8* a0) {
     u8* c;
     s8 m;
 
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         lim = 0x3C0;
         x = 0x2000;
         vx = 0x20900000;
@@ -224,7 +224,7 @@ void func_800F6AAC_ovl10(u8* a0) {
     }
     move_object(a0);
     *(u16*)(a0 + 0x42) &= 0x7FFF;
-    func_800317B8(a0);
+    damage_player(a0);
     animate_object(a0);
     if (func_80031DD0(a0) < 0) {
         a0[4] = 0xD;
@@ -288,7 +288,7 @@ void func_800F6CC8_ovl10(u8* o) {
     u8 f;
 
     *(u8**)(o + 0x54) = D_800FBF3C_ovl10;
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         lim = 0x3F0;
         mid = 0x2000;
     } else {
@@ -300,7 +300,7 @@ void func_800F6CC8_ovl10(u8* o) {
         return;
     }
     *(u16*)(o + 0x42) &= 0x7FFF;
-    func_800317B8(o);
+    damage_player(o);
     animate_object(o);
     if (func_80031DD0(o) < 0) {
         o[4] = 0xD;

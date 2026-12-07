@@ -12,7 +12,7 @@ s32 func_800F9C5C_ovl00(u8* obj) {
 
     animate_object(obj);
     apply_object_motion(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         r = func_8004FC64(obj);
         goto inc;

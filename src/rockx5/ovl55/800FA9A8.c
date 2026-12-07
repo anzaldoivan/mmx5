@@ -5,7 +5,7 @@
 #include "mmx5/system.h"
 #include "mmx5/ovl55.h"
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_800FA9A8_ovl55(u8* e) {
     u8* p = D_8009A1F8.u;
@@ -19,17 +19,17 @@ void func_800FA9A8_ovl55(u8* e) {
     *(s16*)(p + 0xB2) = 0;
     *(s16*)(p + 0xB6) = 0;
     p[0xF4] = 1;
-    func_80013288(8);
+    start_fade_in(8);
     e[1]++;
 }
 
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 extern signed char D_8009A424;
 
 void func_800FAA0C_ovl55(u8* arg0) {
     if (D_8009A424 == 0) {
         arg0[1]++;
-        func_800177B0(0x16, 0x7F);
+        start_xa_bgm(0x16, 0x7F);
         *(s16*)(arg0 + 4) = 0;
     }
 }
@@ -45,7 +45,7 @@ void func_800FAA84_ovl55(Ovl45State* e) {
     if (++e->unk4 >= 20) {
         func_80028B18(1, 0xD0, 0x10, D_800FB9D8_ovl55);
         D_8009A298.u = 1;
-        func_8002385C(0x59, 0xFF, 0);
+        open_message_box(0x59, 0xFF, 0);
         e->unk1++;
     }
 }
@@ -59,7 +59,7 @@ void func_800FAB08_ovl55(Ovl45State* e) {
         func_80028B18(1, 0x10, 0x10, D_800FB9E0_ovl55);
         D_8009A298.u = 1;
         e->unk4 = 0;
-        func_8002385C(0x5A, 0xFF, 0);
+        open_message_box(0x5A, 0xFF, 0);
         e->unk1++;
     }
 }
@@ -139,7 +139,7 @@ void func_800FADD8_ovl55(u8* a0) {
         func_80028B18(1, 0x20, 0x160, D_800FB9E8_ovl55);
         D_8009A298.u = 1;
         a0[1]++;
-        func_8002385C(0x5B, 0xFF, 0);
+        open_message_box(0x5B, 0xFF, 0);
     }
 }
 
@@ -196,7 +196,7 @@ void func_800FAFC4_ovl55(u8* p) {
     if (*(s16*)(p + 4) < 0x5A) {
         (*(s16*)(p + 4))++;
     } else {
-        func_8002385C(0x5C, 0xFF, 0);
+        open_message_box(0x5C, 0xFF, 0);
         p[1]++;
     }
 }
@@ -230,7 +230,7 @@ void func_800FB088_ovl55(u8* a0) {
         *(s32*)(p + 0xB0) = 0xC00000;
         a0[1]++;
         *(s16*)(a0 + 4) = 0;
-        func_8002385C(0x5D, 0xFF, 0);
+        open_message_box(0x5D, 0xFF, 0);
     }
 }
 
@@ -273,7 +273,7 @@ void func_800FB1E0_ovl55(u8* arg0) {
     if (D_8009A1F8.t99C.unk60.val <= 0) {
         D_8009A1F8.t99C.unk60.i.hi = 0;
         D_800FD2B8_ovl55[0x36] = 0x21;
-        func_8002385C(0x48, 0xFF, 0);
+        open_message_box(0x48, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -327,7 +327,7 @@ void func_800FB394_ovl55(Ovl45State* arg0) {
             *(s32*)(D_8009A1F8.u + 8) = 0;
             arg0->unk4 = 0;
             arg0->unk1++;
-            func_8002385C(0x4B, 0xFF, 0);
+            open_message_box(0x4B, 0xFF, 0);
         }
     }
 }
@@ -356,7 +356,7 @@ extern s32 D_800E92F8;
 
 void func_800FB484_ovl55(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
-        func_8002385C(0x4C, 0xFF, 0);
+        open_message_box(0x4C, 0xFF, 0);
         D_800E92F8 = 1;
         arg0->unk1++;
     }
@@ -452,7 +452,7 @@ void func_800FB7B8_ovl55(Ovl45State* e) {
         func_8002C218();
         D_80093DD0[6] = 0xFFFF0000;
         D_80093DD0[9] = 0xFFFF;
-        func_8002385C(0x4D, 0xFF, 0);
+        open_message_box(0x4D, 0xFF, 0);
         e->unk1++;
     }
 }

@@ -4,7 +4,7 @@
 
 #define G D_1F80004C.bytes
 extern u8 D_800F4FC0_ovl05[];
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800EF390_ovl05(s8* s) {
     s32 d;
@@ -19,7 +19,7 @@ void func_800EF390_ovl05(s8* s) {
     if (s[5] == 3) {
         return;
     }
-    lim = D_800F4FC0_ovl05[D_800D1C44];
+    lim = D_800F4FC0_ovl05[g_character];
     c = D_8009A0AA;
     x = *(s16*)(s + 0xA);
     d = c - x;

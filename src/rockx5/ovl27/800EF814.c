@@ -44,9 +44,9 @@ void func_800EF8AC_ovl27(u8* a0) {
     }
 }
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800EF9A4_ovl27(u8* arg0) {
-    (&D_800D1C2A)[1] = 1;
+    (&g_select_slot)[1] = 1;
     arg0[6]++;
 }

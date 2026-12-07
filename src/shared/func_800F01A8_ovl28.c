@@ -95,7 +95,7 @@ void func_800F0344_ovl28(u8* obj) {
                 animate_object(obj);
             }
         }
-        func_800317B8(obj);
+        damage_player(obj);
         if (func_8002D800(obj) == 0) {
             func_8002D89C(obj);
             return;

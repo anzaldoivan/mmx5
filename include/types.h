@@ -4963,6 +4963,10 @@ typedef struct {
     s16 hi;
 } X4_S16Pair;
 
+typedef struct {
+    X4_S16Pair e[6];
+} Tbl800F64B8; /* 0x18: D_800EEB2C..D_800EEB44 */
+
 /* after X4_S16Pair */
 typedef struct {
     X4_S16Pair p[30];

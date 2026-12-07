@@ -21,11 +21,11 @@ void func_800F98B8_ovl06(u8* obj) {
     p = g_playthrough_state.u;
     if (*(s8*)(p + 0xC) != 12) {
         if (get_launch_variant() == 0) {
-            func_8002385C(0x69, 0xFF, p[0x2E]);
+            open_message_box(0x69, 0xFF, p[0x2E]);
         } else if (get_launch_variant() == 1) {
-            func_8002385C(0x2D, 0xFF, p[0x2E]);
+            open_message_box(0x2D, 0xFF, p[0x2E]);
         } else {
-            func_8002385C(0x5F, 0xFF, p[0x2E]);
+            open_message_box(0x5F, 0xFF, p[0x2E]);
         }
         g_playthrough_state.u[0x2E] = 1;
     }

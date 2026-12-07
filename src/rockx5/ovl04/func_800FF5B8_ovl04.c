@@ -69,7 +69,7 @@ void func_800FF5B8_ovl04(u8* obj) {
         obj[0x15] = 0;
         *(u16*)(obj + 0x42) &= 0x7FFF;
         set_animation(obj, 0x12);
-        *(s32*)(obj + 0x24) = *(s16*)(obj + 0xE) - D_8009A206.s;
+        *(s32*)(obj + 0x24) = *(s16*)(obj + 0xE) - g_camera_y.s;
         obj[0x16] = 0x20;
         obj[5] = 2;
         break;

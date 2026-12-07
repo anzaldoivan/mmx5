@@ -224,7 +224,7 @@ void func_800F1B98_ovl07(u8* obj) {
     obj[0xA2] = 1;
 }
 
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern void* D_80101044_ovl07[];
 
 void func_800F2138_ovl07(u8* o) {
@@ -233,7 +233,7 @@ void func_800F2138_ovl07(u8* o) {
     st = ((s8*)o)[5];
     if (st == 5) {
         func_80031DD0(o);
-        func_800317B8(o);
+        damage_player(o);
     } else {
         if (st != 4 || ((s8*)o)[6] >= 3) {
             if (((s8*)o)[2] != 0) {
@@ -257,11 +257,11 @@ void func_800F2138_ovl07(u8* o) {
                                       ? (o[0x7C] - o[0xA])
                                       : (o[0xA] - o[0x7C]));
             }
-            func_800317B8(o);
+            damage_player(o);
         }
         o[0x85] = 0;
         o[0x85] = func_80031DD0(o);
-        if (*(s16*)(o + 0xA) == 0x19B8 && D_800D1C1D == 2) {
+        if (*(s16*)(o + 0xA) == 0x19B8 && g_checkpoint == 2) {
             *(s16*)(o + 0x88) = 0;
         }
     }

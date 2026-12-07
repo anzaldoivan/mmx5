@@ -2,13 +2,13 @@
 #include "mmx5/title.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void* D_800FA494_ovl26[];
 
 void func_800F7124_ovl26(u8* obj) {
     s8 state;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         animate_object(obj);

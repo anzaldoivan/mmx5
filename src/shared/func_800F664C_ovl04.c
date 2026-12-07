@@ -97,7 +97,7 @@ void func_800F67F0_ovl04(u8* obj) {
             return;
         }
     }
-    func_800317B8(obj);
+    damage_player(obj);
     f = obj[0x71] | obj[0x70];
     obj[0x71] = f;
     obj[0x93] = f;

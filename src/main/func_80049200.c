@@ -15,7 +15,7 @@ void func_80049200(u8* obj) {
     if (*(s8*)(obj + 5) == 0) {
         move_object(obj);
         obj[3] = 1;
-        if (*(s16*)(obj + 0xE) - D_8009A206.s >= 0x141) {
+        if (*(s16*)(obj + 0xE) - g_camera_y.s >= 0x141) {
             obj[3] = 0;
             if (*(s16*)(obj + 0x92) >= 0x12D) {
                 obj[4] = 2;

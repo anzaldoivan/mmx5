@@ -5,10 +5,10 @@
 #include "shared/func_800FA078_ovl43.c"
 #undef func_800FA078_ovl43
 
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
 void func_800FA214_ovl48(u8* arg0) {
-    func_800177B0(0x1A, 0x7F);
+    start_xa_bgm(0x1A, 0x7F);
     arg0[1]++;
 }
 
@@ -21,7 +21,7 @@ extern u8 D_8009A2A3;
 void func_800FA2D4_ovl48(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
         D_8009A2A3 = 1;
-        func_8002385C(0x23, 0xFF, 0);
+        open_message_box(0x23, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -47,7 +47,7 @@ void func_800FA374_ovl48(Ovl45State* arg0) {
     arg0->unk4++;
     if (arg0->unk4 >= 10) {
         D_8009A1F8.w[0x5C / 4] = 0x700000;
-        func_8002385C(0x24, 0xFF, 0);
+        open_message_box(0x24, 0xFF, 0);
         arg0->unk4 = 0;
         arg0->unk1++;
     }

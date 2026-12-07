@@ -169,7 +169,7 @@ void func_800EEA68_ovl09(u8* obj) {
 extern void func_80054440(u8* a0, s32 a1);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern int func_8002D7A0();
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FA614_ovl09[];
 extern u8 D_800FA618_ovl09[];
 extern u8 D_800FA760_ovl09[];
@@ -199,10 +199,10 @@ void func_800EEE50_ovl09(u8* a0) {
     } else {
         *(s8*)(a0 + 5) = 5;
     }
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         ((void (*)(u8*))D_800FA79C_ovl09[*(s8*)(a0 + 5)])(a0);
     }
-    ((void (*)())func_800317B8)(a0);
+    ((void (*)())damage_player)(a0);
     if (*(s8*)(a0 + 2) != 0) {
         if (is_off_screen(a0, 0x40, 0x40) == 0) {
             func_8002D9EC(a0, 0x40, 0x40);

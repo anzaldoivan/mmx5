@@ -12,7 +12,7 @@ extern void func_8003CD08(u8* obj);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void silence_sound(s32, s32);
 extern void func_800F2500_ovl06(u8* o);
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 extern s8 D_800D1C0F;
 extern void* D_800FDEB4_ovl06[];
 extern void* D_800FDEEC_ovl06[];
@@ -62,7 +62,7 @@ void func_800F2608_ovl06(u8* o) {
         o[0x8C]--;
         if (o[0x8C] == 0) {
             if (o[0x97] & 1) {
-                (&D_8009A0A2)[1] = 1;
+                (&g_player_character)[1] = 1;
             }
         }
     }

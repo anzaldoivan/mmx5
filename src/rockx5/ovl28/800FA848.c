@@ -5,7 +5,7 @@
 void func_800FA848_ovl28(u8* obj) {
     s8 v;
 
-    func_800317B8(obj);
+    damage_player(obj);
     func_80031DD0(obj);
     switch ((s8)obj[5]) {
     case 0:

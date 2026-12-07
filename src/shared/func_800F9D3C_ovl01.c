@@ -4,7 +4,7 @@
 
 void func_800F9D3C_ovl01(Ent657C* e) {
     g_Player[0xCA] = 0;
-    func_8003D29C(0x14, g_Player[0x15]);
+    start_player_event(0x14, g_Player[0x15]);
     e->unk5 = 1;
     e->unk42 &= 0x7FFF;
     set_animation(e, 3);

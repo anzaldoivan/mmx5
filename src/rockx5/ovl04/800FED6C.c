@@ -5,7 +5,7 @@
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 extern void func_8002A600(s32, s32, s32);
-extern s8 D_8009A0A5;
+extern s8 g_player_action;
 extern u16 D_8009A22C;
 
 void func_800FED6C_ovl04(u8* p) {
@@ -28,7 +28,7 @@ void func_800FED6C_ovl04(u8* p) {
     if (D_8009A22C == 0) {
         func_8002A600(0x30, 3, 2);
     }
-    if (*(s16*)(p + 0x7C) >= 0xB4 && D_8009A0A5 == 0x14) {
+    if (*(s16*)(p + 0x7C) >= 0xB4 && g_player_action == 0x14) {
         p[5]++;
     }
 }

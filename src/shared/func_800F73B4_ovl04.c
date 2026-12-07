@@ -24,7 +24,7 @@ void func_800F73B4_ovl04(u8* o) {
     u8* h;
     u8* r;
 
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         lo = 0x1540;
         hi = 0x16E0;
     } else {
@@ -84,7 +84,7 @@ void func_800F73B4_ovl04(u8* o) {
         func_800F64F8_ovl04(4, D_801026A0_ovl04, o, 0);
     }
     if (((signed char*)o)[0x60] == 0x7F) {
-        func_800317B8(o);
+        damage_player(o);
     }
     if (D_80101D60_ovl04[o[0x82]][((signed char*)o)[2]].x3 == 0 &&
         ((signed char*)o)[2] < 100) {

@@ -8,18 +8,18 @@
 
 extern u8* alloc_class3_slot(void);
 extern s8 D_800D1C0F;
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800F3EC8_ovl26(u8* a0) {
     u8* g;
     u8* p;
 
-    if (D_800D1C0F == 0 && D_8009A0A5 == 0x14) {
+    if (D_800D1C0F == 0 && g_player_action == 0x14) {
         g = D_8009A1F8.u;
         *(s32*)(a0 + 0x90) = (s8)g[0x48];
         g[0x48] = 1;
         g[0x47] = 2;
-        func_8003D29C(0x1D, 0x40);
+        start_player_event(0x1D, 0x40);
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -39,8 +39,8 @@ void func_800F3F78_ovl26(u8* a0) {
     if (func_80044DE0(a0) == 0) {
         g = D_8009A1F8.u;
         *(s16*)(g + 0x26) = 0x8B0;
-        if ((s8)++a0[0x5C] == D_800D1CA2) {
-            D_1F80004C.bytes[0x95] = D_800D1CA2;
+        if ((s8)++a0[0x5C] == g_boss_bar_size) {
+            D_1F80004C.bytes[0x95] = g_boss_bar_size;
             g[0x48] = 8;
             *(s32*)(a0 + 0x8C) = 0;
             *(s32*)(a0 + 0x90) = 0;
