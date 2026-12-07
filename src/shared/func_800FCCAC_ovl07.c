@@ -43,7 +43,7 @@ void func_800FCCAC_ovl07(u8* obj) {
     } else {
         set_animation(obj, 5);
     }
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         *(s16*)(obj + 0x82) = 0;
         *(s16*)(obj + 0x84) = 0;
     } else {
@@ -79,7 +79,7 @@ void func_800FCDD0_ovl07(u8* o) {
 
     if (p[0x8E] != 0) {
         p[0x8E] = 2;
-        if (D_800D1C0C.s != 12) {
+        if (g_stage.s != 12) {
             func_80028B18(
                 ((s8*)o)[0x14],
                 (s16)(D_80101D3C_ovl07[o[2] & 0x1F][0] + *(u16*)(o + 0x82)),
@@ -105,7 +105,7 @@ void func_800FCDD0_ovl07(u8* o) {
             func_8003240C(o);
         }
         func_800326BC(o);
-        if (D_800D1C0C.s != 12) {
+        if (g_stage.s != 12) {
             func_80028B18(
                 ((s8*)o)[0x14],
                 (s16)(D_80101D18_ovl07[o[2] & 0x1F][0] + *(u16*)(o + 0x82)),
@@ -139,7 +139,7 @@ void func_800FCDD0_ovl07(u8* o) {
         }
         func_800326BC(o);
         o[0x66] = 0;
-        if (D_800D1C0C.s != 12) {
+        if (g_stage.s != 12) {
             func_80028B18(
                 ((s8*)o)[0x14],
                 (s16)(D_80101D3C_ovl07[o[2] & 0x1F][0] + *(u16*)(o + 0x82)),
@@ -156,7 +156,7 @@ void func_800FCDD0_ovl07(u8* o) {
         o[6]++;
     } else if (((s8*)o)[6] == 3) {
         if (((s8*)o)[2] & 0x80) {
-            func_800317B8(o);
+            damage_player(o);
         }
     }
     animate_object(o);

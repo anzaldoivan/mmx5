@@ -29,7 +29,7 @@ void func_800F0E50_ovl00(Obj0E50* obj) {
     obj->u4 = 1;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800FA970_ovl00[])(Ent50*);
 
 void func_800F0F0C_ovl00(Ent50* arg0) {
@@ -39,7 +39,7 @@ void func_800F0F0C_ovl00(Ent50* arg0) {
         clear_object_slot(arg0);
         return;
     }
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         arg0->unk18 = arg0->unk8;
         arg0->unk1C = arg0->unkC;
         D_800FA970_ovl00[arg0->unk5](arg0);

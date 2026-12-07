@@ -20,7 +20,7 @@ void func_800F3FC8_ovl06(u8* obj) {
     s32 r;
     s32 d;
 
-    func_800317B8(obj);
+    damage_player(obj);
     p = g_Player;
     if (*(s16*)(p + 0xA) >= 0xBF0 || obj[0x8B] != 0) {
         if (obj[0x8B] == 0) {

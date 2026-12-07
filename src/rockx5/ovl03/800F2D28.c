@@ -4,7 +4,7 @@
 extern u8 D_80093E66;
 extern u8 D_8009A42C;
 extern u8 D_800D50DC;
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 
 void func_800F2D28_ovl03(u8* a0) {
     a0[0x7D]++;
@@ -16,7 +16,7 @@ void func_800F2D28_ovl03(u8* a0) {
         D_800D50DE = 0x1F;
         D_8009A42E = 0x3E0;
         D_80093E68 = 0x7C00;
-        D_8009A197 = 0;
+        g_player_dark_hold_state = 0;
         a0[6]++;
     }
 }

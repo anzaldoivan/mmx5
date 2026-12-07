@@ -136,7 +136,7 @@ void func_800FABD4_ovl50(u8* arg0) {
         D_80093E68 += 0x400;
     }
     if (D_800D50DE == 0x1F) {
-        func_8002385C(0x3B, 0xFF, 0);
+        open_message_box(0x3B, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -218,7 +218,7 @@ void func_800FAE18_ovl50(Actor50* arg0) {
     func_80028B18(1, D_800FB3C8_ovl50[0], D_800FB3C8_ovl50[1],
                   D_800FB3D8_ovl50);
     D_8009A298.u = 1;
-    func_8002385C(0x3C, 0xFF, 0);
+    open_message_box(0x3C, 0xFF, 0);
     arg0->step++;
 }
 
@@ -230,7 +230,7 @@ void func_800FAE80_ovl50(Actor50* arg0) {
         func_80028B18(1, D_800FB3C8_ovl50[2], D_800FB3C8_ovl50[3],
                       D_800FB3E0_ovl50);
         D_8009A298.u = 1;
-        func_8002385C(0x3D, 0xFF, 0);
+        open_message_box(0x3D, 0xFF, 0);
         arg0->step++;
     }
 }
@@ -243,7 +243,7 @@ void func_800FAEF8_ovl50(Actor50* arg0) {
         func_80028B18(1, D_800FB3C8_ovl50[4], D_800FB3C8_ovl50[5],
                       D_800FB3E8_ovl50);
         D_8009A298.u = 1;
-        func_8002385C(0x3E, 0xFF, 0);
+        open_message_box(0x3E, 0xFF, 0);
         arg0->step++;
     }
 }
@@ -256,7 +256,7 @@ void func_800FAF70_ovl50(Actor50* arg0) {
         func_80028B18(1, D_800FB3C8_ovl50[6], D_800FB3C8_ovl50[7],
                       D_800FB3F0_ovl50);
         D_8009A298.u = 1;
-        func_8002385C(0x3F, 0xFF, 0);
+        open_message_box(0x3F, 0xFF, 0);
         arg0->step++;
     }
 }
@@ -275,7 +275,7 @@ void func_800FAFE8_ovl50(u8* a0) {
         p->padA1[0xA] = 1;
         p->unkF4 = 1;
         *(s16*)(a0 + 4) = 0;
-        func_8002385C(0x40, 0xFF, 0);
+        open_message_box(0x40, 0xFF, 0);
         play_sound(2, 0x52, 0);
         a0[1]++;
     }
@@ -319,7 +319,7 @@ void func_800FB184_ovl50(Ovl45State* arg0) {
         D_8009A42E += 0x20;
         D_80093E68 += 0x400;
         if (D_800D50DE == 0x1F) {
-            func_8002385C(0x41, 0xFF, 0);
+            open_message_box(0x41, 0xFF, 0);
             arg0->unk1++;
         }
     }
@@ -348,7 +348,7 @@ void func_800FB294_ovl50(Ovl45State* arg0) {
     if (arg0->unk4 >= 30) {
         D_8009A1F8.w[0x5C / 4] = 0;
         arg0->unk4 = 0;
-        func_8002385C(0x42, 0xFF, 0);
+        open_message_box(0x42, 0xFF, 0);
         arg0->unk1++;
     }
 }

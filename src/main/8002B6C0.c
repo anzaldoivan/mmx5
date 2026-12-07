@@ -4,7 +4,7 @@
 #include "include_asm.h"
 #include "mmx5/version.h"
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern s32 func_8002002C(s32);
 extern u8* func_8002D2DC(void);
 extern u8 D_8006FADB;
@@ -13,7 +13,7 @@ extern u8 D_80073064[];
 extern u8 D_80073088[];
 extern u8 D_800D1D10;
 
-void func_8002B6C0(void) {
+void enter_pad_config(void) {
     u8* o;
     u8* p;
 
@@ -75,7 +75,7 @@ void func_8002B6C0(void) {
         }
     }
     D_8009A420[7] = 0;
-    func_80013288(8);
+    start_fade_in(8);
     D_800E9300.u++;
 }
 
@@ -87,7 +87,7 @@ extern u16 g_button_map[];
 extern u16 D_80073030[];
 extern u8 D_8006FADB;
 extern u8 D_8007301C[];
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 #if VERSION < VER_US
 #define CONFIRM_MASK 0x20
@@ -95,7 +95,7 @@ extern void func_800132F8(s8 arg);
 #define CONFIRM_MASK 0x40
 #endif
 
-void func_8002B8F0(void) {
+void confirm_pad_config(void) {
     u8 i;
     u8 j;
     u8 slot;
@@ -110,7 +110,7 @@ void func_8002B8F0(void) {
         ((D_800C931C_as_Pad800218E0.unk4 & CONFIRM_MASK) &&
          D_8009A420_as_Sel800218E0.unk7.u == 10)) {
         play_sound(0, 0x22, 0);
-        func_800132F8(8);
+        start_fade_out(8);
         D_800E9300.u++;
         return;
     }

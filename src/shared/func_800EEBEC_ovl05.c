@@ -43,7 +43,7 @@ void func_800EEBEC_ovl05(ObjEEBEC* s) {
     s->unk6 = 0;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800F4EBC_ovl05[];
 extern void (*D_800F4FD8_ovl05[])(u8*);
 extern void func_80054440(u8* a0, s32 a1);
@@ -69,11 +69,11 @@ void func_800EED34_ovl05(u8* obj) {
         obj[4] = 2;
         return;
     }
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         func_800EF390_ovl05(obj);
         D_800F4FD8_ovl05[*(signed char*)(obj + 5)](obj);
     }
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_8002D800(obj) == 0) {
         func_8002D89C(obj);
         return;

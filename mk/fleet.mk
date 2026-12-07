@@ -13,6 +13,7 @@
 # expected: copy $(B)/<a>/<name> ($(CONFIG_V)/splat.<a>.yaml name:) to $(EXPECTED)/<a>/ (ignored).
 # compile-only: every COMPILE_SRC .c -> cpp, cc1, maspsx, as with mk/main.mk's C vars -> .run/compile-only/<path>.o
 #           (one path printed per object; every unit gets $(VERSION_CPPFLAGS), an ovlNN one -DOVL_ID=NN, as mk/rockx5.mk).
+#           A RECIPE_UNITS unit (mk/main.mk) gets its build recipe: <u>_CPP, _CPPFLAGS, _CC1, _CFLAGS, _MASPSX, _POST.
 #           ROM-free: no split, no extracted/, expected/ or asm/ read (CI no-rom.yml).
 #           Stages go through files (dash has no pipefail), so any failing stage fails the target.
 #           A unit whose maspsx output .includes asm/ (INCLUDE_ASM) is not assembled where asm/ is absent (CI): its
@@ -83,7 +84,7 @@ check-all:
 	echo "check-all: $$k of $$n versions green ($${g#, })"; [ $$k -eq $$n ]
 
 # check-<a>: always succeeds so siblings run to the end; the result is $(B)/<a>.check.rc. No hash list
-# ($(call CHECK_SHA,<a>)): build links unchecked and exits 0, so the rc here is set non-zero (FAIL).
+# split and build are separate sub-makes, each with its own exit status (a joint `split build` is ordered too: mk/main.mk build).
 # split and build are separate sub-makes: one `split build` invocation could run them in parallel under -j.
 $(addprefix check-,$(ALIASES)): check-%:
 	@{ $(MAKE) --no-print-directory split BINARY=$* && $(MAKE) --no-print-directory build BINARY=$* && \
@@ -98,12 +99,19 @@ expected:
 
 # A unit is skipped when any asm/ file it includes is missing, whatever its version folder: the JP-only unit
 # includes asm/jp/ while VERSION=us (public CI red from 6e1c4f37f to b24eae04a).
+# CO_RECIPE: the `case` branch of a RECIPE_UNITS name (mk/main.mk): the build's cpp, cc1, flags and maspsx flags; its
+# POST filter (leading `|` dropped) is a stage of its own through a file.
+CO_RECIPE = $(1)) $($(1)_CPP) $(CPPFLAGS) $($(1)_CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; \
+  $($(1)_CC1) $($(1)_CFLAGS) < $$t.i > $$t.cc1.s; \
+  $(if $(strip $($(1)_POST)),$(MASPSX) $($(1)_MASPSX) < $$t.cc1.s > $$t.post.s; \
+  $(wordlist 2,$(words $($(1)_POST)),$($(1)_POST)) < $$t.post.s $(ASM_REROOT) > $$t.maspsx.s;;,$(MASPSX) $($(1)_MASPSX) < $$t.cc1.s $(ASM_REROOT) > $$t.maspsx.s;;)
 compile-only:
 	$(shell mkdir -p .run)$(file >$(CO_DIR).list,$(COMPILE_SRC))
 	@set -e; for c in $$(cat $(CO_DIR).list); do o=$(CO_DIR)/$${c%.c}.o; t=$${o%.o}; mkdir -p $$(dirname $$o); \
 	  d=$${c%/*}; d=$${d##*/}; case $$d in ovl[0-9]*) d=-DOVL_ID=$${d#ovl};; *) d=;; esac; \
-	  $(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; $(CC1) $(CFLAGS) < $$t.i > $$t.cc1.s; $(MASPSX) < $$t.cc1.s > $$t.maspsx.s; \
-	  m=$$(sed -n 's/^\.include "\(asm\/[^"]*\)"$$/\1/p' $$t.maspsx.s | while read f; do [ -f "$$f" ] || { echo "$$f"; break; }; done); \
+	  n=$${c##*/}; case $${n%.c} in $(foreach u,$(RECIPE_UNITS),$(call CO_RECIPE,$(u))) \
+	  *) $(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; $(CC1) $(CFLAGS) < $$t.i > $$t.cc1.s; $(MASPSX) < $$t.cc1.s $(ASM_REROOT) > $$t.maspsx.s;; esac; \
+	  m=$$(sed -n 's|^\.include "\($(OUT_ROOT)$(INCLUDE_ASM_ROOT)[^"]*\)"$$|\1|p' $$t.maspsx.s | while read f; do [ -f "$$f" ] || { echo "$$f"; break; }; done); \
 	  if [ -n "$$m" ]; then echo "$$t.maspsx.s (not assembled: it includes $$m, absent here)"; continue; fi; \
 	  $(AS) $(CC_ASFLAGS) -o $$o $$t.maspsx.s; echo $$o; done
 	@mkdir -p $(CO_DIR) && printf 'int f( { return 0; }\n' > $(CO_DIR)/control.c; \

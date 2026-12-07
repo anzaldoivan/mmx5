@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern u8 D_8009A427;
-extern void func_800EFCFC_ovl24(u8* p);
+extern void queue_report_scenes_ovl24(u8* p);
 extern void func_8001CF5C(void);
 extern void func_800F0C00_ovl24(s32 a0, u8 a1, s8 a2);
 
@@ -19,7 +19,7 @@ void func_800F06E4_ovl24(u8* a0) {
         }
         a0[0x45] = v;
     }
-    func_800EFCFC_ovl24(a0);
+    queue_report_scenes_ovl24(a0);
     func_8001CF5C();
     g_playthrough_state.u[0x28] = 1;
     func_800F0C00_ovl24((s32)a0, 6, 1);

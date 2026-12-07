@@ -6,7 +6,7 @@
 extern s32 func_8002B5B4(s32);
 extern u8* func_8002D210();
 extern void func_800556B0(u8* obj, s32 a, s32 b);
-extern u8 D_800D1C4A;
+extern u8 g_unlock_flags;
 extern u8 D_8007C370[];
 extern u8 D_800767E0[];
 extern u8 D_8007C360[];
@@ -42,7 +42,7 @@ void func_80054FE4(u8* obj) {
                 hit = 1;
             }
         } else {
-            if (D_800D1C4A & 0x10) {
+            if (g_unlock_flags & 0x10) {
                 hit = 1;
             }
         }

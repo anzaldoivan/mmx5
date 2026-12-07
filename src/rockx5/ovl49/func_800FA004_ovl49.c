@@ -22,7 +22,7 @@ void func_800FA004_ovl49(u8* arg0) {
         *(s32*)(p + 0xC) = 0x380000;
         p[0x3] = p[0x4C] = 1;
         *(s16*)(arg0 + 4) = 0;
-        func_8002385C(0x2C, 0xFF, 0);
+        open_message_box(0x2C, 0xFF, 0);
         play_sound(2, 0x6C, 0);
         play_sound(2, 0x50, 0);
         arg0[1]++;

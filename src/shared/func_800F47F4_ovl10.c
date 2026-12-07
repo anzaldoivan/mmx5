@@ -10,7 +10,7 @@ void func_800F47F4_ovl10(u8* obj) {
     case 0:
         obj[0x16] = 5;
         set_animation(obj, 0x12);
-        if (D_800D1C0C.s != 0xC) {
+        if (g_stage.s != 0xC) {
             *(s16*)(obj + 0xA) = 0x2060;
             *(s16*)(obj + 0xE) = 0x480;
         } else {

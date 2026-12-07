@@ -6,7 +6,7 @@
 
 extern void SetDispMask(s32);
 extern void func_80012EAC(void);
-extern void func_800132F8(s32);
+extern void start_fade_out(s32);
 extern void func_8001E6AC(void);
 extern void func_800EE974_ovl23(s32);
 extern void func_800EEA68_ovl23(s32);
@@ -57,7 +57,7 @@ void func_800EEB60_ovl23(u8* arg0) {
     x = g_pad1_buttons[2];
     if (x & (0x800 | CONFIRM_MASK)) {
         arg0[1]++;
-        func_800132F8(8);
+        start_fade_out(8);
         play_sound(5, 1, 0);
         m = *(s8*)(arg0 + 0x44);
         if (D_800EF894_ovl23[m] == 0xB) {

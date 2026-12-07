@@ -7,7 +7,7 @@ void func_800FB484_ovl49(u8* arg0) {
     D_8009A42E += 0x20;
     D_80093E68 += 0x400;
     if (t == 0x1F) {
-        func_8002385C(0x36, 0xFF, 0);
+        open_message_box(0x36, 0xFF, 0);
         arg0[1]++;
     }
 }

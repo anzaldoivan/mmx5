@@ -21,14 +21,14 @@ void func_800FE068_ovl04(u8* obj) {
     D_80102BA0_ovl04[((s8*)obj)[6]](obj);
 }
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 extern void (*D_80102BA0_ovl04[])(u8*);
 
 void func_800FE104_ovl04(u8* obj) {
     u8* child;
 
     child = *(u8**)(obj + 0x80);
-    func_800317B8(obj);
+    damage_player(obj);
     animate_object(obj);
     obj[3] = 1;
     if (*(u16*)(child + 0x42) & 0x8000) {
@@ -36,7 +36,7 @@ void func_800FE104_ovl04(u8* obj) {
     } else {
         *(u16*)(obj + 0x42) &= 0x7FFF;
     }
-    if (D_800D1C2A & 4) {
+    if (g_select_slot & 4) {
         *(u16*)(obj + 0x42) &= 0x7FFF;
         obj[5]++;
         func_8004FD90(obj, 1, 0x1F, 0x1F);

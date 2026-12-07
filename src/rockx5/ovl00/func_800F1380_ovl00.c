@@ -7,7 +7,7 @@
 
 extern u8* alloc_class3_slot(void);
 extern void func_800F1260_ovl00(u8* p);
-extern s8 D_800D1C27;
+extern s8 g_report_kind;
 
 void func_800F1380_ovl00(u8* p) {
     s8 state;
@@ -40,7 +40,7 @@ void func_800F1380_ovl00(u8* p) {
         }
         if (*(s8*)(p + 0x46) == 0) {
             p[4]++;
-            if (D_800D1C27 != 0) {
+            if (g_report_kind != 0) {
                 s = alloc_class3_slot();
                 if (s != 0) {
                     s[0] = 1;
@@ -56,7 +56,7 @@ void func_800F1380_ovl00(u8* p) {
         if (--*(s16*)(p + 0x54) == 0) {
             p[4] = 1;
         }
-        if (D_800D1C27 != 0) {
+        if (g_report_kind != 0) {
             s = alloc_class3_slot();
             if (s != 0) {
                 s[0] = 1;

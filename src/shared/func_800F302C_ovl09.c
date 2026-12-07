@@ -13,7 +13,7 @@ void func_800F302C_ovl09(u8* obj) {
     if (++*(s16*)(obj + 0x7C) == 40) {
         *(u8**)(obj + 0x50) = D_800FABA0_ovl09;
         set_animation(obj, 4);
-        if (D_800D1CA2 / 2 < *(s8*)(obj + 0x5C)) {
+        if (g_boss_bar_size / 2 < *(s8*)(obj + 0x5C)) {
             v = obj[0x15];
             if (v == 0) {
                 v = -0x20000;

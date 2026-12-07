@@ -21,7 +21,7 @@ void func_800F2270_ovl08(u8* a0) {
     }
     *(u16*)(a0 + 0xA) = *(u16*)(p + 0xA);
     *(u16*)(a0 + 0xE) = *(u16*)(p + 0xE);
-    func_800317B8(a0);
+    damage_player(a0);
 }
 
 #define D_800EEBA0_ovl00 func_800F22C8_ovl08

@@ -3,10 +3,10 @@
 #include "include_asm.h"
 #include "mmx5/version.h"
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern void player_clear_dash(u8*);
 extern void func_8003CF74(u8*, s32);
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 extern void func_80043678(u8* obj);
 
 #if VERSION < VER_US
@@ -25,7 +25,7 @@ s32 func_80041C80(u8* obj) {
         return 0;
     }
     if (*(s8*)(obj + 0xA6) == 0) {
-        t = func_8003E6FC(obj, 2);
+        t = get_weapon_energy_cost(obj, 2);
         if (*(s16*)(obj + 0xAC) < t) {
             return 0;
         }
@@ -49,10 +49,11 @@ s32 func_80041C80(u8* obj) {
             func_8003CF74(obj, DASH_SOUND);
             obj[0x61] = 0;
             obj[0xA4] = 0;
-            func_8003C5D8(obj);
+            refresh_player_palette(obj);
             obj[0x67] = 1;
             obj[0x7A] = 1;
-            *(s16*)(obj + 0xAC) = *(u16*)(obj + 0xAC) - func_8003E6FC(obj, 2);
+            *(s16*)(obj + 0xAC) =
+                *(u16*)(obj + 0xAC) - get_weapon_energy_cost(obj, 2);
             obj[0x5] = 0x3A;
             obj[0x6] = 0;
             func_80043678(obj);

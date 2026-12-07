@@ -13,7 +13,7 @@ void func_800F2BB8_ovl26(u8* obj) {
 
     t = --*(s16*)(obj + 0x7C);
     if (t == 0) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
     } else if (t == 0x90) {
         h = D_8009A1F8.u;
         *(s16*)(h + 0x26) = *(s16*)(h + 0x24) -= 0x10;

@@ -9,7 +9,7 @@ extern s32 func_8004FC64(u8* a0);
 void func_800FB840_ovl01(u8* obj) {
     animate_object(obj);
     move_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_8002E274(obj, g_Player) == 0) {
         if (*(s8*)(obj + 2) < 3 && (func_80031DD0(obj) < 0 || obj[0x70] != 0)) {
             func_8004FC64(obj);

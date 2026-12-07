@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 
 extern u8 D_80074E40[];
-extern u8 D_800D1C4A;
+extern u8 g_unlock_flags;
 extern s32 func_8002E408(u8* p, s32 a, u8* b, u8* c);
 extern s32 func_80031F60(u8*, Obj8002CC08*);
 
@@ -24,7 +24,7 @@ s32 func_80031DD0(u8* arg0) {
                 if (*(s32*)(g + 0xFC) & 0x10000) {
                     ok = 1;
                 }
-                if (D_800D1C4A & 0x10) {
+                if (g_unlock_flags & 0x10) {
                     ok = 1;
                 }
             }

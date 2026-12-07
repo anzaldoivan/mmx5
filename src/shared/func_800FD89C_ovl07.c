@@ -12,7 +12,7 @@ void func_800FD89C_ovl07(u8* o) {
     *(s32*)(o + 0x1C) = *(s32*)(o + 0xC);
     func_8002D9EC(o, 0x10, 0x10);
     ((void (*)(u8*))D_80101E54_ovl07[*(s8*)(o + 5)])(o);
-    if (*(s8*)(o + 2) < 4 && func_800317B8(o) != 0) {
+    if (*(s8*)(o + 2) < 4 && damage_player(o) != 0) {
         o[4] = 2;
         return;
     }

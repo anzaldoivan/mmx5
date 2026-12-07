@@ -28,7 +28,7 @@ void func_800EEDEC_ovl01(u8* arg0) {
     }
     g = g_Player;
     if (*(s16*)(g + 0xA) >= 0x1CF0) {
-        ((s32(*)())func_8003D29C)(0x14, 0x40);
+        ((s32(*)())start_player_event)(0x14, 0x40);
         arg0[5]++;
     }
     if (g[0xF7] == 0) {

@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/system.h"
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 extern u8 D_80102AD0_ovl04[];
 
 void func_800FE4C4_ovl04(u8* obj) {
@@ -13,7 +13,7 @@ void func_800FE4C4_ovl04(u8* obj) {
     if (*(u16*)(p + 0x28) != 0) {
         return;
     }
-    t = D_8009A202;
+    t = g_camera_x;
     if (t < 0x620) {
         if (obj[0x8D] == 0 || --obj[0x8D] == 0) {
             r = random_byte() & 0xF;

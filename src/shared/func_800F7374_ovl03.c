@@ -10,7 +10,7 @@ extern u8 D_800FA21C_ovl03[];
 void func_800F7374_ovl03(u8* a0) {
     u8* p;
 
-    func_800317B8(a0);
+    damage_player(a0);
     func_80031DD0(a0);
     switch (((s8*)a0)[5]) {
     case 0:

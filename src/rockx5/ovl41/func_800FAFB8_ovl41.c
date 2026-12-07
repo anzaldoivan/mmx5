@@ -18,7 +18,7 @@ void func_800FAFB8_ovl41(UnkObj* obj) {
     *(s32*)((u8*)p + 0x60) += 0x88888;
     *(s32*)((u8*)p + 0xB4) += 0x88888;
     if (++obj->unk4 >= 30) {
-        func_8002385C(9, 0xFF, 0);
+        open_message_box(9, 0xFF, 0);
         p->unk62 = 0x100;
         p->unkB6 = 0x100;
         p->unkA0 = 1;

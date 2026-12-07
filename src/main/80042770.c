@@ -5,14 +5,14 @@
 #include "mmx5/system.h"
 #include "mmx5/object.h"
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern s32 func_800390A4(u8* p);
 extern void func_800443A8(u8*, s8);
 extern s32 func_80044328(u8*);
 extern void* player_spawn_visual(s8 arg0, s8 arg1, s8 arg2, s32 arg3);
 extern s32 try_grab_ladder_from_air(u8* obj);
 extern s32 try_enter_wall_cling(void* self);
-extern s32 func_80038850(u8* self);
+extern s32 try_air_dash(u8* self);
 extern void func_8003D120(u8*);
 extern void func_8003D344(void* arg0);
 extern void player_set_animation_frame(u8* obj, s32 arg1, s32 arg2);
@@ -45,11 +45,11 @@ void func_80042770(u8* o) {
 
     if (((s8*)o)[2] != 0 && ((s8*)o)[0xD3] == 0 && ((s8*)o)[0x93] == 3 &&
         (*(u16*)(o + 0x80) & 0x20) && ((s8*)o)[0xA6] == 0) {
-        t = func_8003E6FC(o, 3);
+        t = get_weapon_energy_cost(o, 3);
         if (*(s16*)(o + 0xAE) >= t) {
             p = player_spawn_weapon(1, 0x2B, 0, o);
             if (p != 0) {
-                *(s16*)(o + 0xAE) -= func_8003E6FC(o, 3);
+                *(s16*)(o + 0xAE) -= get_weapon_energy_cost(o, 3);
                 p[0x99] = 0;
             }
         }
@@ -97,7 +97,7 @@ void func_80042770(u8* o) {
         if (try_enter_wall_cling(o)) {
             return;
         }
-        if (func_80038850(o)) {
+        if (try_air_dash(o)) {
             return;
         }
     } else {
@@ -125,18 +125,18 @@ void func_80042770(u8* o) {
     ((s8*)o)[0x67] = -1;
 }
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern s32 func_800390A4(u8* p);
 extern void player_set_animation_frame(u8* obj, s32 arg1, s32 arg2);
 extern void func_800443E4(u8* a0, s8 a1);
-extern void func_8003A9AC(u8* arg0);
+extern void land_player(u8* arg0);
 extern void func_800443A8(u8*, s8);
 extern s32 func_80044138(u8*);
 extern s32 func_80044328(u8*);
 extern void* player_spawn_visual(s8 arg0, s8 arg1, s8 arg2, s32 arg3);
 extern s32 try_grab_ladder_from_air(u8* obj);
 extern s32 try_enter_wall_cling(void* self);
-extern s32 func_80038850(u8* self);
+extern s32 try_air_dash(u8* self);
 extern void func_8003D120(u8*);
 extern void func_8003D344(void* arg0);
 
@@ -176,10 +176,10 @@ void func_80042B18(u8* o) {
 
     if (((s8*)o)[2] != 0 && ((s8*)o)[0xD3] == 0 && ((s8*)o)[0x93] == 3 &&
         (*(u16*)(o + 0x80) & 0x20) && ((s8*)o)[0xA6] == 0 &&
-        func_8003E6FC(o, 3) <= *(s16*)(o + 0xAE)) {
+        get_weapon_energy_cost(o, 3) <= *(s16*)(o + 0xAE)) {
         p = player_spawn_weapon(1, 0x2B, 0, o);
         if (p != 0) {
-            *(s16*)(o + 0xAE) -= func_8003E6FC(o, 3);
+            *(s16*)(o + 0xAE) -= get_weapon_energy_cost(o, 3);
             p[0x99] = 0;
         }
     }
@@ -204,7 +204,7 @@ void func_80042B18(u8* o) {
             }
             o[0x8E] = 0;
         }
-        func_8003A9AC(o);
+        land_player(o);
         return;
     }
     if (((s8*)o)[6] == 0) {
@@ -235,7 +235,7 @@ void func_80042B18(u8* o) {
     if (try_enter_wall_cling(o) != 0) {
         return;
     }
-    if (func_80038850(o) != 0) {
+    if (try_air_dash(o) != 0) {
         return;
     }
     ((s8*)o)[0x8E] = t;
@@ -248,7 +248,7 @@ void func_80042B18(u8* o) {
     }
 }
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern s32 player_check_ladder_release(u8*);
 extern void func_800443A8(u8*, s8);
 extern s32 func_80044328(u8*);
@@ -279,10 +279,11 @@ void func_80042F00(u8* p) {
 
     if (*(s8*)(p + 0x2) != 0 && *(s8*)(p + 0xD3) == 0 &&
         *(s8*)(p + 0x93) == 3 && (*(u16*)(p + 0x80) & 0x20) &&
-        *(s8*)(p + 0xA6) == 0 && func_8003E6FC(p, 3) <= *(s16*)(p + 0xAE)) {
+        *(s8*)(p + 0xA6) == 0 &&
+        get_weapon_energy_cost(p, 3) <= *(s16*)(p + 0xAE)) {
         q = player_spawn_weapon(1, 0x2B, 0, p);
         if (q != 0) {
-            *(s16*)(p + 0xAE) -= func_8003E6FC(p, 3);
+            *(s16*)(p + 0xAE) -= get_weapon_energy_cost(p, 3);
             q[0x99] = 0;
         }
     }
@@ -316,8 +317,8 @@ void func_80042F00(u8* p) {
     }
 }
 
-extern s32 func_8003E6FC(void*, s8);
-extern void func_8003A9AC(u8*);
+extern s32 get_weapon_energy_cost(void*, s8);
+extern void land_player(u8*);
 extern void func_8003A94C(u8*);
 extern s32 try_wall_jump(u8*);
 extern s32 is_pressing_into_wall(u8*);
@@ -351,17 +352,17 @@ void func_800430FC(u8* o) {
 
     if (((s8*)o)[2] != 0 && ((s8*)o)[0xD3] == 0 && ((s8*)o)[0x93] == 3 &&
         (*(u16*)(o + 0x80) & 0x20) && ((s8*)o)[0xA6] == 0 &&
-        func_8003E6FC(o, 3) <= *(s16*)(o + 0xAE)) {
+        get_weapon_energy_cost(o, 3) <= *(s16*)(o + 0xAE)) {
         p = player_spawn_weapon(1, 0x2B, 0, o);
         if (p != 0) {
-            *(s16*)(o + 0xAE) -= func_8003E6FC(o, 3);
+            *(s16*)(o + 0xAE) -= get_weapon_energy_cost(o, 3);
             p[0x99] = 0;
         }
     }
     t = o[0x89];
     if (t & 8) {
         o[0x8E] = 0;
-        func_8003A9AC(o);
+        land_player(o);
         return;
     }
     v = ((s8*)o)[0xD3] != 0;

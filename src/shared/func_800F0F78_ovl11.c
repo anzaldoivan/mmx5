@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 extern u8 D_800F976C_ovl11[];
 extern u8 D_800F9854_ovl11[];
 
@@ -15,9 +15,9 @@ void func_800F0F78_ovl11(u8* arg0) {
         if (*(s8*)(arg0 + 2) == 2) {
             o[2] = D_800F976C_ovl11[*(s32*)(arg0 + 0x84)];
         } else {
-            o[2] = (u8)D_800D1C44 ^ (arg0[0x84] & 1);
+            o[2] = (u8)g_character ^ (arg0[0x84] & 1);
         }
-        if (*(s32*)(arg0 + 0x84) == 3 && D_800D1C44 == 0) {
+        if (*(s32*)(arg0 + 0x84) == 3 && g_character == 0) {
             o[2]++;
         }
         *(u8**)(o + 0x7C) = arg0;

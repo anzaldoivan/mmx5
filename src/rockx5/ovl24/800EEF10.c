@@ -88,13 +88,13 @@ void func_800EF028_ovl24(s32 arg0) {
 #undef D_800F5F80_ovl24_as_s8
 
 extern void func_800F0C58_ovl24(u8* a0, s32 a1, s32 a2, s32 a3);
-extern u8 D_8009A169;
+extern u8 g_player_stages_cleared;
 extern u16 D_800F4E74_ovl24;
 extern u16 D_800F5F74_ovl24;
 extern s16 D_800F5F76_ovl24;
 extern s16 D_800F5F78_ovl24;
 
-void func_800EF14C_ovl24(u8* arg0) {
+void add_part_report_lines_ovl24(u8* arg0) {
     u8* p = g_playthrough_state.u;
 
     p[0x28] = 1;
@@ -104,14 +104,14 @@ void func_800EF14C_ovl24(u8* arg0) {
         func_800F0C58_ovl24(arg0, 0x90, 3, 0);
         D_800F5F78_ovl24 = 3;
         if (((s8*)p)[0x27] == 0) {
-            if (!((D_8009A169 >> (((s8*)p)[0x26] - 1)) & 1)) {
+            if (!((g_player_stages_cleared >> (((s8*)p)[0x26] - 1)) & 1)) {
                 func_800F0C58_ovl24(arg0, 0x93, 4, 0);
                 func_800F0C58_ovl24(arg0, 0x92, 5, 0);
                 D_800F5F78_ovl24 = 5;
             }
         }
     } else if (((s8*)p)[0x27] == 0 &&
-               !((D_8009A169 >> (((s8*)p)[0x26] - 1)) & 1)) {
+               !((g_player_stages_cleared >> (((s8*)p)[0x26] - 1)) & 1)) {
         func_800F0C58_ovl24(arg0, 0x8F, 1, 0);
         func_800F0C58_ovl24(arg0, 0x93, 2, -0x10);
         func_800F0C58_ovl24(arg0, 0x92, 3, -0x10);

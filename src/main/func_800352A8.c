@@ -10,7 +10,7 @@ extern void func_80039BF0(u8* obj);
 extern void func_8003A1FC(u8* obj);
 extern void func_8003C3A8(u8* obj);
 extern void func_8003C4C0(u8* obj);
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 extern void func_8003E85C(u8* obj);
 extern void func_8003ED94(u8* obj);
 extern void* D_800745F0[];
@@ -44,7 +44,7 @@ void func_800352A8(u8* obj) {
             obj[0x154] = obj[0x154] - 1;
             if (((s8*)obj)[0x154] == 0) {
                 obj[0x14B] = 0;
-                func_8003C5D8(obj);
+                refresh_player_palette(obj);
             }
         }
         if (obj[0x92] != 0) {

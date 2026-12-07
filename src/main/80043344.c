@@ -4,7 +4,7 @@
 #include "mmx5/system.h"
 #include "mmx5/sound.h"
 
-extern s32 func_80038850(u8* self);
+extern s32 try_air_dash(u8* self);
 extern s32 try_enter_wall_cling(void* self);
 extern s32 try_grab_ladder_from_air(u8* obj);
 extern void func_8003D344(void* arg0);
@@ -38,7 +38,7 @@ void func_80043344(u8* obj) {
     }
     obj[0x8E] = 0;
     if (try_grab_ladder_from_air(obj) == 0 && try_enter_wall_cling(obj) == 0 &&
-        func_80038850(obj) == 0) {
+        try_air_dash(obj) == 0) {
         obj[0x8E] = 1;
         *(s32*)(obj + 0x20) = 0;
         if (*(s8*)(obj + 0xD3) == 0) {
@@ -57,7 +57,7 @@ void func_80043344(u8* obj) {
 extern s32 func_8003952C(u8* arg0);
 extern s32 func_80041C80(u8* p);
 extern s32 func_80044228(u8* p);
-extern s32 func_80041B84(u8* p);
+extern s32 try_fire_special_weapon(u8* p);
 extern s32 func_80044328(u8*);
 extern void func_8003CF74(u8*, s32);
 extern void func_80042090(u8*);
@@ -79,7 +79,7 @@ static inline s32 func_800434A4_probe(u8* p) {
         if (func_80044228(p) != 0) {
             return 1;
         }
-        if (func_80041B84(p) != 0) {
+        if (try_fire_special_weapon(p) != 0) {
             return 1;
         }
         p[0x156] = 0;

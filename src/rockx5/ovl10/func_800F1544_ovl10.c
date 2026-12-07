@@ -4,7 +4,7 @@
 
 extern s32 func_8002D800(u8* a0);
 extern s32 func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FB69C_ovl10[];
 extern void* D_800FB718_ovl10[];
 
@@ -12,7 +12,7 @@ void func_800F1544_ovl10(u8* obj) {
     u8 flags;
     s32 dir;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         ((void (*)(u8*))D_800FB718_ovl10[*(s8*)(obj + 5)])(obj);
@@ -24,7 +24,7 @@ void func_800F1544_ovl10(u8* obj) {
             return;
         }
     }
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         func_8004FD24(obj);
         func_8004D4F4(3, D_800FB69C_ovl10, obj);

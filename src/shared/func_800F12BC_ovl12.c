@@ -41,7 +41,7 @@ void func_800F13BC_ovl12(Ent13BC* e) {
     Ent13BC* q;
     Ent13BC* p;
 
-    func_800317B8(e);
+    damage_player(e);
     if (e->sub == 0) {
         if (++e->timer == 200) {
             e->state = 2;

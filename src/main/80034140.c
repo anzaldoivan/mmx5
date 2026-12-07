@@ -179,10 +179,10 @@ void func_8003432C(u8* obj) {
 }
 #undef D_8009A420_as_s32
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern void func_800183E8(void);
 extern u8* func_8002D2DC(void);
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern s32 func_800231B4(void);
 extern void func_80011FD4(s8 arg0, s8 arg1);
 extern void func_8002C2C0(void);
@@ -208,7 +208,7 @@ void func_80034508(u8* obj) {
     t = *(s8*)(obj + 6);
     switch (t) {
     case 0:
-        func_800132F8(8);
+        start_fade_out(8);
         t = obj[6];
         t++;
         obj[6] = t;
@@ -257,7 +257,7 @@ void func_80034508(u8* obj) {
                 *(u16*)(D_800E9538[i] + 0x32) = D_800733C4[i][5];
             }
         }
-        func_80013288(8);
+        start_fade_in(8);
         t = obj[6];
         t++;
         obj[6] = t;

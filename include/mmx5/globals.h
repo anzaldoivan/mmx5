@@ -32,7 +32,7 @@ extern union {
     s8 s[0x1BC];
 } g_playthrough_state;
 extern s8 D_800D1C28[];
-extern s8 D_800D1CA2;
+extern s8 g_boss_bar_size;
 extern u8 D_800E81D8[];
 extern u8* D_800E95A8[];
 // Sign pairs: one member per type its readers use (cookbook C0463).
@@ -48,11 +48,11 @@ extern u16 D_80093E68;
 extern union {
     u8 u;
     s8 s;
-} D_8009A0FC;
+} g_player_hp;
 extern union {
     u16 u;
     s16 s;
-} D_8009A206;
+} g_camera_y;
 extern union {
     u8 u;
     s8 s;
@@ -120,7 +120,7 @@ extern union {
 extern union {
     s8 s;
     u16 h;
-} D_800D1C0C;
+} g_stage;
 extern u8 D_800E804C;
 // Shape pairs: a flat member beside each row-array or struct member its readers use (cookbook C0463).
 extern union {
@@ -142,7 +142,7 @@ extern union {
 extern union {
     u8 b;
     u8 u[2];
-} D_800D1CA0;
+} g_difficulty;
 extern union {
     u8 u[0x1C];
     Unk800770CC e[7];
@@ -163,9 +163,9 @@ extern union {
 
 void animate_object();
 void func_8002D9EC();
-void func_8003D29C();
+void start_player_event();
 void func_8002FB58();
-s32 func_800317B8();
+s32 damage_player();
 struct Obj8002CC08* func_8002D1A4();
 void func_8002D89C();
 void func_8002F8FC();
@@ -178,7 +178,7 @@ void func_8004FD90();
 s8 func_80014464();
 void func_80017B5C();
 void func_8001E668();
-void func_8002385C();
+void open_message_box();
 void func_800272DC();
 void func_80028B18();
 void func_8002A080();

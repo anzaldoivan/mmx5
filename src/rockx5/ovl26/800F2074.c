@@ -76,7 +76,7 @@ void func_800F2074_ovl26(Ent2074* o) {
         o->unk3 = 0;
         o->unk58 = D_800761A0;
         o->unk61 = 0;
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
         o->unkA = 0xA10;
         o->unkE = 0x1260;
         o->unk18 = 0xA10;
@@ -105,7 +105,7 @@ void func_800F2074_ovl26(Ent2074* o) {
 extern void* D_800FA0D0_ovl26[];
 extern u8 D_800FA682_ovl26;
 extern s32 D_800761A0[];
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 
 void func_800F23D4_ovl26(u8* o) {
@@ -127,7 +127,7 @@ void func_800F23D4_ovl26(u8* o) {
         play_sound(2, 0x61, o);
     }
     if (D_1F80004C.bytes[0x8D] != 0 && o[2] == 0) {
-        ((void (*)())func_800317B8)(o);
+        ((void (*)())damage_player)(o);
         if (D_800FA682_ovl26 == 1) {
             s = D_1F80004C.bytes;
             if (s[0x92] == 0) {
@@ -146,7 +146,7 @@ void func_800F23D4_ovl26(u8* o) {
                 if (o[0x47] == 0x4B) {
                     o[0x47] = 0x32;
                 }
-                D_8009A11A = c;
+                g_player_no_damage = c;
                 o[4] = 2;
                 o[5] = 0;
                 return;

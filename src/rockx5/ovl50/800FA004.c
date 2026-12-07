@@ -25,7 +25,7 @@ void func_800FA004_ovl50(u8* arg0) {
     *(s32*)(p + 0x60) += 0xFFFBBBBC;
     if (++*(s16*)(arg0 + 4) >= 0x1E) {
         *(s32*)(p + 0x60) = 0x1000000;
-        func_8002385C(0x3A, 0xFF, 0);
+        open_message_box(0x3A, 0xFF, 0);
         m = -1;
         b = D_80093DD0;
         q = b + 2;

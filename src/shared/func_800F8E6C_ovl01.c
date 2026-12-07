@@ -35,7 +35,7 @@ void func_800F8E6C_ovl01(u8* obj) {
         if (*(s8*)(obj + 0x92) == 2 || *(s8*)(obj + 0x92) == 4) {
             *(s32*)(obj + 0x20) /= 2;
         }
-        if (*(s8*)(obj + 0x5C) < (s8)((s8)D_800D1CA2 / 3)) {
+        if (*(s8*)(obj + 0x5C) < (s8)((s8)g_boss_bar_size / 3)) {
             *(s32*)(obj + 0x2C) = 0x145D;
             *(s32*)(obj + 0x24) = 0x38000;
             *(s32*)(obj + 0x20) = *(s32*)(obj + 0x20) * 120 / 100;
@@ -62,7 +62,7 @@ void func_800F905C_ovl01(u8* obj) {
     s32 lim;
 
     lim = 0x40;
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         lim = 0x120;
     }
     if (lim < *(s16*)(obj + 0xE)) {

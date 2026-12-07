@@ -48,7 +48,7 @@ extern s32 D_80093DD0[];
 extern s32 D_80093DD8;
 
 void func_800FCC54_ovl07(void) {
-    if (D_800D1C0C.s == 12) {
+    if (g_stage.s == 12) {
         D_80093DD8 = 0x9000C000;
         return;
     }

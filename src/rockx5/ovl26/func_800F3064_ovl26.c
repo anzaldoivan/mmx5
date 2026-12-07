@@ -7,7 +7,7 @@ void func_800F3064_ovl26(u8* obj) {
     u32 r;
 
     r = random_byte() & 0xF;
-    if (D_800D1CA2 / 2 < ((s8*)obj)[0x5C]) {
+    if (g_boss_bar_size / 2 < ((s8*)obj)[0x5C]) {
         if (r < 7) {
             D_1F80004C.bytes[0x90] = 0;
         } else if (r < 12) {

@@ -58,7 +58,7 @@ void func_800F448C_ovl09(Ent448C* o) {
     }
     animate_object(o);
     apply_object_motion(o);
-    func_800317B8(o);
+    damage_player(o);
 }
 
 extern void func_8004FF94(s32, s32, s32, s32);
@@ -111,5 +111,5 @@ void func_800F46B4_ovl09(Ent448C* o) {
     }
     animate_object(o);
     apply_object_motion(o);
-    func_800317B8(o);
+    damage_player(o);
 }

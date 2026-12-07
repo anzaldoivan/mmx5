@@ -18,7 +18,7 @@ void func_800FA004_ovl45(u8* arg0) {
                           D_800FA6E0_ovl45[(s16)t / 4]);
             D_8009A298.s = 1;
             if (*(s16*)(arg0 + 4) >= 0x10) {
-                func_8002385C(0x18, 0xFF, 0);
+                open_message_box(0x18, 0xFF, 0);
                 *(u16*)(arg0 + 4) = 0;
                 arg0[1]++;
                 return;
@@ -82,7 +82,7 @@ void func_800FA2A4_ovl45(u8* arg0) {
         D_80093E68 += 0x400;
         *(s16*)(arg0 + 4) = 0;
         if (n == 0x1F) {
-            func_8002385C(0x16, 0xFF, 0);
+            open_message_box(0x16, 0xFF, 0);
             arg0[1]++;
         }
     }
@@ -122,15 +122,15 @@ void func_800FA344_ovl45(u8* arg0) {
     }
 }
 
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
 void func_800FA410_ovl45(Ovl45State* arg0) {
     u8* p;
 
     if (arg0->unk4 == 0) {
-        func_800177B0(0x1A, 0x7F);
+        start_xa_bgm(0x1A, 0x7F);
         play_sound(2, 0x4D, 0);
-        func_8002385C(0x17, 0xFF, 0);
+        open_message_box(0x17, 0xFF, 0);
         p = D_8009A1F8.u;
         *(s16*)(p + 0x5E) = 0;
         *(s16*)(p + 0x62) = 0;
@@ -173,7 +173,7 @@ void func_800FA4F0_ovl45(Ovl45State* s) {
 
 void func_800FA5B4_ovl45(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
-        func_8002385C(0x19, 0xFF, 0);
+        open_message_box(0x19, 0xFF, 0);
         arg0->unk1++;
     }
 }

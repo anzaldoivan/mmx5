@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800FD424_ovl27[])(Ent50BC*);
 extern u8 D_800FD350_ovl27[];
 extern u8 D_80074EE0[];
@@ -19,7 +19,7 @@ extern void func_8004D4F4(s32, void*, Ent50BC*);
 // per-frame update, runs the state handler then probes the floor/contact checks
 void func_800F50BC_ovl27(Ent50BC* e) {
     D_1F80004C.scr5308->unk89 = e->unk5;
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         e->unk18 = e->unk8;
         e->unk1C = e->unkC;
         animate_object(e);
@@ -28,7 +28,7 @@ void func_800F50BC_ovl27(Ent50BC* e) {
     }
     if (D_1F80004C.scr5308->unk88 != 0) {
         e->unk50 = D_800FD350_ovl27;
-        func_800317B8(e);
+        damage_player(e);
         e->unk58 = D_80074EE0;
         e->unk54 = D_800FD34C_ovl27;
         if (func_80031DD0(e) == 0) {
@@ -46,7 +46,7 @@ void func_800F50BC_ovl27(Ent50BC* e) {
         }
     } else {
         e->unk50 = D_800FD348_ovl27;
-        func_800317B8(e);
+        damage_player(e);
         e->unk58 = D_80075980;
         e->unk54 = D_800FD344_ovl27;
         if (func_80031DD0(e) < 0) {

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 
 void func_8002A63C(u8* p) {
     *(s32*)(p + 0x14) = *(s32*)(p + 0x8);
@@ -13,7 +13,7 @@ void func_8002A63C(u8* p) {
     p[0x47] = 4;
     p[0x48] = 8;
     *(s16*)(p + 0x2C) = 0x60;
-    if (D_8009A0A2 == 0) {
+    if (g_player_character == 0) {
         *(s16*)(p + 0x2E) = 0xAB;
     } else {
         *(s16*)(p + 0x2E) = 0xAA;

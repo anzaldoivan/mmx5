@@ -2,7 +2,7 @@
 
 extern s32 func_80041C80(u8* p);
 extern s32 func_80044228(u8* p);
-extern s32 func_80041B84(u8* p);
+extern s32 try_fire_special_weapon(u8* p);
 
 s32 func_800437FC(u8* p) {
     if (((s8*)p)[2] == 0) {
@@ -18,7 +18,7 @@ s32 func_800437FC(u8* p) {
     if (func_80044228(p) != 0) {
         return 1;
     }
-    if (func_80041B84(p) != 0) {
+    if (try_fire_special_weapon(p) != 0) {
         return 1;
     }
     p[0x156] = 0;

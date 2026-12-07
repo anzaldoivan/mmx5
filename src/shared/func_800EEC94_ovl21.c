@@ -5,13 +5,13 @@
 #define M2C_UNK s32
 #endif
 
-M2C_UNK func_80013288(M2C_UNK);
+M2C_UNK start_fade_in(M2C_UNK);
 
 void func_800EEC94_ovl21(u8* arg0) {
     // !FAKE: pins temp to $2; gcc 2.7.2 allocates another register without it (byte mismatch)
     register s32 temp asm("$2");
 
-    func_80013288(8);
+    start_fade_in(8);
     temp = arg0[1] + 1;
     arg0[1] = temp;
 }

@@ -17,13 +17,13 @@ void func_800FAA34_ovl54(u8* arg0) {
     if (D_800D50DE == 0x1F) {
         *(u16*)(arg0 + 4) = 0;
         arg0[1]++;
-        func_8002385C(0x7A, 0xFF, 0);
+        open_message_box(0x7A, 0xFF, 0);
     }
 }
 
 void func_800FAAD0_ovl54(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
-        func_8002385C(0x58, 0xFF, 0);
+        open_message_box(0x58, 0xFF, 0);
         arg0->unk4 = 0;
         arg0->unk1++;
     }
@@ -31,12 +31,12 @@ void func_800FAAD0_ovl54(Ovl45State* arg0) {
 
 #include "shared/func_800FAB1C_ovl54.c"
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern s32 func_80017E54(s32);
 
 void func_800FAC04_ovl54(u8* arg0) {
     if (++*(s16*)(arg0 + 4) > 60) {
-        func_800132F8(8);
+        start_fade_out(8);
         arg0[1]++;
         func_80017E54(3);
     }

@@ -12,7 +12,7 @@ void func_8003A670(void* arg0);
 M2C_UNK func_8003CD08();
 void func_8003D344(void* arg0);
 M2C_UNK func_8003B65C(void*);
-M2C_UNK func_8003D5E0(void*);
+M2C_UNK load_player_armor(void*);
 extern s8 D_800D1C1C;
 
 void update_stage_entry(void* arg0) {
@@ -43,13 +43,13 @@ void update_stage_entry(void* arg0) {
     }
     if (M2C_FIELD(arg0, s8*, 0x45) != 0) {
         M2C_FIELD(arg0, s8*, 0x45) = 0;
-        func_8003D5E0(arg0);
+        load_player_armor(arg0);
         func_8003B65C(arg0);
     }
     if (M2C_FIELD(arg0, s8*, 0x46) == 0) {
         D_800D1C1C = 0;
         if (M2C_FIELD(arg0, s8*, 2) != 0) {
-            func_8003D5E0(arg0);
+            load_player_armor(arg0);
             func_8003B65C(arg0);
         }
         func_8003A670(arg0);
@@ -63,7 +63,7 @@ extern s32 func_80043904(u8* arg0);
 extern s32 try_grab_ladder_from_air(u8* obj);
 extern s32 func_800390A4(u8* p);
 extern s32 try_enter_wall_cling(void* self);
-extern s32 func_80038850(u8* self);
+extern s32 try_air_dash(u8* self);
 extern void func_8003D120(u8*);
 extern void func_8003D344(void* arg0);
 extern void player_set_animation_shooting(u8* arg0, s32 arg1);
@@ -103,7 +103,7 @@ void func_80035598(u8* arg0) {
     } else {
         arg0[0x8B]--;
     }
-    if (func_80038850(arg0) != 0) {
+    if (try_air_dash(arg0) != 0) {
         return;
     }
     func_8003D120(arg0);

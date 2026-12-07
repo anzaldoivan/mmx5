@@ -4,7 +4,7 @@
 #include "mmx5/object.h"
 #include "mmx5/graphics.h"
 
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 extern u8 D_800FA064_ovl11[];
 extern u8* alloc_class3_slot(void);
 
@@ -12,12 +12,12 @@ void func_800F6CD4_ovl11(u8* obj) {
     u8* g = g_playthrough_state.u;
     u8* child;
 
-    if (((signed char*)g)[0xF] == 0 && D_8009A0A5 == 0x14) {
+    if (((signed char*)g)[0xF] == 0 && g_player_action == 0x14) {
         D_8009A1F8.u[0x47] = 2;
         D_800FA064_ovl11[2] = D_8009A1F8.u[0x48];
         if (((signed char*)g)[0xC] != 0xC) {
             g[0x27] = 1;
-            func_8003D29C(0x1D, 0x40);
+            start_player_event(0x1D, 0x40);
         }
         child = alloc_class3_slot();
         if (child != 0) {
@@ -48,11 +48,11 @@ void func_800F6DF0_ovl11(u8* obj) {
         obj[6]++;
         if ((s8)g_playthrough_state.u[0xC] != 12) {
             if (get_launch_variant() == 0) {
-                func_8002385C(0x6C, 0xFF, g_playthrough_state.u[0x2E]);
+                open_message_box(0x6C, 0xFF, g_playthrough_state.u[0x2E]);
             } else if (get_launch_variant() == 1) {
-                func_8002385C(0x32, 0xFF, g_playthrough_state.u[0x2E]);
+                open_message_box(0x32, 0xFF, g_playthrough_state.u[0x2E]);
             } else {
-                func_8002385C(0x64, 0xFF, g_playthrough_state.u[0x2E]);
+                open_message_box(0x64, 0xFF, g_playthrough_state.u[0x2E]);
             }
             g_playthrough_state.u[0x2E] = 1;
         }
@@ -75,7 +75,7 @@ extern u8 D_8009A240;
 
 void func_800F6EF0_ovl11(u8* obj) {
     if (func_80044DE0() == 0) {
-        if (D_800D1C0C.s == 12 && *(s16*)(obj + 0x7E) != 0) {
+        if (g_stage.s == 12 && *(s16*)(obj + 0x7E) != 0) {
             *(s16*)(obj + 0x7E) -= 1;
         } else {
             D_8009A240 = 2;

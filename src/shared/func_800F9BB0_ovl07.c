@@ -92,9 +92,9 @@ void func_800F9D38_ovl07(u8* obj) {
         p = g_playthrough_state.u;
         if (*(s8*)(p + 0xC) != 0xC) {
             if (get_launch_variant() == 0) {
-                func_8002385C(0x2C, 0xFF, p[0x2E]);
+                open_message_box(0x2C, 0xFF, p[0x2E]);
             } else {
-                func_8002385C(0x5E, 0xFF, p[0x2E]);
+                open_message_box(0x5E, 0xFF, p[0x2E]);
             }
             g_playthrough_state.u[0x2E] = 1;
         }
@@ -104,7 +104,7 @@ void func_800F9D38_ovl07(u8* obj) {
 }
 
 extern void func_800FCB98_ovl07(u8* obj, s32 x, s32 y, s32 mode);
-extern s8 D_800D1C44;
+extern s8 g_character;
 extern s16 D_8009A0AE;
 
 void func_800F9F08_ovl07(u8* obj) {
@@ -117,7 +117,7 @@ void func_800F9F08_ovl07(u8* obj) {
     *(s32*)(obj + 0x28) = 0;
     *(s32*)(obj + 0x24) = 0;
     *(s32*)(obj + 0x2C) = 0;
-    if (D_800D1C44 == 0) {
+    if (g_character == 0) {
         if (D_8009A0AE < *(s16*)(obj + 0xE)) {
             *(u16*)(D_1F80004C.bytes + 0x84) = *(u16*)(obj + 0xE);
             D_1F80004C.bytes[0x8F] = 0;

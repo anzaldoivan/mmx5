@@ -5,8 +5,8 @@
 #include "mmx5/version.h"
 
 extern u32* D_80098118;
-extern u8 D_800D1CAA;
-extern u8 D_800D1CAB;
+extern u8 g_hunter_rank_x;
+extern u8 g_hunter_rank_zero;
 
 static inline void func_800EFA84_ovl25_spawn(u8* obj) {
     u8* p = func_8002D27C();
@@ -39,7 +39,7 @@ void func_800EFA84_ovl25(u8* obj) {
     *(s16*)(obj + 0xE) = 0x98;
     switch ((s8)obj[2]) {
     case 0:
-        b = D_800D1CAA;
+        b = g_hunter_rank_x;
         *(s16*)(obj + 0xA) = 0x120;
         *(s16*)(obj + 0xE) = 0xB8;
         b += 11;
@@ -121,7 +121,7 @@ void func_800EFA84_ovl25(u8* obj) {
         *(s16*)(obj + 0xA) = 0x108;
         break;
     case 9:
-        b = D_800D1CAB;
+        b = g_hunter_rank_zero;
         *(s16*)(obj + 0xA) = 0x120;
         *(s16*)(obj + 0xE) = 0xC8;
         b += 11;

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-void func_800FF778_ovl07(u8* arg0) {
+void count_orb_pickups_ovl07(u8* arg0) {
     s8* p;
     s8* q;
     s8 v;

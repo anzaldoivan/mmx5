@@ -4,7 +4,7 @@
 
 void func_800F48B4_ovl11(u8* arg0) {
     if (D_8009A0AA >= 0x798) {
-        ((s32(*)())func_8003D29C)(0x1D, 0x40);
+        ((s32(*)())start_player_event)(0x1D, 0x40);
         arg0[5] = 5;
     }
 }
@@ -60,8 +60,8 @@ void func_800F4A5C_ovl11(u8* arg0) {
 
     ((void (*)(u8*))D_800F9C9C_ovl11[(s8)arg0[6]])(arg0);
     p = g_Player;
-    if (*(s16*)(p + 0xE) < D_8009A206.s + 4) {
-        *(s16*)(p + 0xE) = D_8009A206.s + 4;
+    if (*(s16*)(p + 0xE) < g_camera_y.s + 4) {
+        *(s16*)(p + 0xE) = g_camera_y.s + 4;
     }
 }
 

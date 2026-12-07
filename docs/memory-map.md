@@ -224,6 +224,20 @@ directory entry. Also, the RAM word `table[type]` must equal the static word.
 - Pointer tables: D_800FA7DC_ovl44, D_800FA580_ovl47, D_800FA510_ovl48 and D_800FA3E8_ovl51 are defined in their reader units. `static`
 - Exe bss: D_8009A3B8, D_8009E798, D_8009E79C, g_decompression_buffer, D_800CE598, D_800D5120 and D_800D5138 are defined in their sole readers. `static`
 
+## Player state
+
+- 8009A0FC g_player_hp: X's health byte. Bit 7 marks a hit this frame. The value 0x80 means X is dead.
+  Source: debugger docs/oracle/probes.tsv:4. `proven` on retail
+- g_Player (8009A0A0, 0x158 bytes) offsets named in 5.4 T17. Each has two sources: a workbook row and a line of our C.
+  Source: the config/names.tsv row named below. `proven` (static, two sources)
+  - +0x05 g_player_action: the action number (config/names.tsv:2333).
+  - +0x06 g_player_action_step: the step inside the action, reset when the action changes (config/names.tsv:2395).
+  - +0x7A g_player_no_damage: damage_player returns at once while it is 1 (config/names.tsv:2339).
+  - +0x7C g_player_pad_held: the held pad bits (config/names.tsv:2396).
+  - +0xC9 g_player_stages_cleared: one bit per cleared stage (config/names.tsv:2355).
+  - +0xFA g_player_armor: the armor id copied at spawn. It picks the parts word (config/names.tsv:2368).
+  - +0xFC g_player_parts: the worn parts bits (config/names.tsv:2356).
+
 ## Datapoints
 
 <!-- T5: `- datapoint <exe|ovl<n>> <addr> <how> <file range> sha1=… ram=… <date> <log>` -->

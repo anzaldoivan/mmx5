@@ -6,7 +6,7 @@ extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
 extern u8* find_free_visual_obj(void);
 extern s32 func_8002D800(u8* a0);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FE928_ovl06[];
 extern void* D_800FE930_ovl06[];
 
@@ -15,7 +15,7 @@ void func_800F59CC_ovl06(u8* o) {
     u8 t;
     s32 s;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(o + 0x18) = *(s32*)(o + 0x8);
         *(s32*)(o + 0x1C) = *(s32*)(o + 0xC);
         t = o[0x8B];
@@ -36,7 +36,7 @@ void func_800F59CC_ovl06(u8* o) {
         ((void (*)(u8*))D_800FE930_ovl06[*(s8*)(o + 5)])(o);
     }
     func_8002FB58(o);
-    func_800317B8(o);
+    damage_player(o);
     r = func_80031DD0(o);
     if (r < 0) {
         func_8004FD24(o);

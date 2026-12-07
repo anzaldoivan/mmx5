@@ -15,7 +15,7 @@ void func_800FA700_ovl54(Ovl45State* arg0) {
                   0x1E);
     ((s32(*)())load_palette)(0x70, D_800FB354_ovl54, 0x10);
     if (arg0->unk4 >= 0x1E) {
-        func_8002385C(0x56, 0xFF, 0);
+        open_message_box(0x56, 0xFF, 0);
         arg0->unk1++;
     }
 }

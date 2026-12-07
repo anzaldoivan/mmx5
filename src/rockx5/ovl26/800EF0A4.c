@@ -2,7 +2,7 @@
 
 #include "shared/func_800EF0A4_ovl26.c"
 
-#define D_800D1C26 D_800D1C27
+#define D_800D1C26 g_report_kind
 
 #define func_800EEF2C_ovl18 func_800EF178_ovl26
 #include "shared/func_800EEF2C_ovl18.c"

@@ -18,7 +18,7 @@ void func_80056D94(u8* arg0) {
         g_playthrough_state.u[0x17] = 1;
         g_playthrough_state.u[0x14] = 1;
         g_playthrough_state.u[0x15] = 1;
-        ((s32(*)())func_8002385C)(
+        ((s32(*)())open_message_box)(
             D_8007D784[((s8*)arg0)[2] + get_launch_variant() * 0x35] - 1, 0xFF,
             0);
         arg0[5]++;

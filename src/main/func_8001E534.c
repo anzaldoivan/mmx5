@@ -7,7 +7,7 @@ extern void func_80017D88(void);
 extern void silence_sound(s32, s32);
 extern void func_8002D004(void);
 extern void end_task_slot(s32);
-extern void func_800132F8(s32);
+extern void start_fade_out(s32);
 extern void task_yield(s32);
 extern u8 D_800D1F28[];
 extern void* D_80070EFC[];
@@ -41,7 +41,7 @@ void func_8001E534(void) {
                 p[0xE] = D_800D1F28[0];
                 end_task_slot(1);
                 if ((s8)D_8009A420[4] == 0) {
-                    func_800132F8(8);
+                    start_fade_out(8);
                 }
                 D_800D1F28[0] = 5;
                 p[1] = 0;

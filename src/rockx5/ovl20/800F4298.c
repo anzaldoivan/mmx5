@@ -8,7 +8,7 @@ extern u32* D_80098118;
 extern u8 D_800F5944_ovl20[];
 extern u16 D_800F595C_ovl20[][2];
 extern u16 D_800F596C_ovl20[][2];
-extern u8 D_800D1CCB;
+extern u8 g_route_flags;
 
 void func_800F4298_ovl20(u8* p) {
     u32* t;
@@ -27,13 +27,13 @@ void func_800F4298_ovl20(u8* p) {
         *(u16*)(p + 0xA) = D_800F595C_ovl20[st][0];
         *(u16*)(p + 0xE) = D_800F595C_ovl20[st][1];
         if (st == 0) {
-            if (D_800D1CCB & 1) {
+            if (g_route_flags & 1) {
                 set_animation_frame(p, 0, 1);
             } else {
                 set_animation_frame(p, 0, 0);
             }
         } else {
-            if (D_800D1CCB & 1) {
+            if (g_route_flags & 1) {
                 set_animation_frame(p, 1, 1);
             } else {
                 set_animation_frame(p, 1, 0);
@@ -71,13 +71,13 @@ void func_800F4298_ovl20(u8* p) {
         *(u16*)(p + 0xA) = D_800F595C_ovl20[st - 5][0];
         *(u16*)(p + 0xE) = D_800F595C_ovl20[st - 5][1];
         if (st == 7) {
-            if (D_800D1CCB & 1) {
+            if (g_route_flags & 1) {
                 set_animation_frame(p, 0, 1);
             } else {
                 set_animation_frame(p, 0, 0);
             }
         } else {
-            if (D_800D1CCB & 1) {
+            if (g_route_flags & 1) {
                 set_animation_frame(p, 1, 1);
             } else {
                 set_animation_frame(p, 1, 0);

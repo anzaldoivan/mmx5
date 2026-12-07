@@ -24,7 +24,7 @@ void func_800F2500_ovl06(u8* o) {
         if (*(s16*)(o + 0xE) - 0x20 >= t) {
             o[4] = 2;
             if (o[0x97] & 0x40) {
-                D_8009A0FC.s = -0x80;
+                g_player_hp.s = -0x80;
             }
         }
     }

@@ -7,7 +7,7 @@ extern u8 D_800FE744_ovl28[];
 extern u8 D_800FE748_ovl28[];
 
 void func_800F7D1C_ovl28(u8* p) {
-    func_800317B8(p);
+    damage_player(p);
     if (func_80031DD0(p) < 0) {
         ((s32(*)())func_8004FD24)(p);
         p[4] = 2;

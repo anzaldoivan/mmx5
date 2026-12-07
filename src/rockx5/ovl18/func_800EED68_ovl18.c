@@ -27,7 +27,7 @@ void func_800EED68_ovl18(u8* arg0) {
         q = g_Player;
         if ((u16)(*(u16*)(q + 0xA) - 0xD30) < 0x40 &&
             (u16)(*(u16*)(q + 0xE) - 0x510) < 0x80) {
-            ((s32(*)())func_8003D29C)(0x14, q[0x15]);
+            ((s32(*)())start_player_event)(0x14, q[0x15]);
             *(s8*)(arg0 + 0x1C) = 1;
         }
         break;

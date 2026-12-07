@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern void func_80017B84(void);
+extern void play_stage_bgm(void);
 
 void func_80020A3C(void) {
     s8* p = (s8*)g_playthrough_state.u;
@@ -12,6 +12,6 @@ void func_80020A3C(void) {
     }
     q = g_playthrough_state.u;
     if (q[0xC] != 9 && q[0xC] != 10) {
-        func_80017B84();
+        play_stage_bgm();
     }
 }

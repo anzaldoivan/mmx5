@@ -63,8 +63,8 @@ void func_800FA950_ovl38(u8* obj) {
         *(u8**)(obj + 0x50) = D_800FD574_ovl38;
         *(u8**)(obj + 0x54) = D_800FD578_ovl38;
         *(u8**)(obj + 0x68) = D_800FD57C_ovl38;
-        if (D_1F80004C.bytes[0x91] == 0 && D_800D1CA2 / 2 >= ((s8*)obj)[0x5C] &&
-            (random_byte() & 1)) {
+        if (D_1F80004C.bytes[0x91] == 0 &&
+            g_boss_bar_size / 2 >= ((s8*)obj)[0x5C] && (random_byte() & 1)) {
             obj[5] = 9;
         } else {
             obj[5] = 3;

@@ -5,7 +5,7 @@
 #include "mmx5/object.h"
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern s8 D_8009A0A5;
+extern s8 g_player_action;
 extern u8 D_800D1C26;
 extern u8 D_80102ED8_ovl04[];
 extern u8 D_80102EE0_ovl04[];
@@ -21,7 +21,7 @@ void func_800FF8B8_ovl04(u8* obj) {
     if (state == 0) {
         t = *(u16*)(obj + 0xA) - 1;
         *(s16*)(obj + 0xA) = t;
-        y = D_8009A206.u + *(u16*)(obj + 0x24);
+        y = g_camera_y.u + *(u16*)(obj + 0x24);
         *(s16*)(obj + 0xE) = y;
         base = g_Player;
         if (*(s16*)(base + 0xA) >= (s16)t) {
@@ -42,12 +42,12 @@ void func_800FF8B8_ovl04(u8* obj) {
         *(s32*)(obj + 0xC) += 0x30000;
     }
     animate_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
     err:
         func_8004FD24(obj);
         func_8004D4F4(3, D_80102EE4_ovl04, obj);
-    } else if ((D_800D1C26 & 2) && D_8009A0A5 == 0x14) {
+    } else if ((D_800D1C26 & 2) && g_player_action == 0x14) {
         goto err; // !FAKE: goto kept for the matching branch layout
     } else if (is_off_screen(obj, 0x40, 0x40) == 0) {
         func_8002D9EC(obj, 0x10, 0x10);
@@ -57,7 +57,7 @@ void func_800FF8B8_ovl04(u8* obj) {
 }
 
 extern s32 func_8004FC64(u8* a0);
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800FFA50_ovl04(u8* obj) {
     u8* p;
@@ -72,14 +72,14 @@ void func_800FFA50_ovl04(u8* obj) {
         if (--*(s16*)(obj + 0x88) == 0) {
             obj[5]++;
         }
-        if (!(D_800D1C2A & 8) && ((s8*)p)[5] < 4) {
+        if (!(g_select_slot & 8) && ((s8*)p)[5] < 4) {
             goto ec; // !FAKE: goto kept for the matching branch layout
         }
         goto inc; // !FAKE: goto kept for the matching branch layout
     }
     move_object(obj);
 ec: // !FAKE: label kept for the matching branch layout
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         func_8004FC64(obj);
         obj[4]++;

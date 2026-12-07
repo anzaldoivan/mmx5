@@ -3,7 +3,7 @@
 
 void func_800FA1B8_ovl47(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
-        func_8002385C(0x20, 0xFF, 0);
+        open_message_box(0x20, 0xFF, 0);
         D_8009A1F8.u[0xAB] = 1;
         *(s32*)(D_8009A1F8.u + 0x5C) = 0x300000;
         *(s32*)(D_8009A1F8.u + 0x60) = 0;

@@ -24,7 +24,7 @@ void func_800FAA0C_ovl01(u8* obj) {
             obj[0x94] = 0;
             obj[0x98] = 0;
             *(s16*)(obj + 0x7C) = 0x3C;
-            if (D_800D1C0C.s == 0xC) {
+            if (g_stage.s == 0xC) {
                 *(s16*)(obj + 0xE) = -0x30;
             } else {
                 *(s16*)(obj + 0xE) = 0xB0;

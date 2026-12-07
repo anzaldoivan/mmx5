@@ -12,7 +12,7 @@ void func_800FA68C_ovl44(u8* arg0) {
         p = D_8009A1F8.u;
         *(s16*)(p + 0xB6) = 0x100;
         p[0xF4] = 1;
-        func_8002385C(0x14, 0xFF, 0);
+        open_message_box(0x14, 0xFF, 0);
         arg0[1]++;
     }
 }

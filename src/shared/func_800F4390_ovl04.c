@@ -13,7 +13,7 @@ void func_800F4390_ovl04(u8* a0) {
     u8* tbl;
 
     y = 0x410;
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         y = 0x1520;
     }
     o = func_8002D210();

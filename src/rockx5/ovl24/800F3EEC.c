@@ -4,7 +4,7 @@
 #include "mmx5/version.h"
 
 void func_800F4D50_ovl24(u8* arg0, s16 arg1, s16 arg2, u8 arg3);
-extern s32 D_800D1CB0;
+extern s32 g_stage_clear_time;
 extern s16 D_800F5954_ovl24[];
 
 #if VERSION >= VER_EU
@@ -28,7 +28,7 @@ void func_800F3EEC_ovl24(u8* arg0) {
     s32 hi;
     s32 lo;
 
-    t = D_800D1CB0;
+    t = g_stage_clear_time;
     func_800F4D50_ovl24(arg0, 0, 0, 0x1B);
     func_800F4D50_ovl24(arg0, 0, 0, 0x1C);
     if (t > TIMER_MAX) {
@@ -207,7 +207,7 @@ void func_800F45D4_ovl24(u8* arg0) {
 }
 
 void func_800F4DD0_ovl24(u8* obj, s16 x, s16 y, u8 kind, u8 arg4);
-extern s32 D_800D1CAC;
+extern s32 g_time_left;
 extern s16 D_800F5984_ovl24[];
 
 #if VERSION >= VER_EU
@@ -220,7 +220,7 @@ void func_800F4840_ovl24(u8* obj) {
     s32 n;
     s32 q;
     s32 r;
-    s32 v = D_800D1CAC;
+    s32 v = g_time_left;
 
     if (v <= 0) {
         n = 0;

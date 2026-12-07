@@ -5,19 +5,19 @@
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FC93C_ovl01[];
 extern void* D_800FC958_ovl01[];
 
 void func_800F2488_ovl01(u8* arg0) {
     u8 f;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x8);
         *(s32*)(arg0 + 0x1C) = *(s32*)(arg0 + 0xC);
         ((void (*)(u8*))D_800FC958_ovl01[*(s8*)(arg0 + 5)])(arg0);
     }
-    func_800317B8(arg0);
+    damage_player(arg0);
     *(s32*)(D_1F80004C.bytes + 0x84) = func_80031DD0(arg0);
     if (*(s32*)(D_1F80004C.bytes + 0x84) < 0) {
         func_80054440(arg0, 0x12);

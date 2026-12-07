@@ -5,12 +5,12 @@
 #include "mmx5/sound.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800F406C_ovl29(Obj3DD4* a) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -91,7 +91,7 @@ extern void func_80017BF4(void);
 extern u8 D_800F988C_ovl29[];
 
 void func_800F42D0_ovl29(u8* obj) {
-    if (*(s8*)(obj + 0x5C) < D_800D1CA2) {
+    if (*(s8*)(obj + 0x5C) < g_boss_bar_size) {
         if (--*(s16*)(obj + 0x7E) == 0) {
             play_sound(0, 0xE, 0);
             *(s16*)(obj + 0x7E) = 3;

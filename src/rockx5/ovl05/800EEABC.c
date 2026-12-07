@@ -5,7 +5,7 @@
 
 extern s32 func_8002D800(u8* a0);
 extern s16 D_8009A0AE;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern s32 D_800E92F8;
 
 void func_800EEAF0_ovl05(u8* arg0) {
@@ -23,7 +23,7 @@ void func_800EEAF0_ovl05(u8* arg0) {
                 *(s16*)(d + 0x2A) = *(s16*)(*(u8**)(arg0 + 0x18) + 0xC);
                 *(s16*)(d + 0x28) = *(s16*)(*(u8**)(arg0 + 0x18) + 0xC);
                 D_800E92F8 = 1;
-                D_800D1C1D = 1;
+                g_checkpoint = 1;
                 return;
             }
             arg0[4]++;

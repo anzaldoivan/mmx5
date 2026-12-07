@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 extern void (*D_80102CC8_ovl04[])(u8*);
 
 void func_800FEB80_ovl04(u8* o) {
@@ -16,7 +16,7 @@ void func_800FEB80_ovl04(u8* o) {
         *(s16*)(o + 0xE) = *(s16*)(p + 0xE) + 0x58;
     }
     D_80102CC8_ovl04[*(s8*)(o + 5)](o);
-    if (D_800D1C2A & 8) {
+    if (g_select_slot & 8) {
         o[4]++;
     }
 }

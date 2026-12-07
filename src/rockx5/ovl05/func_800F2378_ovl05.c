@@ -9,7 +9,7 @@ extern u8 D_800750C0[];
 extern u8 D_800769C0;
 extern u32* D_80098118;
 extern u8 D_8009A0B4;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern s32 D_800E92F8;
 extern u8 D_800F5688_ovl05;
 extern u8 D_800F568C_ovl05;
@@ -70,7 +70,7 @@ void func_800F2378_ovl05(u8* p) {
         p[5] = 2;
     }
     p[4]++;
-    if (D_800D1C1D == 2) {
+    if (g_checkpoint == 2) {
         D_800E92F8 = 1;
     }
 }

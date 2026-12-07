@@ -17,8 +17,8 @@ extern void func_80017668(void);
 extern void init_checkpoint_positions(void);
 extern void func_8002906C(void);
 extern s32 func_80027238(void);
-extern void func_800177B0(s32, s32);
-extern void func_80013288(s32);
+extern void start_xa_bgm(s32, s32);
+extern void start_fade_in(s32);
 
 #if VERSION < VER_US
 #define BGM_TRACK_INDEX 0x1F /* JP BGM track */
@@ -59,9 +59,9 @@ void func_800EE99C_ovl25(u8* arg0) {
         arg0[1]++;
         *(s16*)(arg0 + 4) = 0;
         arg0[2] = 0;
-        func_800177B0(BGM_TRACK_INDEX, 0x73);
+        start_xa_bgm(BGM_TRACK_INDEX, 0x73);
     } while (0); // !FAKE: loop notes weight arg0's refs so it takes s0
-    func_80013288(8);
+    start_fade_in(8);
 }
 #undef D_800F0CF4_ovl25_as_Blk200
 #undef D_800F10F4_ovl25_as_Blk200

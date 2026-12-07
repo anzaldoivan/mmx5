@@ -64,7 +64,7 @@ void func_800EECDC_ovl10(u8* arg0) {
             y = *(s16*)(o + 0xE);
             if (y >= 0x3E0) {
                 if (y < 0x480) {
-                    if (D_8009A206.s == 0x3C0) {
+                    if (g_camera_y.s == 0x3C0) {
                         func_80028B18(0, 0x10A0, 0x3B0, D_800FAA78_ovl10);
                         arg0[4] = 1;
                         func_80017768();

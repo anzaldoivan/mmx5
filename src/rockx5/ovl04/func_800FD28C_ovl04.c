@@ -37,7 +37,7 @@ void func_800FD28C_ovl04(u8* o) {
     }
     func_800FD0EC_ovl04(o);
     if (g_playthrough_state.u[0x26] & 2) {
-        func_8003D29C(20, 0);
+        start_player_event(20, 0);
         for (i = 0; i < 2; i++) {
             D_80103094_ovl04[i] = 0;
             D_8010309C_ovl04[i] = i * 10;

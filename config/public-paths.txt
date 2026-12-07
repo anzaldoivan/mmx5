@@ -21,6 +21,8 @@ docs/codegen-map/
 docs/formats.md
 docs/memory-map.md
 docs/modding.md
+docs/oracle/probes.tsv
+docs/oracle/static.tsv
 docs/oracle/x6-systems.tsv
 docs/prior-art.md
 docs/progress.md
@@ -36,7 +38,8 @@ mk/replay.mk
 mk/rockx5.mk
 mk/shift.mk
 mk/main.mk
-patches/
+patches/_plant/
+patches/halfdmg/
 requirements-python.txt
 src/
 tools/assets/

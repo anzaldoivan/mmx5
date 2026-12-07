@@ -64,7 +64,7 @@ extern s32 rsin(s32);
 extern s16 D_80102016_ovl07;
 extern s16 D_80101BFC_ovl07[][2];
 extern s16 D_80102014_ovl07;
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 
 void func_800FA6D4_ovl07(u8* arg0) {
     u8 idx;
@@ -90,7 +90,7 @@ void func_800FA6D4_ovl07(u8* arg0) {
         arg0[0x15] = 0;
         break;
     case 2:
-        if (*(s16*)(arg0 + 0xA) - D_8009A202 >= 0xA1) {
+        if (*(s16*)(arg0 + 0xA) - g_camera_x >= 0xA1) {
             arg0[0x15] = 0;
         } else {
             arg0[0x15] = 0x40;

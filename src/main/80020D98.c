@@ -4,13 +4,13 @@
 #include "mmx5/globals.h"
 
 extern void func_80012BD8(void);
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern void run_stage_frame(void);
 extern void func_800272B4(void);
 extern s8 D_8009A0A4;
 extern u8 D_800D51A0[];
 
-void func_80020D98(u8* arg0) {
+void check_menu_open(u8* arg0) {
     u8* p;
 
     if (((s8*)arg0)[0x1C] == 0) {
@@ -27,7 +27,7 @@ void func_80020D98(u8* arg0) {
     }
     if (D_8009A0A4 == 3) {
         arg0[1]++;
-        func_800132F8(8);
+        start_fade_out(8);
     }
     random_byte();
     run_stage_frame();
@@ -35,7 +35,7 @@ void func_80020D98(u8* arg0) {
 }
 
 extern s8 D_8009A424;
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern s32 D_80091D54;
 
 extern void run_stage_frame(void);
@@ -54,7 +54,7 @@ void func_80020E94(u8* arg0) {
         return;
     }
     func_800205AC(arg0);
-    D_8009A197 = 0;
+    g_player_dark_hold_state = 0;
     D_800C9310.b = 1;
     silence_sound(0xFF, 0);
     if (arg0[0x43] == 0) {

@@ -23,7 +23,7 @@ void func_8004F458(X4_Obj* arg0, X4_Obj* arg1) {
 }
 #undef SP
 
-void func_8004F4E0(u8* obj, u8* other) {
+void update_slide_dust(u8* obj, u8* other) {
     s32 hit;
 
     animate_object(obj);

@@ -114,7 +114,7 @@ void func_800F1D98_ovl04(u8* obj) {
             obj[0x62] = 3;
             obj[0x60] = 0;
         }
-        if ((s8)g_Player[0xCA] == 0 && func_800317B8(obj) != 0 &&
+        if ((s8)g_Player[0xCA] == 0 && damage_player(obj) != 0 &&
             (s8)g_Player[0xCA] != 0) {
             obj[5] = 4;
             obj[6] = 0;
@@ -122,7 +122,7 @@ void func_800F1D98_ovl04(u8* obj) {
     } else {
         obj[0x60] = 4;
         obj[0x62] = 0;
-        func_800317B8(obj);
+        damage_player(obj);
     }
     if (is_off_screen(obj, 0xA0, 0x40) == 0) {
         func_8002D9EC(obj, 0x70, 0x20);

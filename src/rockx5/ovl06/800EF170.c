@@ -132,7 +132,7 @@ void func_800EF470_ovl06(u8* obj) {
             goto zero; // !FAKE: goto kept for the matching branch layout
         }
         hit = 1;
-    } else if (D_8009A0FC.s == -0x80) {
+    } else if (g_player_hp.s == -0x80) {
         hit = 1;
     } else {
     zero:
@@ -209,7 +209,7 @@ void func_800EF60C_ovl06(u8* obj) {
             goto zero; // !FAKE: goto kept for the matching branch layout
         }
         hit = 1;
-    } else if (D_8009A0FC.s == -0x80) {
+    } else if (g_player_hp.s == -0x80) {
         hit = 1;
     } else {
     zero:
@@ -421,7 +421,7 @@ void func_800EFA80_ovl06(u8* obj) {
             goto zero; // !FAKE: goto kept for the matching branch layout
         }
         hit = 1;
-    } else if (D_8009A0FC.s == -0x80) {
+    } else if (g_player_hp.s == -0x80) {
         hit = 1;
     } else {
     zero:
@@ -492,7 +492,7 @@ void func_800EFD10_ovl06(u8* obj) {
             goto zero; // !FAKE: goto kept for the matching branch layout
         }
         hit = 1;
-    } else if (D_8009A0FC.s == -0x80) {
+    } else if (g_player_hp.s == -0x80) {
         hit = 1;
     } else {
     zero:
@@ -678,7 +678,7 @@ void func_800F012C_ovl06(u8* obj) {
         }
     } else {
         hit = 1;
-        if (D_8009A0FC.s != -0x80) {
+        if (g_player_hp.s != -0x80) {
         zero: // !FAKE: goto kept for the matching branch layout
             hit = 0;
         }
@@ -774,7 +774,7 @@ void func_800F0414_ovl06(u8* obj) {
             goto zero; // !FAKE: goto kept for the matching branch layout
         }
         hit = 1;
-    } else if (D_8009A0FC.s == -0x80) {
+    } else if (g_player_hp.s == -0x80) {
         hit = 1;
     } else {
     zero:
@@ -966,7 +966,7 @@ static inline s32 func_800F08EC_ovl06_hit(u8* obj) {
             return 1;
         }
     } else {
-        if (D_8009A0FC.s == -0x80) {
+        if (g_player_hp.s == -0x80) {
             return 1;
         }
     }

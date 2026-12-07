@@ -16,6 +16,8 @@ Everything it forbids is DERIVED from config/firewall.txt — purge rules and ha
      listing, an objdump, a splitter's address/word comment or a label block: the case a path-and-hash audit cannot
      see — a notes file that pastes a function's instructions is game-derived even when the tracked C reproduces the
      bytes. The criterion is the LONGEST CONTIGUOUS run per file (cap 64 lines), so a short quoted diff passes.
+  5. PRIVATE MARKER — no TEXT file on a public path (config/public-paths.txt: a `dir/` entry is a prefix, any other
+     an fnmatch glob) carries a `PRIVATE: R<n>` line. The same file on a private path passes.
 Coverage is asserted: a missing `required:` source, zero resolvable sources, or zero purge rules is a FAILURE, never a
 pass; a missing `pending:` source is warned loudly. Every count prints with its denominator; exit 1 names every offender.
 Negative control: the installer plants the fixture blob and asserts this audit FAILS on it before trusting a PASS.
@@ -34,6 +36,8 @@ REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools/build"))
 import layout  # noqa: E402
 CONFIG = REPO / "config" / "firewall.txt"
+PUBLIC_PATHS = REPO / "config" / "public-paths.txt"
+PRIVATE_RE = re.compile(rb"PRIVATE: (R[0-9]+)\b")   # the marker of a private-by-origin file (R232)
 SIZE_CAP = 50 * 1024 * 1024
 OPTIONAL_ASSETS = str(layout.assets_dir("retail") / "manifest.jsonl")   # optional hash source: used when present, silently skipped when absent
 RUN_CAP = 64                     # contiguous disassembly-shaped lines that make a text file an offender
@@ -73,6 +77,31 @@ def read_config():
     if not prefixes and not globs:
         sys.exit("audit_public: no purge rules in config/firewall.txt — refusing to pass on an empty forbidden set")
     return prefixes, globs, required, pending, fixtures
+
+
+def read_public_paths():
+    """The entries of config/public-paths.txt. Refuses an absent or empty list."""
+    if not PUBLIC_PATHS.exists():
+        sys.exit(f"audit_public: {PUBLIC_PATHS.relative_to(REPO)} is missing, so no path can be judged public")
+    entries = [ln.strip() for ln in PUBLIC_PATHS.read_text(encoding="utf-8").splitlines()
+               if ln.strip() and not ln.lstrip().startswith("#")]
+    if not entries:
+        sys.exit("audit_public: config/public-paths.txt lists no entries; refusing to judge the private marker")
+    return entries
+
+
+def is_public(path, entries):
+    return any(path.startswith(e) if e.endswith("/") else fnmatch.fnmatchcase(path, e) for e in entries)
+
+
+def private_marker(path):
+    """The rule id of the first `PRIVATE: R<n>` line in a text file, or None (binary files: None)."""
+    with open(path, "rb") as f:
+        data = f.read()
+    if b"\0" in data[:8192]:
+        return None
+    m = PRIVATE_RE.search(data)
+    return m.group(1).decode() if m else None
 
 
 def under_rules(path, prefixes, globs):
@@ -166,8 +195,9 @@ def main(argv):
     files = argv[argv.index("--paths") + 1:] if "--paths" in argv else tracked_files()
     prefixes, globs, required, pending, fixtures = read_config()
     hashes, n_sources = rom_hashes(required, pending, fixtures)
+    public = read_public_paths()
     offenders, top_runs = [], []
-    n_hashed = n_text = 0
+    n_hashed = n_text = n_public = 0
     for rel in files:
         p = REPO / rel
         rule = under_rules(rel, prefixes, globs)
@@ -191,10 +221,15 @@ def main(argv):
                 top_runs.append((run, rel))
             if run >= RUN_CAP:
                 offenders.append((rel, f"disassembly-shaped content: {run} contiguous lines (cap {RUN_CAP})"))
+            if is_public(rel, public):
+                n_public += 1
+                rid = private_marker(p)
+                if rid:
+                    offenders.append((rel, f"private ({rid}) on a public path"))
     top_runs.sort(reverse=True)
     print(f"audit_public: {len(files)} paths, {n_hashed} files hashed against {len(hashes)} forbidden hashes from "
           f"{n_sources} source(s), {len(prefixes) + len(globs)} purge rules, cap 50 MiB; {n_text} text files scanned for "
-          f"disassembly runs (cap {RUN_CAP} lines), longest runs: {', '.join(f'{r} {p}' for r, p in top_runs[:3]) or 'none'}")
+          f"disassembly runs (cap {RUN_CAP} lines), {n_public} on public paths checked for the private marker, longest runs: {', '.join(f'{r} {p}' for r, p in top_runs[:3]) or 'none'}")
     if offenders:
         for rel, why in offenders:
             print(f"  OFFENDER {rel}: {why}")

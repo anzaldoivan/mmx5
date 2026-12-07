@@ -8,13 +8,13 @@
 #undef func_800EFFBC_ovl24
 #undef D_800F5024_ovl24
 
-extern u8 D_800D1C27;
+extern u8 g_report_kind;
 
 void func_800F1898_ovl20(u8* arg0) {
-    func_8002385C(0, 0xFF, 0);
+    open_message_box(0, 0xFF, 0);
     arg0[3] = 0;
     arg0[2]++;
-    D_800D1C27 = 0x20;
+    g_report_kind = 0x20;
 }
 
 #include "shared/func_800F18E4_ovl20.c"

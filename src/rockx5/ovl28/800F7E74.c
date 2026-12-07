@@ -91,7 +91,7 @@ void func_800F8040_ovl28(u8* o) {
     u8* g3;
     u8* g4;
 
-    func_800317B8(o);
+    damage_player(o);
     if (func_80031DD0(o) < 0) {
         ((s32(*)())func_8004FD24)(o);
         if (*(s8*)(o + 5) == 0) {

@@ -1,8 +1,8 @@
 #include "types.h"
 
 void player_reset_charge(u8* p);
-void func_8003EE38(u8* p);
-void func_8003DF20(u8* p);
+void select_buster_shots(u8* p);
+void spawn_weapon_visuals(u8* p);
 
 void func_8003ED10(u8* p) {
     if (((s8*)p)[2] == 0) {
@@ -16,7 +16,7 @@ void func_8003ED10(u8* p) {
         }
         p[0x93] = 0;
         player_reset_charge(p);
-        func_8003EE38(p);
-        func_8003DF20(p);
+        select_buster_shots(p);
+        spawn_weapon_visuals(p);
     }
 }

@@ -5,7 +5,7 @@
 void func_800F70DC_ovl09(u8* obj) {
     u8* p;
 
-    func_800317B8(obj);
+    damage_player(obj);
     if (--*(s32*)(obj + 0x8C) == 0) {
         obj[4] = 2;
     }

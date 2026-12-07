@@ -11,7 +11,7 @@ void func_800FAF7C_ovl52(u8* arg0) {
     if (t == 1) {
         func_8002C1C8();
         *(u16*)(arg0 + 4) = 0;
-        func_8002385C(0x4E, 0xFF, 0);
+        open_message_box(0x4E, 0xFF, 0);
         arg0[1]++;
     }
 }

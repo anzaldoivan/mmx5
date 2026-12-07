@@ -12,7 +12,7 @@ void func_800FAD14_ovl01(u8* arg0) {
     s32 lim;
 
     lim = 0x40;
-    if (D_800D1C0C.s != 0xC) {
+    if (g_stage.s != 0xC) {
         lim = 0x120;
     }
     animate_object(arg0);

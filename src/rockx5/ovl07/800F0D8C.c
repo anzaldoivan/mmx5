@@ -10,7 +10,7 @@ void func_800F0D8C_ovl07(u8* arg0) {
     *(s32*)(arg0 + 0x24) = 0;
     arg0[5]++;
     D_8009A175 = 0;
-    func_8003D29C(0x17, 0x40);
+    start_player_event(0x17, 0x40);
 }
 
 extern u8 D_80093E66;
@@ -83,7 +83,7 @@ void func_800F0FE8_ovl07(u8* arg0) {
         if ((p[0xA1] & 1) || ((s8*)p)[0x26] == 0) {
             arg0[5] = 9;
         } else {
-            ((s32(*)())func_8002385C)(0x37, 0xFF, 0);
+            ((s32(*)())open_message_box)(0x37, 0xFF, 0);
             arg0[5]++;
         }
     }
@@ -102,20 +102,20 @@ void func_800F1078_ovl07(u8* arg0) {
             p[1] = 0x3B;
             p[2] = 0;
         }
-        ((s32(*)())func_8003D29C)(0x1F, 0x40);
+        ((s32(*)())start_player_event)(0x1F, 0x40);
         arg0[5]++;
     }
 }
 
-void func_800F10E8_ovl07(u8* arg0) {
+void show_navigator_message_ovl07(u8* arg0) {
     u8* p;
 
     p = g_playthrough_state.u;
     if (((s8*)p)[0x27] == 3) {
         if (((s8*)p)[0x26] == 8) {
-            func_8002385C(0x38, 0xFF, 0);
+            open_message_box(0x38, 0xFF, 0);
         } else {
-            func_8002385C(0x39, 0xFF, 0);
+            open_message_box(0x39, 0xFF, 0);
         }
         arg0[5]++;
     }

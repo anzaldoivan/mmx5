@@ -12,11 +12,11 @@
 #undef D_800FB5F0_ovl58
 
 extern signed char D_8009A424;
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
 void func_800FAB48_ovl56(Ovl45State* a) {
     if (D_8009A424 == 0) {
-        func_800177B0(0x1B, 0x7F);
+        start_xa_bgm(0x1B, 0x7F);
         a->unk1++;
         a->unk4 = 0;
     }
@@ -51,7 +51,7 @@ void func_800FAC30_ovl56(UnkObj* arg0) {
     arg0->unk4++;
     if (arg0->unk4 >= 60) {
         *(s32*)p->pad60 = 0x800000;
-        func_8002385C(0x5E, 0xFF, 0);
+        open_message_box(0x5E, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -75,7 +75,7 @@ void func_800FAD14_ovl56(Ovl45State* arg0) {
     ((s32(*)())load_palette)(0x50, D_800FC500_ovl56, 0x10);
     if (arg0->unk4 >= 0x3C) {
         arg0->unk1++;
-        func_8002385C(0x5F, 0xFF, 0);
+        open_message_box(0x5F, 0xFF, 0);
     }
 }
 
@@ -106,7 +106,7 @@ void func_800FAE8C_ovl56(UnkObj* arg0) {
     *(s32*)p->pad60 += 0x3BBBB;
     arg0->unk4++;
     if (arg0->unk4 >= 30) {
-        func_8002385C(0x60, 0xFF, 0);
+        open_message_box(0x60, 0xFF, 0);
         p->unk62 = 0x170;
         p->unkA0 = 1;
         arg0->unk4 = 0;
@@ -138,7 +138,7 @@ void func_800FB010_ovl56(UnkObj* e) {
         func_80028B18(1, 0x70, 0x230, D_800FBE34_ovl56);
         p[0xA0] = 1;
         e->unk4 = 0;
-        func_8002385C(0x62, 0xFF, 0);
+        open_message_box(0x62, 0xFF, 0);
         e->unk1++;
     }
 }
@@ -170,7 +170,7 @@ void func_800FB1E8_ovl56(UnkObj* arg0) {
         D_800D50DC = 0;
         func_8002C1C8();
         D_80093DE0 = 0xFFFF;
-        func_8002385C(0x63, 0xFF, 0);
+        open_message_box(0x63, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -267,11 +267,11 @@ void func_800FB6AC_ovl56(u8* e) {
 }
 
 extern u8 D_800D1F3C;
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
-void func_800FB72C_ovl56(u8* arg0) {
+void start_alive_light_bgm_ovl56(u8* arg0) {
     if (D_800D1F3C == 0) {
-        func_800177B0(0x13, 0x7F);
+        start_xa_bgm(0x13, 0x7F);
         arg0[1]++;
     }
 }
@@ -293,7 +293,7 @@ void func_800FB774_ovl56(u8* arg0) {
 
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern s32 func_80017E54(s32);
 extern u8 D_80091C44;
 
@@ -305,7 +305,7 @@ void func_800FB7E8_ovl56(u8* arg0) {
             D_8009A42E += 0x20;
         }
         if (D_80093E68 >= 0x7C00) {
-            func_800132F8(8);
+            start_fade_out(8);
             func_80017E54(3);
             arg0[1]++;
         }
@@ -330,19 +330,19 @@ void func_800FB88C_ovl56(u8* a0) {
     }
 }
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_800FB90C_ovl56(u8* o) {
-    func_80013288(2);
+    start_fade_in(2);
     o[1]++;
 }
 
 extern signed char D_8009A424;
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
-void func_800FB940_ovl56(Actor50* a) {
+void start_alive_finale_bgm_ovl56(Actor50* a) {
     if (D_8009A424 == 0) {
-        func_800177B0(2, 0x7F);
+        start_xa_bgm(2, 0x7F);
         a->step++;
     }
 }
@@ -351,7 +351,7 @@ extern u8 D_800D1F3C;
 
 void func_800FB988_ovl56(u8* arg0) {
     if (D_800D1F3C == 2) {
-        func_8002385C(0x69, 0xFF, 0);
+        open_message_box(0x69, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -389,7 +389,7 @@ void func_800FBA4C_ovl56(UnkObj* arg0) {
         p->unkA0 = 1;
         arg0->unk4 = 0;
         arg0->unk6 = 0;
-        func_8002385C(0x6A, 0xFF, 0);
+        open_message_box(0x6A, 0xFF, 0);
         arg0->pad2[0] = 3;
         arg0->unk1++;
     }
@@ -433,7 +433,7 @@ void func_800FBB74_ovl56(UnkObj* arg0) {
     if (arg0->unk4 >= 30) {
         *(s16*)(p + 0xA) = 0x180;
         p[0x4C] = 1;
-        func_8002385C(0x6B, 0xFF, 0);
+        open_message_box(0x6B, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -478,12 +478,12 @@ void func_800FBCFC_ovl56(UnkObj* arg0) {
     }
 }
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern s32 func_80017E54(s32);
 
 void func_800FBD48_ovl56(u8* arg0) {
     if (++*(s16*)(arg0 + 4) >= 300) {
-        func_800132F8(8);
+        start_fade_out(8);
         arg0[1]++;
         func_80017E54(3);
     }

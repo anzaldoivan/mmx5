@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 
 extern void (*D_800FBE2C_ovl10[])(u8*);
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_80076060[];
 
@@ -14,7 +14,7 @@ void func_800F320C_ovl10(u8* a0) {
     u8 c;
 
     if (((s8*)a0)[5] != 7) {
-        lim = D_800D1CA2 / 3;
+        lim = g_boss_bar_size / 3;
         if (((s8*)a0)[0x5C] < lim) {
             if (a0[0x8A] == 1) {
                 a0[0x8E] = 1;
@@ -44,7 +44,7 @@ void func_800F320C_ovl10(u8* a0) {
                 a0[5] = 6;
                 a0[6] = 0;
             } else {
-                D_8009A11A = 1;
+                g_player_no_damage = 1;
                 a0[4] = 2;
                 a0[5] = 0;
                 return;
@@ -78,7 +78,7 @@ void func_800F320C_ovl10(u8* a0) {
         }
     }
     if (((s8*)a0)[5] != 1) {
-        func_800317B8(a0);
+        damage_player(a0);
     }
     func_8002D9EC(a0, 0x60, 0x60);
     if (((s8*)a0)[2] != 0) {

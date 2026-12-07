@@ -12,7 +12,7 @@ void func_80029184(u8* o) {
 
     if (*(s16*)(o + 0x1C) < *(s16*)(o + 0xA)) {
         *(s16*)(o + 0xA) = *(u16*)(o + 0x1C);
-        if (D_800D1C0C.s == 5 && (s8)g_Player[0xD5] != 0) {
+        if (g_stage.s == 5 && (s8)g_Player[0xD5] != 0) {
             goto skip; // !FAKE: goto kept for the matching branch layout
         }
         lim = *(u16*)(o + 0x1C) + 0x140;
@@ -23,7 +23,7 @@ void func_80029184(u8* o) {
     }
     if (*(s16*)(o + 0x1E) >= *(s16*)(o + 0xA)) {
         *(s16*)(o + 0xA) = *(u16*)(o + 0x1E);
-        if (D_800D1C0C.s == 5 && (s8)g_Player[0xD5] != 0) {
+        if (g_stage.s == 5 && (s8)g_Player[0xD5] != 0) {
             goto skip; // !FAKE: goto kept for the matching branch layout
         }
         p2 = g_Player;

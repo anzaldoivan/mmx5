@@ -10,7 +10,7 @@ void func_800FAC40_ovl38(u8* arg0) {
     arg0[6] = 0;
     *(s16*)(D_1F80004C.bytes + 0x84) = 0;
     if (D_1F80004C.bytes[0x90] == 0) {
-        if (D_800D1CA2 / 2 >= *(s8*)(arg0 + 0x5C)) {
+        if (g_boss_bar_size / 2 >= *(s8*)(arg0 + 0x5C)) {
             D_1F80004C.bytes[0x8E] = random_byte() & 7;
             D_1F80004C.bytes[0x8F] = 0;
             D_1F80004C.bytes[0x90] = 1;

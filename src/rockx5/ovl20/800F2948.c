@@ -31,10 +31,10 @@ void func_800F29A0_ovl20(u8* a0) {
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
 
-extern u8 D_800D1C78[];
+extern u8 g_sub_tank2_level[];
 
 void func_800F2A28_ovl20(u8* a0) {
-    if (D_800D1C78[1] >= 5) {
+    if (g_sub_tank2_level[1] >= 5) {
         clear_object_slot();
     } else {
         func_8002D9EC(a0, 0x40, 0x40);

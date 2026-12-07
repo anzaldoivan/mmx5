@@ -21,9 +21,9 @@ void func_800FAE28_ovl01(u8* obj) {
             r = get_launch_variant();
             a = 0x2B;
             if (r == 0 || (get_launch_variant() == st && (a = 0x5D, 1))) {
-                func_8002385C(a, 0xFF, *(u8*)(p + 0x2E));
+                open_message_box(a, 0xFF, *(u8*)(p + 0x2E));
             } else {
-                func_8002385C(0x5D, 0xFF, *(u8*)(p + 0x2E));
+                open_message_box(0x5D, 0xFF, *(u8*)(p + 0x2E));
             }
             g_playthrough_state.s[0x2E] = 1;
         }

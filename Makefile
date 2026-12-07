@@ -57,6 +57,8 @@ format-check:
 # plant unconditionally (trap). Second control: plants game-free text as a .cue (FW_IMG), requires the audit to FAIL
 # naming it by the disc-image path rule. Third: the fixture under patches/ (a published path), must FAIL naming it.
 # Fourth: game-free text under assets/ (FW_ASSET), must FAIL naming it by the assets/ purge rule.
+# Private control: a text file with the private marker (R232) at a public path (FW_PRIV) must FAIL naming it private.
+# The same file on a private path (FW_PRIV_OK) must pass. The recipe spells the marker split so this file never holds it.
 # Fifth: game-free text in each version folder (FW_VER: every registered version) under each of build/, asm/,
 # assets/, expected/ and extracted/, must FAIL naming its purge rule (extracted/: the version-folder glob). Empty plant
 # folders are removed; rmdir leaves a populated one (extracted/us/) in place.
@@ -65,6 +67,8 @@ FW_PLANT := .run/firewall-control/planted.bin
 FW_IMG := .run/firewall-control/planted.cue
 FW_PATCH := patches/firewall-planted.bin
 FW_ASSET := $(ASSETS)/firewall-planted.bin
+FW_PRIV := patches/_plant/firewall-private.txt
+FW_PRIV_OK := docs/leads/firewall-private.txt
 FW_ASSET_RULE := purge path (assets/)# layout: other-tree the firewall rule name, not a build path
 FW_VER = $(sort $(VERSIONS))# every registered version (mk/fleet.mk VERSIONS)
 FW_VER_ROOTS := build asm assets expected extracted# layout: other-tree the firewall's roots, not build paths
@@ -72,7 +76,7 @@ FW_VER_DIRS = $(foreach r,$(FW_VER_ROOTS),$(addprefix $(r)/,$(FW_VER)))
 FW_VER_PLANTS = $(addsuffix /firewall-planted.bin,$(FW_VER_DIRS))
 FW_VER_EXT_RULE := glob:extracted/??/[!m]*# layout: other-tree the firewall rule name, not a build path
 firewall-check:
-	@set -u; trap 'rm -f $(FW_PLANT) $(FW_IMG) $(FW_PATCH) $(FW_ASSET) $(FW_VER_PLANTS); rmdir patches $(FW_VER_DIRS) 2>/dev/null; true' EXIT; \
+	@set -u; trap 'rm -f $(FW_PLANT) $(FW_IMG) $(FW_PATCH) $(FW_ASSET) $(FW_PRIV) $(FW_PRIV_OK) $(FW_VER_PLANTS); rmdir patches $(dir $(FW_PRIV_OK)) $(FW_VER_DIRS) 2>/dev/null; true' EXIT; \
 	mkdir -p .run/firewall-control && printf 'DECOMP-FIXTURE!!' > $(FW_PLANT) || { echo "firewall-check: cannot plant control"; exit 1; }; \
 	out=$$($(PY) tools/audit_public.py --paths $(FW_PLANT) 2>&1); rc=$$?; \
 	rm -f $(FW_PLANT); \
@@ -90,6 +94,15 @@ firewall-check:
 	[ $$rc -eq 1 ] || { echo "firewall-check: patches control: audit exit $$rc, want 1"; exit 1; }; \
 	printf '%s\n' "$$out" | grep -qF 'OFFENDER $(FW_PATCH): game-derived content' || { echo "firewall-check: patches control not reported as game-derived content"; exit 1; }; \
 	echo "firewall-check: patches control caught"; \
+	mkdir -p $(dir $(FW_PRIV_OK)) && printf '%s: R232\n' PRIVATE > $(FW_PRIV) && cp $(FW_PRIV) $(FW_PRIV_OK) || { echo "firewall-check: cannot plant private control"; exit 1; }; \
+	out=$$($(PY) tools/audit_public.py --paths $(FW_PRIV) 2>&1); rc=$$?; \
+	rm -f $(FW_PRIV); \
+	[ $$rc -eq 1 ] || { echo "firewall-check: private control: audit exit $$rc, want 1"; exit 1; }; \
+	printf '%s\n' "$$out" | grep -qF 'OFFENDER $(FW_PRIV): private (R232) on a public path' || { echo "firewall-check: private control not reported as private on a public path"; exit 1; }; \
+	out=$$($(PY) tools/audit_public.py --paths $(FW_PRIV_OK) 2>&1); rc=$$?; \
+	rm -f $(FW_PRIV_OK); \
+	[ $$rc -eq 0 ] || { echo "firewall-check: private control on a private path: audit exit $$rc, want 0"; printf '%s\n' "$$out"; exit 1; }; \
+	echo "firewall-check: private control caught"; \
 	mkdir -p $(ASSETS) && printf 'ASSET-CONTROL\n' > $(FW_ASSET) || { echo "firewall-check: cannot plant assets control"; exit 1; }; \
 	out=$$($(PY) tools/audit_public.py --paths $(FW_ASSET) 2>&1); rc=$$?; \
 	rm -f $(FW_ASSET); \

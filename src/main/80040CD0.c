@@ -57,7 +57,7 @@ void func_80040D24(u8* obj) {
 }
 
 extern s32 player_nova_strike_hit_wall(u8* obj);
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 extern void func_8003AA4C(u8* arg0);
 extern s8 D_800D1C1C;
 
@@ -76,7 +76,7 @@ void func_80040E14(u8* obj) {
         }
         obj[0xF3] = 0;
         D_800D1C1C = 0;
-        func_8003C5D8(obj);
+        refresh_player_palette(obj);
         func_8003AA4C(obj);
     } else {
         obj[0xF4] = t - 1;

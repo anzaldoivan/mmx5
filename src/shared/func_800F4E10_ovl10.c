@@ -15,7 +15,7 @@ void func_800F4E10_ovl10(Obj* obj) {
         }
     }
     if (g_playthrough_state.s[0xC] != 0xC && obj->timer == 0x104) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
     }
     if (--obj->timer == 0) {
         obj->timer = 0xF0;

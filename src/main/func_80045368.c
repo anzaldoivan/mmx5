@@ -6,7 +6,7 @@
 extern u8 D_80076E34[];
 extern u8 D_80076E38[];
 extern u8 D_80076E4C[];
-extern s32 D_8009A19C;
+extern s32 g_player_parts;
 
 void func_80045368(u8* obj) {
     s32 kind;
@@ -31,7 +31,7 @@ void func_80045368(u8* obj) {
         obj[0x16] = 0;
         obj[0x64] = 1;
         *(u8**)(obj + 0x68) = D_80076E4C;
-        if (D_8009A19C & 0x200) {
+        if (g_player_parts & 0x200) {
             *(s32*)(obj + 0x20) = 0xD0000;
         } else {
             *(s32*)(obj + 0x20) = 0xB0000;

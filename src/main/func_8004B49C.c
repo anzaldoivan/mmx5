@@ -9,7 +9,7 @@ extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
 extern void load_buffered_palette(s32 arg0, s32 arg1, s32 arg2);
 extern u8 D_80077498[][3];
 extern u8 D_8007B3D8[];
-extern u8 D_800D1C4A;
+extern u8 g_unlock_flags;
 
 void func_8004B49C(u8* obj, u8* g) {
     u8* b;
@@ -103,7 +103,7 @@ void func_8004B49C(u8* obj, u8* g) {
         snd = D_80077498[id - 0x18][0];
         st = D_80077498[id - 0x18][1];
         if (st == 3) {
-            if (D_800D1C4A & 0x10) {
+            if (g_unlock_flags & 0x10) {
                 st = 0x4E;
                 if (*(s32*)(g + 0xFC) & 0x4000) {
                     st = 0x4D;

@@ -9,7 +9,7 @@ extern u16 D_800F5A28_ovl20[][2];
 extern u16 D_800F5A68_ovl20[][2];
 extern u16 D_800F5A78_ovl20[][2];
 extern u16 D_800F5A88_ovl20[][2];
-extern u8 D_800D1CCB;
+extern u8 g_route_flags;
 
 #define D_800D1C00_as_View800F4990 (*(View800F4990*)&g_playthrough_state)
 
@@ -51,7 +51,7 @@ void func_800F4990_ovl20(u8* obj) {
             *(u16*)(obj + 0xA) = D_800F5A68_ovl20[c - 8][0];
             *(u16*)(obj + 0xE) = D_800F5A68_ovl20[c - 8][1];
             n = c - 8;
-            if (D_800D1CCB & 1) {
+            if (g_route_flags & 1) {
                 n = c - 4;
             }
             set_animation_frame(obj, 1, n);
@@ -73,7 +73,7 @@ void func_800F4990_ovl20(u8* obj) {
             set_animation_frame(obj, 2, n);
             obj[4] = 3;
         } else if (c == 16) {
-            if (D_800D1CCB & 1) {
+            if (g_route_flags & 1) {
                 set_animation_frame(obj, 3, 1);
             } else {
                 set_animation_frame(obj, 3, 0);

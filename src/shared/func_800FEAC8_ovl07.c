@@ -10,7 +10,7 @@ void func_800FEAC8_ovl07(EntFEAC8* a0) {
     if ((s8)a0->unk7C->unk6 == 6 || (s8)a0->unk7C->unk5 != 9) {
         a0->unk4 = 2;
     } else {
-        func_800317B8(a0);
+        damage_player(a0);
     }
 }
 

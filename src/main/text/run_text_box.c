@@ -10,7 +10,7 @@ void run_text_box(void) {
     if (D_80091C38.y_pos.bytes[0] != 0) {
         func_80023CC0(&D_80091C38);
     } else if (M2C_FIELD(&D_80091C38, s16*, 0x10) != 0) {
-        ((void (*)(u16, u8, u8))func_8002385C)(
+        ((void (*)(u16, u8, u8))open_message_box)(
             M2C_FIELD(&D_80091C38, s16*, 0x10) & ~0x8000, 0xFF, 0);
     }
 }

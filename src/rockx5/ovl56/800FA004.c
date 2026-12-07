@@ -78,7 +78,7 @@ void func_800FA5C8_ovl56(u8* arg) {
                       *(s16*)(arg + 4), 0x5A);
         load_palette(0xE0, D_800FD500_ovl56, 0x10);
         arg[1]++;
-        func_8002385C(0x67, 0xFF, 0);
+        open_message_box(0x67, 0xFF, 0);
     }
 }
 
@@ -110,7 +110,7 @@ void func_800FA6E4_ovl56(u8* arg) {
         D_80093DD0[7] = -1;
         D_80093DD0[10] = 0xFFFF;
         arg[1]++;
-        func_8002385C(0x68, 0xFF, 0);
+        open_message_box(0x68, 0xFF, 0);
     }
 }
 
@@ -137,7 +137,7 @@ void func_800FA834_ovl56(Ovl45State* arg0) {
                       0x5A - arg0->unk4, 0x5A);
         load_palette(0x140, D_800FD100_ovl56, 0x10);
         arg0->unk1++;
-        func_8002385C(0x6C, 0xFF, 0);
+        open_message_box(0x6C, 0xFF, 0);
     }
 }
 

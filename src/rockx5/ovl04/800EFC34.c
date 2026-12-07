@@ -12,7 +12,7 @@ void func_800EFC34_ovl04(u8* arg0) {
         *(s16*)(q + 0x1E) = v;
         arg0[6]++;
     } else if (*(s16*)(p + 0xA) >= 0xBD0) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
     }
 }
 
@@ -68,31 +68,31 @@ extern s16 D_8009A21E;
 
 void func_800EFE20_ovl04(u8* arg0) {
     if (D_8009A0AA >= 0xCBD) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
         D_8009A21E = 0xC80;
         arg0[6]++;
     }
 }
 
-extern s8 D_8009A0A5;
-extern s16 D_8009A202;
+extern s8 g_player_action;
+extern s16 g_camera_x;
 
 void func_800EFE78_ovl04(u8* a0) {
-    if (D_8009A0A5 == 20 && D_8009A202 == 0xC80) {
+    if (g_player_action == 20 && g_camera_x == 0xC80) {
         play_sound(5, 10, 0);
         a0[6]++;
     }
 }
 
 extern s8* D_80102FD8_ovl04;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern void func_8003B65C(void*);
 
 void func_800EFED8_ovl04(u8* a0) {
     u8* p;
 
     if (*D_80102FD8_ovl04 == 0) {
-        D_800D1C1D = 4;
+        g_checkpoint = 4;
         func_8003B65C(g_Player);
         p = D_8009A1F8.u;
         *(s16*)(p + 0x2A) = 0x2D0;

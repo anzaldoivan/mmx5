@@ -3,15 +3,15 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 s32 func_8004FC64(u8* a0);
 
 void func_800F0EB8_ovl08(u8* a0) {
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         animate_object();
         move_object(a0);
     }
-    if (func_800317B8(a0) != 0) {
+    if (damage_player(a0) != 0) {
         goto store2;
     }
     if (func_80031DD0(a0) < 0) {

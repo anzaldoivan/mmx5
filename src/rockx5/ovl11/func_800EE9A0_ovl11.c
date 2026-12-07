@@ -2,14 +2,14 @@
 #include "mmx5/globals.h"
 
 extern s32 rsin(s32);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void* D_800F8F94_ovl11[];
 
 void func_800EE9A0_ovl11(u8* obj) {
     s32 v;
     u8* p;
 
-    if (D_8009A197 != 0) {
+    if (g_player_dark_hold_state != 0) {
         return;
     }
     ((void (*)(u8*))D_800F8F94_ovl11[(s8)obj[4]])(obj);

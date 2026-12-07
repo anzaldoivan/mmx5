@@ -21,7 +21,7 @@ u8* func_8004FF94(s32 arg0, s16 x, s16 y, u8 arg3) {
         *(s16*)(p + 0xC) = 0;
         p[0x15] = 0;
         p[0x14] = 0;
-        if (D_800D1C0C.h == 6) {
+        if (g_stage.h == 6) {
             p[0x16] = 0x11;
         } else {
             p[0x16] = 1;

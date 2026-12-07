@@ -49,7 +49,7 @@ void func_800F96C4_ovl04(u8* obj) {
 
 extern u8* func_8002C938();
 extern u8* func_8002D210();
-extern u8 D_800D1C2A[];
+extern u8 g_select_slot[];
 
 void func_800F984C_ovl04(u8* obj) {
     u8 state;
@@ -117,7 +117,7 @@ void func_800F984C_ovl04(u8* obj) {
                 obj[0x8D] = 0;
                 obj[6] += 3;
             } else {
-                D_800D1C2A[1] = 2;
+                g_select_slot[1] = 2;
                 q = func_8002D1A4();
                 if (q != 0) {
                     q[0] = 0x41;

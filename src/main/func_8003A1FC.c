@@ -2,7 +2,7 @@
 #include "include_asm.h"
 #include "mmx5/version.h"
 
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 
 void func_8003A1FC(u8* obj) {
     u32 lim;
@@ -40,7 +40,7 @@ void func_8003A1FC(u8* obj) {
             if (*(s8*)(obj + 2) != 0) {
                 obj[0x7A] = 0;
             }
-            func_8003C5D8(obj);
+            refresh_player_palette(obj);
         }
     }
 }

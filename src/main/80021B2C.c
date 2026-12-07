@@ -6,7 +6,7 @@
 
 extern void SetDispMask(s32);
 extern void func_80012EAC(void);
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern void func_80016384(void);
 extern void func_8001E6AC(void);
 extern void func_800211C4(void*, s32);
@@ -40,7 +40,7 @@ void func_80021B2C(u8* arg0) {
         }
         play_sound(0, 0x22, 0);
         if (base[7] == 0) {
-            func_800132F8(8);
+            start_fade_out(8);
             v = 2;
             goto store; // !FAKE: goto kept for the matching branch layout
         }
@@ -116,7 +116,7 @@ void func_80021B2C(u8* arg0) {
     }
 }
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern void func_8002002C(s32);
 extern u8* func_8002D2DC(void);
 extern u8 D_8007113C[];
@@ -150,7 +150,7 @@ void func_80021DC8(u8* arg0) {
         *(s16*)(p + 0xA) = 0x78;
     }
     func_8002002C(0);
-    func_80013288(8);
+    start_fade_in(8);
 }
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8001FF78.c, AGPL-3.0 (THIRD_PARTY.md). */

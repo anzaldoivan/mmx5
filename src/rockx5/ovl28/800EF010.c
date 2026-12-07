@@ -2,10 +2,10 @@
 #include "mmx5/ovl28.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800EF010_ovl28(u8* arg0) {
-    if (D_800D1C1D >= 2) {
+    if (g_checkpoint >= 2) {
         arg0[5] = 1;
     } else {
         arg0[5] = 0;

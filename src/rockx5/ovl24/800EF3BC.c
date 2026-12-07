@@ -3,7 +3,7 @@
 
 #define D_800D1C28_as_s8 (*(s8*)&D_800D1C28)
 
-extern s32 func_800EFAF8_ovl24(u8* arg0, s8 arg1);
+extern s32 complete_upgrade_timer_ovl24(u8* arg0, s8 arg1);
 extern void func_800F0CC0_ovl24(u8* arg0, u8 arg1, s8 arg2, s32 arg3, s32 arg4);
 extern u16 D_800F4E80_ovl24;
 extern u16 D_800F5F74_ovl24;
@@ -16,7 +16,7 @@ extern s8 D_800F5F7E_ovl24;
 
 void func_800EF3BC_ovl24(u8* arg0) {
     while (D_800F5F7B_ovl24 < 0x20) {
-        if (func_800EFAF8_ovl24(arg0, D_800F5F7B_ovl24) != 0) {
+        if (complete_upgrade_timer_ovl24(arg0, D_800F5F7B_ovl24) != 0) {
             if (D_800F5F7C_ovl24 == 0) {
                 func_800F0CC0_ovl24(arg0, 0x94, 1, 0xA0, 0x74);
             }

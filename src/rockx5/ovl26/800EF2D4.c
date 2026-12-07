@@ -11,7 +11,7 @@
 extern s32 func_8002D800(u8* a0);
 extern s16 D_8009A0AE;
 extern s32 D_800E92F8;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800EF308_ovl26(u8* obj) {
     u8* p;
@@ -20,7 +20,7 @@ void func_800EF308_ovl26(u8* obj) {
     if (func_8002D800(obj) == 0) {
         p = *(u8**)(obj + 0x18);
         y = *(s16*)(p + 0xC);
-        if (D_8009A206.s < y) {
+        if (g_camera_y.s < y) {
             return;
         }
         if (D_8009A0AE < y + 0x30) {
@@ -30,7 +30,7 @@ void func_800EF308_ovl26(u8* obj) {
         obj[4]++;
         if (((s8*)obj)[2] == 0) {
             D_800E92F8 = 1;
-            D_800D1C1D = 1;
+            g_checkpoint = 1;
         }
     } else {
         func_8002D760(obj);

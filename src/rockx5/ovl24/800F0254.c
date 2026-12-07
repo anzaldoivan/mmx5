@@ -1,13 +1,14 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A169;
+extern u8 g_player_stages_cleared;
 
 void func_800F0254_ovl24(u8* a0) {
     u8* p = g_playthrough_state.u;
     u8* q;
 
-    if (((s8*)p)[0x27] == 0 && !((D_8009A169 >> (((s8*)p)[0x26] - 1)) & 1)) {
+    if (((s8*)p)[0x27] == 0 &&
+        !((g_player_stages_cleared >> (((s8*)p)[0x26] - 1)) & 1)) {
         a0[2] = 1;
         return;
     }
@@ -21,7 +22,7 @@ void func_800F0254_ovl24(u8* a0) {
 }
 
 void func_800F02CC_ovl24(u8* arg0) {
-    func_8002385C(0, 0xFF, 0);
+    open_message_box(0, 0xFF, 0);
     arg0[2]++;
 }
 

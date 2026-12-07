@@ -5,7 +5,7 @@
 #include "mmx5/movement.h"
 #include "mmx5/graphics.h"
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800F52EC_ovl05[])(u8*);
 extern u8 D_800F52B4_ovl05[];
 extern void func_800F0990_ovl05(u8* obj);
@@ -15,14 +15,14 @@ extern void func_80054440(u8* a0, s32 a1);
 void func_800EF9BC_ovl05(u8* obj) {
     s32 r;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         func_800F0990_ovl05(obj);
         animate_object(obj);
         D_800F52EC_ovl05[*(signed char*)(obj + 5)](obj);
     }
-    func_800317B8(obj);
+    damage_player(obj);
     D_1F80004C.bytes[0x85] = 0;
     r = func_80031DD0(obj);
     if (r < 0) {
@@ -53,14 +53,14 @@ void func_800EF9BC_ovl05(u8* obj) {
     func_8002FB58(obj);
 }
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800EFB28_ovl05(u8* o) {
     s32 d;
 
     if (--*(s16*)(o + 0x7C) == -1 || D_1F80004C.bytes[0x85] != 0) {
         o[6]++;
-    } else if (D_800D1C44 == 0) {
+    } else if (g_character == 0) {
         d = D_8009A0AA - *(s16*)(o + 0xA);
         if ((d >= 0) ? (d < 0x90) : (*(s16*)(o + 0xA) - D_8009A0AA < 0x90)) {
             o[6]++;

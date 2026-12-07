@@ -57,7 +57,7 @@ void func_800EF5E8_ovl12(u8* p) {
     s16 b;
     s32 d;
 
-    func_800317B8(p);
+    damage_player(p);
     func_80031DD0(p);
     switch (*(s8*)(p + 5)) {
     case 0:
@@ -127,7 +127,7 @@ void func_800EF7EC_ovl12(u8* arg0) {
     u8* p;
     u8* o;
 
-    func_800317B8(arg0);
+    damage_player(arg0);
     switch (*(s8*)(arg0 + 5)) {
     case 0:
         if (*(s16*)(arg0 + 0xE) >= D_8009A0AE - 0x12) {

@@ -7,8 +7,8 @@ planned work, item by item.
 
 The census counts 7647 game functions. The numbers come from [docs/progress.md](progress.md).
 
-- 7553 functions have the status finished: they are in C, and the build is byte-identical. That is 98.8%.
-- 94 functions are open: they are still in assembly, and each one has a ledger row. That is 1.2%.
+- 7572 functions have the status finished: they are in C, and the build is byte-identical. That is 99.0%.
+- 75 functions are open: they are still in assembly, and each one has a ledger row. That is 1.0%.
 - 100 functions have a name. That is 1.3%.
 
 The current work is Generation 5, the other regions of the game. Generation 4 left a clean final repository. Each file
@@ -147,3 +147,20 @@ build.
   C code selects a JP difference with `#if VERSION >= VER_US` and puts JP under `#else`. A JP-only function is named
   `func_jp_<address>`. Its census row keys by its own JP address. The JP-only unit `src/main/func_jp_80011EB8.c` builds
   with gcc 2.7.2.
+
+### 5.3: Matching recovery
+
+- Status: done
+- What and why: Phase 5.3 brings earlier private matching work into the native build. Each match is banked
+  byte-identical in US, EU and JP through the wave gate. A gain is the census difference, never an outside count.
+- Result: After `make clean`, `make check-all PY=PY` prints `check-all: 3 of 3 versions green (us, eu, jp)`. The US
+  census counts 7572 of 7647 game functions in C and 75 ledger rows (was 7553 and 94). The EU census counts 7571 in C
+  and 76 ledger rows. The JP census counts 7580 of 7656 in C and 76 ledger rows.
+- Code: The PSY-Q member `S_CRWA` builds from C with its own per-object compiler recipe. It is vendor C, so it does
+  not change the game count. Three negative controls show that the build catches a wrong or stale recipe.
+
+### 5.4: The Addendum footprint and our own patches
+
+- Status: next
+- What and why: A private footprint map shows which US functions and data blocks the Addendum v2.1.4 changes. The
+  developer picks 2 or 3 of its features. Each feature becomes our own patch set, and a replay proves it.

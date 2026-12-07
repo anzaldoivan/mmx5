@@ -3,13 +3,13 @@
 
 extern void func_8002A600(s32, s32, s32);
 extern u8* func_8002C938();
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800EF7EC_ovl04(u8* arg0) {
     u8* p;
 
-    if (D_8009A0A5 == 2) {
-        func_8003D29C(0x1D, 0x40);
+    if (g_player_action == 2) {
+        start_player_event(0x1D, 0x40);
         func_8002A600(0x20, 2, 1);
         p = func_8002C938();
         if (p != 0) {
@@ -21,14 +21,14 @@ void func_800EF7EC_ovl04(u8* arg0) {
     }
 }
 
-extern s16 D_8009A202;
-extern s8 D_800D1C1D;
+extern s16 g_camera_x;
+extern s8 g_checkpoint;
 
 void func_800EF86C_ovl04(u8* a0) {
-    if (D_8009A202 >= 0x230) {
+    if (g_camera_x >= 0x230) {
         func_8003D2C4();
-        func_8003D29C(0x14, 0);
-        D_800D1C1D = 1;
+        start_player_event(0x14, 0);
+        g_checkpoint = 1;
         a0[6] = 0;
         a0[5]++;
     }

@@ -15,14 +15,14 @@ void update_hover(u8* arg0) {
     }
 }
 
-extern void func_8003C5D8(void);
+extern void refresh_player_palette(void);
 extern void func_8003AA4C(u8* arg0);
 extern void (*D_80074D04[])(u8*);
 
 void func_800402DC(u8* arg0) {
     if (((s8*)arg0)[0xD3] != 0) {
         arg0[0xF3] = 0;
-        func_8003C5D8();
+        refresh_player_palette();
         func_8003AA4C(arg0);
     } else {
         animate_object(arg0);
@@ -33,7 +33,7 @@ void func_800402DC(u8* arg0) {
 extern void func_8003A94C(void);
 extern void (*D_80074D10[])(Obj440A8*);
 
-void func_80040350(Obj440A8* obj) {
+void update_falcon_dash(Obj440A8* obj) {
     if (obj->unkD3 != 0) {
         func_8003A94C();
         return;

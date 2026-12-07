@@ -57,6 +57,6 @@ void func_80056BB4(u8* arg0) {
         }
         *cell = mask | *cell;
     }
-    ((s32(*)())func_8003D29C)(0x14, p[0x15]);
+    ((s32(*)())start_player_event)(0x14, p[0x15]);
     arg0[4]++;
 }

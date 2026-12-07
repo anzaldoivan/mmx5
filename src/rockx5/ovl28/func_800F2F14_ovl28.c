@@ -14,7 +14,7 @@ void func_800F2F14_ovl28(u8* obj) {
     u8* b2;
 
     r = random_byte() & 0xF;
-    if (D_800D1CA2 / 2 < *(s8*)(obj + 0x5C)) {
+    if (g_boss_bar_size / 2 < *(s8*)(obj + 0x5C)) {
         if (!(D_8009A420_as_s32 & 1)) {
             u8* b = g_Player;
             s32 dz = *(s16*)(obj + 0xE) - *(s16*)(b + 0xE);

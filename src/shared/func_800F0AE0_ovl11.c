@@ -36,7 +36,7 @@ void func_800F0AE0_ovl11(u8* obj) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800F0BE8_ovl11(void* arg0) {
     s32 var_v0;
@@ -49,7 +49,7 @@ void func_800F0BE8_ovl11(void* arg0) {
             // !FAKE: pins t to $2; gcc 2.7.2 allocates another register without it (byte mismatch)
             register s32 t asm("$2") = M2C_FIELD(arg0, s32*, 0x84) + 1;
             M2C_FIELD(arg0, s32*, 0x84) = t;
-            var_v0 = t < D_800D1C44 + 3;
+            var_v0 = t < g_character + 3;
         } else {
             var_v0 = M2C_FIELD(arg0, s32*, 0x84) + 1;
             M2C_FIELD(arg0, s32*, 0x84) = var_v0;

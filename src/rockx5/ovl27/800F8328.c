@@ -24,7 +24,7 @@ void func_800F8328_ovl27(u8* a0) {
     D_1F80004C.bytes[0x8C] = a0[5];
     animate_object(a0);
     ((void (*)(u8*))D_800FDAE0_ovl27[(s8)a0[5]])(a0);
-    func_800317B8(a0);
+    damage_player(a0);
     r = func_80031DD0(a0);
     p = D_1F80004C.bytes;
     if (*(s16*)(p + 0x84) != 0) {

@@ -54,15 +54,15 @@ void func_800F5CA0_ovl27(ObjF5CA0* arg0) {
     arg0->unk3 = 0;
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 s32 func_8004FC64(u8* a0);
 
 void func_800F5DA4_ovl27(u8* a0) {
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         animate_object();
         move_object(a0);
     }
-    func_800317B8(a0);
+    damage_player(a0);
     if (a0[0x70] != 0) {
         goto block;
     }

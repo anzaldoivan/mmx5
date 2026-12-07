@@ -21,7 +21,7 @@ void func_800F1080_ovl00(u8* obj) {
     *(u8**)(obj + 0x30) = D_800FA984_ovl00;
     *(s8*)(obj + 0x14) = -1;
     obj[0x15] = 0;
-    *(u16*)(obj + 0xE) -= D_8009A206.u;
+    *(u16*)(obj + 0xE) -= g_camera_y.u;
     *(u16*)(obj + 0x54) = *(u16*)(obj + 0xA);
     if (((s8*)obj)[2] == 0) {
         set_animation(obj, 0);

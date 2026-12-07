@@ -33,7 +33,7 @@ void start_demo(u8* a0) {
     a0[1]++;
 }
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern void func_80017668(void);
 extern void func_80020950(void);
 extern void func_80020A3C(void);
@@ -48,7 +48,7 @@ extern void init_checkpoint_positions(void);
 extern void func_8002B474(void);
 extern void func_8002B520(void);
 extern void func_8002D004(void);
-extern void func_8003BAC8(void);
+extern void spawn_player(void);
 
 void func_8001E95C(u8* arg0) {
     u32 i;
@@ -63,7 +63,7 @@ void func_8001E95C(u8* arg0) {
     func_8002A440();
     func_8002A4E4();
     func_8002A554();
-    func_8003BAC8();
+    spawn_player();
     func_8002B474();
     func_8002B520();
     func_80027238();
@@ -79,14 +79,14 @@ void func_8001E95C(u8* arg0) {
     func_80020A3C();
     arg0[2] = 0;
     arg0[1]++;
-    func_80013288(8);
+    start_fade_in(8);
     func_800272B4();
 }
 
 #define g_Player_as_s8 ((s8*)g_Player)
 
 extern s8 D_8009A424;
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 extern s32 func_80023728(void);
 extern void run_demo_frame(void);
 extern void func_800272B4(void);
@@ -97,7 +97,7 @@ void func_8001EA54(u8* arg0) {
     }
     if (--*(s16*)(arg0 + 4) == 0 || g_Player_as_s8[0] == 0 ||
         g_Player_as_s8[4] == 3) {
-        func_800132F8(8);
+        start_fade_out(8);
         func_80023728();
         arg0[1]++;
     } else {

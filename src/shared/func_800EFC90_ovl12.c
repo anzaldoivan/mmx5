@@ -12,7 +12,7 @@ void func_800EFC90_ovl12(EntFC90* obj) {
         return;
     }
     D_8009A1F8.t.unk26 = obj->unk94;
-    if (obj->unk5C < D_800D1CA2) {
+    if (obj->unk5C < g_boss_bar_size) {
         if (--obj->unk7C == 0) {
             play_sound(0, 0xE, 0);
             obj->unk7C = 3;

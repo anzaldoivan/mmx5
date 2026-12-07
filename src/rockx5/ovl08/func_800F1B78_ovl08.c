@@ -6,7 +6,7 @@ extern s32 func_8003240C(u8* a0);
 extern void func_8003258C(u8* a0);
 extern s32 func_800326BC(u8* a0);
 extern void func_80032F70(u8* a0);
-extern s8 D_800D1C27;
+extern s8 g_report_kind;
 extern void* D_800F3E74_ovl08[];
 
 void func_800F1B78_ovl08(u8* obj) {
@@ -15,7 +15,7 @@ void func_800F1B78_ovl08(u8* obj) {
     if (g_Player[0xF7] == 0) {
         animate_object(obj);
         ((void (*)(u8*))D_800F3E74_ovl08[*(s8*)(obj + 5)])(obj);
-    } else if (D_800D1C27 != 0) {
+    } else if (g_report_kind != 0) {
         play_sound(5, 0x14, 0);
     }
     if (g_Player[0xF8] == 0) {

@@ -57,7 +57,7 @@ void func_800EF094_ovl03(ObjEF094* e) {
         break;
     }
     e->unk6 = 0;
-    if (D_800D1C0C.h == 2) {
+    if (g_stage.h == 2) {
         e->unk7 = e->unk5;
         e->unk5 = 9;
         e->unk54 = 0;
@@ -65,7 +65,7 @@ void func_800EF094_ovl03(ObjEF094* e) {
     }
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800F9660_ovl03[])(ObjEF094*);
 extern void* D_800F9658_ovl03[];
 extern u8 D_800F9644_ovl03[];
@@ -79,12 +79,12 @@ void func_800EF220_ovl03(ObjEF094* e) {
     s32 r;
     s32 state;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         e->unk18 = e->unk8;
         e->unk1C = e->unkC;
         D_800F9660_ovl03[e->unk5](e);
     }
-    hit = func_800317B8(e);
+    hit = damage_player(e);
     if (e->unk2 == 4 && hit == 1) {
         e->unk5 = 8;
         e->unk6 = 0;

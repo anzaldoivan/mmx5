@@ -9,7 +9,7 @@
 #undef D_800F8BB8_ovl26
 #undef D_800F8BE8_ovl26
 
-#define D_800D1C26 D_800D1C27
+#define D_800D1C26 g_report_kind
 
 #define func_800EEF2C_ovl18 func_800EF328_ovl28
 #include "shared/func_800EEF2C_ovl18.c"

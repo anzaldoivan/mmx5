@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """aspsx_post -- after maspsx, apply what ASPSX does and maspsx does not, for the L4 JP unit (cookbook C0510).
 
-usage: aspsx_post.py < maspsx.s > out.s   |   aspsx_post.py --selftest   (prints `aspsx_post: control OK`)
+usage: aspsx_post.py [--pad-text N] < maspsx.s > out.s  |  aspsx_post.py --selftest   (prints `aspsx_post: control OK`)
 Rules, as retail JP func_jp_80011EB8's unit shows them (docs/ops/compiler-pin.md ## Per-unit triple):
 1. j fill: `sw $r,SYM` right before `j $Lx` whose slot is nop becomes `lui $at,%hi(SYM); j $Lx; sw $r,%lo(SYM)($at)`.
 2. indexed-load temp: `lui $at; addu $at,$at,rs; op rd,%lo(SYM)($at)` takes rd as the temp when rd != rs.
 3. epilogue nop: a nop between a load and `j $31` whose delay slot reads the loaded register.
 4. epilogue fill: `addu $sp,$sp,N; j $31; nop` becomes `j $31; addu $sp,$sp,N` (maspsx output is noreorder).
+5. text pad (--pad-text N only): zero words at file end round the .text size up to a multiple of N.
+   ASPSX pads a PsyQ library object this way (S_CRWA). The tool uses no .balign. It raises the section alignment.
 """
 import re
 import sys
@@ -22,6 +24,8 @@ EPI_FILL = re.compile(r"^(?P<pre>(?!(?:b\w*|j\w*)\t)[^\n]*\n)(?P<adj>addu\t\$sp,
                       r"j\t\$31\nnop  # DEBUG: branch/jump\n", re.M)
 LOAD = re.compile(r"(?:lbu|lb|lhu|lh|lw)\t(\$\w+),")
 STORE = re.compile(r"s[bhw]\t")
+TEXT_START = re.compile(r"^\s*(?:\.text|\.section\s+\.text)\b.*\n", re.M)
+PAD_LABEL = ".Laspsx_text_start"
 
 
 def fill_slots(text):
@@ -77,6 +81,17 @@ def fill_epilogue_slots(text):
     return EPI_FILL.subn(lambda m: f"{m['pre']}j\t$31\n{m['adj']}\n", text)
 
 
+def pad_text(text, n):
+    """Return text with a label at .text offset 0 and a file-end .fill that rounds .text up to a multiple of n."""
+    m = TEXT_START.search(text)
+    if not m:
+        sys.exit("aspsx_post: --pad-text needs a .text directive in the input")
+    text = f"{text[:m.end()]}{PAD_LABEL}:\n{text[m.end():]}"
+    if not text.endswith("\n"):
+        text += "\n"
+    return text + f"\t.section .text\n\t.fill (({n} - ((. - {PAD_LABEL}) % {n})) % {n}) / 4, 4, 0\n"
+
+
 def apply_rules(text):
     """Return text after rules 2, 4, 3 and 1, and the four counts."""
     text, n2 = use_dest_temp(text)
@@ -105,16 +120,27 @@ def run_selftest():
     if counts != (1, 1, 1, 1) or out != want:
         print(f"aspsx_post: control FAIL (counts {counts}, want (1, 1, 1, 1))")
         return 1
+    unit = "\t.text\nf:\nj\t$31\nnop\n"
+    padded = ("\t.text\n.Laspsx_text_start:\nf:\nj\t$31\nnop\n\t.section .text\n"
+              "\t.fill ((16 - ((. - .Laspsx_text_start) % 16)) % 16) / 4, 4, 0\n")
+    if pad_text(unit, 16) != padded or ".fill" in apply_rules(unit)[0]:
+        print("aspsx_post: control FAIL (pad-text)")
+        return 1
     print("aspsx_post: control OK")
     return 0
 
 
 def main():
-    if sys.argv[1:] == ["--selftest"]:
+    args = sys.argv[1:]
+    if args == ["--selftest"]:
         return run_selftest()
-    if sys.argv[1:]:
-        sys.exit("usage: aspsx_post.py < in.s > out.s | aspsx_post.py --selftest")
-    sys.stdout.write(apply_rules(sys.stdin.read())[0])
+    pad = 0
+    if len(args) == 2 and args[0] == "--pad-text" and args[1].isdigit() and int(args[1]) % 4 == 0:
+        pad = int(args[1])
+    if args and not pad:
+        sys.exit("usage: aspsx_post.py [--pad-text N] < in.s > out.s | aspsx_post.py --selftest   (N: a multiple of 4)")
+    text = apply_rules(sys.stdin.read())[0]
+    sys.stdout.write(pad_text(text, pad) if pad else text)
     return 0
 
 

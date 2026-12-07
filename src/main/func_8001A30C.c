@@ -11,7 +11,7 @@ int VSync(int mode);
 s32 PutDispEnv(void*);
 s32 func_8001AAE8(s32, s32);
 void func_8001B0E8(void);
-void func_8001255C(void);
+void read_pads(void);
 void SetDispMask(s32);
 void ClearImage(Ovl50Pos*, s32, s32, s32);
 s32 DrawSync(s32);
@@ -65,7 +65,7 @@ void func_8001A30C(void) {
         done = func_8001AAE8(0, y);
         func_8001B0E8();
         VSync(0);
-        func_8001255C();
+        read_pads();
         pad = &D_800C931C_as_Pad800218E0;
         q = D_80070C34;
         if (pad->unk4 & *(u16*)(q + 0xA)) {

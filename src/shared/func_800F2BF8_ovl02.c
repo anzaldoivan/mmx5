@@ -53,5 +53,5 @@ void func_800F2D30_ovl02(u8* obj) {
     obj[0x15] = p[0x15];
     *(u16*)(obj + 0xA) = *(u16*)(p + 0xA);
     *(u16*)(obj + 0xE) = *(u16*)(p + 0xE);
-    func_800317B8(obj);
+    damage_player(obj);
 }

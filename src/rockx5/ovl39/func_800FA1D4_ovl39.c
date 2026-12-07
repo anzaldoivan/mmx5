@@ -7,7 +7,7 @@ extern void func_800FCE1C_ovl39(void* arg0, u8 arg1);
 extern u8 D_800FE804_ovl39[];
 extern void* D_800FEB74_ovl39[];
 extern u8 D_800766A0[];
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 
 void func_800FA1D4_ovl39(u8* a0) {
@@ -44,7 +44,7 @@ void func_800FA1D4_ovl39(u8* a0) {
     }
     r = func_80031DD0(a0);
     if (r < 0) {
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         a0[4] = 2;
         a0[5] = 0;
         return;

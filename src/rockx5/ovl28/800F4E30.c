@@ -12,7 +12,7 @@ void func_800F4E30_ovl28(u8* obj) {
     load_palette(0x13D, D_1F800030 + 0x80, 1);
     *(u16*)(obj + 0x42) = 0x7CCC;
     play_sound(2, 0x6C, obj);
-    func_8003D29C(0x14, (D_8009A0A8 <= *(s32*)(obj + 8)) << 6);
+    start_player_event(0x14, (D_8009A0A8 <= *(s32*)(obj + 8)) << 6);
     obj[5] = 1;
     *(u16*)(obj + 0x42) &= 0x7FFF;
     set_animation(obj, 0xB);
@@ -77,13 +77,13 @@ void func_800F4F20_ovl28(u8* obj) {
 #undef S8
 #undef G
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F5040_ovl28(u8* obj) {
     animate_object(obj);
     func_8002D9EC(obj, 0x60, 0x60);
     if (D_800D50DE == 0x1F) {
-        func_8003D29C(0x48, D_8009A0B5);
+        start_player_event(0x48, g_player_facing);
         set_animation(obj, 0x17);
         obj[5] = 4;
     }
@@ -93,7 +93,7 @@ void func_800F50A8_ovl28(u8* obj) {
     animate_object(obj);
     func_8002D9EC(obj, 0x60, 0x60);
     if (*(s8*)(obj + 0x45) == 1 && D_800D50DE == 0) {
-        func_8002385C(0x43, 0xFF, 0);
+        open_message_box(0x43, 0xFF, 0);
         obj[5] = 5;
     }
 }

@@ -1,13 +1,13 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern u16 D_800F9618_ovl26[];
 
 void func_800F1F10_ovl26(u8* arg0) {
     u8* d;
 
-    if (D_800D1C1D != 0) {
+    if (g_checkpoint != 0) {
         arg0[4] = 3;
         return;
     }
@@ -41,10 +41,10 @@ void func_800F1F78_ovl26(u8* arg0) {
 }
 
 extern s16 D_8009A226;
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 
 void func_800F2020_ovl26(u8* arg0) {
-    if (D_800D1C1D != 0) {
+    if (g_checkpoint != 0) {
         arg0[4]++;
         D_8009A226 = 0xC0;
     }

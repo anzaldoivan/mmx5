@@ -42,7 +42,7 @@ void (*D_800FA3E8_ovl51[])(u8*) = {
 #include "shared/func_800FA078_ovl40.c"
 #undef func_800FA078_ovl40
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_800FA0E4_ovl51(UnkObj* obj) {
     u8* p = D_8009A1F8.u;
@@ -50,17 +50,17 @@ void func_800FA0E4_ovl51(UnkObj* obj) {
     p[0x3] = 0;
     p[0x57] = 0;
     p[0xAB] = 0;
-    func_80013288(8);
+    start_fade_in(8);
     obj->unk1++;
 }
 
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 extern signed char D_8009A424;
 
 void func_800FA12C_ovl51(u8* arg0) {
     if (D_8009A424 == 0) {
         arg0[1]++;
-        func_800177B0(0x17, 0x7F);
+        start_xa_bgm(0x17, 0x7F);
         *(s16*)(arg0 + 4) = 0;
     }
 }
@@ -123,7 +123,7 @@ void func_800FA290_ovl51(UnkObj* arg0) {
     arg0->unk4++;
     if (arg0->unk4 >= 11) {
         *(s16*)(p + 0x5E) = 0xD0;
-        func_8002385C(0x44, 0xFF, 0);
+        open_message_box(0x44, 0xFF, 0);
         arg0->unk1++;
     }
 }

@@ -6,15 +6,15 @@
 #include "shared/func_800EF574_ovl09.c"
 #undef func_800EF574_ovl09
 
-extern s8 D_8009A0A2;
-extern u8 D_800D1C49;
+extern s8 g_player_character;
+extern u8 g_armor_id;
 extern u8 D_800FDB78_ovl27[];
 extern u8 D_800FDB84_ovl27[];
 
 void func_800FB520_ovl27(u8* a0) {
     move_object(a0);
     if (--*(s16*)(a0 + 0x88) == 0) {
-        if (D_8009A0A2 == 0 && D_800D1C49 == 3) {
+        if (g_player_character == 0 && g_armor_id == 3) {
             *(s32*)(a0 + 0x50) = 0;
         } else if (((s8*)a0)[2] == 2) {
             *(u8**)(a0 + 0x50) = D_800FDB78_ovl27;

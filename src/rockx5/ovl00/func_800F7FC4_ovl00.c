@@ -37,7 +37,7 @@ void func_800F7FC4_ovl00(u8* o) {
     func_80024548(0);
     o[0x8A] = 0;
     o[0x90] = 0;
-    ((s32(*)())func_8003D29C)(0x14, 0x40);
+    ((s32(*)())start_player_event)(0x14, 0x40);
     o[4]++;
     o[5] = 2;
 }

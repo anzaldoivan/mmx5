@@ -20,6 +20,6 @@ void func_800F83D0_ovl03(u8* p) {
     p[0x61] = 0x19;
     *(u16*)(p + 0x42) &= 0x7FFF;
     p[0x5]++;
-    func_8003D29C(0x14, g[0x15]);
+    start_player_event(0x14, g[0x15]);
     func_8002D9EC(p, 0xFF, 0xFF);
 }

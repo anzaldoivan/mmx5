@@ -35,7 +35,7 @@ void func_800F3418_ovl09(u8* obj) {
             if (*(s16*)(obj + 0x7E) < 4) {
                 set_animation(obj, 4);
                 *(u8**)(obj + 0x50) = D_800FABA0_ovl09;
-                if (D_800D1CA2 / 2 < *(signed char*)(obj + 0x5C)) {
+                if (g_boss_bar_size / 2 < *(signed char*)(obj + 0x5C)) {
                     if (obj[0x15] == 0) {
                         *(s32*)(obj + 0x20) = -0x20000;
                     } else {

@@ -3,10 +3,10 @@
 #include "addr.h"
 #include "mmx5/object.h"
 
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 
 void func_800F9CF0_ovl27(u8* arg0) {
-    ((s32(*)())func_8003D29C)(0x14, D_8009A0B5);
+    ((s32(*)())start_player_event)(0x14, g_player_facing);
     arg0[5]++;
 }
 

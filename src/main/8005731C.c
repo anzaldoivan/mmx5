@@ -111,7 +111,7 @@ void func_8005748C(u8* obj) {
 extern void func_8004FE6C(u8* self, s32 a1, s32 a2, s32 a3, s32 a4);
 extern s32 func_8002DFB0(void);
 extern u16 D_80093F70;
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 
 void func_800575D0(u8* arg0) {
     u8* o;
@@ -178,7 +178,7 @@ void func_800575D0(u8* arg0) {
             c3 = g_playthrough_state.s;
             c3[0x24] = 0;
             play_sound(0, 5, 0);
-            D_8009A197 = 0;
+            g_player_dark_hold_state = 0;
             D_800C9310.b = 1;
             if (c3[0xC] == 0) {
                 *(u16*)(arg0 + 0x14) = 0x78;

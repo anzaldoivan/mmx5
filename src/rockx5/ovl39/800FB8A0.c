@@ -9,7 +9,7 @@ void func_800FB8A0_ovl39(u8* obj) {
     u8* child;
     u8 f;
 
-    hit = func_800317B8(obj);
+    hit = damage_player(obj);
     animate_object(obj);
     move_object(obj);
     if (func_80031DD0(obj) >= 0) {
@@ -52,7 +52,7 @@ void func_800FB9E8_ovl39(u8* obj) {
     s32 d;
 
     animate_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     if (--*(u16*)(obj + 0x8C) != 0) {
         return;
     }

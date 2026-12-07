@@ -13,7 +13,7 @@ void func_800FCEC4_ovl38(u8* a0) {
         return;
     }
     ((void (*)(u8*))D_800FD99C_ovl38[*(s8*)(a0 + 5)])(a0);
-    ((void (*)())func_800317B8)(a0);
+    ((void (*)())damage_player)(a0);
     if (a0[0x70] == 0) {
         ((s32(*)())func_8002F8FC)(a0);
         if (a0[0x70] != 0) {

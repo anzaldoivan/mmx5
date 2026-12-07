@@ -40,7 +40,7 @@ void func_800FAAA0_ovl04(u8* o) {
         }
     }
     if (g_playthrough_state.u[0x26] & 2) {
-        ((s32(*)())func_8003D29C)(0x14, 0);
+        ((s32(*)())start_player_event)(0x14, 0);
         o[5]++;
     }
     h = D_8009A1F8.u;

@@ -106,5 +106,5 @@ void func_800F4D20_ovl09(u8* o) {
         break;
     }
     animate_object(o);
-    func_800317B8(o);
+    damage_player(o);
 }

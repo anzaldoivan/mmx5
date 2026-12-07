@@ -202,9 +202,9 @@ extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_800F6110_ovl01(u8* a0);
 extern void func_800F6EE8_ovl01(u8* a0);
 extern s32 func_800F71E8_ovl01(s32 a0, s32 a1);
-extern u16 D_8009A202;
+extern u16 g_camera_x;
 extern u8 D_8009A244;
-extern s8 D_800D1C44;
+extern s8 g_character;
 extern u8 D_800FCD80_ovl01[];
 extern u8 D_800FCF84_ovl01[];
 extern void* D_800FD268_ovl01[];
@@ -228,7 +228,7 @@ void func_800F58BC_ovl01(u8* obj) {
     u8* e;
 
     if (!(obj[2] & 0xF) && *(void**)(obj + 0x54) == 0 &&
-        func_800F71E8_ovl01(D_800D1C44, 9) != 0) {
+        func_800F71E8_ovl01(g_character, 9) != 0) {
         *(void**)(obj + 0x54) = D_800FCD80_ovl01;
     }
     scr = D_1F80004C.bytes;
@@ -269,7 +269,7 @@ void func_800F58BC_ovl01(u8* obj) {
     a = *(u16*)(obj + 0x42);
     if ((b ^ a) & 0x8000) {
         if (a & 0x8000) {
-            func_800F58BC_ovl01_spawn(obj, D_8009A202);
+            func_800F58BC_ovl01_spawn(obj, g_camera_x);
         } else {
             D_8009A244 = 1;
         }
@@ -278,7 +278,7 @@ void func_800F58BC_ovl01(u8* obj) {
     func_8002D9EC(obj, 0x40, 0x20);
 }
 
-extern s8 D_800D1C44;
+extern s8 g_character;
 extern s16 D_800FD1AC_ovl01[][4];
 extern s16 D_800FD204_ovl01[][2];
 extern u8 D_800FCF88_ovl01[];
@@ -343,7 +343,7 @@ void func_800F5B38_ovl01(u8* o) {
                 *(s16*)(o + 0x7E) == 1) {
                 *(s16*)(o + 0x7E) = 1;
                 if ((o[2] & 0xF) == 4) {
-                    if (func_800F71E8_ovl01(D_800D1C44, 10) == 0) {
+                    if (func_800F71E8_ovl01(g_character, 10) == 0) {
                         return;
                     }
                     if ((p[0x70] & 0xF) == 0) {

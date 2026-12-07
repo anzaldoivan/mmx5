@@ -10,7 +10,7 @@
 #undef func_800F3E90_ovl26
 
 extern s8 D_800D1C0F;
-extern s8 D_8009A0A5;
+extern s8 g_player_action;
 extern u8 D_800FEA5C_ovl28;
 extern u8* alloc_class3_slot(void);
 
@@ -18,12 +18,12 @@ void func_800F51C4_ovl28(u8* a0) {
     u8* b;
     u8* p;
 
-    if (D_800D1C0F == 0 && D_8009A0A5 == 20) {
+    if (D_800D1C0F == 0 && g_player_action == 20) {
         b = D_8009A1F8.u;
         D_800FEA5C_ovl28 = b[0x48];
         b[0x48] = 1;
         b[0x47] = 2;
-        func_8003D29C(0x1D, 0x40);
+        start_player_event(0x1D, 0x40);
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -47,7 +47,7 @@ void func_800F5290_ovl28(u8* arg0) {
     *(u16*)(arg0 + 0x7C) = v;
     t = v;
     if (t == 0) {
-        func_8003D29C(0x14, 0x40);
+        start_player_event(0x14, 0x40);
     } else if (t == 0x30) {
         u8* b = D_8009A1F8.u;
         *(s16*)(b + 0x26) = 0x1910;
@@ -67,7 +67,7 @@ void func_800F5290_ovl28(u8* arg0) {
 }
 
 extern u8 D_800FDC0C_ovl28[];
-extern s8 D_800D1C2E;
+extern s8 g_rematch_progress;
 extern void func_80044DD0(s32 a0);
 
 void func_800F5370_ovl28(u8* obj) {
@@ -78,7 +78,7 @@ void func_800F5370_ovl28(u8* obj) {
     if (obj[0x70] & 8) {
         play_sound(2, 0x6E, obj);
         obj[0x67] = 0;
-        if (D_800D1C2E != 0) {
+        if (g_rematch_progress != 0) {
             func_80044DD0(0);
             *(s16*)(obj + 0x7E) = 1;
             obj[6] = 8;
@@ -127,7 +127,7 @@ void func_800F5520_ovl28(u8* obj) {
     state = ((s8*)obj)[7];
     if (state == 1) {
         d = g_playthrough_state.u;
-        func_8002385C(0x42, 0xFF, d[0x2E]);
+        open_message_box(0x42, 0xFF, d[0x2E]);
         d[0x2E] = state;
         obj[6]++;
     }
@@ -190,7 +190,7 @@ void func_800F56FC_ovl28(Ent8EF0* obj) {
     }
     D_8009A1F8.t.unk26 = 0x18F0;
     *(u16*)((u8*)&D_8009A1F8.t + 0x24) = 0x1920;
-    if (++obj->unk5C == D_800D1CA2) {
+    if (++obj->unk5C == g_boss_bar_size) {
         D_8009A1F8.t.unk48 = D_800FEA5C_ovl28;
         D_1F80004C.scr1090->unk87 = 1;
         ((s32(*)())func_8003D2C4)();

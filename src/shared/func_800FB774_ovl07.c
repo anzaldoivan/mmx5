@@ -7,7 +7,7 @@ void func_800FB774_ovl07(u8* arg0) {
     D_1F80004C.scr2074->pad8E = 1;
     D_1F80004C.scr2074->unk92 = 0;
     g_Player[0xCA] = 0;
-    func_8003D29C(0x14, g_Player[0x15]);
+    start_player_event(0x14, g_Player[0x15]);
     arg0[5] = 1;
     *(u16*)(arg0 + 0x42) &= 0x7FFF;
     set_animation(arg0, 0x19);

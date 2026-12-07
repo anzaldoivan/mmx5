@@ -13,6 +13,6 @@ void func_800FAD10_ovl58(UnkObj* arg0) {
         p->unkF4 = 1;
         arg0->unk1++;
         arg0->unk6 = 0;
-        func_8002385C(0x65, 0xFF, 0);
+        open_message_box(0x65, 0xFF, 0);
     }
 }

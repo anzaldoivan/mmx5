@@ -20,7 +20,7 @@ void func_800FAA00_ovl27(u8* a0) {
 }
 
 extern void func_800FAF38_ovl27(u8* arg0);
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800FAA7C_ovl27(u8* obj) {
     if (--*(s16*)(obj + 0x7C) == 0) {
@@ -28,7 +28,7 @@ void func_800FAA7C_ovl27(u8* obj) {
         D_1F80004C.bytes[0x8A] = 1;
         func_800FAF38_ovl27(obj);
         *(s16*)(obj + 0x7C) = 0x78;
-        if (D_800D1C44 != 0) {
+        if (g_character != 0) {
             *(s16*)(obj + 0x7E) = 9;
         } else {
             *(s16*)(obj + 0x7E) = 5;
@@ -38,7 +38,7 @@ void func_800FAA7C_ovl27(u8* obj) {
 }
 
 extern void func_800FAF38_ovl27(u8* arg0);
-extern s8 D_800D1C44;
+extern s8 g_character;
 
 void func_800FAB0C_ovl27(u8* obj) {
     if (--*(s16*)(obj + 0x7C) == 0) {
@@ -49,7 +49,7 @@ void func_800FAB0C_ovl27(u8* obj) {
         s16 t;
         func_800FAF38_ovl27(obj);
         t = 9;
-        if (D_800D1C44 == 0) {
+        if (g_character == 0) {
             t = 5;
         }
         *(s16*)(obj + 0x7E) = t;

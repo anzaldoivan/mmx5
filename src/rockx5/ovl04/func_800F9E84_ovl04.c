@@ -16,7 +16,7 @@ void func_800F9E84_ovl04(u8* obj) {
     *(s16*)(obj + 0xA) = *(s16*)(parent + 0xA) + *(s16*)(obj + 0x88);
     *(s16*)(obj + 0xE) = *(s16*)(parent + 0xE) + *(s16*)(obj + 0x8A);
     ((void (*)(u8*))D_80102BD0_ovl04[(s8)obj[5]])(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     r = func_80031DD0(obj);
     if (r < 0) {
         ((s32(*)())func_8004FD24)(obj);

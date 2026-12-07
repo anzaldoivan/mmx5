@@ -12,7 +12,7 @@ void func_800F0370_ovl10(u8* obj) {
         animate_object(obj);
         move_object(obj);
     }
-    if (func_800317B8(obj) == 0) {
+    if (damage_player(obj) == 0) {
         if (func_80031DD0(obj) < 0) {
             goto dead;
         }

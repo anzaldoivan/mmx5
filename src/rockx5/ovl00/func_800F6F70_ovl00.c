@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern void (*D_800FB4B0_ovl00[])(u8*);
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_800FB3E4_ovl00[];
 extern u8 D_800FB3EC_ovl00[];
@@ -11,7 +11,7 @@ extern u8 D_800FB3F0_ovl00[];
 void func_800F6F70_ovl00(u8* obj) {
     s32 r;
 
-    func_800317B8(obj);
+    damage_player(obj);
     if (*(u8**)(obj + 0x54) == D_800FB3EC_ovl00) {
         if (obj[0x8A] != 0) {
             *(u8**)(obj + 0x58) = D_80074EE0;
@@ -31,7 +31,7 @@ void func_800F6F70_ovl00(u8* obj) {
         obj[5] = 0;
         obj[6] = 0;
         *(u16*)(obj + 0x42) &= 0x7FFF;
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         func_8002D9EC(obj, 0xFF, 0xFF);
         return;
     }

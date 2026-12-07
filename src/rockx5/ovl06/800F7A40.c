@@ -44,7 +44,7 @@ void func_800F7A40_ovl06(u8* obj) {
         D_800FF94E_ovl06 = 0x10;
     }
     obj[0x14] = D_8009A0B4;
-    func_8003D29C(0x14, 0x40);
+    start_player_event(0x14, 0x40);
     x = D_800FF94C_ovl06;
     y = D_800FF94E_ovl06;
     *(s32*)(obj + 0x8) = 0;

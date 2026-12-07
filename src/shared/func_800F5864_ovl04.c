@@ -5,7 +5,7 @@
 void func_800F5864_ovl04(Obj5864* obj) {
     s32 goal = 0x70;
 
-    if (D_800D1C0C.s != 12) {
+    if (g_stage.s != 12) {
         goal = 0x60;
     }
     if (obj->unk7C != 0) {

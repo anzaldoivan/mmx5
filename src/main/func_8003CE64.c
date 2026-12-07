@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 
 void func_8003CE64(u8* obj) {
     obj[0x84] = 0;
@@ -12,5 +12,5 @@ void func_8003CE64(u8* obj) {
     obj[0x91] = 0;
     obj[0x92] = 0;
     obj[0xA2] = 0;
-    func_8003C5D8(obj);
+    refresh_player_palette(obj);
 }

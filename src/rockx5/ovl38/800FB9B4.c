@@ -10,12 +10,12 @@
 #undef func_800F3E90_ovl26
 
 extern u8* alloc_class3_slot(void);
-extern signed char D_8009A0A5;
+extern signed char g_player_action;
 
 void func_800FB9EC_ovl38(Obj3DD4* a) {
     u8* p;
 
-    if (D_8009A0A5 == 0x14) {
+    if (g_player_action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -82,7 +82,7 @@ void func_800FBB58_ovl38(u8* obj) {
 
 void func_800FBBC8_ovl38(u8* obj) {
     set_animation(obj, 1);
-    func_8002385C(0x48, 0xFF, g_playthrough_state.u[0x2E]);
+    open_message_box(0x48, 0xFF, g_playthrough_state.u[0x2E]);
     g_playthrough_state.u[0x2E] = 1;
     obj[6]++;
 }
@@ -124,7 +124,7 @@ void func_800FBD40_ovl38(EntBD40* obj) {
         play_sound(0, 0xE, 0);
         obj->unk7C = 2;
     }
-    if (++obj->unk5C >= D_800D1CA2) {
+    if (++obj->unk5C >= g_boss_bar_size) {
         ((s32(*)())func_8003D2C4)();
         obj->unk6++;
     }

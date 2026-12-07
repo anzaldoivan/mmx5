@@ -3,7 +3,7 @@
 
 extern void func_8003763C(u8* arg0);
 extern void func_8003CEDC(u8* arg0, s32 arg1);
-extern void func_8003C5D8(u8* obj);
+extern void refresh_player_palette(u8* obj);
 extern void func_8003AA4C(u8* arg0);
 extern void func_8003CFA8(u8* arg0);
 
@@ -13,7 +13,7 @@ void func_80037330(u8* arg0) {
         if (arg0[0x47] == 0xEC) {
             func_8003CEDC(arg0, 0x52);
         } else {
-            func_8003C5D8(arg0);
+            refresh_player_palette(arg0);
         }
     }
     if (((s8*)arg0)[0x61] == 0x3C) {

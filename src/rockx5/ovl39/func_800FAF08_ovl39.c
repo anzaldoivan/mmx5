@@ -11,7 +11,7 @@ void func_800FAF08_ovl39(u8* arg0) {
     u32 r;
 
     r = random_byte() & 0xF;
-    if (D_800D1CA2 / 2 < ((s8*)*(u8**)(arg0 + 0x7C))[0x5C]) {
+    if (g_boss_bar_size / 2 < ((s8*)*(u8**)(arg0 + 0x7C))[0x5C]) {
         if (r < 2) {
             arg0[0x87] = 0;
         } else if (r < 7) {

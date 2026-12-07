@@ -4,7 +4,7 @@
 extern void func_8001E6AC(void);
 extern void func_80012EAC(void);
 extern u8 D_800710F0[];
-extern u8 D_800D1C27;
+extern u8 g_report_kind;
 extern s32 D_800E92F8;
 
 void func_800205AC(u8* obj) {
@@ -34,7 +34,7 @@ void func_800205AC(u8* obj) {
             }
             if ((u8)(obj[0xC] - 1) < 8) {
                 if (D_800710F0[((s8*)obj)[0xC]] != 0 || ((s8*)obj)[0xD] != 0) {
-                    D_800D1C27 = 0;
+                    g_report_kind = 0;
                     obj[0] = 0xB;
                 } else {
                     obj[0xD]++;
@@ -57,7 +57,7 @@ void func_800205AC(u8* obj) {
             }
             c = obj[0xC];
             if ((u8)(c - 0x10) < 2 || (s8)c == 9 || (s8)c == 10) {
-                D_800D1C27 = 0;
+                g_report_kind = 0;
                 obj[0] = 0xB;
                 obj[1] = 0;
                 obj[2] = 0;

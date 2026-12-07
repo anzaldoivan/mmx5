@@ -234,7 +234,7 @@ void func_8001B5B8(u8* arg0) {
 #define M2C_UNK s32
 #define D_800E81D8_as_X4_Obj (*(X4_Obj*)&D_800E81D8)
 
-M2C_UNK func_800132F8(M2C_UNK);
+M2C_UNK start_fade_out(M2C_UNK);
 s32 func_8001D7E8(u8);
 void func_8001B984(void);
 void func_8001C904(void);
@@ -295,7 +295,7 @@ void func_8001B818(u8* arg0) {
         if (D_800D1C00_as_X4_EngineObj.unkA == 0) {
             AB_B(self, 1)++;
             func_8001C904();
-            func_800132F8(8);
+            start_fade_out(8);
             return;
         }
         AB_B(self, 3) = 3;

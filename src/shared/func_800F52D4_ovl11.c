@@ -22,7 +22,7 @@ void func_800F52D4_ovl11(u8* arg0) {
             ((u8**)arg0)[0x14] = D_800F9D14_ovl11;
         }
         if (((s8*)arg0)[3] != 0) {
-            func_800317B8(arg0);
+            damage_player(arg0);
         }
         D_1F80004C.bytes[0x8D] = arg0[0x5C];
         r = func_80031DD0(arg0);

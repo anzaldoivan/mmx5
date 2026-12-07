@@ -9,7 +9,7 @@ rockx5 800FACE8 80050402 -- ovl00 byte table D_800FAC90 (lbu-indexed by ovl00 co
 rockx5 800FAD00 80030200 -- same ovl00 byte table D_800FAC90; four table bytes 00 02 03 80, not a pointer
 rockx5 800FCC74 80050402 -- ovl01 byte table D_800FCC1C (typed .byte), twin of ovl00 D_800FAC90; value not 4-aligned
 rockx5 800FCC8C 80030200 -- same ovl01 byte table D_800FCC1C; four table bytes 00 02 03 80, not a pointer
-rockx5 800FFDD4 80041514 -- ovl07 byte run (neighbours 0x87829886, 0xFF328C85, 01 02 03 04...); target mid-function func_800414F0+0x24
+rockx5 800FFDD4 80041514 -- ovl07 byte run (neighbours 0x87829886, 0xFF328C85, 01 02 03 04...); target mid-function try_start_f_splasher+0x24
 main 8007833C 80010004 -- animation tuple table (entry bytes n,0,1,0x80; neighbour words 0xNN01MMMM same shape, table byte 3 runs 0x7F,0x80,0x81..), typed can_reference:False (T6); not a pointer
 main 80079DAC 80010004 -- animation tuple table (entry bytes n,0,1,0x80; neighbour words 0xNN01MMMM same shape, table byte 3 runs 0x7F,0x80,0x81..), typed can_reference:False (T6); not a pointer
 rockx5 800FAF30 80010001 -- animation tuple table (entry bytes n,0,1,0x80; neighbour words 0xNN01MMMM same shape, table byte 3 runs 0x7F,0x80,0x81..), typed can_reference:False (T6); not a pointer

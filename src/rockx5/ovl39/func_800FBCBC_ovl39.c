@@ -13,7 +13,7 @@ void func_800FBCBC_ovl39(u8* obj) {
     u16 t;
 
     animate_object(obj);
-    func_800317B8(obj);
+    damage_player(obj);
     t = *(u16*)(obj + 0x8C);
     if (t != 0) {
         *(u16*)(obj + 0x8C) = t - 1;

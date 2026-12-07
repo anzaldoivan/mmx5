@@ -1,0 +1,5 @@
+# Retail probe record (US disc, tools/replay/scripts/intro.pad). Each row is one breakpoint hit, described in our own words. A row whose control is caught had a store our C shows, and a write bp on main code got 0 hits.
+name	probe	state	frames	bp	hits	pc	ra	frame	address	value	control	note
+hp_damage	n_hp	mid_stage	16900	Write:8009A0FC:1	37	80031B34	80031A60	18711	8009A0FC	09	caught	An attacker hits X and damage_player (800317B8) stores his health, 11 minus 2. Our C shows this store at src/main/damage_player.c:67.
+hp_byte	n_hp	mid_stage	16900	Write:8009A0FC:1	37	80031B54	80031A60	20275	8009A0FC	80	caught	Health falls 9, 7, 5, 3 on four hits. The fifth hit kills X, and the byte is set to 80. Our C shows this at src/main/damage_player.c:73.
+hp_spawn	n_hp	mid_stage	16900	Write:8009A0FC:1	37	8003BC40	800204EC	20385	8009A0FC	20	caught	After the death, spawn_player (8003BAC8) puts X back in the stage with full health 32. Our C shows the store at src/main/spawn_player.c:72 and :80.

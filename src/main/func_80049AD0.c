@@ -4,7 +4,7 @@
 #include "mmx5/globals.h"
 
 extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
-extern u16 D_8009A120;
+extern u16 g_player_pad_pressed;
 
 void func_80049AD0(u8* obj) {
     s32 m;
@@ -20,7 +20,7 @@ void func_80049AD0(u8* obj) {
         *(s32*)(obj + 0x50) = 0;
     } else {
         {
-            m = D_8009A120 & *(u16*)(obj + 0x8E);
+            m = g_player_pad_pressed & *(u16*)(obj + 0x8E);
             if (m != 0) {
                 if (m & 2) {
                     *(s32*)(obj + 0x20) = 0xFFFE0000;

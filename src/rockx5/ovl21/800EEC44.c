@@ -19,13 +19,13 @@ void func_800EEC44_ovl21(u8* arg0) {
 #include "shared/func_800EEC94_ovl21.c"
 
 extern signed char D_8009A424;
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 
-void func_800EECC8_ovl21(Ovl45State* s) {
+void start_boss_intro_bgm_ovl21(Ovl45State* s) {
     if (D_8009A424 == 0) {
         s->unk4 = 0;
         s->unk1++;
-        func_800177B0(0x18, 0x7F);
+        start_xa_bgm(0x18, 0x7F);
     }
 }
 
@@ -194,7 +194,7 @@ void func_800EF170_ovl21(u8* arg0) {
     }
 }
 
-#define func_80013288 func_800132F8
+#define start_fade_in start_fade_out
 
 #define func_800EEC94_ovl21 func_800EF1AC_ovl21
 #include "shared/func_800EEC94_ovl21.c"

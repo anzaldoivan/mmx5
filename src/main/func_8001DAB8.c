@@ -8,7 +8,7 @@ extern void func_80022618(void);
 extern void func_8002272C(void);
 extern void func_80024698(void);
 extern void func_800176DC(void);
-extern signed char D_800D1C01;
+extern signed char g_scene_page;
 extern void (*D_80070E84[])(u8*);
 
 #if VERSION < VER_US
@@ -22,7 +22,7 @@ extern void (*D_80070E84[])(u8*);
 void func_8001DAB8(u8* a0) {
     s32 old;
 
-    if (D_800D1C01 != 0) {
+    if (g_scene_page != 0) {
         old = D_8009A420[7];
     } else {
         old = 0;

@@ -8,7 +8,7 @@
 extern void func_800F0C98_ovl00();
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u8 D_800FA86C_ovl00[];
 extern void* D_800FA88C_ovl00[];
 extern void* D_800FA89C_ovl00;
@@ -18,7 +18,7 @@ void func_800EF204_ovl00(u8* obj) {
     s32 r;
 
     func_800F0C98_ovl00();
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         scr = D_1F80004C.bytes;
         if (scr[0x85] != 0) {
@@ -32,7 +32,7 @@ void func_800EF204_ovl00(u8* obj) {
     }
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         ((void (*)(u8*))D_800FA88C_ovl00[((s8*)obj)[5]])(obj);
         animate_object(obj);
     } else if (((s8*)obj)[5] == 4) {

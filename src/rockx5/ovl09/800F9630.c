@@ -60,7 +60,7 @@ void func_800F9724_ovl09(u8* obj) {
     }
     animate_object(obj);
     D_800FB5BC_ovl09[(signed char)obj[5]](obj);
-    func_800317B8(obj);
+    damage_player(obj);
 }
 
 #define D_800EEBA0_ovl00 func_800F979C_ovl09

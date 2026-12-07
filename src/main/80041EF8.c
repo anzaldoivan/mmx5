@@ -58,14 +58,14 @@ void func_80041EF8(u8* obj) {
     }
 }
 
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern void func_800443A8(u8*, s8);
 extern s32 func_80042494(u8*);
 extern s32 func_8003952C(u8* arg0);
 extern s32 check_crouch_input(u8* arg0);
 extern s32 func_80041C80(u8* p);
 extern s32 func_80044228(u8* p);
-extern s32 func_80041B84(u8* p);
+extern s32 try_fire_special_weapon(u8* p);
 extern s32 func_80044328(u8*);
 extern void func_8003CF74(u8*, s32);
 extern s32 player_check_ladder_crouch_walk(u8* arg0);
@@ -82,7 +82,7 @@ static inline s32 func_80042090_probe(u8* p) {
         if (func_80044228(p) != 0) {
             return 1;
         }
-        if (func_80041B84(p) != 0) {
+        if (try_fire_special_weapon(p) != 0) {
             return 1;
         }
         p[0x156] = 0;
@@ -113,11 +113,11 @@ void func_80042090(u8* p) {
 
     if (*(s8*)(p + 2) != 0 && *(s8*)(p + 0xD3) == 0 && *(s8*)(p + 0x93) == 3 &&
         (*(u16*)(p + 0x80) & 0x20) && *(s8*)(p + 0xA6) == 0) {
-        r = func_8003E6FC(p, 3);
+        r = get_weapon_energy_cost(p, 3);
         if (!(*(s16*)(p + 0xAE) < r)) {
             q = player_spawn_weapon(1, 0x2B, 0, p);
             if (q != 0) {
-                *(s16*)(p + 0xAE) -= func_8003E6FC(p, 3);
+                *(s16*)(p + 0xAE) -= get_weapon_energy_cost(p, 3);
                 q[0x99] = 0;
             }
         }
@@ -163,7 +163,7 @@ extern s32 func_8003952C(u8* arg0);
 extern void player_set_animation_frame(u8* obj, s32 arg1, s32 arg2);
 extern void func_8003CD08(u8* obj);
 extern void func_8003CD60(u8* obj);
-extern s32 func_8003E6FC(void*, s8);
+extern s32 get_weapon_energy_cost(void*, s8);
 extern void func_800443A8(u8*, s8);
 
 void func_80042304(u8* obj) {
@@ -174,10 +174,10 @@ void func_80042304(u8* obj) {
     t = *(s8*)(obj + 0x2);
     if (t != 0 && *(s8*)(obj + 0xD3) == 0 && (t = *(s8*)(obj + 0x93)) == 3 &&
         (*(u16*)(obj + 0x80) & 0x20) && *(s8*)(obj + 0xA6) == 0 &&
-        func_8003E6FC(obj, 3) <= *(s16*)(obj + 0xAE)) {
+        get_weapon_energy_cost(obj, 3) <= *(s16*)(obj + 0xAE)) {
         p = player_spawn_weapon(1, 0x2B, 0, obj);
         if (p != 0) {
-            *(u16*)(obj + 0xAE) -= func_8003E6FC(obj, 3);
+            *(u16*)(obj + 0xAE) -= get_weapon_energy_cost(obj, 3);
             p[0x99] = 0;
         }
     }

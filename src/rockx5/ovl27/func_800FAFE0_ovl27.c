@@ -10,7 +10,7 @@ void func_800FAFE0_ovl27(u8* arg0, s32 arg1) {
 
     type = arg1;
     obj = *(u8**)(arg0 + 0x7C);
-    if (D_800D1CA2 / 2 >= *(s8*)(obj + 0x5C)) {
+    if (g_boss_bar_size / 2 >= *(s8*)(obj + 0x5C)) {
         p = func_8002D1A4(obj, *(s8*)(obj + 0x5C));
         if (p != 0) {
             p[0] = 0x41;

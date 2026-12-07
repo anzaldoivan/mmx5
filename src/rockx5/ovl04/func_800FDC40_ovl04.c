@@ -5,7 +5,7 @@
 
 extern void func_8002A600(s32, s32, s32);
 extern u16 D_8009A22C;
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800FDC40_ovl04(u8* obj) {
     u8* p;
@@ -31,6 +31,6 @@ void func_800FDC40_ovl04(u8* obj) {
     if (*(s16*)(obj + 0xA) < 0x188) {
         obj[5] = 0;
         obj[4]++;
-        D_800D1C2A = 8;
+        g_select_slot = 8;
     }
 }

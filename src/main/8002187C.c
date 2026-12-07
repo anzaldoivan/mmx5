@@ -5,7 +5,7 @@
 #include "mmx5/version.h"
 
 extern void func_8002002C(s32);
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern s16 func_8001FF18(void*, s32);
 extern u8 D_8009A427;
 extern u8 D_80070F68[];
@@ -16,7 +16,7 @@ void func_8002187C(Obj80021650* arg0) {
     arg0->unk1F = 0;
     arg0->unk24 = 0;
     func_8002002C(0);
-    func_80013288(8);
+    start_fade_in(8);
     arg0->unk8 = func_8001FF18(D_80070F68, 1);
     arg0->unk1++;
 }
@@ -24,7 +24,7 @@ void func_8002187C(Obj80021650* arg0) {
 #define D_8009A420_as_Sel800218E0 (*(Sel800218E0*)&D_8009A420)
 #define D_800C931C_as_Pad800218E0 (*(Pad800218E0*)&g_pad1_buttons)
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 #if VERSION < VER_US
 #define CONFIRM_MASK 0x20 /* JP confirms with circle */
@@ -58,7 +58,7 @@ void func_800218E0(Arg800218E0* a) {
         if (D_800C931C_as_Pad800218E0.unk4 & CONFIRM_MASK) {
             play_sound(0, 0x22, 0);
             if (D_8009A420_as_Sel800218E0.unk7.u != 0) {
-                func_800132F8(8);
+                start_fade_out(8);
             }
             a->unk1++;
         }

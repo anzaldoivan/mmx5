@@ -16,7 +16,7 @@ void func_800F75E8_ovl29(u8* obj) {
     s32 t;
     s16 y;
 
-    func_800317B8(obj);
+    damage_player(obj);
     func_8002D9EC(obj, 0x30, 0x30);
     if (D_8009A420_as_s32 & 1) {
         animate_object(obj);
@@ -50,7 +50,7 @@ void func_800F75E8_ovl29(u8* obj) {
 void func_800F76F8_ovl29(u8* a0) {
     move_object(a0);
     animate_object(a0);
-    func_800317B8(a0);
+    damage_player(a0);
     ((s32(*)())func_8002D9EC)(a0, 0x30, 0x30);
     if (*(s8*)(a0 + 0x46) < 0) {
         a0[5] = 0;

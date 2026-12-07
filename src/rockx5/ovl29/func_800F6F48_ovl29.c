@@ -4,7 +4,7 @@
 #include "mmx5/globals.h"
 
 void func_800F6F48_ovl29(u8* a0) {
-    ((void (*)())func_800317B8)(a0);
+    ((void (*)())damage_player)(a0);
     if (--*(s16*)(a0 + 0x88) == 0) {
         *(s32*)(a0 + 0x24) = -*(s32*)(a0 + 0x24);
         *(s16*)(a0 + 0x88) = 7;

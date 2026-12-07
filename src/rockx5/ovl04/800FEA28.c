@@ -10,20 +10,20 @@ void func_800FEA28_ovl04(u8* a0) {
         g[0x27] |= 1;
     }
     *(u16*)(a0 + 0x42) &= 0x7FFF;
-    func_800317B8(a0);
+    damage_player(a0);
     func_8002D9EC(a0, 0x40, 0x20);
     if (*(s8*)(child + 5) >= 4) {
         a0[5]++;
     }
 }
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800FEAC0_ovl04(EntFEAC0* o) {
     EntFEAC0* p = o->unk80;
     s32 mask;
 
-    func_800317B8(o);
+    damage_player(o);
     func_8002D9EC(o, 0x40, 0x20);
     if (p->unk42 & 0x8000) {
         o->unk42 |= 0x8000;
@@ -34,7 +34,7 @@ void func_800FEAC0_ovl04(EntFEAC0* o) {
     if (o->unk2 == 10) {
         mask = 1;
     }
-    if (D_800D1C2A & mask) {
+    if (g_select_slot & mask) {
         o->unk42 &= 0x7FFF;
         o->unk5++;
     }

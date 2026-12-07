@@ -118,11 +118,14 @@ rom:0xBDEFC	0xBDEFC	0xBDEFC	# JP rom of ovl23 800EF86C: JP word is func_800EEF0C
 rom:0xBDF00	0xBDF00	0xBDF00	# JP rom of ovl23 800EF870: JP word is func_800EEF0C_ovl23 JP 800F03D4 + 0x68 (fill: gap +14C8, JP word 800F043C)
 rom:0xC5300	0xC5300	0xC5360	# JP rom of ovl24 800F5C70: JP word is US word 800EF0A0 as ovl00 JP 800F0568 (fill: gap +1528, JP word 800F0568)
 rom:0xC5388.addend	0xE0	0xE0	# JP word at 0xC53E8 is D_800EE9A0_ovl24 JP 800EFE68 + 0xE0 (fill: symbol filled row, JP word 800EFF48)
+rom:0xC53A4.addend	0x68	0x58	# symbol complete_upgrade_timer_ovl24: no US address in the name (5.4 T17: was func_800EFAF8_ovl24 addend 0x58); JP retail word 0x800F1028
 rom:0xC53AC	0xC53AC	0xC540C	# JP rom of ovl24 800F5D1C: JP word is func_800F677C_ovl00 JP 800F7C44 + 0x3E4 (fill: gap +1528, JP word 800F8028)
 rom:0xC53B8	0xC53B8	0xC5418	# JP rom of ovl24 800F5D28: JP word is US word 800EF298 as ovl00 JP 800F0760 (fill: gap +1528, JP word 800F0760)
+rom:0xC53B8.addend	0x14C	0x13C	# symbol add_part_report_lines_ovl24: no US address in the name (5.4 T17: was func_800EF14C_ovl24 addend 0x13C); JP retail word 0x800F0760
 rom:0xC54D8	0xC54D8	0xC5538	# JP rom of ovl24 800F5E48: JP word is US word 800EF3E8 as ovl00 JP 800F08B0 (fill: gap +1528, JP word 800F08B0)
 rom:0xC553C	0xC553C	0xC559C	# JP rom of ovl24 800F5EAC: JP word is func_800F677C_ovl00 JP 800F7C44 + 0x18C (T8.c1 by hand: unbracketed, run below +1528, JP word 800F7DD0)
 rom:0xC5578	0xC5578	0xC55D8	# JP rom of ovl24 800F5EE8: JP word is US word 800EF26C as ovl00 JP 800F0734 (T8.c1 by hand: unbracketed, run below +1528, JP word 800F0734)
+rom:0xC5578.addend	0x120	0x110	# symbol add_part_report_lines_ovl24: no US address in the name (5.4 T17: was func_800EF14C_ovl24 addend 0x110); JP retail word 0x800F0734
 rom:0xC5598	0xC5598	0xC55F8	# JP rom of ovl24 800F5F08: JP word is US word 800F06F8 as ovl00 JP 800F1BC0 (T8.c1 by hand: unbracketed, run below +1528, JP word 800F1BC0)
 rom:0xC55B8	0xC55B8	0xC5618	# JP rom of ovl24 800F5F28: JP word is US word 800EF668 as ovl00 JP 800F0B30 (T8.c1 by hand: unbracketed, run below +1528, JP word 800F0B30)
 rom:0xC55DC	0xC55DC	0xC563C	# JP rom of ovl24 800F5F4C: JP word is func_800EEF10_ovl24 JP 800F03D8 + 0x28 (T8.c1 by hand: unbracketed, run below +1528, JP word 800F0400)

@@ -13,7 +13,7 @@ void func_800F7618_ovl09(u8* a0) {
         *(s16*)(p + 0xA) = *(s16*)(a0 + 0xA);
         *(s16*)(p + 0xE) = *(s16*)(a0 + 0xE) - (*(u8**)(a0 + 0x68))[3] -
                            (*(u8**)(p + 0x68))[3];
-        func_8003D29C(0x14, p[0x15]);
+        start_player_event(0x14, p[0x15]);
         func_8002CF70();
         func_8003A190(p);
         a0[5] = 1;

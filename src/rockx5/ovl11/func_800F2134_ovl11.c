@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern void (*D_800F9B34_ovl11[])(u8*);
 extern u8 D_800F996C_ovl11[];
 extern void func_800F2FF0_ovl11(u8* obj);
@@ -18,7 +18,7 @@ void func_800F2134_ovl11(u8* obj) {
     u8 t;
     s32 r;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         v = D_1F80004C.bytes[0x85];
@@ -31,7 +31,7 @@ void func_800F2134_ovl11(u8* obj) {
         }
         D_800F9B34_ovl11[((s8*)obj)[5]](obj);
     }
-    func_800317B8(obj);
+    damage_player(obj);
     if (func_80031DD0(obj) < 0) {
         func_8004FD24(obj);
         func_8004D4F4(5, D_800F996C_ovl11, obj);

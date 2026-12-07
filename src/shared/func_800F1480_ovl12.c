@@ -38,7 +38,7 @@ extern u8 D_800F20CC_ovl12[];
 void func_800F1554_ovl12(u8* obj) {
     u8* parent;
 
-    func_800317B8(obj);
+    damage_player(obj);
     if (*(s8*)(obj + 5) == 0) {
         if (*(s32*)(obj + 0x8C) == 0x14) {
             *(u8**)(obj + 0x50) = D_800F20CC_ovl12;

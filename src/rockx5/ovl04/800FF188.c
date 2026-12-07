@@ -7,19 +7,19 @@ void func_800FF188_ovl04(u8* arg0) {
     }
 }
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800FF1BC_ovl04(EntFEAC0* o) {
     EntFEAC0* p = o->unk80;
 
-    func_800317B8(o);
+    damage_player(o);
     func_8002D9EC(o, 0x40, 0x20);
     if (p->unk42 & 0x8000) {
         o->unk42 |= 0x8000;
     } else {
         o->unk42 &= 0x7FFF;
     }
-    if (D_800D1C2A & 4) {
+    if (g_select_slot & 4) {
         o->unk42 &= 0x7FFF;
         o->unk5++;
     }

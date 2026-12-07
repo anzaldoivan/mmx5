@@ -4,7 +4,7 @@
 #include "addr.h"
 
 extern u16 D_8009A74C;
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 extern u16 D_800CD588;
 extern u16 D_800A51A6;
 extern u8 D_800D50DC;
@@ -35,14 +35,14 @@ void func_8002BD8C(void) {
         D_800C9310.b == 0) {
         return;
     }
-    if (D_8009A197) {
+    if (g_player_dark_hold_state) {
         src = D_8009A790.h;
     } else {
         src = (u16*)D_1F800028;
     }
     dst = D_800A11A0.h;
     n = 0x140;
-    if (D_800D1C0C.s == 11) {
+    if (g_stage.s == 11) {
         n = 0x200;
     }
     for (i = 0; i < n; i++) {

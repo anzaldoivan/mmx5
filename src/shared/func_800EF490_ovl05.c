@@ -35,17 +35,17 @@ void func_800EF490_ovl05(Ent6B44* e) {
     set_animation(e, 0xF);
 }
 
-extern u8 D_8009A197;
+extern u8 g_player_dark_hold_state;
 s32 func_8004FC64(u8* a0);
 
 void func_800EF570_ovl05(u8* a0) {
     s32 state;
 
-    if (D_8009A197 == 0) {
+    if (g_player_dark_hold_state == 0) {
         animate_object();
         move_object(a0);
     }
-    if (func_800317B8(a0) != 0) {
+    if (damage_player(a0) != 0) {
         state = 2;
         goto store;
     }

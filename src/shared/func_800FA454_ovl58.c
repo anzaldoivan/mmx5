@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern u8* D_800FB5F0_ovl58;
 
 void func_800FA454_ovl58(u8* arg0) {
@@ -18,6 +18,6 @@ void func_800FA454_ovl58(u8* arg0) {
         p[2] = 0;
         D_800FB5F0_ovl58 = p;
     }
-    func_80013288(8);
+    start_fade_in(8);
     arg0[1]++;
 }

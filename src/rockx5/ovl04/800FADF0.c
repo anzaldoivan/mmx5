@@ -9,7 +9,7 @@ extern u8* alloc_class3_slot(void);
 extern void func_800FAC9C_ovl04(u8*, s32);
 extern void update_screen_shake_x(u8*);
 extern void update_screen_shake_y(u8*);
-extern u8 D_8009A0B5;
+extern u8 g_player_facing;
 extern s8 D_8009A23C[];
 extern u8* D_8010308C_ovl04;
 extern u8 D_80074EE0[];
@@ -56,7 +56,7 @@ void func_800FADF0_ovl04(u8* arg0) {
         g = g_playthrough_state.u;
         g[0x2A] |= 4;
         *(u16*)(arg0 + 0x42) &= 0x7FFF;
-        ((s32(*)())func_8003D29C)(0x14, D_8009A0B5);
+        ((s32(*)())start_player_event)(0x14, g_player_facing);
         arg0[5]++;
         g[0x24] = 0;
         *(s16*)(arg0 + 0x7C) = 0;

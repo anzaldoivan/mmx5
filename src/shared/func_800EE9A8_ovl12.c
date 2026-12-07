@@ -9,7 +9,7 @@
 
 extern u8 D_80074EE0[];
 extern u8 D_80076100[];
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_800F1BC4_ovl12[];
 extern u8 D_800F1BC8_ovl12[];
 extern u8 D_800F1BCC_ovl12[];
@@ -37,7 +37,7 @@ void func_800EE9A8_ovl12(u8* o) {
     } else {
         *(u8**)(o + 0x50) = D_800F1BC4_ovl12;
     }
-    func_800317B8(o);
+    damage_player(o);
     r = o[0x47];
     if ((u32)(r - 0x5A) < 4) {
         *(u8**)(o + 0x54) = D_800F1BDC_ovl12;
@@ -79,7 +79,7 @@ void func_800EE9A8_ovl12(u8* o) {
         o[5] = 0;
         o[6] = 0;
         *(u16*)(o + 0x42) &= 0x7FFF;
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         func_8002D9EC(o, 100, 100);
         return;
     }
@@ -126,7 +126,7 @@ void func_800EEC38_ovl12(u8* arg0) {
             if (*(s8*)(arg0 + 2) == 0) {
                 snd = 0x33;
             }
-            ((s32(*)())func_8002385C)(snd, 0xFF, *(s8*)(p + 0x2E));
+            ((s32(*)())open_message_box)(snd, 0xFF, *(s8*)(p + 0x2E));
             p[0x2E] = 1;
         }
         set_animation(arg0, 1);
@@ -138,7 +138,7 @@ void func_800EEC38_ovl12(u8* arg0) {
     func_8002D9EC(arg0, 0x40, 0x40);
 }
 
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 extern u8 D_800F1F94_ovl12[][6];
 
 void func_800EED30_ovl12(u8* obj) {
@@ -147,7 +147,7 @@ void func_800EED30_ovl12(u8* obj) {
     r = random_byte() & 0xF;
     obj[0x87] = 0;
     if (((s8*)obj)[2] == 0) {
-        if (D_8009A0A2 == 0) {
+        if (g_player_character == 0) {
             if (r < 6) {
                 obj[0x86] = 0;
             } else if (r < 12) {
@@ -165,7 +165,7 @@ void func_800EED30_ovl12(u8* obj) {
             }
         }
     } else {
-        if (D_8009A0A2 == 0) {
+        if (g_player_character == 0) {
             if (r < 6) {
                 obj[0x86] = 5;
             } else if (r < 10) {

@@ -16,7 +16,7 @@ void func_800F8C2C_ovl01(u8* obj) {
         func_800FB348_ovl01(obj);
     }
     func_800FB308_ovl01(obj);
-    t = D_800D1CA2 / 3;
+    t = g_boss_bar_size / 3;
     h = *(signed char*)(obj + 0x5C);
     if (h < t * 2 && t < h) {
         obj[0x89] = 1;

@@ -8,7 +8,7 @@
 #define D_800FAFE8_ovl57_as_Blk200 (*(Blk200*)D_800FAFE8_ovl57)
 #define D_800FB3E8_ovl57_as_Blk200 (*(Blk200*)D_800FB3E8_ovl57)
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_800FA004_ovl57(u8* arg0) {
     Blk200* s;
@@ -25,7 +25,7 @@ void func_800FA004_ovl57(u8* arg0) {
     D_800FAFE8_ovl57_as_Blk200 = *s;
     s = (Blk200*)(D_1F800028 + 0x1200);
     D_800FB3E8_ovl57_as_Blk200 = *s;
-    func_80013288(8);
+    start_fade_in(8);
     arg0[1]++;
 }
 #undef D_800FABE8_ovl57_as_Blk200
@@ -74,7 +74,7 @@ void func_800FA34C_ovl57(Ovl45State* arg0) {
                   0x3C);
     ((s32(*)())load_palette)(0x90, D_800FB5E8_ovl57, 0x10);
     if (arg0->unk4 >= 0x3C) {
-        func_8002385C(0x6E, 0xFF, 0);
+        open_message_box(0x6E, 0xFF, 0);
         arg0->unk1++;
     }
 }

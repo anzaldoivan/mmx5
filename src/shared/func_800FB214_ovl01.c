@@ -21,7 +21,7 @@ void func_800FB214_ovl01(u8* obj) {
         obj[5] = 3;
         obj[6] = 0;
         obj[0x91] = 5;
-        if (*(s8*)(obj + 0x5C) < (s8)(D_800D1CA2 / 3)) {
+        if (*(s8*)(obj + 0x5C) < (s8)(g_boss_bar_size / 3)) {
             obj[0x93] = 1;
         }
         *(u8**)(obj + 0x50) = D_800FD57C_ovl01;

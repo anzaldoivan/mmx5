@@ -22,9 +22,9 @@ void func_800FC09C_ovl39(u8* a0) {
         q[0x15] = 0x40;
     }
     r = g_Player;
-    func_8003D29C(0x49, r[0x15]);
+    start_player_event(0x49, r[0x15]);
     if ((s8)r[5] == 0x49) {
-        func_8002385C(0x4A, 0xFF, 0);
+        open_message_box(0x4A, 0xFF, 0);
         a0[5]++;
     }
 }
@@ -46,7 +46,7 @@ void func_800FC140_ovl39(u8* a0) {
     }
 }
 
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 
 void func_800FC19C_ovl39(void) {
     u8* p = g_playthrough_state.u;
@@ -54,6 +54,6 @@ void func_800FC19C_ovl39(void) {
     p[0xF] = 0x10;
     p[0x24] = 0;
     *(s32*)(p + 0x20) = 0;
-    D_8009A11A = 0;
+    g_player_no_damage = 0;
     clear_object_slot();
 }

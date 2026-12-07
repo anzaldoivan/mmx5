@@ -2,10 +2,10 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
-void func_80034E0C(u8* arg0) {
-    func_800132F8(8);
+void close_menu(u8* arg0) {
+    start_fade_out(8);
     ((s32(*)())func_800272DC)();
     arg0[5] = 1;
 }
@@ -22,15 +22,15 @@ void func_80034E44(u8* arg0) {
     }
 }
 
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 extern void run_stage_frame(void);
-extern void func_8003DF20(u8* p);
-extern void func_8003EE38(u8* p);
+extern void spawn_weapon_visuals(u8* p);
+extern void select_buster_shots(u8* p);
 extern void player_reset_charge(u8* p);
 extern void func_8003F35C(void);
 extern s8 D_800E9528;
 
-void func_80034E90(u8* arg0) {
+void return_to_play(u8* arg0) {
     u8* p = g_Player;
 
     if (*(s32*)(arg0 + 0x38) == 0) {
@@ -39,7 +39,7 @@ void func_80034E90(u8* arg0) {
             if (D_800E9528 != *(s8*)(p + 0x93)) {
                 player_reset_charge(p);
             }
-            func_8003EE38(p);
+            select_buster_shots(p);
             if (D_800E9528 != *(s8*)(p + 0x93)) {
                 if (D_800E9528 == 6) {
                     if (p[0x91] != 0) {
@@ -49,18 +49,18 @@ void func_80034E90(u8* arg0) {
                         p[0x92] = 1;
                     }
                 }
-                func_8003DF20(p);
+                spawn_weapon_visuals(p);
             }
         }
         D_800C9310.b |= 1;
         run_stage_frame();
-        func_80013288(8);
+        start_fade_in(8);
     }
     arg0[5] = 3;
 }
 
 extern s8 D_8009A424;
-extern s8 D_800D1C01;
+extern s8 g_scene_page;
 extern s32 D_8009A1F0;
 extern s32 D_80091D54;
 extern void func_800272B4(void);
@@ -70,7 +70,7 @@ void func_80034F84(u8* a0) {
 
     if (D_8009A424 == 0) {
         if (*(s32*)(a0 + 0x38) == 0) {
-            D_800D1C01 = 0;
+            g_scene_page = 0;
         } else {
             p = g_playthrough_state.u;
             p[0x27] = 2;

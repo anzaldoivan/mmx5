@@ -7,26 +7,26 @@ extern void SetDispMask(s32);
 
 void func_800FA664_ovl52(u8* arg0) {
     SetDispMask(1);
-    func_8002385C(0x45, 0xFF, 0);
+    open_message_box(0x45, 0xFF, 0);
     arg0[1]++;
 }
 
 extern u8 D_80091C44;
-extern void func_800132F8(s8 arg);
+extern void start_fade_out(s8 arg);
 
 void func_800FA6A8_ovl52(Actor50* a) {
     if (D_80091C44 == 0) {
-        func_800132F8(0x20);
+        start_fade_out(0x20);
         a->step++;
     }
 }
 
 extern signed char D_8009A424;
-extern void func_80013288(s32);
+extern void start_fade_in(s32);
 
 void func_800FA6EC_ovl52(Actor50* a) {
     if (D_8009A424 == 0) {
-        func_80013288(8);
+        start_fade_in(8);
         a->step++;
     }
 }
@@ -56,7 +56,7 @@ extern X4_BackgroundObj D_8009A24C[3];
 void func_800FA7C8_ovl52(Ovl45State* arg0) {
     if (arg0->unk4 == 0) {
         D_8009A24C[0].unk3 = 1;
-        func_8002385C(0x46, 0xFF, 0);
+        open_message_box(0x46, 0xFF, 0);
         arg0->unk1++;
     }
 }
@@ -98,7 +98,7 @@ void func_800FA8C8_ovl52(u8* arg0) {
         D_80093E68 -= 0x400;
     }
     if (D_800D50DE == 0) {
-        func_8002385C(0x47, 0xFF, 0);
+        open_message_box(0x47, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -116,7 +116,7 @@ void func_800FA99C_ovl52(u8* arg0) {
         D_8009A1F8.t99C.unk60.val = 0;
         D_8009A1F8.t99C.unk5E = 0;
         D_8009A1F8.t99C.unk60.i.hi = 0x200;
-        func_8002385C(0x48, 0xFF, 0);
+        open_message_box(0x48, 0xFF, 0);
         arg0[1]++;
     }
 }
@@ -147,7 +147,7 @@ void func_800FAABC_ovl52(u8* arg0) {
         *(s32*)(D_8009A1F8.u + 0x5C) += -0x99999;
         if (*(s32*)(D_8009A1F8.u + 0x5C) <= 0) {
             *(s32*)(D_8009A1F8.u + 0x5C) = 0;
-            func_8002385C(0x4B, 0xFF, 0);
+            open_message_box(0x4B, 0xFF, 0);
             arg0[1]++;
         }
     }
@@ -161,7 +161,7 @@ void func_800FAB34_ovl52(u8* arg0) {
         *(s32*)(D_8009A1F8.u + 8) += -0xB3333;
         if (*(s32*)(D_8009A1F8.u + 8) <= 0x1200000) {
             *(s32*)(D_8009A1F8.u + 8) = 0x1200000;
-            func_8002385C(0x4C, 0xFF, 0);
+            open_message_box(0x4C, 0xFF, 0);
             arg0[1]++;
         }
     }
@@ -250,7 +250,7 @@ void func_800FAEC8_ovl52(Ovl45State* e) {
         D_80093DD0[6] = 0xFFFF;
         D_80093DD0[7] = 0xFFFF;
         e->unk1++;
-        func_8002385C(0x4D, 0xFF, 0);
+        open_message_box(0x4D, 0xFF, 0);
     }
 }
 

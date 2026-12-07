@@ -12,7 +12,7 @@ void func_800FAEDC_ovl58(u8* arg0) {
     }
     if (D_800D50DE == 0) {
         func_8002C1C8();
-        func_8002385C(0x66, 0xFF, 0);
+        open_message_box(0x66, 0xFF, 0);
         arg0[1]++;
     }
 }

@@ -23,7 +23,7 @@ void func_800F84A4_ovl01(u8* obj) {
     obj[0x15] = p[0x15];
     *(u16*)(obj + 0xA) = *(u16*)(p + 0xA);
     *(u16*)(obj + 0xE) = *(u16*)(p + 0xE);
-    func_800317B8(obj);
+    damage_player(obj);
 }
 
 #define D_800EEBA0_ovl00 func_800F8510_ovl01

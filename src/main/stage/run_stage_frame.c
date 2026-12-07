@@ -4,7 +4,7 @@
 extern void func_8002F338(void);
 extern void read_player_input(void);
 extern void func_80022960(void);
-extern void func_80035040(void);
+extern void apply_slow_motion(void);
 extern void func_80022084(void);
 extern void update_layer_objects(void);
 extern void func_80021F64(void);
@@ -33,7 +33,7 @@ void run_stage_frame(void) {
     read_player_input();
     p = g_Player;
     func_80022960();
-    func_80035040();
+    apply_slow_motion();
     func_80022084();
     update_layer_objects();
     func_80021F64();

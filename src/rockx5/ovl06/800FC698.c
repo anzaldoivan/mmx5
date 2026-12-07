@@ -54,13 +54,13 @@
 #undef func_800EF81C_ovl02
 #undef D_800F43AC_ovl02
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 extern Ent800F43E8 D_800FF838_ovl06[];
 
 void func_800FD2B8_ovl06(Obj800EFA30* o) {
     s32 idx;
 
-    if (D_8009A202 + 0x1A0 < o->xA) {
+    if (g_camera_x + 0x1A0 < o->xA) {
         idx = (D_8009A0AA - 0xD67) / 320;
         switch (idx) {
         case 0:

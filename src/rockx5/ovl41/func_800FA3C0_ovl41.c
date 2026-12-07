@@ -16,7 +16,7 @@ void func_800FA3C0_ovl41(UnkObj* obj) {
     p = &D_8009A1F8.t;
     p->unkF4 = 1;
     if (obj->unk4 == 0) {
-        func_8002385C(5, 0xFF, 0);
+        open_message_box(5, 0xFF, 0);
         obj->unk1++;
     }
 }

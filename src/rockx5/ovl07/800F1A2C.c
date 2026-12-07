@@ -1,14 +1,14 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 D_800D1C1D;
+extern s8 g_checkpoint;
 extern u16 D_80100E94_ovl07[][2];
 
 void func_800F1A2C_ovl07(u8* arg0) {
     u8* p;
     u16 tmp;
 
-    if (D_800D1C1D > 0) {
+    if (g_checkpoint > 0) {
         func_8002D720(arg0);
     } else {
         p = D_8009A1F8.u;
@@ -25,11 +25,11 @@ void func_800F1A2C_ovl07(u8* arg0) {
     }
 }
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 extern u16 D_80100E94_ovl07[][2];
 
 void func_800F1AD8_ovl07(u8* arg0) {
-    if (D_8009A202 >= (s16)D_80100E94_ovl07[((s8*)arg0)[2]][0]) {
+    if (g_camera_x >= (s16)D_80100E94_ovl07[((s8*)arg0)[2]][0]) {
         arg0[4]++;
     }
 }

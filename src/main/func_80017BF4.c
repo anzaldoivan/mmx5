@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern void func_800177B0(s32, s32);
+extern void start_xa_bgm(s32, s32);
 extern u8 D_80070884[];
 
 void func_80017BF4(void) {
@@ -16,5 +16,5 @@ void func_80017BF4(void) {
     } else {
         a = D_80070884[g_playthrough_state.s[0xC] * 2];
     }
-    func_800177B0(a, D_80070884[g_playthrough_state.s[0xC] * 2 + 1]);
+    start_xa_bgm(a, D_80070884[g_playthrough_state.s[0xC] * 2 + 1]);
 }

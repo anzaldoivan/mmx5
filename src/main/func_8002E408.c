@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s16 D_8009A202;
+extern s16 g_camera_x;
 
 s32 func_8002E408(u8* a, u8* b, s16* outx, s16* outy) {
     u8* ha;
@@ -38,9 +38,9 @@ s32 func_8002E408(u8* a, u8* b, s16* outx, s16* outy) {
 
     if (((s8*)a)[0x14] < 0) {
         if (a[0x15] & 0x40) {
-            ax = *(s16*)(a + 0xA) - ((s8*)ha)[0] + D_8009A202;
+            ax = *(s16*)(a + 0xA) - ((s8*)ha)[0] + g_camera_x;
         } else {
-            ax = *(s16*)(a + 0xA) + ((s8*)ha)[0] + D_8009A202;
+            ax = *(s16*)(a + 0xA) + ((s8*)ha)[0] + g_camera_x;
         }
     } else {
         if (a[0x15] & 0x40) {
@@ -136,7 +136,7 @@ s32 func_8002E408(u8* a, u8* b, s16* outx, s16* outy) {
     }
 
     if (((s8*)a)[0x14] < 0) {
-        ax = *(s16*)(a + 0xE) + ((s8*)*(u8**)(a + 0x50))[1] + D_8009A206.s;
+        ax = *(s16*)(a + 0xE) + ((s8*)*(u8**)(a + 0x50))[1] + g_camera_y.s;
     } else {
         ax = *(s16*)(a + 0xE) + ((s8*)*(u8**)(a + 0x50))[1];
     }

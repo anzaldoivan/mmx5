@@ -44,14 +44,14 @@ void func_800FDDDC_ovl04(u8* arg0) {
     }
 }
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800FDED4_ovl04(u8* o) {
     u8* c;
 
     animate_object(o);
     if (++o[0x8D] >= 0x3D) {
-        (&D_800D1C2A)[1] = 2;
+        (&g_select_slot)[1] = 2;
         c = func_8002D1A4();
         if (c != 0) {
             c[0] = 0x41;
@@ -70,11 +70,11 @@ void func_800FDED4_ovl04(u8* o) {
     }
 }
 
-extern u8 D_800D1C2A;
+extern u8 g_select_slot;
 
 void func_800FDF84_ovl04(u8* o) {
     animate_object(o);
-    if (((s8*)&D_800D1C2A)[1] == 0 && ((s8*)o)[0x46] == 0) {
+    if (((s8*)&g_select_slot)[1] == 0 && ((s8*)o)[0x46] == 0) {
         if ((s8)o[5] == 2) {
             set_animation(o, 0x3A);
         } else {

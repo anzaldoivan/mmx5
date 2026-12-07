@@ -4,7 +4,7 @@
 
 extern void func_800F486C_ovl04(u8* a0);
 extern u8 D_80075CA0[];
-extern u8 D_8009A11A;
+extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern void* D_80101C14_ovl04[];
 
@@ -13,7 +13,7 @@ void func_800F4CDC_ovl04(u8* p) {
     s32 t;
     u8* g;
 
-    if (*(s8*)(p + 0x5C) < (s8)(D_800D1CA2 / 3)) {
+    if (*(s8*)(p + 0x5C) < (s8)(g_boss_bar_size / 3)) {
         if (*(s8*)(p + 5) != 4) {
             if (*(s8*)(p + 5) != 2) {
                 p[6] = 0;
@@ -22,7 +22,7 @@ void func_800F4CDC_ovl04(u8* p) {
         }
     }
     r = func_80031DD0(p);
-    func_800317B8(p);
+    damage_player(p);
     t = p[0x8A];
     if (t != 0) {
         t--;
@@ -39,7 +39,7 @@ void func_800F4CDC_ovl04(u8* p) {
         p[4]++;
         p[5] = 0;
         *(u16*)(p + 0x42) &= 0x7FFF;
-        D_8009A11A = 1;
+        g_player_no_damage = 1;
         return;
     }
     if (r > 0 && r != 0x7F) {

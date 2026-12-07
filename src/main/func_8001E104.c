@@ -11,7 +11,7 @@ extern void func_8002D004(void);
 extern void setup_file_load(s32, s32, s32);
 extern void pump_file_loads(void);
 extern void func_800176B0(void);
-extern void func_80013288(s32, u8*);
+extern void start_fade_in(s32, u8*);
 extern s8 D_80070EA0;
 
 #if VERSION >= VER_EU
@@ -97,7 +97,7 @@ void func_8001E104(u8* a0) {
         p[0x16] = 0;
     }
     *(s16*)(a0 + 4) = TIMER_FRAMES;
-    func_80013288(8, p);
+    start_fade_in(8, p);
     a0[1]++;
     D_80070EA0 = one;
 }

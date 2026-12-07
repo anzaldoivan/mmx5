@@ -3,7 +3,7 @@
 #include "mmx5/graphics.h"
 #include "mmx5/globals.h"
 
-extern s8 D_8009A0A2;
+extern s8 g_player_character;
 
 void func_800F72C0_ovl10(Obj72C0* obj) {
     obj->b4 = 0xF;
@@ -12,7 +12,7 @@ void func_800F72C0_ovl10(Obj72C0* obj) {
     obj->w68 = 0;
     obj->w54 = 0;
     obj->w50 = 0;
-    if (D_8009A0A2 != 0) {
+    if (g_player_character != 0) {
         set_animation(obj, 0x1E);
     } else {
         set_animation(obj, 0x1C);
