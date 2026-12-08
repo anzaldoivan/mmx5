@@ -23,7 +23,7 @@ void func_800F8084_ovl06(u8* arg0) {
         if (t == 0) {
             start_player_event(0x14, 0x40);
         } else if (t == 0x32) {
-            q = D_8009A1F8.u;
+            q = background_objects.u;
             *(s32*)(arg0 + 0x8C) = *(s16*)(q + 0x26);
             *(s16*)(q + 0x26) = *(u16*)(q + 0x24) - 0x10;
         }

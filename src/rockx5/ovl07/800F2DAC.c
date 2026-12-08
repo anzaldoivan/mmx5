@@ -52,7 +52,6 @@ void func_800F2EA8_ovl07(u8* obj) {
 
 extern u8* func_8002D078();
 extern u8 D_80101028_ovl07[];
-extern u8 D_8009A0B4;
 
 void func_800F2F2C_ovl07(u8* obj) {
     u8* child;
@@ -69,7 +68,7 @@ void func_800F2F2C_ovl07(u8* obj) {
             } else {
                 child[2] = 2;
             }
-            child[0x14] = D_8009A0B4;
+            child[0x14] = g_Player.bg_offset;
             *(u8**)(child + 0x7C) = obj;
             *(u16*)(child + 0xA) = *(u16*)(obj + 0xA);
             *(u16*)(child + 0xE) = *(u16*)(obj + 0xE);

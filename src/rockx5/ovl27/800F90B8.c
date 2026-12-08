@@ -25,7 +25,7 @@ void func_800F90B8_ovl27(u8* obj) {
             *(u16*)(obj + 0x7C) = 0x19;
         }
         if (--*(s16*)(obj + 0x7E) != 0) {
-            p = g_Player;
+            p = (u8*)&g_Player;
             px = *(s16*)(p + 0xA);
             pz = *(s16*)(p + 0xE);
             ang = ratan2(*(s16*)(obj + 0xE) - pz, px - *(s16*)(obj + 0xA));

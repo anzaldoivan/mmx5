@@ -20,7 +20,7 @@ void func_800471F8(u8* obj) {
     s32 y;
     s32 off;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (((s8*)g)[5] != 0x2B) {
         v = 3;
         goto store; // !FAKE: goto kept for the matching branch layout

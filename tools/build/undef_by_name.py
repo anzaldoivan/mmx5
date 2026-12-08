@@ -60,9 +60,12 @@ def exe_syms(elf, out):
     (gas-local), no `*.NON_MATCHING`. The .ld twin works around bfd: MIPS ELF32 --just-symbols values are
     sign-extended (0xFFFFFFFF8...), so every R_MIPS_26 to one fails "relocation truncated to fit" (bits are right);
     a script assignment of the same name overrides it with the zero-extended value. Region bases g_ovl_<x>_vram (exe
-    in-section, at/after the exe's end; rockx5 places its segments there) go to the .ld only, not to splat."""
-    best, region = {}, {}
-    for v, _, t, b, x, n in symbols(elf):
+    in-section, at/after the exe's end; rockx5 places its segments there) go to the .ld only, not to splat. A name
+    whose `<name>.NON_MATCHING` twin has size > 1 gets `size:0x<n>` in the .txt, so splat folds `name + off` refs."""
+    best, region, size = {}, {}, {}
+    for v, z, t, b, x, n in symbols(elf):
+        if n.endswith(".NON_MATCHING") and int(z, 0) > 1:  # size 1 (most twins) has no offset to fold
+            size[n[:-len(".NON_MATCHING")]] = int(z, 0)
         if b == "GLOBAL" and x not in ("UND", "ABS") and re.fullmatch(r"g_ovl_[a-z]_vram", n):
             region[n] = v
         if b != "GLOBAL" or x in ("UND", "ABS") or not EXE_LO <= v < EXE_HI:
@@ -73,7 +76,8 @@ def exe_syms(elf, out):
         if v not in best or rank < best[v][0]:
             best[v] = (rank, n, t)
     open(out, "w", encoding="utf-8").write("".join(
-        f"{n} = 0x{v:08X}; // absolute:True" + (" type:func" if t == "FUNC" else "") + "\n"  # no rockx5 segment holds it
+        f"{n} = 0x{v:08X}; // absolute:True" + (" type:func" if t == "FUNC" else "")  # no rockx5 segment holds it
+        + (f" size:0x{size[n]:X}" if n in size else "") + "\n"
         for v, (_, n, t) in sorted(best.items())))
     open(os.path.splitext(out)[0] + ".ld", "w", encoding="utf-8").write(
         "".join(f"{n} = 0x{v:08X};\n" for v, (_, n, _) in sorted(best.items()))

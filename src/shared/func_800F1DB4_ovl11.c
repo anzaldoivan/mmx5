@@ -10,12 +10,10 @@ void func_800F1DB4_ovl11(u8* obj) {
     *(u16*)(obj + 0x42) &= 0x7FFF;
 }
 
-extern u8 g_player_dark_hold_state;
-
 void func_800F1E04_ovl11(Ent1E04* obj) {
     Ent1E04* p;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         animate_object(obj);
     }
     p = obj->parent;

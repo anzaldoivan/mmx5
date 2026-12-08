@@ -21,7 +21,7 @@ void func_800F3FC8_ovl06(u8* obj) {
     s32 d;
 
     damage_player(obj);
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s16*)(p + 0xA) >= 0xBF0 || obj[0x8B] != 0) {
         if (obj[0x8B] == 0) {
             obj[5] = 5;
@@ -78,7 +78,7 @@ void func_800F3FC8_ovl06(u8* obj) {
         }
         ((void (*)(u8*))D_800FE664_ovl06[(s8)obj[5]])(obj);
         func_80031DD0(obj);
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         if (*(s16*)(obj + 0xA) - *(s16*)(q + 0xA) >= 0x31) {
             *(s16*)(obj + 0xA) = *(s16*)(q + 0xA) + 0x30;
         }
@@ -95,7 +95,7 @@ void func_800F3FC8_ovl06(u8* obj) {
             *(s16*)(obj + 0xE) = *(s16*)(obj + 0xE) - 0x3C;
         }
         if (*(s16*)(obj + 0xA) >= 0x9D0) {
-            q2 = D_8009A1F8.u;
+            q2 = background_objects.u;
             if (*(s16*)(obj + 0xE) - *(s16*)(q2 + 0xE) > 0x80) {
                 (*(s16*)(obj + 0xE))--;
             }
@@ -113,7 +113,7 @@ void func_800F3FC8_ovl06(u8* obj) {
         }
     }
     if (func_8002D800(obj) == 0) {
-        func_8002D89C(obj);
+        is_on_screen(obj);
     } else {
         obj[4] = 2;
     }

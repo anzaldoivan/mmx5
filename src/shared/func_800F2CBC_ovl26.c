@@ -42,7 +42,7 @@ void func_800F2CBC_ovl26(u8* o) {
         *(s32*)(c + 0x20) = 0;
         *(s32*)(c + 0x24) = 0;
         *(u8**)(c + 0x7C) = o;
-        p = g_Player;
+        p = (u8*)&g_Player;
         a = ratan2(*(s16*)(p + 0xE) - *(s16*)(c + 0xE),
                    *(s16*)(p + 0xA) - *(s16*)(c + 0xA));
         *(s32*)(c + 0x20) = rcos(a) * 96;

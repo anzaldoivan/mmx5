@@ -3,14 +3,14 @@
 #include "mmx5/sound.h"
 #include "mmx5/system.h"
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void start_pad_vibration(s32);
 
 void func_8003D868(u8* p) {
     u8* g;
 
-    silence_sound(1, 5);
-    silence_sound(1, 7);
+    stop_sound(1, 5);
+    stop_sound(1, 7);
     start_pad_vibration(0);
     if (((s8*)p)[0xD5] != 0) {
         p[3] = 0;

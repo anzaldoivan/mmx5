@@ -18,7 +18,7 @@
 
 #include "shared/func_800F0C70_ovl04.c"
 
-#define func_8002D760 func_8002D7A0
+#define despawn_object func_8002D7A0
 
 #define func_800F0C70_ovl04 func_800F0CB0_ovl04
 #include "shared/func_800F0C70_ovl04.c"

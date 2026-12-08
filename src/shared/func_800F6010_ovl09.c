@@ -4,13 +4,13 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 void func_800F6010_ovl09(Obj3DD4* o) {
     ObjFAF38* c;
 
     if (--o->unk7C == 0) {
-        silence_sound(2, 0x26);
+        stop_sound(2, 0x26);
         c = func_8002D1A4();
         if (c != 0) {
             play_sound(2, 0x25, o);

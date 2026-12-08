@@ -15,7 +15,7 @@ void func_800F8AA8_ovl27(u8* obj) {
     *(u16*)(obj + 0x7C) = t;
     if ((t << 16) == 0) {
         set_animation(obj, 0x13);
-        p = g_Player;
+        p = (u8*)&g_Player;
         *(s32*)(obj + 0x20) = 0;
         d = *(s16*)(p + 0xE) - *(s16*)(obj + 0xE);
         if (d >= 0) {
@@ -28,7 +28,7 @@ void func_800F8AA8_ovl27(u8* obj) {
         }
         if (*(s16*)(obj + 0xE) - *(s16*)(p + 0xE) >= 8) {
         far: // !FAKE: label kept for the matching branch layout
-            q = g_Player;
+            q = (u8*)&g_Player;
             if (*(s16*)(q + 0xE) < *(s16*)(obj + 0xE)) {
                 play_sound(2, 0x66, obj);
                 *(s32*)(obj + 0x24) = 0x20000;

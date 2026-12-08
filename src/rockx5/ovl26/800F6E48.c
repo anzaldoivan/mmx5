@@ -60,7 +60,7 @@ void func_800F6F98_ovl26(u8* obj) {
     u8* g;
 
     if (*(s8*)(*(u8**)(obj + 0x50) + 4) == 2 ||
-        (g = g_Player, ((s8*)g)[0xD4] != 0)) {
+        (g = (u8*)&g_Player, ((s8*)g)[0xD4] != 0)) {
         obj[4] = 2;
         obj[5] = 0;
         obj[6] = 0;

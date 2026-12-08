@@ -6,7 +6,7 @@
 extern u8* alloc_class3_slot(void);
 
 void func_800F9E98_ovl27(u8* a0) {
-    u8* base = D_8009A1F8.u;
+    u8* base = background_objects.u;
     u8* p;
 
     base[0x48] = 1;
@@ -24,12 +24,10 @@ void func_800F9E98_ovl27(u8* a0) {
     }
 }
 
-extern signed char g_player_action;
-
 void func_800F9F20_ovl27(u8* a0) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         if ((*(s8**)(D_1F80004C.bytes + 0x80))[1] != 0x18) {
             p = g_playthrough_state.u;
             p[0x2A] = 1;

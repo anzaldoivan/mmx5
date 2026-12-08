@@ -27,7 +27,7 @@ void func_800F04AC_ovl04(u8* a0) {
     B(a0, 0x60) = 4;
     W(a0, 0x58) = (s32)D_800750C0;
     B(a0, 0x61) = 0;
-    p = g_Player;
+    p = (u8*)&g_Player;
     t = p[0x14];
     W(a0, 0x30) = (s32)D_80101444_ovl04;
     B(a0, 0x16) = 6;
@@ -46,7 +46,7 @@ void func_800F04AC_ovl04(u8* a0) {
     switch (SB(a0, 0x2)) {
     case 0:
         W(a0, 0x68) = (s32)D_8010139C_ovl04;
-        q = g_Player;
+        q = (u8*)&g_Player;
         if (W(q, 0x8) <= W(a0, 0x8)) {
             D_1F80004C.bytes[0x80] = 0;
             B(a0, 0x15) = 0;

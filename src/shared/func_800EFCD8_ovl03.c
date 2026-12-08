@@ -1,11 +1,10 @@
 #include "types.h"
-
-extern s32 D_8009A0A8;
+#include "mmx5/globals.h"
 
 void func_800EFCD8_ovl03(Ent800EFCD8* e) {
     s32 x = e->x;
 
-    if (D_8009A0A8 < x) {
+    if (g_Player.x_pos.val < x) {
         e->unk15 = 0;
     } else {
         e->unk15 = 0x40;

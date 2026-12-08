@@ -227,6 +227,9 @@ identical, and the replay must catch its control. The control is the run of the 
 A name that starts with `_` is a test fixture
 (`patches/_plant`). `patches/halfdmg` is an example.
 
+Some patch sets come from a private lead. Such a set stays private. Its README holds the private marker of record R232.
+Its directory is not in `config/public-paths.txt`, and the audit fails if it is.
+
 ## How to add an asset edit
 
 1. Make the directory `asset-edits/<name>/`.

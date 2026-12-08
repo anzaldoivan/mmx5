@@ -15,7 +15,7 @@ void queue_report_scenes_ovl24(u8* p) {
     g = g_playthrough_state.u;
     st = g[0x26];
     if ((u32)(st - 1) < 8 && ((s8*)g)[0x27] == 0 &&
-        !((g_Player[0xC9] >> ((s8)st - 1)) & 1)) {
+        !((g_Player.stages_cleared >> ((s8)st - 1)) & 1)) {
         i = 0;
         n = 0;
         hp = p[0x79];
@@ -29,8 +29,8 @@ void queue_report_scenes_ovl24(u8* p) {
         } else if (n == 5 && hp < 5) {
             flags = 4;
         }
-        if ((p[0x4C] & 0x35) == 0x35 && (g_Player[0xC9] & 0x35) != 0x35 &&
-            p[0xCB] == 0) {
+        if ((p[0x4C] & 0x35) == 0x35 &&
+            (g_Player.stages_cleared & 0x35) != 0x35 && p[0xCB] == 0) {
             if (hp >= 5) {
                 goto out; // !FAKE: goto kept for the matching branch layout
             }

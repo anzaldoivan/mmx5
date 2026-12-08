@@ -7,7 +7,7 @@ void func_800EF8CC_ovl05(Entity800EF8CC* e) {
     e->prevX = e->x;
     e->prevY = e->y;
     if (*e->unk50 != 0x41) {
-        clear_object_slot(e);
+        ZeroObjectState(e);
     } else {
         D_800F5028_ovl05[e->state](e);
     }

@@ -12,7 +12,7 @@ void func_800F52D4_ovl11(u8* arg0) {
     s32 r;
     u8 t;
 
-    if (g_Player[0xF7] == 0) {
+    if (g_Player.dark_hold_state == 0) {
         ((void (*)(u8*))D_800F9F28_ovl11[((s8*)arg0)[5]])(arg0);
     }
     if (D_1F80004C.bytes[0x8B] != 0) {
@@ -27,7 +27,7 @@ void func_800F52D4_ovl11(u8* arg0) {
         D_1F80004C.bytes[0x8D] = arg0[0x5C];
         r = func_80031DD0(arg0);
         if (r < 0) {
-            g_Player[0x7A] = 1;
+            g_Player.no_damage = 1;
             arg0[4] = 2;
             arg0[5] = 0;
             return;

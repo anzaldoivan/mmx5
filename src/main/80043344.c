@@ -54,7 +54,7 @@ void func_80043344(u8* obj) {
     }
 }
 
-extern s32 func_8003952C(u8* arg0);
+extern s32 player_check_dash_jump(u8* arg0);
 extern s32 func_80041C80(u8* p);
 extern s32 func_80044228(u8* p);
 extern s32 try_fire_special_weapon(u8* p);
@@ -121,7 +121,7 @@ static inline s32 func_800434A4_check(u8* p) {
 void func_800434A4(u8* p) {
     if (*(s8*)(p + 0xD3) == 0) {
         p[0x8E] = 0;
-        if (func_8003952C(p) != 0) {
+        if (player_check_dash_jump(p) != 0) {
             return;
         }
         if (p[0x45] & 0x40) {

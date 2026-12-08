@@ -7,7 +7,6 @@ extern void func_8003EC00(u8* obj);
 extern void refresh_player_palette(u8* obj);
 extern void player_enter_hurt(u8* obj);
 extern s32 get_weapon_energy_cost(void*, s8);
-extern u8 g_player_no_damage;
 extern s8 D_800D1C1C;
 
 void func_800389E8(u8* obj) {
@@ -48,7 +47,7 @@ void func_800389E8(u8* obj) {
         t = obj[0x89];
         if ((t & 0xC) == c || (t & 3) == 3) {
             if (*(s8*)(obj + 0x14B) != -1 || *(s8*)(obj + 2) == 0) {
-                g_player_no_damage = 0;
+                g_Player.no_damage = 0;
             }
             obj[0xF8] = 0x4B;
             obj[0x5C] &= 0x7F;
@@ -79,7 +78,7 @@ void func_800389E8(u8* obj) {
     if (*(s8*)(obj + 0x79) != 0 && *(s8*)(obj + 0x61) == 0 &&
         *(s8*)(obj + 0x7A) != 1) {
         g5 = g_playthrough_state.u;
-        *(s32*)(g5 + 0xB8) += g_player_hp.u & 0x7F;
+        *(s32*)(g5 + 0xB8) += g_Player.hp.u & 0x7F;
         *(s8*)(obj + 0x5C) = -0x80;
     }
     if (*(s8*)(obj + 0x5C) == -0x80) {

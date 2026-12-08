@@ -128,7 +128,7 @@ void func_800EF2AC_ovl20(u8* arg0) {
         func_80028B18(1, D_800F5108_ovl20[n * 2], (&D_800F5108_ovl20[n * 2])[1],
                       D_800F5058_ovl20[m]);
     }
-    D_8009A1F8.u[0xA0] = 1;
+    background_objects.u[0xA0] = 1;
     *(s16*)(arg0 + 8) = 0;
     *(s16*)(arg0 + 0xA) += 1;
     g_playthrough_state.u[0x27] = 0x20;

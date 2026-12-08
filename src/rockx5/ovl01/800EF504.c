@@ -28,20 +28,18 @@ void func_800EF504_ovl01(u8* arg0) {
     arg0[4]++;
 }
 
-extern u8 g_player_dark_hold_state;
-
 void func_800EF604_ovl01(u8* obj) {
     u8* p;
 
-    if (g_player_dark_hold_state != 0) {
-        u8* q = D_8009A1F8.u;
+    if (g_Player.dark_hold_state != 0) {
+        u8* q = background_objects.u;
         s32 d = *(s32*)(q + 8) - *(s32*)(q + 0x14);
         d += d / 4;
         *(s32*)(obj + 8) -= d;
     } else {
         *(s16*)(obj + 0xA) -= 0xC;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s16*)(obj + 0xE) = 0x200 - *(u16*)(p + 0x62);
     ((s32(*)())func_8002D9EC)(obj, 0x100, 0x100);
     if (*(s8*)(obj + 3) == 0) {
@@ -50,7 +48,7 @@ void func_800EF604_ovl01(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800EF6C0_ovl01
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

@@ -10,10 +10,10 @@ void func_800F0B1C_ovl01(Obj0B1C* arg0) {
     if (--D_1F80004C.scr0b1c->unk80 != 0) {
         return;
     }
-    if (((Ent*)g_Player)->y - arg0->unkA > 0) {
+    if (((Ent*)&g_Player)->y - arg0->unkA > 0) {
         arg0->unk15 = 0x40;
     }
-    D_1F80004C.scr0b1c->unk85 = func_8002E024(arg0, g_Player);
+    D_1F80004C.scr0b1c->unk85 = func_8002E024(arg0, (u8*)&g_Player);
     if (arg0->unk2 == 3) {
         D_1F80004C.scr0b1c->unk85 = D_800FC770_ovl01[D_1F80004C.scr0b1c->unk85];
     }

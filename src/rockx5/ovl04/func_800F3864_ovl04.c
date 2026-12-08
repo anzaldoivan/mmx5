@@ -7,7 +7,6 @@ extern s32 func_8002B5B4(s32);
 extern u8* find_free_visual_obj(void);
 extern s32 func_8002DFB0(void);
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 
 void func_800F3864_ovl04(u8* o) {
     u8* p;
@@ -48,7 +47,7 @@ void func_800F3864_ovl04(u8* o) {
             r = func_8002B5B4(0x92);
             *(s16*)(q + 0x42) = ((r * 4 + 0x18) % 16) |
                                 (((func_8002B5B4(0x92) + 6) / 4 + 0x1E0) << 6);
-            q[0x14] = D_8009A0B4;
+            q[0x14] = g_Player.bg_offset;
         }
     }
 }

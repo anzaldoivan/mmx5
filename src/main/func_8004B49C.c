@@ -23,7 +23,7 @@ void func_8004B49C(u8* obj, u8* g) {
 
     obj[3] = 1;
     if (D_80077498[((s8*)obj)[1] - 0x18][2] != 0 && !(((s8*)obj)[0] & 0x80) &&
-        (b = g_Player, *(s32*)(b + 0xFC) & 0x8000)) {
+        (b = (u8*)&g_Player, *(s32*)(b + 0xFC) & 0x8000)) {
         p = find_free_visual_obj();
         if (p != 0) {
             p[0] = 0x21;
@@ -49,7 +49,7 @@ void func_8004B49C(u8* obj, u8* g) {
         *(s16*)(obj + 0x42) = 0x7801;
         obj[0x16] = 2;
     }
-    q = g_Player;
+    q = (u8*)&g_Player;
     if (((s8*)q)[0xA6] != 0 && ((s8*)obj)[1] != 0x2C &&
         !(((s8*)obj)[0] & 0x80)) {
         p = func_8002CC08(0, 1);
@@ -73,7 +73,7 @@ void func_8004B49C(u8* obj, u8* g) {
         s32 k = ((s8*)obj)[1];
         snd = D_80077498[k - 0x18][0];
         if (k == 0x1C) {
-            u8* h = g_Player;
+            u8* h = (u8*)&g_Player;
             set_animation_frame(obj, 0x74, h[0x45] & 0x1F);
             obj[0x44] = h[0x44];
         } else {

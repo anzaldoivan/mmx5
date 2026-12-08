@@ -11,7 +11,7 @@ void func_80050F58(u8* obj) {
     u8* sp;
     s32 off;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (((s8*)obj)[4] == 0) {
         obj[3] = 1;
         ((s8*)obj)[2] = -1;
@@ -42,7 +42,7 @@ void func_80050F58(u8* obj) {
         sel = 4;
     }
     if (sel == -1) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     if (sel != (s8)obj[2]) {

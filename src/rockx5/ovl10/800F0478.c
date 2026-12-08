@@ -16,7 +16,7 @@ extern u8 D_800FB6B8_ovl10[];
 extern u8 D_800FB6BC_ovl10[];
 
 void func_800F0478_ovl10(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 v;
 
     *(s32**)(obj + 0x30) = &D_800FB638_ovl10;
@@ -94,7 +94,6 @@ void func_800F0478_ovl10(u8* obj) {
 
 extern s32 func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FB694_ovl10[];
 extern void* D_800FB6D4_ovl10[];
 
@@ -102,7 +101,7 @@ s32 func_800F06C8_ovl10(u8* obj) {
     u8 f;
     s32 st;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         ((void (*)(u8*))D_800FB6D4_ovl10[*(s8*)(obj + 5)])(obj);

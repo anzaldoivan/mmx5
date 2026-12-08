@@ -6,7 +6,7 @@ void func_800FB0EC_ovl49(UnkObj* arg0) {
 
     if (arg0->unk4 == 0) {
         open_message_box(0x2F, 0xFF, 0);
-        p = &D_8009A1F8.t;
+        p = &background_objects.t;
         *(s32*)(p->pad0 + 8) = 0x2000000;
         *(s32*)p->padC = 0x1000000;
         p->pad49[0x4C - 0x49] = 1;

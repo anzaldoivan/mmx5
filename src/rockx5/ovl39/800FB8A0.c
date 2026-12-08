@@ -43,7 +43,7 @@ void func_800FB8A0_ovl39(u8* obj) {
     obj[4]++;
     return;
 other: // !FAKE: label kept for the matching branch layout
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 void func_800FB9E8_ovl39(u8* obj) {
@@ -57,11 +57,11 @@ void func_800FB9E8_ovl39(u8* obj) {
         return;
     }
     if (*(s8*)(obj + 2) == 10) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         d = *(s16*)(p + 0xA) - *(s16*)(obj + 0xA);
         if ((d >= 0) ? (d >= 0x30)
                      : (*(s16*)(obj + 0xA) - *(s16*)(p + 0xA) >= 0x30)) {
-            q = g_Player;
+            q = (u8*)&g_Player;
             if (*(s16*)(q + 0xA) > *(s16*)(obj + 0xA)) {
                 *(s32*)(obj + 0x28) = -0x2800;
             } else {

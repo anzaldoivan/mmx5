@@ -10,6 +10,6 @@
 
 #include "shared/func_800F86D8_ovl01.c"
 
-#include "shared/func_800F8948_ovl01.c"
+#include "shared/slash_beast_death_finish_ovl01.c"
 
 #include "shared/func_800F8A40_ovl01.c"

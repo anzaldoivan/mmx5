@@ -58,7 +58,7 @@ void func_800F4830_ovl20(u8* a0) {
 
 void func_800F48C8_ovl20(u8* a0) {
     if (D_800D1C30.s != 0) {
-        clear_object_slot();
+        ZeroObjectState();
     } else {
         func_8002D9EC(a0, 0x80, 0x40);
     }
@@ -70,7 +70,7 @@ void func_800F4908_ovl20(u8* a0) {
     u8* p = g_playthrough_state.u;
 
     if (((s8*)p)[0x30] != 0) {
-        clear_object_slot();
+        ZeroObjectState();
     } else {
         *(u16*)(a0 + 0xA) = D_800F596C_ovl20[((s8*)p)[0x31]][0];
         *(u16*)(a0 + 0xE) = D_800F596C_ovl20[((s8*)p)[0x31]][1] + 5;

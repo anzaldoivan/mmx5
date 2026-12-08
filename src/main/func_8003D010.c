@@ -7,7 +7,7 @@ extern s32 func_80031670(u8* a0, s8 dmg);
 void func_8003D010(s8 dmg) {
     u8* p;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     ((s8*)p)[0xCA] = -1;
     if (p[0x5C] & 0x7F) {
         if (dmg != 0) {

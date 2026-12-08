@@ -3,8 +3,8 @@
 #include "mmx5/graphics.h"
 
 void func_800F9D3C_ovl01(Ent657C* e) {
-    g_Player[0xCA] = 0;
-    start_player_event(0x14, g_Player[0x15]);
+    g_Player.unkCA = 0;
+    start_player_event(0x14, g_Player.facing);
     e->unk5 = 1;
     e->unk42 &= 0x7FFF;
     set_animation(e, 3);
@@ -20,7 +20,7 @@ extern u8* alloc_class3_slot(void);
 #define U16(p, o) (*(u16*)((p) + (o)))
 #define S8(p, o) (*(signed char*)((p) + (o)))
 
-void func_800F9DB8_ovl01(u8* obj) {
+void slash_beast_death_blink_ovl01(u8* obj) {
     u8* child;
     s16 r;
     s32 v;

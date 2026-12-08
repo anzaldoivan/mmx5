@@ -2,13 +2,13 @@
 #include "mmx5/globals.h"
 
 extern u8 D_800D1F3C;
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void func_800EF1E0_ovl21(u8* a0) {
     s32 i;
     u8* p;
 
-    if (D_800D1F3C == 0 && D_8009A424 == 0) {
+    if (D_800D1F3C == 0 && g_fade_dir == 0) {
         func_8001E668();
         a0[0xC] = g_playthrough_state.u[0x26];
         a0[0xD] = g_playthrough_state.u[0x27];

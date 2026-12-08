@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-void func_8004D3DC(u8* a0) {
+void menu_label_init(u8* a0) {
     u8* base = D_801F3000;
 
     *(s16*)(a0 + 0x40) = 0x1F00;
@@ -18,7 +18,7 @@ void func_8004D3DC(u8* a0) {
     *(u8*)(a0 + 0x16) = 0;
     *(u8*)(a0 + 0x47) = *(u8*)(a0 + 2);
     *(u8*)(a0 + 4) += 1;
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }
 
 extern u8 D_8009A427;
@@ -33,5 +33,5 @@ void func_8004D464(u8* a0) {
         }
         *(s16*)(a0 + 0x42) = v;
     }
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }

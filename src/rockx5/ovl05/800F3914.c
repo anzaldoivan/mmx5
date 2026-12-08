@@ -24,7 +24,7 @@ void func_800F3950_ovl05(Obj3950* self) {
 extern s8 D_800D1C0F;
 
 void func_800F39BC_ovl05(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if ((p[0x5C] & 0x7F) && *(s16*)(p + 0xA) >= 0x1134) {
         D_800D1C0F = 0x40;

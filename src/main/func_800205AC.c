@@ -8,7 +8,7 @@ extern u8 g_report_kind;
 extern s32 D_800E92F8;
 
 void func_800205AC(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u32 i;
     u8 c;
     s32 t;
@@ -81,7 +81,7 @@ void func_800205AC(u8* obj) {
                 }
                 obj[0x1D] = v;
             } else if ((s8)c == 0xC) {
-                u8* q = g_Player;
+                u8* q = (u8*)&g_Player;
 
                 obj[0] = 0x13;
                 if (((s8*)q)[2] != 0) {
@@ -100,8 +100,8 @@ void func_800205AC(u8* obj) {
             for (i = 0; i < 16; i++) {
                 ((s16*)(obj + 0x56))[i] = ((s16*)(g + 0xA8))[i];
             }
-            obj[0x7A] = g_Player[0x93];
-            obj[0xC1] = g_Player[0xFB];
+            obj[0x7A] = g_Player.weapon;
+            obj[0xC1] = g_Player.unkFB;
             p = g_playthrough_state.s;
             if (p[0xC] == 6) {
                 D_800E92F8 = 1;

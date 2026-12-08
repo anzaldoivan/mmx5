@@ -4,7 +4,7 @@
 
 void func_800F94B0_ovl09(u8* obj) {
     if ((*(u8**)(obj + 0x50))[0x86] == 1) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     } else {
         (*(u16*)(obj + 0x54))++;
         if ((*(u16*)(obj + 0x54) & 7) == 0) {
@@ -34,7 +34,7 @@ void func_800F9520_ovl09(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F95D4_ovl09
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

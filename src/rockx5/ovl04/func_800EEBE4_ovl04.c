@@ -6,7 +6,7 @@ extern void (*D_80100D98_ovl04[])(u8*);
 extern s16 D_80102FD4_ovl04;
 
 void func_800EEBE4_ovl04(u8* arg0) {
-    u8* base = g_Player;
+    u8* base = (u8*)&g_Player;
     u8* p;
 
     if (*(s8*)(base + 0xCC) != 0) {

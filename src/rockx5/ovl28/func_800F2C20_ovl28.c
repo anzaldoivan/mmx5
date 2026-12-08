@@ -84,9 +84,9 @@ void func_800F2C20_ovl28(u8* obj) {
             *(s32*)(obj + 0x20) = -0x42000;
         }
         if ((((obj[0x70] & m) ||
-              ((d = D_8009A0AA - *(s16*)(obj + 0xA)) >= 0
+              ((d = g_Player.x_pos.i.hi - *(s16*)(obj + 0xA)) >= 0
                    ? (d < 0x41)
-                   : (*(s16*)(obj + 0xA) - D_8009A0AA < 0x41))) &&
+                   : (*(s16*)(obj + 0xA) - g_Player.x_pos.i.hi < 0x41))) &&
              *(s8*)(obj + 0x45) == 2) ||
             --*(s16*)(obj + 0x7C) == 0) {
             set_animation(obj, 0x19);

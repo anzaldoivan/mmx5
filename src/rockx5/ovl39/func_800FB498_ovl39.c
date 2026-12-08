@@ -30,7 +30,7 @@ void func_800FB498_ovl39(u8* obj) {
 
     obj[3] = 1;
     obj[0x16] = 1;
-    d = g_Player;
+    d = (u8*)&g_Player;
     st = (s8)obj[2];
     obj[0x14] = d[0x14];
     switch (st) {
@@ -116,7 +116,7 @@ void func_800FB498_ovl39(u8* obj) {
     case 10:
         obj[0x15] = 0;
         obj[0x16] = 5;
-        d1 = g_Player;
+        d1 = (u8*)&g_Player;
         v = *(s16*)(d1 + 0xA);
         if (v > 0x1240) {
             *(s16*)(obj + 0xA) = 0x1268;
@@ -125,7 +125,7 @@ void func_800FB498_ovl39(u8* obj) {
         } else {
             *(s16*)(obj + 0xA) = 0x11B8;
         }
-        d2 = g_Player;
+        d2 = (u8*)&g_Player;
         if (*(s16*)(d2 + 0xE) < 0x7F0) {
             *(s16*)(obj + 0xE) = 0x7B8;
         } else {

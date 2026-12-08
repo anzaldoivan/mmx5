@@ -1,7 +1,6 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/movement.h"
-
-extern s32 D_8009A1AC;
 
 void apply_object_motion(u8* p) {
     s32 t;
@@ -15,7 +14,7 @@ void apply_object_motion(u8* p) {
     }
     t = *(s32*)(p + 0x24) - *(s32*)(p + 0x2C);
     *(s32*)(p + 0x24) = t;
-    if (t < D_8009A1AC) {
-        *(s32*)(p + 0x24) = D_8009A1AC;
+    if (t < g_Player.unk10C) {
+        *(s32*)(p + 0x24) = g_Player.unk10C;
     }
 }

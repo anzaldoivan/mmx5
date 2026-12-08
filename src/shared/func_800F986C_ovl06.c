@@ -58,7 +58,7 @@ void func_800F99C4_ovl06(u8* o) {
         play_sound(0, 0xE, 0);
         *(s16*)(o + 0x7C) = 2;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s16*)(p + 0x26) = *(s16*)(o + 0x8C);
     if ((s8)++o[0x5C] == D_1F80004C.bytes[0x86]) {
         p[0x48] = o[0x90];

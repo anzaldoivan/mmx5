@@ -1,6 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern void start_fade_out(s8 arg);
 
 void func_800F0AD0_ovl24(u8* arg0) {
@@ -10,7 +10,7 @@ void func_800F0AD0_ovl24(u8* arg0) {
         start_fade_out(8);
         arg0[2]++;
     } else if (state == 1) {
-        if (D_8009A424 == 0) {
+        if (g_fade_dir == 0) {
             func_8001E668();
             arg0[2]++;
         }

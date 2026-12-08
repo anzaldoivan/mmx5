@@ -30,7 +30,7 @@ void update_stage_entry(void* arg0) {
         if (M2C_FIELD(arg0, u8*, 0x89) & 8) {
             func_8003B33C(arg0, 2);
             M2C_FIELD(arg0, s8*, 0x67) = 0;
-            bg = D_8009A1F8.bg;
+            bg = background_objects.bg;
             M2C_FIELD(&bg[0], s8*, 0x44) = 1;
             M2C_FIELD(&bg[1], s8*, 0x44) = 1;
             M2C_FIELD(&bg[2], s8*, 0x44) = 1;

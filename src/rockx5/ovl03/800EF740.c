@@ -3,7 +3,7 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-#include "shared/func_800EF740_ovl03.c"
+#include "shared/bomb_bat_fly_off_start_ovl03.c"
 
 #define func_800EF574_ovl09 func_800EF79C_ovl03
 #include "shared/func_800EF574_ovl09.c"

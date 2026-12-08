@@ -10,7 +10,6 @@ extern s32 func_8002B5B4(s32);
 extern u8* find_free_visual_obj(void);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800FAAF0_ovl09[];
 extern u8 D_800FAAE8_ovl09[];
 
@@ -46,7 +45,7 @@ void func_800F0A7C_ovl09(u8* obj) {
                     b = func_8002B5B4(0x9C);
                     *(u16*)(p + 0x42) =
                         ((a * 4 + 0x18) % 16) | (((b + 6) / 4 + 0x1E0) << 6);
-                    p[0x14] = D_8009A0B4;
+                    p[0x14] = g_Player.bg_offset;
                 }
                 q = find_free_visual_obj();
                 if (q != 0) {
@@ -66,7 +65,7 @@ void func_800F0A7C_ovl09(u8* obj) {
                 }
             }
             func_80028B18(0, 0x9C0, 0x610, D_800FAAF0_ovl09);
-            D_8009A1F8.u[0x4C] = 1;
+            background_objects.u[0x4C] = 1;
             obj[4]++;
         }
     } else {

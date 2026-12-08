@@ -13,7 +13,7 @@ extern u8 D_80077254[];
 extern u8 D_8007B3D8[];
 
 void func_8004BCBC(u8* arg0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8* s;
     s32 v;
     s32 e;
@@ -54,14 +54,14 @@ void func_8004BCBC(u8* arg0) {
         FX(arg0, u8, 0x4)++;
     } else if (st == 1) {
         if (is_off_screen(arg0, 0x10, 0x10) != 0 || FX(arg0, s8, 0x98) != 0) {
-            clear_object_slot(arg0);
+            ZeroObjectState(arg0);
             return;
         }
         FX(arg0, s32*, 0x68) = &D_80077240[FX(arg0, u8, 0x45) & 0x7F];
         if (FX(arg0, u8, 0x70) != 0 ||
             (((s32(*)())func_8002F8FC)(arg0), FX(arg0, u8, 0x70) != 0)) {
             func_80044F78(arg0);
-            clear_object_slot(arg0);
+            ZeroObjectState(arg0);
             return;
         }
         animate_object(arg0);
@@ -70,7 +70,7 @@ void func_8004BCBC(u8* arg0) {
         if (t & 0x80) {
             move_object(arg0);
         } else if (FX(g, s8, 0x5) == 0x11) {
-            clear_object_slot(arg0);
+            ZeroObjectState(arg0);
             return;
         }
         h = FX(arg0, s16, 0xA);
@@ -85,7 +85,7 @@ void func_8004BCBC(u8* arg0) {
     } else {
         animate_object(arg0);
         if (is_off_screen(arg0, 0x10, 0x10) != 0 || FX(arg0, s8, 0x46) == 0) {
-            clear_object_slot(arg0);
+            ZeroObjectState(arg0);
             return;
         }
     }

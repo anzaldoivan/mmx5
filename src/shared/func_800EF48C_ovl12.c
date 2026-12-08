@@ -121,8 +121,6 @@ void func_800EF5E8_ovl12(u8* p) {
     apply_object_motion(p);
 }
 
-extern s16 D_8009A0AE;
-
 void func_800EF7EC_ovl12(u8* arg0) {
     u8* p;
     u8* o;
@@ -130,7 +128,7 @@ void func_800EF7EC_ovl12(u8* arg0) {
     damage_player(arg0);
     switch (*(s8*)(arg0 + 5)) {
     case 0:
-        if (*(s16*)(arg0 + 0xE) >= D_8009A0AE - 0x12) {
+        if (*(s16*)(arg0 + 0xE) >= g_Player.y_pos.i.hi - 0x12) {
             p = func_8002D1A4();
             if (p != 0) {
                 p[0] = 0x41;

@@ -4,7 +4,6 @@
 
 extern s32 func_8002B5B4(s32);
 extern u8* func_8002D210();
-extern u8 D_8009A0B4;
 extern u32* D_80098118;
 extern u8 D_800F9C0C_ovl11[];
 extern u8 D_800767E0[];
@@ -28,7 +27,7 @@ void func_800F33E8_ovl11(u8* p) {
     p[7] = 0;
     p[0] = 0x41;
     p[0x15] = 0;
-    p[0x14] = D_8009A0B4;
+    p[0x14] = g_Player.bg_offset;
     *(u16*)(p + 0x40) = D_80098118[func_8002B5B4(0x93)] >> 7;
     a = func_8002B5B4(0x93);
     *(s32*)(p + 0x3C) = (s32)D_1F800020.u32s + D_1F800020.u32s[a];

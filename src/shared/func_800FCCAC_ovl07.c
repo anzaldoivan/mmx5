@@ -15,7 +15,7 @@ void func_800FCCAC_ovl07(u8* obj) {
     obj[5] = 2;
     obj[6] = 0;
     obj[0] = 0x41;
-    t = g_Player[0x14];
+    t = g_Player.bg_offset;
     c = 6;
     obj[0x16] = c;
     *(u8**)(obj + 0x68) = D_80101D9C_ovl07;
@@ -35,7 +35,7 @@ void func_800FCCAC_ovl07(u8* obj) {
     obj[0x76] = 0;
     obj[0x60] = 0;
     obj[0x14] = t;
-    if (*(s32*)(g_Player + 8) < v) {
+    if (g_Player.x_pos.val < v) {
         *(s32*)(obj + 0x20) = 0;
     }
     if (((signed char*)obj)[2] & 0x80) {
@@ -59,7 +59,6 @@ extern s32 func_8003240C(u8* a0);
 extern s32 func_800326BC(u8* a0);
 
 extern u8 D_8009A244;
-extern u8 D_8009A198;
 extern s16 D_80101D3C_ovl07[][2];
 extern s16 D_80101D18_ovl07[][2];
 extern u8 D_80101D70_ovl07[];
@@ -101,7 +100,7 @@ void func_800FCDD0_ovl07(u8* o) {
         *(u8**)(o + 0x54) = D_80101D90_ovl07;
         o[0x66] = 1;
         func_80032F70(o);
-        if (D_8009A198 == 0) {
+        if (g_Player.unkF8 == 0) {
             func_8003240C(o);
         }
         func_800326BC(o);
@@ -130,7 +129,7 @@ void func_800FCDD0_ovl07(u8* o) {
         }
     } else if (((s8*)o)[6] == 2) {
         func_80032F70(o);
-        if (D_8009A198 == 0) {
+        if (g_Player.unkF8 == 0) {
             func_8003240C(o);
         }
         if (((s8*)o)[2] & 0x80) {

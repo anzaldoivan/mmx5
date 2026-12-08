@@ -8,7 +8,7 @@ extern u8 D_8007B430[];
 extern u8 D_800770AC[];
 
 void func_800497C8(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* s;
 
     if (((s8*)p)[5] != 0x28) {
@@ -38,10 +38,10 @@ void func_800497C8(u8* obj) {
 }
 
 void func_800498AC(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     p[0x98]--;
     p[0x99]--;
     p[0xA6]--;
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

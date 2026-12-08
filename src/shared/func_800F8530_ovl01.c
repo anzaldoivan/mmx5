@@ -3,7 +3,6 @@
 #include "addr.h"
 
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800FD57C_ovl01[];
 extern u8 D_800FDA14_ovl01[];
 extern u16 D_800FDA98_ovl01[];
@@ -28,7 +27,7 @@ void func_800F8530_ovl01(u8* arg0) {
         *(u16*)(arg0 + 0x42) = 0x7CC4;
         *(u8**)(arg0 + 0x3C) = p + off;
     }
-    arg0[0x14] = D_8009A0B4;
+    arg0[0x14] = g_Player.bg_offset;
     if (g_playthrough_state.s[0xC] != 0xC) {
         *(s16*)(arg0 + 0xA) = 0x26A0;
         *(s16*)(arg0 + 0xE) = 0xC0;

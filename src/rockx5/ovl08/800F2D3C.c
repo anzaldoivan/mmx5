@@ -5,7 +5,6 @@
 
 extern s32 func_8003240C(u8* a0);
 extern void func_8003258C(u8* a0);
-extern u8 D_8009A198;
 
 void func_800F2D3C_ovl08(u8* a0) {
     s8 state = ((s8*)a0)[6];
@@ -28,7 +27,7 @@ void func_800F2D3C_ovl08(u8* a0) {
             *(u16*)(a0 + 0x42) &= 0x7FFF;
         }
         ((void (*)())func_80033024)(a0);
-        if (D_8009A198 == 0) {
+        if (g_Player.unkF8 == 0) {
             func_8003240C(a0);
         }
         func_8003258C(a0);
@@ -50,7 +49,7 @@ void func_800F2E38_ovl08(u8* obj) {
 }
 
 void func_800F2E7C_ovl08(u8* a0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (*(s16*)(p + 0xA) >= 0x196) {
         *(s16*)(p + 0xA) = 0x195;

@@ -14,7 +14,7 @@ void func_800F67D4_ovl11(u8* obj) {
     s32 i;
 
     i = *(s8*)(obj + 0x45);
-    p = g_Player;
+    p = (u8*)&g_Player;
     *(s32**)(obj + 0x50) = &D_800F9D3C_ovl11[i];
     *(s32**)(obj + 0x68) = &D_800F9D24_ovl11[i];
     animate_object(obj);

@@ -7,7 +7,7 @@
 extern s16 D_800FA650_ovl29;
 extern s16 D_800FA64A_ovl29;
 
-void func_800F4B98_ovl29(u8* obj) {
+void magma_dragoon_leap_center_glide_ovl29(u8* obj) {
     animate_object(obj);
     apply_object_motion(obj);
     if (*(s16*)(obj + 0xE) < D_800FA650_ovl29) {

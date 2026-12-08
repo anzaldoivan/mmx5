@@ -110,7 +110,7 @@ void func_800F4B98_ovl26(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F4C1C_ovl26
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -134,6 +134,6 @@ void func_800F4CD4_ovl26(u8* obj) {
     animate_object(obj);
     if (((s8*)obj)[0x45] != 0) {
         (*(u8**)(D_1F80004C.bytes + 0x80))[0x92] = 0;
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

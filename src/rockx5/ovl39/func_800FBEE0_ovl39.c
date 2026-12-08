@@ -1,10 +1,9 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern u8 D_8009A0B4;
-
 void func_800FBEE0_ovl39(u8* obj) {
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     switch (((s8*)obj)[2]) {
     case 0:
         obj[0x16] = 1;

@@ -93,11 +93,11 @@ void func_800F2A48_ovl26(u8* obj) {
         }
     } else {
         g = g_playthrough_state.u;
-        h = D_8009A1F8.u;
+        h = background_objects.u;
         g[0xF] = 0x10;
         g[0x24] = 0;
         *(s32*)(g + 0x20) = 0;
         *(u16*)(h + 0x2A) = *(u16*)(h + 0xE);
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

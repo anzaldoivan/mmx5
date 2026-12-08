@@ -6,7 +6,7 @@ extern u8 D_80091C44;
 void func_80056F20(u8* a0) {
     u8* g;
 
-    g_Player[0x71] |= 8;
+    g_Player.unk71 |= 8;
     if (D_80091C44 == 0) {
         g = g_playthrough_state.u;
         g[0x12] = 0;

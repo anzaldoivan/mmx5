@@ -22,17 +22,17 @@ void func_800F8C90_ovl27(u8* arg0) {
         *(void**)(arg0 + 0x50) = D_800FD6EC_ovl27;
         *(void**)(arg0 + 0x54) = D_800FD6E8_ovl27;
         if (random_byte() & 1) {
-            u8* d = D_8009A1F8.u;
+            u8* d = background_objects.u;
             *(s16*)(D_1F80004C.bytes + 0x86) = *(u16*)(d + 0xA) + 0x50;
             D_1F80004C.bytes[0x8B] = 0;
         } else {
-            u8* d = D_8009A1F8.u;
+            u8* d = background_objects.u;
             *(s16*)(D_1F80004C.bytes + 0x86) = *(u16*)(d + 0xA) + 0xF0;
             D_1F80004C.bytes[0x8B] = state;
         }
         p = D_1F80004C.bytes;
         if ((*(u8**)(p + 0x80))[0x8A] == 2) {
-            u8* d = D_8009A1F8.u;
+            u8* d = background_objects.u;
             *(s16*)(p + 0x86) = *(u16*)(d + 0xA) + 0xA0;
             if (random_byte() & 1) {
                 D_1F80004C.bytes[0x8B] = 0;
@@ -57,7 +57,7 @@ void func_800F8DD0_ovl27(u8* obj) {
     s32 y;
     s32 x;
 
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     e = *(s16*)(obj + 0xE) - 0x78;
     dx = *(s16*)(D_1F80004C.bytes + 0x86) - *(s16*)(obj + 0xA);
     ang = ratan2(e - *(s16*)(p + 0xE), dx);
@@ -78,7 +78,7 @@ void func_800F8DD0_ovl27(u8* obj) {
     move_object(obj);
     x = *(s16*)(D_1F80004C.bytes + 0x86);
     if (*(s16*)(obj + 0xA) >= x - 3 && *(s16*)(obj + 0xA) <= x + 3) {
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         y = *(s16*)(q + 0xE);
         if (*(s16*)(obj + 0xE) >= y + 0x75 && *(s16*)(obj + 0xE) <= y + 0x7B) {
             *(s16*)(obj + 0x7C) = 0x28;

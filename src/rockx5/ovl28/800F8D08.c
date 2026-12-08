@@ -6,13 +6,12 @@
 #include "mmx5/movement.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char g_player_action;
 extern u8 D_8009A23F;
 
 void func_800F8D08_ovl28(Obj3DD4* a) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         D_8009A23F = 2;
         ((s32(*)())start_player_event)(0x1D, 0x40);
         a->unk7C = 0x28;
@@ -68,8 +67,8 @@ void func_800F8EF0_ovl28(Ent8EF0* obj) {
         func_8002D9EC(obj, 0x30, 0x30);
         return;
     }
-    D_8009A1F8.t.unk26 = obj->unk94;
-    D_8009A1F8.t.unk2A = D_8009A1F8.t.unk28;
+    background_objects.t.unk26 = obj->unk94;
+    background_objects.t.unk2A = background_objects.t.unk28;
     if (obj->unk5C < g_boss_bar_size) {
         if (--obj->unk7C == 0) {
             play_sound(0, 0xE, 0);
@@ -79,7 +78,7 @@ void func_800F8EF0_ovl28(Ent8EF0* obj) {
         func_8002D9EC(obj, 0x30, 0x30);
         return;
     }
-    D_8009A1F8.t.unk48 = 8;
+    background_objects.t.unk48 = 8;
     func_8003D2C4();
     animate_object(obj);
     apply_object_motion(obj);
@@ -128,12 +127,12 @@ void func_800F90BC_ovl28(u8* obj) {
     func_8002D9EC(obj, 0x40, 0x40);
 }
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_80044DD0(s32 a0);
 
 void func_800F9150_ovl28(u8* obj) {
     if (obj[0x70] & 8) {
-        silence_sound(2, 0x90);
+        stop_sound(2, 0x90);
         func_80044DD0(0);
         set_animation(obj, 2);
         *(s32*)(obj + 0x24) = 0;
@@ -155,8 +154,8 @@ void func_800F91D8_ovl28(Ent8EF0* obj) {
         func_8002D9EC(obj, 0x30, 0x30);
         return;
     }
-    D_8009A1F8.t.unk26 = obj->unk94;
-    D_8009A1F8.t.unk2A = D_8009A1F8.t.unk28;
+    background_objects.t.unk26 = obj->unk94;
+    background_objects.t.unk2A = background_objects.t.unk28;
     if (obj->unk5C < ((s8*)g)[0xA2]) {
         if (--obj->unk7C == 0) {
             play_sound(0, 0xE, 0);
@@ -166,7 +165,7 @@ void func_800F91D8_ovl28(Ent8EF0* obj) {
         func_8002D9EC(obj, 0x30, 0x30);
         return;
     }
-    D_8009A1F8.t.unk48 = 8;
+    background_objects.t.unk48 = 8;
     func_8003D2C4();
     animate_object(obj);
     apply_object_motion(obj);

@@ -42,14 +42,14 @@ void func_8001DBEC(u8* a0) {
     a0[1]++;
 }
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern void func_8002002C(s32);
 extern void create_task(s32, void (*)(void));
 extern void func_80012EAC(void);
 extern void func_80020904(void);
 
 void func_8001DCC8(u8* a0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         func_8002C50C();
         func_8002002C(1);
         if (a0[0x194] == 0xFF) {

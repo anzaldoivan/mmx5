@@ -4,7 +4,7 @@
 extern s32 func_800F29B4_ovl05(s16 x, s16 y);
 
 void func_800F2AE8_ovl05(void) {
-    u8* base = g_Player;
+    u8* base = (u8*)&g_Player;
     u8* box = *(u8**)(base + 0x68);
     s16 x;
     s16 y;

@@ -2,7 +2,7 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern s32 try_leave_ladder(Ent371CC*);
+extern s32 player_check_ladder_end(Ent371CC*);
 extern s32 player_check_ladder_shoot(Ent371CC*);
 extern s32 func_80043A80(Ent371CC*);
 extern void player_set_animation_frame(Ent371CC*, s32, s32);
@@ -13,8 +13,8 @@ void player_ladder_up(Ent371CC* arg0) {
     u16 flags;
 
     func_80043B88(arg0);
-    if (try_leave_ladder(arg0) == 0 && player_check_ladder_shoot(arg0) == 0 &&
-        func_80043A80(arg0) == 0) {
+    if (player_check_ladder_end(arg0) == 0 &&
+        player_check_ladder_shoot(arg0) == 0 && func_80043A80(arg0) == 0) {
         if (arg0->unk80 & 2) {
             arg0->unk15 = 0;
         }
@@ -34,7 +34,7 @@ void player_ladder_up(Ent371CC* arg0) {
     }
 }
 
-extern s32 try_leave_ladder(Ent371CC*);
+extern s32 player_check_ladder_end(Ent371CC*);
 extern s32 player_check_ladder_shoot(Ent371CC*);
 extern s32 func_80043A80(Ent371CC*);
 extern void player_set_animation_frame(Ent371CC*, s32, s32);
@@ -45,8 +45,8 @@ void player_ladder_down(Ent371CC* arg0) {
     u16 flags;
 
     func_80043B88(arg0);
-    if (try_leave_ladder(arg0) == 0 && player_check_ladder_shoot(arg0) == 0 &&
-        func_80043A80(arg0) == 0) {
+    if (player_check_ladder_end(arg0) == 0 &&
+        player_check_ladder_shoot(arg0) == 0 && func_80043A80(arg0) == 0) {
         if (arg0->unk80 & 2) {
             arg0->unk15 = 0;
         }

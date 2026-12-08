@@ -14,7 +14,7 @@ extern u16 D_800717EC[];
 #endif
 
 void func_80024548(s32 arg0) {
-    u8* q = g_Player;
+    u8* q = (u8*)&g_Player;
     u8* p = g_playthrough_state.u;
     s32 i;
     s32 t;

@@ -17,12 +17,12 @@ void func_800F2040_ovl20(u8* obj) {
     *(u16*)(obj + 0xE) = *(u16*)(parent + 0xE);
     obj[3] = parent[3];
     if (((s8*)parent)[4] >= 3) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }
 
 #define D_800EEBA0_ovl00 func_800F20A4_ovl20
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

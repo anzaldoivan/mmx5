@@ -22,7 +22,7 @@ void func_800FCAAC_ovl32(Ob6E78* o) {
     o->x24 = 0;
     o->x0 = 0x41;
     o->xA2 = 1;
-    o->x14 = g_Player[0x14];
+    o->x14 = g_Player.bg_offset;
     o->x54 = D_800FE578_ovl32;
     o->x50 = 0;
     o->x16 = 5;
@@ -57,14 +57,14 @@ void func_800FCAAC_ovl32(Ob6E78* o) {
                 set_animation(o, 0x14);
                 o->x60 = 0x7F;
                 o->x50 = D_800FE57C_ovl32;
-                if (g_Player[0xFA] == 3) {
+                if (g_Player.armor == 3) {
                     o->x60 = 6;
                     o->x68 = D_800FE580_ovl32;
                 } else {
                     o->x60 = 0x7F;
                     o->x68 = 0;
                 }
-                s = g_Player[0xFA];
+                s = g_Player.armor;
                 if (s == 2) {
                     o->x50 = 0;
                     p = func_8002D1A4();
@@ -88,7 +88,7 @@ void func_800FCAAC_ovl32(Ob6E78* o) {
                 set_animation(o, 0x14);
                 o->x60 = 0x7F;
                 o->x50 = D_800FE57C_ovl32;
-                if (g_Player[0xFA] == 3) {
+                if (g_Player.armor == 3) {
                     o->x60 = 6;
                     o->x68 = D_800FE580_ovl32;
                     if (o->x2 == 30) {
@@ -101,7 +101,7 @@ void func_800FCAAC_ovl32(Ob6E78* o) {
                     o->x60 = 0x7F;
                     o->x68 = 0;
                 }
-                s = g_Player[0xFA];
+                s = g_Player.armor;
                 if (s == 2) {
                     o->x50 = 0;
                     p = func_8002D1A4();
@@ -124,7 +124,7 @@ void func_800FCAAC_ovl32(Ob6E78* o) {
             case 28:
                 set_animation(o, 0x14);
                 o->x50 = D_800FE57C_ovl32;
-                if (g_Player[0xFA] == 3) {
+                if (g_Player.armor == 3) {
                     o->x60 = 6;
                     o->x68 = D_800FE580_ovl32;
                     if (o->x2 == 28) {
@@ -137,7 +137,7 @@ void func_800FCAAC_ovl32(Ob6E78* o) {
                     o->x60 = 0x7F;
                     o->x68 = 0;
                 }
-                s = g_Player[0xFA];
+                s = g_Player.armor;
                 if (s == 2) {
                     o->x50 = 0;
                     p = func_8002D1A4();

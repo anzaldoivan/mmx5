@@ -54,7 +54,7 @@ void func_800F5940_ovl03(u8* obj) {
             obj[6] += 2;
         }
     }
-    d = g_Player;
+    d = (u8*)&g_Player;
     if (*(s16*)(d + 0xA) > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
@@ -65,7 +65,6 @@ void func_800F5940_ovl03(u8* obj) {
 }
 
 extern u8* func_8002C938();
-extern u8 g_player_dark_hold_state;
 extern u8 D_800F9E6C_ovl03[];
 
 void func_800F5B0C_ovl03(u8* obj) {
@@ -76,7 +75,7 @@ void func_800F5B0C_ovl03(u8* obj) {
     t = ++*(u16*)(obj + 0x7C);
     if (t == 1) {
         *(u8**)(obj + 0x54) = D_800F9E6C_ovl03;
-        g_player_dark_hold_state = 0;
+        g_Player.dark_hold_state = 0;
         D_800D1C10.u = 0;
     } else if (t == 0x1E) {
         set_animation(obj, 5);
@@ -134,7 +133,7 @@ extern s16 D_800FA242_ovl03;
 extern s16 D_800FA244_ovl03;
 
 void func_800F5D4C_ovl03(Obj5D4C* o) {
-    if (D_8009A0AA > o->unkA) {
+    if (g_Player.x_pos.i.hi > o->unkA) {
         o->unk15 = 0x40;
     } else {
         o->unk15 = 0;

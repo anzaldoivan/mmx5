@@ -12,7 +12,7 @@ void func_800F57B4_ovl09(Ent57B4* obj) {
         func_8002D9EC(obj, 0x40, 0x40);
         return;
     }
-    D_8009A1F8.t.unk26 = D_800FB660_ovl09.h;
+    background_objects.t.unk26 = D_800FB660_ovl09.h;
     if (obj->unk5C < g_boss_bar_size) {
         if (--obj->unk7C == 0) {
             play_sound(0, 0xE, 0);
@@ -22,7 +22,7 @@ void func_800F57B4_ovl09(Ent57B4* obj) {
         func_8002D9EC(obj, 0x40, 0x40);
         return;
     }
-    D_8009A1F8.t.unk48 = D_800FB65C_ovl09;
+    background_objects.t.unk48 = D_800FB65C_ovl09;
     func_8003D2C4();
     animate_object(obj);
     apply_object_motion(obj);

@@ -11,7 +11,7 @@ void func_800FB148_ovl41(UnkObj* obj) {
 
     if (obj->unk4 == 0) {
         open_message_box(0xA, 0xFF, 0);
-        p = &D_8009A1F8.t;
+        p = &background_objects.t;
         *(u16*)((u8*)p + 0xB2) = 0x200;
         p->unkB6 = 0;
         p->unkF4 = 1;

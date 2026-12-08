@@ -7,7 +7,7 @@
 extern s16 D_800D1C04;
 
 void func_800EF230_ovl16(void* arg0) {
-    clear_object_slot();
+    ZeroObjectState();
     M2C_FIELD(arg0, s8*, 3) = 0;
     D_800D1C04 = 0;
 }

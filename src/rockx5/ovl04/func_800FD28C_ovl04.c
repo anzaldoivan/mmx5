@@ -44,6 +44,6 @@ void func_800FD28C_ovl04(u8* o) {
         }
         o[5]++;
     }
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     *(u16*)(o + 0xE) = *(u16*)(q + 0xE) + 0xB0;
 }

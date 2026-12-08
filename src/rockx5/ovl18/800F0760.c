@@ -12,12 +12,12 @@
 #undef D_8007BD4C
 
 #define func_800EF7C0_ovl29 func_800F079C_ovl18
-#define func_800EF82C_ovl29 func_800F0808_ovl18
+#define spike_marl_roll_update_ovl29 spike_marl_roll_update_ovl18
 #define func_800EF920_ovl29 func_800F08FC_ovl18
 #define func_800EF9C8_ovl29 func_800F09A4_ovl18
 #include "shared/func_800EF7C0_ovl29.c"
 #undef func_800EF7C0_ovl29
-#undef func_800EF82C_ovl29
+#undef spike_marl_roll_update_ovl29
 #undef func_800EF920_ovl29
 #undef func_800EF9C8_ovl29
 

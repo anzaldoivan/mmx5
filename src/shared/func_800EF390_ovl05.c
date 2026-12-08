@@ -20,7 +20,7 @@ void func_800EF390_ovl05(s8* s) {
         return;
     }
     lim = D_800F4FC0_ovl05[g_character];
-    c = D_8009A0AA;
+    c = g_Player.x_pos.i.hi;
     x = *(s16*)(s + 0xA);
     d = c - x;
     if (d >= 0) {

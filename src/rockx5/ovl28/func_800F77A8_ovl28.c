@@ -5,7 +5,6 @@
 
 extern u8 D_80074EE0[];
 extern u8 D_80076560[];
-extern u8 g_player_no_damage;
 extern u8 D_800FE37C_ovl28[];
 extern u8 D_800FE380_ovl28[];
 extern u8 D_800FE384_ovl28[];
@@ -58,7 +57,7 @@ void func_800F77A8_ovl28(u8* o) {
         o[5] = 0;
         o[6] = 0;
         *(u16*)(o + 0x42) &= 0x7FFF;
-        g_player_no_damage = 1;
+        g_Player.no_damage = 1;
         func_8002D9EC(o, 0x30, 0x30);
         return;
     }
@@ -100,7 +99,7 @@ state: {
             o[6] = 0;
         }
     }
-    base = g_Player;
+    base = (u8*)&g_Player;
     if (((*(s16*)(base + 0xA) - *(s16*)(o + 0xA)) < 0
              ? (*(s16*)(o + 0xA) - *(s16*)(base + 0xA))
              : (*(s16*)(base + 0xA) - *(s16*)(o + 0xA))) < 0x41) {
@@ -109,7 +108,7 @@ state: {
             o[6] = 0;
             *(s32*)(o + 0x8C) = 0;
         }
-    } else if ((base2 = g_Player,
+    } else if ((base2 = (u8*)&g_Player,
                 ((*(s16*)(base2 + 0xE) - *(s16*)(o + 0xE)) < 0
                      ? (*(s16*)(o + 0xE) - *(s16*)(base2 + 0xE))
                      : (*(s16*)(base2 + 0xE) - *(s16*)(o + 0xE))) >= 0x30) ||

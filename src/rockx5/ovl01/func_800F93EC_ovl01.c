@@ -20,7 +20,7 @@ void func_800F93EC_ovl01(u8* obj) {
         off = 0x24F0;
     }
     if (*(s16*)(obj + 0x7E) >= 0x20) {
-        g = g_Player;
+        g = (u8*)&g_Player;
         *(s16*)(obj + 0xA) =
             D_800FDA98_ovl01[D_800FDA5C_ovl01.h[(*(s16*)(g + 0xA) - off) / 16]];
         if (*(s16*)(g + 0xA) < *(s16*)(obj + 0xA)) {
@@ -28,7 +28,7 @@ void func_800F93EC_ovl01(u8* obj) {
         } else {
             obj[0x15] = 0;
         }
-        h = g_Player;
+        h = (u8*)&g_Player;
         switch (D_800FDA5C_ovl01.h[(*(s16*)(h + 0xA) - off) / 16]) {
         case 1:
         case 3:

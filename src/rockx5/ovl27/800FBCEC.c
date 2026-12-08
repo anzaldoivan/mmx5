@@ -20,7 +20,7 @@ void func_800FBCEC_ovl27(u8* a0) {
 }
 
 extern void func_80012BF4(s32);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002A600(s32, s32, s32);
 
 void func_800FBD6C_ovl27(u8* a0) {
@@ -30,7 +30,7 @@ void func_800FBD6C_ovl27(u8* a0) {
     move_object(a0);
     if (*(s8*)(a0 + 2) == 0) {
         if (*(s16*)(a0 + 0xA) < 0x1269) {
-            silence_sound(2, 0x68);
+            stop_sound(2, 0x68);
             play_sound(2, 0x69, 0);
             b = a0[6];
             *(s16*)(a0 + 0xA) = 0x1268;

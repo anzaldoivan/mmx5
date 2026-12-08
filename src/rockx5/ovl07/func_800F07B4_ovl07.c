@@ -27,6 +27,6 @@ void func_800F07B4_ovl07(u8* obj) {
     default:
         return;
     }
-    g_Player[0xD8] = v;
-    g_Player[6] = 0;
+    g_Player.unkD8 = v;
+    g_Player.action_step = 0;
 }

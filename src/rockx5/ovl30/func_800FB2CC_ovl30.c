@@ -2,7 +2,7 @@
 #include "mmx5/sound.h"
 #include "mmx5/globals.h"
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_800FD050_ovl30(s32, void*, u8*, s32);
 
 extern u8 D_800FD7C4_ovl30[];
@@ -67,6 +67,6 @@ void func_800FB2CC_ovl30(u8* o) {
     } else if (st == 0x10) {
         play_sound(2, 8, o);
     } else if (st == 0x20) {
-        silence_sound(2, 8);
+        stop_sound(2, 8);
     }
 }

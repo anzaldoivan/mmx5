@@ -6,7 +6,7 @@ extern s32 player_check_dash_jump_walk(u8* arg0);
 extern s32 check_crouch_input(u8* arg0);
 extern void func_8003A670(u8* arg0);
 extern void player_clear_dash(u8*);
-extern void spawn_dash_burst(u8* obj);
+extern void player_spawn_dash_dust(u8* obj);
 
 void func_80041628(u8* obj) {
     s32 mask;
@@ -57,7 +57,7 @@ void func_80041628(u8* obj) {
         t = obj[0x45];
         if (t & 0x40) {
             obj[0x45] = t & 0x3F;
-            spawn_dash_burst(obj);
+            player_spawn_dash_dust(obj);
         }
     }
 }

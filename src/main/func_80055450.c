@@ -29,7 +29,7 @@ void func_80055450(u8* obj) {
     }
     src = *(u8**)(obj + 0x7C);
     if (*(s8*)src == 0) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     n = obj[4];

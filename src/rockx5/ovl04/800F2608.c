@@ -14,7 +14,7 @@ void func_800F263C_ovl04(u8* arg0) {
     u8* p;
 
     if (((s8*)arg0)[0x45] == 1) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         p[0xCA] = 0;
         if (p[0x5C] & 0x7F) {
             p[3] = 1;

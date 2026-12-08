@@ -22,7 +22,7 @@ void func_800EEB14_ovl02(u8* arg0) {
     *(u16*)(arg0 + 0x14) = 0;
     s = g_playthrough_state.s;
     if (++s[0x27] == 0x1F) {
-        D_8009A1F8.u[0x57] = 0;
+        background_objects.u[0x57] = 0;
         arg0[4]++;
     }
     D_800D50DE = s[0x27] / 4;
@@ -86,8 +86,9 @@ void func_8002B070(s32, s32, s32, s32, s32);
 
 void set_stage_trigger_ovl02(u8* arg0) {
     if (++*(s16*)(arg0 + 0x14) == 0xB2) {
-        func_8002B070(D_8009A1F8.h[5] - 0x30, D_8009A1F8.h[5] + 0x170,
-                      D_8009A1F8.h[7] - 0x30, D_8009A1F8.h[7] + 0x120, 0);
+        func_8002B070(
+            background_objects.h[5] - 0x30, background_objects.h[5] + 0x170,
+            background_objects.h[7] - 0x30, background_objects.h[7] + 0x120, 0);
     }
     if (*(s16*)(arg0 + 0x14) >= 0xB5) {
         D_800D1C26 = 1;
@@ -145,7 +146,7 @@ void func_800EFA30_ovl02(Obj800EFA30* o) {
     s32 idx;
 
     if (g_camera_x + 0x1A0 < o->xA) {
-        idx = (D_8009A0AA - 0xD67) / 320;
+        idx = (g_Player.x_pos.i.hi - 0xD67) / 320;
         switch (idx) {
         case 0:
         case 1:
@@ -168,7 +169,7 @@ void func_800EFA30_ovl02(Obj800EFA30* o) {
         }
     }
     if (o->x80 == 0) {
-        if (o->x85 == 0 && o->x72 == 0 && D_8009A0AA < o->xA + 0x40) {
+        if (o->x85 == 0 && o->x72 == 0 && g_Player.x_pos.i.hi < o->xA + 0x40) {
             o->x20 = 0;
             o->x24 = 0;
             return;

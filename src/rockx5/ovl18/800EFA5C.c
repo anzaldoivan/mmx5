@@ -56,10 +56,10 @@ void func_800EFB4C_ovl18(u8* obj) {
     }
 }
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_800EFC14_ovl18(u8* obj) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         animate_object(obj);
         if (*(s8*)(obj + 0x46) == 0) {
             obj[4]++;

@@ -17,5 +17,5 @@ void func_800F6948_ovl06(u8* a0) {
     *(s32*)(a0 + 0x20) = D_800FE9A8_ovl06[random_byte() & 7];
     *(s32*)(a0 + 0x24) = D_800FE9C8_ovl06[random_byte() & 7];
     a0[4]++;
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }

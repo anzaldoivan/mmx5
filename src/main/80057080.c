@@ -29,7 +29,7 @@ void func_80057080(u8* a0) {
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_800536D0.c, AGPL-3.0 (THIRD_PARTY.md). */
 /* Adapted from sozud/mmx4 @29b62af src/main/effects/effect_24_boss_warning.c:boss_warning_wait, AGPL-3.0; proven shared with X6 by exact signature ec91c859e783 (see THIRD_PARTY.md). */
 
-void func_80057130(X4_Obj* self) {
+void boss_warning_wait(X4_Obj* self) {
     if (--self->unk18.u.lo == 0) {
         self->unk5++;
     }
@@ -39,7 +39,7 @@ void func_80057130(X4_Obj* self) {
 /* Adapted from sozud/mmx4 @29b62af src/main/effects/effect_24_boss_warning.c:boss_warning_wait_tiles, AGPL-3.0; proven shared with X6 by exact signature f64138f8e32d (see THIRD_PARTY.md). */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void func_80057164(X4_Obj* self) {
+void boss_warning_wait_tiles(X4_Obj* self) {
     X4_Obj* spawned;
     X4_Obj** entry;
     u32 index;
@@ -79,7 +79,7 @@ void func_800571EC(u8* a0) {
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_800537F0.c, AGPL-3.0 (THIRD_PARTY.md). */
 /* Adapted from sozud/mmx4 @29b62af src/main/effects/effect_24_boss_warning.c:boss_warning_finish, AGPL-3.0; proven shared with X6 by exact signature 7ccb25922a7c (see THIRD_PARTY.md). */
 
-void func_80057250(X4_Obj* self) {
+void boss_warning_finish(X4_Obj* self) {
     self->unk18.bytes[2] = 0xA;
     if (--self->unk18.u.lo == 0) {
         self->state++;

@@ -64,5 +64,5 @@ void func_800EF570_ovl21(u8* obj) {
     }
     ((s8*)obj)[0x14] = -1;
     obj[0x15] = 0;
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

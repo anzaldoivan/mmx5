@@ -17,7 +17,7 @@ void func_800F1484_ovl07(u8* obj) {
     set_animation(obj, 12);
 }
 
-void func_800F14DC_ovl07(u8* obj) {
+void ride_chaser_ram_main_ovl07(u8* obj) {
     u8* p = *(u8**)(obj + 0x7C);
     s8 v;
 

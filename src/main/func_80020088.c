@@ -13,7 +13,7 @@ void func_80020088(u8* arg0) {
             arg0[2] = 0;
             arg0[3] = 0;
         } else {
-            u8* q = D_8009A1F8.u;
+            u8* q = background_objects.u;
             *(s16*)(q + 0xA) = 0;
             *(s16*)(q + 0xE) = 0;
             q[0x4C] = 1;

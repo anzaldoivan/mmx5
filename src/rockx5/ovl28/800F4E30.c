@@ -5,14 +5,12 @@
 #include "addr.h"
 #include "mmx5/movement.h"
 
-extern s32 D_8009A0A8;
-
 void func_800F4E30_ovl28(u8* obj) {
     load_palette(0x13C, D_1F800030 + 0x60, 1);
     load_palette(0x13D, D_1F800030 + 0x80, 1);
     *(u16*)(obj + 0x42) = 0x7CCC;
     play_sound(2, 0x6C, obj);
-    start_player_event(0x14, (D_8009A0A8 <= *(s32*)(obj + 8)) << 6);
+    start_player_event(0x14, (g_Player.x_pos.val <= *(s32*)(obj + 8)) << 6);
     obj[5] = 1;
     *(u16*)(obj + 0x42) &= 0x7FFF;
     set_animation(obj, 0xB);
@@ -77,13 +75,11 @@ void func_800F4F20_ovl28(u8* obj) {
 #undef S8
 #undef G
 
-extern u8 g_player_facing;
-
 void func_800F5040_ovl28(u8* obj) {
     animate_object(obj);
     func_8002D9EC(obj, 0x60, 0x60);
     if (D_800D50DE == 0x1F) {
-        start_player_event(0x48, g_player_facing);
+        start_player_event(0x48, g_Player.facing);
         set_animation(obj, 0x17);
         obj[5] = 4;
     }
@@ -103,7 +99,7 @@ extern u8 D_80091C44;
 void func_800F5110_ovl28(void) {
     if (D_80091C44 == 0) {
         u8* o = g_playthrough_state.u;
-        u8* b = D_8009A1F8.u;
+        u8* b = background_objects.u;
         o[0xF] = 0x10;
         o[0x24] = 0;
         *(s32*)(o + 0x20) = 0;

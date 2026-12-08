@@ -20,7 +20,7 @@ void func_8002DC44(void) {
             } while (n--);
         }
     }
-    g_Player[0x99] = 0;
-    g_Player[0x98] = 0;
-    g_Player[0xA6] = 0;
+    g_Player.special_shot_count = 0;
+    g_Player.shot_count = 0;
+    g_Player.unkA6 = 0;
 }

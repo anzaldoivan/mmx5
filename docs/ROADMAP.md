@@ -161,6 +161,12 @@ build.
 
 ### 5.4: The Addendum footprint and our own patches
 
-- Status: next
+- Status: done
 - What and why: A private footprint map shows which US functions and data blocks the Addendum v2.1.4 changes. The
   developer picks 2 or 3 of its features. Each feature becomes our own patch set, and a replay proves it.
+- Result: After `make clean`, `make check-all PY=PY` prints `check-all: 3 of 3 versions green (us, eu, jp)`. Two new
+  patch sets are written as our own C. Each passes `make replay-patch` with its control caught. Both sets stay
+  private. The contract record declares each set as a modding leg. The name tables gained 51 accepted names with two
+  agreeing sources.
+- Code: The rules M20 and M21 govern how we study code that we have not mapped. A method lint checks the plans and
+  the cookbook against them.

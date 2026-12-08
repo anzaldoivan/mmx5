@@ -24,7 +24,7 @@ void func_800EED5C_ovl28(u8* arg0) {
     D_800D50DE = c;
     D_8009A42E = 0x3E0;
     D_80093E68 = 0x7C00;
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s16*)(p + 0xB2) = 0x1900;
     *(s16*)(p + 0xB6) = 0x260;
     one = 1;
@@ -43,7 +43,7 @@ void func_800EEE9C_ovl28(u8* arg0) {
     u8* p;
 
     if ((s16)(++*(s16*)(arg0 + 0x16) % 3) == 0) {
-        p = (u8*)&D_8009A1F8.t;
+        p = (u8*)&background_objects.t;
         p[0xAB] = 1;
         D_800D50DE--;
         D_8009A42E -= 0x20;

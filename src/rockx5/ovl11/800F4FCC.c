@@ -9,7 +9,6 @@
 extern u8* find_free_visual_obj(void);
 extern u8 D_80075F20[];
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800F9D0C_ovl11[];
 extern u8 D_800F9D10_ovl11[];
 extern u8 D_800F9D14_ovl11[];
@@ -56,7 +55,7 @@ void func_800F4FCC_ovl11(u8* arg0) {
         D_800FA05E_ovl11 -= 0xE0;
         D_800FA060_ovl11 -= 0xE0;
     }
-    b = D_8009A0B4;
+    b = g_Player.bg_offset;
     arg0[0x16] = 5;
     ((u8**)arg0)[0x15] = D_800F9D10_ovl11;
     ((u8**)arg0)[0x14] = D_800F9D14_ovl11;
@@ -142,7 +141,7 @@ void func_800F5B3C_ovl11(u8* obj) {
     }
     if (obj[0x15] == 0) {
         y = *(s16*)(obj + 0xA);
-        if (y < D_8009A0AA - 2 || y <= D_800FA056_ovl11 - 0x18 ||
+        if (y < g_Player.x_pos.i.hi - 2 || y <= D_800FA056_ovl11 - 0x18 ||
             D_1F80004C.bytes[0x90] == 1) {
             st = obj[6];
             v = 0xFFFC0000;
@@ -154,7 +153,7 @@ void func_800F5B3C_ovl11(u8* obj) {
         }
     } else {
         x = *(s16*)(obj + 0xA);
-        if (x > D_8009A0AA + 2 || x >= D_800FA058_ovl11 + 0x18 ||
+        if (x > g_Player.x_pos.i.hi + 2 || x >= D_800FA058_ovl11 + 0x18 ||
             D_1F80004C.bytes[0x90] == 1) {
             st = obj[6];
             v = 0x40000;

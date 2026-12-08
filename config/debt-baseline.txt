@@ -39,18 +39,22 @@ raise protected 1 2026-12-01 5.2 T19: README lint off in the floor gate state() 
 raise protected 1 2026-12-01 5.2 T19: render_disc drops the target-SHA lines; README Versions table (R545)
 raise protected 1 2026-12-02 RET-01: owner-authorized one-time transfer of tools/psxd_floor.py to repository-local governance
 raise protected 2 2026-12-02 CI-01: owner-authorized floor workflow and pinned compiler fetch script changes
+raise protected 1 2026-12-08 local-tool tools/psxd_publish.py 47e96124b058ca0a938de6621d192d732963a93a26ac440803db7017dc4a4454 T3 5.5: settings checks the pull_request_target Actions policy (R725)
 raise asm 2 2026-10-26 first public release with the floor: header.s and game_80013348.s were already counted in dev's baseline
 raise asm 2 2026-10-26 first public release with the floor: header.s and game_80013348.s were already counted in dev's baseline
 raise asm 1 2026-12-05 5.3 T8: S_CRWA .fill keeps the PsyQ object at 416 bytes (ASPSX 16-byte padding)
-75 pin
-242 goto
+raise asm 10 2026-12-08 5.5 T8: inline asm in private same-size hack twins
+raise pin-unmarked 4 2026-12-08 5.5 T8: register-asm locals in _hack8 twin
+79 pin
+4 pin-unmarked
+249 goto
 21 goto-unmarked
-23174 offset
+23835 offset
 47 address
 11 cast
-10332 field
-2 asm
-4226 placeholder
-25308 placeholder-use
-9195 extern
-4070 filename
+10838 field
+12 asm
+4215 placeholder
+24674 placeholder-use
+9270 extern
+3998 filename

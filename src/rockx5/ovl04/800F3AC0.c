@@ -7,7 +7,6 @@ extern u8 D_801017A8_ovl04[];
 extern u8 D_800757A0[];
 extern u8 D_80101778_ovl04[];
 extern u8 D_80101774_ovl04[];
-extern u8 D_8009A0B4;
 
 void func_800F3AC0_ovl04(u8* obj) {
     u8 t;
@@ -18,7 +17,7 @@ void func_800F3AC0_ovl04(u8* obj) {
     obj[0x60] = 0;
     obj[0x61] = 0;
     obj[0x15] = 0;
-    t = D_8009A0B4;
+    t = g_Player.bg_offset;
     obj[0x16] = 6;
     *(u8**)(obj + 0x54) = D_80101778_ovl04;
     *(u8**)(obj + 0x50) = D_80101778_ovl04;
@@ -45,13 +44,13 @@ void func_800F3B5C_ovl04(u8* obj) {
     } else {
         D_801017D0_ovl04[*(signed char*)(obj + 5)](obj);
         if (*(signed char*)(obj + 5) == 2) {
-            func_8002D89C(obj);
+            is_on_screen(obj);
         }
     }
 }
 
 #define D_800EEBA0_ovl00 func_800F3BEC_ovl04
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

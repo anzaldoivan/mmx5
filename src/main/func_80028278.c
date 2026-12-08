@@ -11,7 +11,7 @@ void func_80028278(void) {
     u32 i;
 
     i = 0;
-    p = D_8009A1F8.bg;
+    p = background_objects.bg;
     for (; i < 3; i++, p++) {
         if (((s8*)p)[0x52] < 0) {
             x = p->x_pos.i.hi;

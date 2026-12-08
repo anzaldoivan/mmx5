@@ -3,11 +3,11 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern void func_800F1308_ovl07(u8* obj);
+extern void ride_chaser_shot_follow_scroll_ovl07(u8* obj);
 extern void func_80044F78(void* arg0);
 
 void func_800F1358_ovl07(u8* obj) {
-    func_800F1308_ovl07(obj);
+    ride_chaser_shot_follow_scroll_ovl07(obj);
     animate_object(obj);
     move_object(obj);
     if (is_off_screen(obj, 0x20, 0x20) != 0) {
@@ -35,10 +35,10 @@ done:
     obj[3] = 0;
 }
 
-void func_800F1414_ovl07(u8* arg0) {
+void ride_chaser_shot_despawn_ovl07(u8* arg0) {
     u8* p;
 
     p = *(u8**)(arg0 + 0x7C);
     p[0x98]--;
-    clear_object_slot();
+    ZeroObjectState();
 }

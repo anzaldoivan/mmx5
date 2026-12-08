@@ -22,7 +22,7 @@ void func_800FA980_ovl33(u8* obj) {
     *(s32**)(obj + 0x50) = D_800FEADC_ovl33.w;
     ((s32**)obj)[0x54 / 4] = D_800FEAE0_ovl33.w;
     i = 0;
-    if (D_8009A0AA > D_800FF054_ovl33 + 0x1260) {
+    if (g_Player.x_pos.i.hi > D_800FF054_ovl33 + 0x1260) {
         obj[0x15] = 0x40;
         dx = D_800FEDF4_ovl33[i][0] + D_800FF054_ovl33 - *(s16*)(obj + 0xA);
     } else {

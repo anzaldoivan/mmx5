@@ -29,7 +29,7 @@ u16 map_buttons(u16 mask) {
     if ((r & 0xC) == 0xC) {
         r &= ~0xC;
     }
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (((s8*)g)[2] == 0) {
         t = (r << 1) & 0x20;
         if (r & 0x20) {

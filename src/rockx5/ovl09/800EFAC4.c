@@ -2,7 +2,6 @@
 #include "mmx5/graphics.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_800FA7B4_ovl09[];
 extern u8 D_800FA820_ovl09[];
 extern u8 D_800750C0[];
@@ -13,7 +12,7 @@ void func_800EFAC4_ovl09(u8* obj) {
     obj[4] = 1;
     obj[5] = 3;
     obj[6] = 0;
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     obj[0x16] = 6;
     *(u8**)(obj + 0x68) = D_800FA7B4_ovl09;
     obj[0x15] = 0;
@@ -35,7 +34,7 @@ void func_800EFAC4_ovl09(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800EFB84_ovl09
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

@@ -52,7 +52,7 @@ void func_8005388C(u8* obj) {
     if (func_8002D800(obj) != 0) {
         if (*(s32*)(obj + 0x10) != 0) {
             if (*(s8*)(obj + 0x2) == 0x29) {
-                clear_object_slot(obj);
+                ZeroObjectState(obj);
                 return;
             }
             func_8002D7A0(obj);
@@ -64,6 +64,6 @@ void func_8005388C(u8* obj) {
     }
     obj[0x3] = 0;
     if (*(u16*)(obj + 0x80) >= 0x3C || !(D_8009A420_as_s32 & 1)) {
-        func_8002D89C(obj);
+        is_on_screen(obj);
     }
 }

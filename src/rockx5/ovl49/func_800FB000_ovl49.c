@@ -21,7 +21,7 @@ void func_800FB000_ovl49(u8* arg0) {
         D_8009A42C = 0;
         D_800D50DC = 0;
         func_8002C1C8();
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[3] = 0;
         *(s32*)(p + 0x5C) = 0x02000000;
         *(s32*)(p + 0x60) = 0x02000000;

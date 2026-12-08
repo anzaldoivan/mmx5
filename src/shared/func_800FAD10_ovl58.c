@@ -5,7 +5,7 @@ extern u8 D_80091C44;
 
 void func_800FAD10_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8_AD10_t* p = &D_8009A1F8.tAD10;
+        D_8009A1F8_AD10_t* p = &background_objects.tAD10;
 
         p->unkAB = 1;
         p->unkB2 = 0;

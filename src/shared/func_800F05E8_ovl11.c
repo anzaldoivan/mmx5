@@ -4,7 +4,6 @@
 #include "mmx5/title.h"
 
 /* Adapted from mmx6 @c1c892d src/shared/rock_15/func_800EB56C.c, AGPL-3.0 (THIRD_PARTY.md). */
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
 
 #define M2C_UNK s32
 
@@ -24,7 +23,7 @@ extern M2C_UNK D_800F9854_ovl11;
 #define PTR(o) M2C_FIELD(self, void**, o)
 
 void func_800F05E8_ovl11(void* self) {
-    X4_Obj* p = &g_Player_as_X4_Obj;
+    PlayerObj* p = &g_Player;
     s32 x;
     s32 t;
 
@@ -85,8 +84,7 @@ void func_800F05E8_ovl11(void* self) {
 }
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern void func_800F0F28_ovl11(u8* a0);
-extern u8 g_player_dark_hold_state;
+extern void fortress_cannon_check_fall_ovl11(u8* a0);
 extern u8 D_800F988C_ovl11[];
 extern void* D_800F98A8_ovl11[];
 
@@ -94,11 +92,11 @@ void func_800F075C_ovl11(u8* a0) {
     s32 r;
     u8 f;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
         *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
         ((void (*)(u8*))D_800F98A8_ovl11[(s8)a0[5]])(a0);
-        func_800F0F28_ovl11(a0);
+        fortress_cannon_check_fall_ovl11(a0);
     }
     r = func_80031DD0(a0);
     damage_player(a0);

@@ -33,7 +33,7 @@ void func_80027F88(s32 arg0) {
     u32 c;
     u32 d;
 
-    base = D_8009A1F8.u;
+    base = background_objects.u;
     obj = base + arg0 * 0x54;
     out = D_1F800108;
     bank = D_1F800000;

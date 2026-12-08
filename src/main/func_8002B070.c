@@ -24,7 +24,7 @@ void func_8002B070(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     u8* bg;
 
     p = D_80072EAC[g_playthrough_state.s[0xC]][g_playthrough_state.s[0xD]];
-    bg = D_8009A1F8.u;
+    bg = background_objects.u;
     lx0 = *(u16*)(bg + 0xA) - 0x30;
     lx1 = *(u16*)(bg + 0xA) + 0x170;
     ly0 = *(u16*)(bg + 0xE) - 0x30;

@@ -52,7 +52,7 @@ void func_800FA5B8_ovl28(void* self) {
 #undef M2C_FIELD
 
 #define D_800EEBA0_ovl00 func_800FA690_ovl28
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

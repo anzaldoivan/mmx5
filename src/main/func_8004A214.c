@@ -15,7 +15,7 @@ void func_8004A214(u8* arg0) {
     u8* p;
     u8 t;
 
-    base = g_Player;
+    base = (u8*)&g_Player;
     arg0[3] = 1;
     *(u8**)(arg0 + 0x38) = D_1F800014 + *(s32*)(D_1F800014 + 0x20);
     *(u8**)(arg0 + 0x3C) = D_1F80001C.bytes + *(s32*)(D_1F80001C.bytes + 0x40);
@@ -29,7 +29,7 @@ void func_8004A214(u8* arg0) {
     *(u8**)(arg0 + 0x68) = D_80077194;
     *(s8*)(arg0 + 0x14) = -1;
     func_80045D44(arg0, base, ((s8*)arg0)[1], t);
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s16*)(arg0 + 0xA) -= *(s16*)(p + 0xA);
     *(s16*)(arg0 + 0xE) -= *(s16*)(p + 0xE);
     if (base[0x15] != 0) {

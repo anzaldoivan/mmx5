@@ -33,7 +33,7 @@ void func_800FC834_ovl04(u8* obj) {
         obj[0x45] &= 0x7F;
         p = func_800FC834_spawn(obj);
         if (p != 0) {
-            d = g_Player;
+            d = (u8*)&g_Player;
             ang = ratan2(*(s16*)(d + 0xE) - *(s16*)(obj + 0xE),
                          *(s16*)(d + 0xA) - *(s16*)(obj + 0xA));
             *(s32*)(p + 0x20) = rcos(ang);

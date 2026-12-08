@@ -11,7 +11,7 @@ void func_800F3DDC_ovl05(u8* arg0) {
     s32 t;
 
     func_8002A600(0x30, 3, 2);
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     t = *(u16*)(p + 0xA) - 0x10;
     *(s16*)(arg0 + 0xA) = t;
     t = 1;

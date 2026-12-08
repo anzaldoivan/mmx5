@@ -6,7 +6,6 @@
 #include "addr.h"
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern u8 g_player_dark_hold_state;
 extern u8 D_800F95F0_ovl11[];
 extern void* D_800F967C_ovl11[];
 
@@ -19,7 +18,7 @@ void func_800EEBF0_ovl11(u8* arg0) {
         arg0[4] = 2;
         return;
     }
-    if (g_player_dark_hold_state == 0 && *(s16*)(arg0 + 0x84) != 0) {
+    if (g_Player.dark_hold_state == 0 && *(s16*)(arg0 + 0x84) != 0) {
         ((void (*)(u8*))D_800F967C_ovl11[*(s8*)(arg0 + 5)])(arg0);
     }
     if (*(s8*)(arg0 + 0x45) == 4) {
@@ -27,12 +26,12 @@ void func_800EEBF0_ovl11(u8* arg0) {
     }
     damage_player(arg0);
     if (*(s8*)(arg0 + 5) == 2) {
-        func_8002D89C(arg0);
+        is_on_screen(arg0);
     } else {
         arg0[3] = 0;
     }
     if (*(s16*)(arg0 + 0x84) == 0) {
-        u8* d = D_8009A1F8.u;
+        u8* d = background_objects.u;
         s32 dx = *(u16*)(arg0 + 0xA) - *(u16*)(d + 0xA);
         s16 dy = *(u16*)(arg0 + 0xE) - *(u16*)(d + 0xE);
         if ((u16)dx < 0x140 && (u16)dy < 0xF0) {
@@ -77,7 +76,7 @@ void func_800EED38_ovl11(u8* a0) {
                 *(u16*)(r + 0x42) = *(u16*)(a0 + 0x42) & 0x7FFF;
                 *(u32*)(r + 0x3C) = *(u32*)(a0 + 0x3C);
                 r[0x14] = a0[0x14];
-                base = g_Player;
+                base = (u8*)&g_Player;
                 *(u32*)(r + 8) = *(u32*)(base + 8);
                 *(u32*)(r + 0xC) = *(u32*)(base + 0xC);
                 *(u32*)(r + 0x30) = *(u32*)(a0 + 0x30);
@@ -149,7 +148,7 @@ void func_800EED38_ovl11(u8* a0) {
                         b = func_8002B5B4(0x93);
                         *(u16*)(p + 0x42) = ((a * 4 + 0x18) % 16) |
                                             ((((b + 6) / 4) + 0x1E0) << 6);
-                        p[0x14] = g_Player[0x14];
+                        p[0x14] = g_Player.bg_offset;
                     }
                 }
             }
@@ -163,7 +162,7 @@ void func_800EED38_ovl11(u8* a0) {
         }
     }
     if (*(s16*)(a0 + 0x7C) >= 0x5B) {
-        clear_object_slot(a0);
+        ZeroObjectState(a0);
     } else {
         *(s16*)(a0 + 0x7C) += 1;
     }

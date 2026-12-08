@@ -129,7 +129,7 @@ extern s16 D_800FFC40_ovl31;
 extern s16 D_800FFC42_ovl31;
 
 void func_800FC800_ovl31(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* q;
     s16 a;
 
@@ -138,7 +138,7 @@ void func_800FC800_ovl31(u8* obj) {
     } else {
         D_800FFC40_ovl31 = *(s16*)(p + 0xA) - 0x40;
     }
-    q = g_Player;
+    q = (u8*)&g_Player;
     D_800FFC42_ovl31 = *(s16*)(q + 0xE);
     if (D_800FFC42_ovl31 < D_800FFC34_ovl31) {
         D_800FFC42_ovl31 = D_800FFC34_ovl31;

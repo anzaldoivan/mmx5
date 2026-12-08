@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 
 void func_8004C99C(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 mask;
     s16 d;
 
@@ -33,7 +33,7 @@ void func_8004C99C(u8* obj) {
         func_8003B33C(obj, 0x68);
         obj[5] = 2;
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 void func_8004CAB4(u8* obj) {
@@ -52,7 +52,6 @@ void func_8004CAB4(u8* obj) {
 }
 
 extern u8* func_8002D078();
-extern signed char g_player_action;
 
 void func_8004CB24(u8* p) {
     u8* q;
@@ -70,7 +69,7 @@ void func_8004CB24(u8* p) {
             *(u8**)(q + 0x7C) = p;
         }
     }
-    if (g_player_action != 0x3B) {
+    if (g_Player.action != 0x3B) {
         p[4]++;
     } else if (*(s8*)(p + 0x46) == 0) {
         p[5] = 1;

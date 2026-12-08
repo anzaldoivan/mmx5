@@ -30,8 +30,8 @@ void func_800FA118_ovl00(u8* obj) {
         }
         break;
     case 2:
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         break;
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

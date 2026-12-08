@@ -32,7 +32,7 @@ extern void (*D_800FA708_ovl45[])(u8*);
 extern void func_800223E4(void);
 extern void func_80022618(void);
 extern void func_8002272C(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
@@ -42,7 +42,7 @@ void func_800FA0DC_ovl45(u8* arg0) {
     func_800223E4();
     func_80022618();
     func_8002272C();
-    run_text_box();
+    update_dialogue();
     func_8002C2C0();
     func_8002BD8C();
     func_800272B4();
@@ -103,7 +103,7 @@ void func_800FA344_ovl45(u8* arg0) {
             p[0x36] = 50;
             p[2] = 0;
         }
-        b = D_8009A1F8.u;
+        b = background_objects.u;
         *(s16*)(b + 0xB2) = 0;
         *(s16*)(b + 0xB6) = 0x100;
         b[0xF4] = 1;
@@ -131,7 +131,7 @@ void func_800FA410_ovl45(Ovl45State* arg0) {
         start_xa_bgm(0x1A, 0x7F);
         play_sound(2, 0x4D, 0);
         open_message_box(0x17, 0xFF, 0);
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0x5E) = 0;
         *(s16*)(p + 0x62) = 0;
         p[0x57] = 1;
@@ -149,7 +149,7 @@ void func_800FA410_ovl45(Ovl45State* arg0) {
 #undef func_800FA2B8_ovl47
 
 void func_800FA4F0_ovl45(Ovl45State* s) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
     UnkSpawn* c;
 
     *(s32*)(p + 0x60) += 0xCCCCC;

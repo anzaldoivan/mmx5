@@ -27,7 +27,7 @@ void func_800EF8AC_ovl27(u8* a0) {
     *(u16*)(a0 + 0x16) += 1;
     t = *(u16*)(a0 + 0x16);
     if (!(t & 1)) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[0xAB] = 1;
         D_800D50DE -= 1;
         D_8009A42E -= 0x20;

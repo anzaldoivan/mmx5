@@ -8,7 +8,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 
 void func_800FAD28_ovl39(u8* obj) {
-    u8* d = g_Player;
+    u8* d = (u8*)&g_Player;
     s32 a;
 
     a = (ratan2(*(s16*)(d + 0xE) - *(s16*)(obj + 0xE),

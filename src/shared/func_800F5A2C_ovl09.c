@@ -22,7 +22,7 @@ void func_800F5A88_ovl09(Obj5A88* obj) {
 
     if (--obj->timer == 0) {
         set_animation(obj, 4);
-        v = func_8002E024(obj, g_Player);
+        v = func_8002E024(obj, (u8*)&g_Player);
         obj->unk92 = v;
         if ((u8)v < 9) {
             obj->unk92 = 0x1F;

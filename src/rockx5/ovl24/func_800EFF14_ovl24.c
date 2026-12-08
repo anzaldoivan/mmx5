@@ -3,7 +3,7 @@
 extern void (*D_800F4FF8_ovl24[])(u8*);
 extern void func_80022618(void);
 extern void func_8002272C(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
@@ -15,7 +15,7 @@ void func_800EFF14_ovl24(u8* arg0) {
     if (*(signed char*)(arg0 + 1) < 10) {
         func_80022618();
         func_8002272C();
-        run_text_box();
+        update_dialogue();
         func_8002C2C0();
         func_8002BD8C();
         func_800272B4();

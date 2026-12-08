@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_800EEF14_ovl20(u8* p) {
     u8 bits;
@@ -8,7 +8,7 @@ void func_800EEF14_ovl20(u8* p) {
     s32 i;
     s32 n;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         if (p[0x10F] == 1) {
             bits = p[0x4C];
             i = 0;

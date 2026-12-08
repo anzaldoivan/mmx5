@@ -12,9 +12,9 @@ extern s8 g_checkpoint;
 
 void func_800EEBE0_ovl00(u8* arg0) {
     if (g_checkpoint == 1) {
-        D_8009A1F8.u[0x58] = 2;
-        *(s16*)(D_8009A1F8.u + 0x96) = 0;
-        *(s16*)(D_8009A1F8.u + 0x94) = 0;
+        background_objects.u[0x58] = 2;
+        *(s16*)(background_objects.u + 0x96) = 0;
+        *(s16*)(background_objects.u + 0x94) = 0;
         arg0[6] = 0;
         arg0[5]++;
     }

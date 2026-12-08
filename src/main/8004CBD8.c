@@ -12,8 +12,8 @@ void func_8004CBD8(u8* arg0) {
 }
 
 void func_8004CC34(u8* obj) {
-    if ((s8)g_Player[5] == 0x3B) {
-        g_Player[6] = 2;
+    if (g_Player.action == 0x3B) {
+        g_Player.action_step = 2;
     }
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

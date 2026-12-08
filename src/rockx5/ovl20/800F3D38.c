@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 
 #define D_800EEBA0_ovl00 func_800F3D38_ovl20
-#define func_8002D720 func_8002D89C
+#define func_8002D720 is_on_screen
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -14,7 +14,7 @@ extern s32 D_800F51F0_ovl20[];
 void func_800F3D58_ovl20(u8* a0) {
     if (D_800F51F0_ovl20[((s8*)a0)[2]] &
         D_800D1C00_as_D1C00_800F3D58.mask[D_800D1C00_as_D1C00_800F3D58.idx]) {
-        func_8002D89C(a0);
+        is_on_screen(a0);
     } else {
         a0[3] = 0;
     }
@@ -24,7 +24,7 @@ void func_800F3D58_ovl20(u8* a0) {
 void func_800F3DC8_ovl20(u8* a0) {
     *(s16*)(a0 + 0xA) = D_800F5724_ovl20.s[g_playthrough_state.s[0x32]][0];
     *(s16*)(a0 + 0xE) = D_800F5724_ovl20.s[g_playthrough_state.s[0x32]][1];
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }
 
 extern s32 D_800F51F0_ovl20[];
@@ -35,7 +35,7 @@ void func_800F3E24_ovl20(u8* a0) {
 
     set_animation_frame(a0, 1, ((s8*)p)[0x32]);
     if (D_800F51F0_ovl20[((s8*)p)[0x32]] & *(s32*)(p + 0x84)) {
-        func_8002D89C(a0);
+        is_on_screen(a0);
     } else {
         a0[3] = 0;
     }
@@ -54,5 +54,5 @@ void func_800F3EA0_ovl20(u8* a0) {
     } else {
         set_animation_frame(a0, 5, 8);
     }
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }

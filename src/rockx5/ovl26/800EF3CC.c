@@ -45,7 +45,7 @@ void func_800EFFEC_ovl26(Obj800EFA30* o) {
     s32 idx;
 
     if (g_camera_x + 0x1A0 < o->xA) {
-        idx = (D_8009A0AA - 0xD67) / 320;
+        idx = (g_Player.x_pos.i.hi - 0xD67) / 320;
         switch (idx) {
         case 0:
         case 1:
@@ -68,7 +68,7 @@ void func_800EFFEC_ovl26(Obj800EFA30* o) {
         }
     }
     if (o->x80 == 0) {
-        if (o->x85 == 0 && o->x72 == 0 && D_8009A0AA < o->xA + 0x40) {
+        if (o->x85 == 0 && o->x72 == 0 && g_Player.x_pos.i.hi < o->xA + 0x40) {
             o->x20 = 0;
             o->x24 = 0;
             return;

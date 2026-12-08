@@ -15,10 +15,10 @@ void func_800F2718_ovl01(u8* obj) {
     obj[0x5C] = 0x10;
     obj[0x60] = 5;
     x = *(s32*)(obj + 8);
-    obj[0x14] = g_Player[0x14];
+    obj[0x14] = g_Player.bg_offset;
     *(s32*)(obj + 0x18) = x;
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    if (*(s32*)(g_Player + 8) < x) {
+    if (g_Player.x_pos.val < x) {
         obj[0x15] = 0;
     } else {
         obj[0x15] = 0x40;
@@ -47,7 +47,7 @@ void func_800F2718_ovl01(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F2840_ovl01
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

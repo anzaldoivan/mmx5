@@ -2,10 +2,8 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern u8 g_player_facing;
-
 void func_800F6AF0_ovl11(Ent6AF0* e) {
-    start_player_event(0x14, g_player_facing);
+    start_player_event(0x14, g_Player.facing);
     e->unk5 = 1;
     e->unk47 = 0x35;
     e->unk7C = 0x7F;

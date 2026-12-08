@@ -116,7 +116,7 @@ void func_800F2348_ovl20(u8* a0) {
             a0[3] = 0;
             a0[4]++;
         } else {
-            func_8002D89C(a0);
+            is_on_screen(a0);
         }
     }
 }

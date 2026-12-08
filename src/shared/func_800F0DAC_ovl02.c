@@ -4,8 +4,6 @@
 #include "addr.h"
 #include "mmx5/title.h"
 
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
-
 #define SCR D_1F80004C.scr4c
 #define SCRB D_1F80004C.bytes
 
@@ -14,7 +12,6 @@ extern u8 D_80074EE0[];
 extern s32 D_800F46E8_ovl02;
 extern s32 D_800F462C_ovl02;
 extern s32 D_800F4630_ovl02;
-extern u8 D_8009A0B4;
 extern s32 D_800F4638_ovl02;
 extern s32 D_800F4634_ovl02;
 extern Unk800770CC D_800F463C_ovl02;
@@ -26,7 +23,7 @@ void func_800F0DAC_ovl02(Obj0DAC* e) {
         e->unk60 = 5;
         e->unk58 = D_80074EE0;
         e->unk61 = 0;
-        e->unk14 = g_Player_as_X4_Obj.bg_offset;
+        e->unk14 = g_Player.bg_offset;
         e->unk67 = 0;
         e->unk68 = 0;
         e->unk30 = &D_800F46E8_ovl02;
@@ -37,7 +34,7 @@ void func_800F0DAC_ovl02(Obj0DAC* e) {
         set_animation(e, 0);
         e->unk70 = 0;
         e->unk68 = &D_800F4630_ovl02;
-        if (g_Player_as_X4_Obj.x_pos.val <= e->x.val) {
+        if (g_Player.x_pos.val <= e->x.val) {
             e->unk15 = 0;
         } else {
             e->unk15 = 0x40;
@@ -57,7 +54,7 @@ void func_800F0DAC_ovl02(Obj0DAC* e) {
         e->unk3 = 1;
         e->unk5C = 1;
         e->unk60 = 4;
-        e->unk14 = D_8009A0B4;
+        e->unk14 = g_Player.bg_offset;
         set_animation(e, 5);
         e->unk50 = &D_800F4638_ovl02;
         e->unk54 = &D_800F4634_ovl02;
@@ -110,7 +107,7 @@ extern void func_80054440(u8* a0, s32 a1);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 
 void func_800F104C_ovl02(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s32 mode;
     s32 r;
 

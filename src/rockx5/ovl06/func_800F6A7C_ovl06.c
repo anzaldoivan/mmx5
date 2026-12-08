@@ -4,7 +4,7 @@
 extern s16 D_800FEAD4_ovl06[];
 
 s32 func_800F6A7C_ovl06(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s32 i;
     s16 x;
     s16 y;

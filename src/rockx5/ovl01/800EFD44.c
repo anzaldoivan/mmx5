@@ -3,8 +3,6 @@
 #include "mmx5/graphics.h"
 #include "mmx5/title.h"
 
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
-
 extern u8 D_800750C0[];
 extern u8 D_800FC638_ovl01[];
 extern u8 D_800FC570_ovl01[];
@@ -21,7 +19,7 @@ void func_800EFD44_ovl01(ObjEFDDC* a0) {
     a0->unk60 = 3;
     a0->unk58 = (s32)D_800750C0;
     a0->unk61 = 0;
-    a0->unk14 = g_Player_as_X4_Obj.bg_offset;
+    a0->unk14 = g_Player.bg_offset;
     a0->unk20 = 0;
     a0->unk30 = (s32)D_800FC638_ovl01;
     a0->unk16 = 6;
@@ -65,7 +63,7 @@ void func_800EFD44_ovl01(ObjEFDDC* a0) {
         a0->unk5 = 4;
         break;
     case 4:
-        a0->unk15 = (g_Player_as_X4_Obj.x_pos.val < a0->unk8) ? 0 : 0x40;
+        a0->unk15 = (g_Player.x_pos.val < a0->unk8) ? 0 : 0x40;
         a0->unk80 = 1;
         a0->unk5 = 7;
         set_animation(a0, 0);
@@ -74,6 +72,5 @@ void func_800EFD44_ovl01(ObjEFDDC* a0) {
     a0->unk4 = 1;
     a0->unk6 = 0;
 }
-#undef g_Player_as_X4_Obj
 
 #include "shared/func_800EFF34_ovl01.c"

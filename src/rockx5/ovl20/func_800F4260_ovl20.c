@@ -6,5 +6,5 @@ extern s8 g_select_slot;
 
 void func_800F4260_ovl20(u8* arg0) {
     set_animation_frame(arg0, 6, g_select_slot);
-    func_8002D89C(arg0);
+    is_on_screen(arg0);
 }

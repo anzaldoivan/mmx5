@@ -3,7 +3,7 @@
 
 #define M2C_UNK s32
 
-M2C_UNK SsSetSerialAttr(M2C_UNK, M2C_UNK, M2C_UNK);
+void SsSetSerialAttr(char s_num, char attr, char mode);
 M2C_UNK SsSetMVol(M2C_UNK, M2C_UNK);
 M2C_UNK SsStart();
 M2C_UNK SsSetSerialVol(M2C_UNK, M2C_UNK, M2C_UNK);

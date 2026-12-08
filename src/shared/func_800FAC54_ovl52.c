@@ -15,7 +15,7 @@ void func_800FAC54_ovl52(UnkObj* arg0) {
     if (v != 0) {
         v = s << 8;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0xB4) = 0x2000000 - v;
     p[0xF4] = 1;
     arg0->unk4++;

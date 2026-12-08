@@ -6,7 +6,7 @@ extern u8* func_8002D078();
 extern void func_80044F78(void* arg0);
 
 void func_800454A8(u8* arg0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8* s2 = arg0 + 0x8C;
     u32 lim;
     s32 n;

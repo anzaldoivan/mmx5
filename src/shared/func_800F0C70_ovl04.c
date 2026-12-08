@@ -4,8 +4,8 @@
 
 void func_800F0C70_ovl04(signed char* arg0) {
     if (arg0[2] == 0) {
-        func_8002D760(arg0);
+        despawn_object(arg0);
     } else {
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
     }
 }

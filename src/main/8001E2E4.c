@@ -6,7 +6,7 @@
 
 extern void start_fade_out(s32);
 extern s32 func_80017D88(void);
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 #if VERSION >= VER_EU
 #define IDLE_TIMEOUT 0x3A98 /* 5 min at 50 Hz */
@@ -21,7 +21,7 @@ extern s8 D_8009A424;
 #endif
 
 void func_8001E2E4(u8* obj) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         if (g_pad1_buttons[2] & 0x1000) {
             play_sound(0, 0xC, 0);
             if (((s8*)obj)[2] == 0) {
@@ -58,7 +58,7 @@ void func_8001E2E4(u8* obj) {
     }
 }
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern void func_8002CF20(void);
 extern void create_task(s32, void (*)(void));
 extern void func_80012EAC(void);
@@ -67,7 +67,7 @@ extern void func_80020904(void);
 void func_8001E440(u8* a0) {
     u8 v;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         switch (((s8*)a0)[2]) {
         case 0:
             func_8002CF20();

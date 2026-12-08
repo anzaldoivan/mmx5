@@ -29,9 +29,9 @@ void func_80027D84(s32 arg0) {
                 ((*(u32**)((u8*)D_80091D60 + i * 4 + arg0 * 68 +
                            buf * 408))[0] &
                  0xFF000000) |
-                ((&info->ot)[D_8009A1F8.bg[arg0].unk4A] & 0xFFFFFF);
-            (&info->ot)[D_8009A1F8.bg[arg0].unk4A] =
-                ((&info->ot)[D_8009A1F8.bg[arg0].unk4A] & 0xFF000000) |
+                ((&info->ot)[background_objects.bg[arg0].unk4A] & 0xFFFFFF);
+            (&info->ot)[background_objects.bg[arg0].unk4A] =
+                ((&info->ot)[background_objects.bg[arg0].unk4A] & 0xFF000000) |
                 ((u32)&D_800D15A0[buf][arg0][i] & 0xFFFFFF);
         }
         v = D_80093F78[buf][l][i];
@@ -42,9 +42,9 @@ void func_80027D84(s32 arg0) {
             (*(u32**)((u8*)D_80091D60 + i * 4 + l * 68 + buf * 408))[0] =
                 ((*(u32**)((u8*)D_80091D60 + i * 4 + l * 68 + buf * 408))[0] &
                  0xFF000000) |
-                ((&info->ot)[D_8009A1F8.bg[arg0].unk4B] & 0xFFFFFF);
-            (&info->ot)[D_8009A1F8.bg[arg0].unk4B] =
-                ((&info->ot)[D_8009A1F8.bg[arg0].unk4B] & 0xFF000000) |
+                ((&info->ot)[background_objects.bg[arg0].unk4B] & 0xFFFFFF);
+            (&info->ot)[background_objects.bg[arg0].unk4B] =
+                ((&info->ot)[background_objects.bg[arg0].unk4B] & 0xFF000000) |
                 ((u32)&D_800D15A0[buf][l][i] & 0xFFFFFF);
         }
     }

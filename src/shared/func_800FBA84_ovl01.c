@@ -5,7 +5,7 @@
 extern s8 g_checkpoint;
 
 void func_800FBA84_ovl01(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (*(s16*)(g + 0xA) > 0x1100) {
         if (g[0xF7] == 0) {

@@ -4,22 +4,22 @@
 #include "mmx5/sound.h"
 #include "mmx5/system.h"
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002A600(s32, s32, s32);
 
 void func_800F3B04_ovl11(u8* arg0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (((s8*)g)[0xF3] == 0) {
         if (!(++arg0[0x85] & 1)) {
-            u8* p = D_8009A1F8.u;
+            u8* p = background_objects.u;
             *(u16*)(p + 0x28) -= 1;
             *(u16*)(p + 0x2A) -= 1;
         }
         move_object(arg0);
     } else if ((u8)(g[0xFA] - 2) >= 2) {
         if (!(++arg0[0x85] & 1)) {
-            u8* q = D_8009A1F8.u;
+            u8* q = background_objects.u;
             *(u16*)(q + 0x28) -= 1;
             *(u16*)(q + 0x2A) -= 1;
         }
@@ -28,9 +28,9 @@ void func_800F3B04_ovl11(u8* arg0) {
     if (*(s16*)(arg0 + 0xE) == 0x490) {
         u8* r;
         arg0[6]++;
-        r = D_8009A1F8.u;
+        r = background_objects.u;
         if (*(s16*)(r + 0x2A) == *(s16*)(r + 0x28)) {
-            silence_sound(5, 0x1D);
+            stop_sound(5, 0x1D);
             play_sound(5, 0x1B, arg0);
             func_8002A600(0x20, 2, 1);
         }
@@ -39,7 +39,7 @@ void func_800F3B04_ovl11(u8* arg0) {
 
 extern u8* find_free_visual_obj(void);
 extern s32 func_8002DFB0(void);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002A600(s32, s32, s32);
 
 extern u8 D_8009A244;
@@ -54,7 +54,7 @@ static inline void func_800F3C34_ovl11_se(s32 a, u8 d) {
 }
 
 void func_800F3C34_ovl11(u8* o) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8 t;
     u8* p;
     s32 i;
@@ -62,7 +62,7 @@ void func_800F3C34_ovl11(u8* o) {
     if (((s8*)g)[0xF3] == 0) {
         o[0x85]++;
         if (!(o[0x85] & 1)) {
-            u8* q = D_8009A1F8.u;
+            u8* q = background_objects.u;
             (*(s16*)(q + 0x28))--;
             (*(s16*)(q + 0x2A))--;
         }
@@ -70,7 +70,7 @@ void func_800F3C34_ovl11(u8* o) {
     } else if ((u8)(g[0xFA] - 2) >= 2) {
         o[0x85]++;
         if (!(o[0x85] & 1)) {
-            u8* q = D_8009A1F8.u;
+            u8* q = background_objects.u;
             (*(s16*)(q + 0x28))--;
             (*(s16*)(q + 0x2A))--;
         }
@@ -100,7 +100,7 @@ void func_800F3C34_ovl11(u8* o) {
                 *(s16*)(p + 0x40) = *(s16*)(o + 0x40);
                 *(s32*)(p + 0x3C) = *(s32*)(o + 0x3C);
                 *(s16*)(p + 0x42) = *(s16*)(o + 0x42);
-                h = g_Player;
+                h = (u8*)&g_Player;
                 p[0x14] = h[0x14];
             }
             p = find_free_visual_obj();
@@ -117,9 +117,9 @@ void func_800F3C34_ovl11(u8* o) {
     if (*(s16*)(o + 0xE) == 0x2B0) {
         o[6]++;
         {
-            u8* q = D_8009A1F8.u;
+            u8* q = background_objects.u;
             if (*(s16*)(q + 0x2A) == *(s16*)(q + 0x28)) {
-                silence_sound(5, 0x1D);
+                stop_sound(5, 0x1D);
                 play_sound(5, 0x1B, o);
                 func_8002A600(0x20, 2, 1);
             }
@@ -129,7 +129,7 @@ void func_800F3C34_ovl11(u8* o) {
 
 extern u8* find_free_visual_obj(void);
 extern s32 func_8002DFB0(void);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002A600(s32, s32, s32);
 
 extern u8 D_8009A244;
@@ -146,7 +146,7 @@ static inline void func_800F3F88_ovl11_se(s32 a, u8 d) {
 }
 
 void func_800F3F88_ovl11(u8* o) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8 t;
     u8* p;
     s32 i;
@@ -155,7 +155,7 @@ void func_800F3F88_ovl11(u8* o) {
         o[0x85]++;
         if (*(s16*)(o + 0x80) == 0) {
             if (!(o[0x85] & 1)) {
-                u8* q = D_8009A1F8.u;
+                u8* q = background_objects.u;
                 (*(s16*)(q + 0x28))--;
                 (*(s16*)(q + 0x2A))--;
             }
@@ -167,7 +167,7 @@ void func_800F3F88_ovl11(u8* o) {
         o[0x85]++;
         if (*(s16*)(o + 0x80) == 0) {
             if (!(o[0x85] & 1)) {
-                u8* q = D_8009A1F8.u;
+                u8* q = background_objects.u;
                 (*(s16*)(q + 0x28))--;
                 (*(s16*)(q + 0x2A))--;
             }
@@ -209,7 +209,7 @@ void func_800F3F88_ovl11(u8* o) {
                 *(s16*)(p + 0x40) = *(s16*)(o + 0x40);
                 *(s32*)(p + 0x3C) = *(s32*)(o + 0x3C);
                 *(s16*)(p + 0x42) = *(s16*)(o + 0x42);
-                h = g_Player;
+                h = (u8*)&g_Player;
                 p[0x14] = h[0x14];
             }
             p = find_free_visual_obj();
@@ -245,7 +245,7 @@ void func_800F3F88_ovl11(u8* o) {
                 *(s16*)(p + 0x40) = *(s16*)(o + 0x40);
                 *(s32*)(p + 0x3C) = *(s32*)(o + 0x3C);
                 *(s16*)(p + 0x42) = *(s16*)(o + 0x42);
-                h = g_Player;
+                h = (u8*)&g_Player;
                 p[0x14] = h[0x14];
             }
             p = find_free_visual_obj();
@@ -260,18 +260,18 @@ void func_800F3F88_ovl11(u8* o) {
     }
 
     {
-        u8* e = g_Player;
+        u8* e = (u8*)&g_Player;
         if (*(s16*)(e + 0xA) >= 0xF10 && *(s16*)(e + 0xE) < 0xC1) {
-            silence_sound(5, 0x1D);
+            stop_sound(5, 0x1D);
         }
     }
 
     if (*(s16*)(o + 0xE) == 0xD0) {
         o[5] = 8;
         if (g_checkpoint < 4) {
-            u8* q = D_8009A1F8.u;
+            u8* q = background_objects.u;
             if (*(s16*)(q + 0x2A) == *(s16*)(q + 0x28)) {
-                silence_sound(5, 0x1D);
+                stop_sound(5, 0x1D);
                 play_sound(5, 0x1B, o);
                 func_8002A600(0x20, 4, 1);
             }

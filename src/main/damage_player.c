@@ -29,7 +29,7 @@ s32 damage_player(u8* a0) {
         return 0;
     }
 #endif
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (((s8*)p)[0x7A] == 1) {
         return 0;
     }

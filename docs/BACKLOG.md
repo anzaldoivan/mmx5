@@ -53,3 +53,16 @@ Each item has these fields:
   that the scan counts it.
 - Done when: `config/us/shift/not_pointers.txt` holds no raw exe pointer into overlay region A, and `make shift-scan`
   prints `shift-scan: 0 unsymbolized`.
+
+### B11: Eleven JP symbol values are 0x14 too low
+
+- Kind: defect
+- Status: open
+- Planned in: not planned
+- Problem: Eleven JP main relocation rows target symbols with a value 0x14 below the right address. An example is
+  `D_800FA438_ovl00`. The JP build is byte-identical, because each row carries the addend `0xFFFFFFEC`.
+- Cause: The symbol port matched a spurious run of one word for these symbols. Phase 5.2 found it.
+- Approaches: The preferred approach fills the right JP symbol rows. Then the relocation port reads them and drops
+  the addend. The current approach keeps the addend.
+- Done when: No row of `config/jp/reloc_addrs.main.txt` carries the addend `0xFFFFFFEC`. Then `make check-all PY=PY`
+  prints `check-all: 3 of 3 versions green (us, eu, jp)`.

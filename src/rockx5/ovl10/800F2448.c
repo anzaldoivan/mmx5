@@ -10,7 +10,6 @@
 #undef func_800EEA80_ovl05
 #undef D_800F4844_ovl05
 
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FB758_ovl10[];
 extern void (*D_800FB790_ovl10[])(u8*);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
@@ -19,7 +18,7 @@ void func_800F2484_ovl10(u8* obj) {
     s32 t;
     s32 v;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_800FB790_ovl10[*(signed char*)(obj + 5)](obj);
@@ -41,7 +40,7 @@ void func_800F2484_ovl10(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F2578_ovl10
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -63,6 +62,6 @@ void func_800F25AC_ovl10(u8* obj) {
     v--;
     *(s32*)(obj + 0x84) = v;
     if (t == 0) {
-        clear_object_slot();
+        ZeroObjectState();
     }
 }

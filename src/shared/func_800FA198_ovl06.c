@@ -24,7 +24,7 @@ void func_800FA198_ovl06(u8* obj) {
         play_sound(2, 0x21, obj);
         *(u8**)(obj + 0x50) = D_800FF1EC_ovl06;
         *(u8**)(obj + 0x54) = D_800FF1F0_ovl06;
-        p = g_Player;
+        p = (u8*)&g_Player;
         x = *(s16*)(p + 0xA);
         y = *(s16*)(p + 0xE);
         a = ratan2(*(s16*)(obj + 0xE) - y, x - *(s16*)(obj + 0xA));

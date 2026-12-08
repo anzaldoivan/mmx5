@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern void land_player(u8* arg0);
+extern void player_enter_land(u8* arg0);
 extern void func_8003A94C(u8* arg0);
 extern s32 func_8003EFE0(u8* arg0);
 extern void func_8003AC98(u8* obj);
@@ -10,7 +10,7 @@ extern void* D_80074724[];
 void update_air_dash(u8* arg0) {
     func_80043B88(arg0);
     if (arg0[0x89] & 8) {
-        land_player(arg0);
+        player_enter_land(arg0);
         return;
     }
     if (*(s8*)(arg0 + 0xD3) != 0) {

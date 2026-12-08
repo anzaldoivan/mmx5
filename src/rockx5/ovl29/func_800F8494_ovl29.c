@@ -3,7 +3,7 @@
 
 void func_800F8494_ovl29(u8* obj) {
     animate_object(obj);
-    func_8002D89C(obj);
+    is_on_screen(obj);
     if (*(s8*)(obj + 0x46) == 0) {
         obj[4]++;
     }

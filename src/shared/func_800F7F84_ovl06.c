@@ -18,7 +18,7 @@ void func_800F7F84_ovl06(u8* arg0) {
             func_8002D9EC(arg0, 0x60, 0x60);
         }
     } else {
-        D_8009A1F8.t.unk2A = D_8009A1F8.t.unkE;
+        background_objects.t.unk2A = background_objects.t.unkE;
         g_playthrough_state.u[0x24] = 0;
         *(s32*)(g_playthrough_state.u + 0x20) = 0;
         if (*(signed char*)(g_playthrough_state.u + 0xC) != 12) {
@@ -29,6 +29,6 @@ void func_800F7F84_ovl06(u8* arg0) {
                 .u[*(signed char*)(g_playthrough_state.u + 0x1D) + 0x2C] = 1;
             g_playthrough_state.u[0x1D] += 9;
         }
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
     }
 }

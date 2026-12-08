@@ -10,7 +10,7 @@ void func_80039F1C(u8* obj) {
 
     go = 0;
     d = (*(u16*)(obj + 0xA) - 0x40) -
-        (u16)D_8009A1F8.bg[*(s8*)(obj + 0x14)].x_pos.i.hi;
+        (u16)background_objects.bg[*(s8*)(obj + 0x14)].x_pos.i.hi;
     if (d != 0) {
         if (d > 0) {
             obj[0x15] = 0;
@@ -27,7 +27,7 @@ void func_80039F1C(u8* obj) {
     }
     if (go != 0) {
         set_stand_animation_by_hp(obj);
-        t = D_8009A1F8.bg[*(s8*)(obj + 0x14)].x_pos.i.hi;
+        t = background_objects.bg[*(s8*)(obj + 0x14)].x_pos.i.hi;
         *(s8*)(obj + 0xD0) = -1;
         obj[0x15] = 0x40;
         obj[5] = 0x14;

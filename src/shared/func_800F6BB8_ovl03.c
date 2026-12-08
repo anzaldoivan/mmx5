@@ -27,13 +27,13 @@ void func_800F6BB8_ovl03(u8* arg0) {
             *(s32*)(arg0 + 0x24) = -*(s32*)(arg0 + 0x24);
         }
         if (++*(s16*)(arg0 + 0x7C) == 0x14) {
-            base = g_Player;
+            base = (u8*)&g_Player;
             if (*(s16*)(base + 0xA) > *(s16*)(arg0 + 0xA)) {
                 arg0[0x15] = 0x40;
             } else {
                 arg0[0x15] = 0;
             }
-            base2 = g_Player;
+            base2 = (u8*)&g_Player;
             angle = ratan2(*(s16*)(base2 + 0xE) - *(s16*)(arg0 + 0xE),
                            *(s16*)(base2 + 0xA) - *(s16*)(arg0 + 0xA));
             *(s32*)(arg0 + 0x20) = rcos(angle) << 5;
@@ -62,7 +62,6 @@ void func_800F6BB8_ovl03(u8* arg0) {
 
 extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
 
-extern u8 D_8009A0B4;
 extern u8 D_800F9E70_ovl03[];
 extern u8 D_800F9E74_ovl03[];
 extern u8 D_800750C0[];
@@ -78,7 +77,7 @@ void func_800F6D9C_ovl03(u8* obj) {
     e->unk42 = *(u16*)(par + 0x42) & 0x7FFF;
     e->unk30 = *(void**)(par + 0x30);
     e->unk3C = *(s32*)(par + 0x3C);
-    e->unk14 = D_8009A0B4;
+    e->unk14 = g_Player.bg_offset;
     e->unk16 = 4;
     dir = par[0x15];
     e->unk67 = 0;

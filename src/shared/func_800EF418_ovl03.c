@@ -12,5 +12,5 @@ void func_800EF418_ovl03(void* arg0) {
         func_8002D7A0(arg0, arg0);
         return;
     }
-    func_8002D760(arg0, arg0);
+    despawn_object(arg0, arg0);
 }

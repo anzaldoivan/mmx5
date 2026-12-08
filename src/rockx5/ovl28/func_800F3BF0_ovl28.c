@@ -32,7 +32,7 @@ void func_800F3BF0_ovl28(void* self) {
 
     M2C_FIELD(self, u8*, 3) = 1;
     M2C_FIELD(self, u8*, 0x16) = 1;
-    g = g_Player;
+    g = (u8*)&g_Player;
     M2C_FIELD(self, u8*, 0x14) = M2C_FIELD(g, u8*, 0x14);
     parent = M2C_FIELD(self, void**, 0x7C);
     M2C_FIELD(self, void**, 0x68) = 0;
@@ -115,27 +115,28 @@ void func_800F3BF0_ovl28(void* self) {
             set_animation(self, 0x12);
             // !FAKE: block-local g copies (cases 4/5/6) split the pseudo: value reg != addr reg
             {
-                void* p = g_Player;
+                void* p = (u8*)&g_Player;
                 M2C_FIELD(self, u16*, 0xA) = M2C_FIELD(p, u16*, 0xA);
             }
         } else if ((M2C_FIELD(self, u8*, 2) & 0xF) == 5) {
             set_animation(self, 0x13);
             {
-                void* p = g_Player;
+                void* p = (u8*)&g_Player;
                 M2C_FIELD(self, u16*, 0xA) = M2C_FIELD(p, u16*, 0xA) + 0x2E;
             }
             M2C_FIELD(self, u8*, 0x15) = 0;
         } else if ((M2C_FIELD(self, u8*, 2) & 0xF) == 6) {
             set_animation(self, 0x13);
             {
-                void* p = g_Player;
+                void* p = (u8*)&g_Player;
                 M2C_FIELD(self, u16*, 0xA) = M2C_FIELD(p, u16*, 0xA) - 0x2E;
             }
             M2C_FIELD(self, u8*, 0x15) = 0x40;
         } else {
             set_animation(self, 0x12);
             M2C_FIELD(self, u16*, 0xA) =
-                (&D_8009A1F8.row[M2C_FIELD(self, s8*, 0x14)])->unkA + 0xA0;
+                (&background_objects.row[M2C_FIELD(self, s8*, 0x14)])->unkA +
+                0xA0;
             M2C_FIELD(self, u16*, 0xA) +=
                 D_800FE308_ovl28[(M2C_FIELD(self, u8*, 2) & 0xF) - 7];
         }

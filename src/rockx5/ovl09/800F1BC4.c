@@ -7,7 +7,6 @@
 /* func_800F1BC4_ovl09: hub match, decompdecomp workspace d9aa4018a */
 
 extern s32 D_800FB67C_ovl09;
-extern u8 D_8009A0B4;
 extern u8 D_800FABA8_ovl09[];
 extern u8 D_800FABAC_ovl09[];
 extern u8 D_800FABB0_ovl09[];
@@ -28,7 +27,7 @@ void func_800F1BC4_ovl09(u8* obj) {
     e->unk42 = *(u16*)(par + 0x42) & 0x7FFF;
     e->unk30 = *(void**)(par + 0x30);
     e->unk3C = *(s32*)(par + 0x3C);
-    e->unk14 = D_8009A0B4;
+    e->unk14 = g_Player.bg_offset;
     e->unk16 = 1;
     dir = par[0x15];
     e->unk67 = 0;
@@ -161,7 +160,7 @@ void func_800F1D4C_ovl09(u8* o) {
             o[5] = 3;
         } else if (++*(s16*)(o + 0x7C) == wait1) {
             set_animation(o, 9);
-            if (D_8009A0AA <= *(s16*)(o + 0xA)) {
+            if (g_Player.x_pos.i.hi <= *(s16*)(o + 0xA)) {
                 o[0x15] = 0;
                 *(s32*)(o + 0x20) = -speed;
             } else {

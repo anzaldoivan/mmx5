@@ -4,7 +4,7 @@
 #include "mmx5/graphics.h"
 
 #define D_800EEBA0_ovl00 func_800F1164_ovl14
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -16,7 +16,7 @@
 #undef D_800F20C4_ovl12
 
 #define D_800EEBA0_ovl00 func_800F129C_ovl14
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -30,7 +30,7 @@
 #undef func_800F13BC_ovl12
 
 #define D_800EEBA0_ovl00 func_800F1460_ovl14
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -44,7 +44,7 @@
 #undef D_800F20CC_ovl12
 
 #define D_800EEBA0_ovl00 func_800F1608_ovl14
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

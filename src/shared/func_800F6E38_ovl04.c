@@ -7,6 +7,6 @@ void func_800F6E38_ovl04(u8* obj) {
         obj[0x8F]--;
         animate_object(obj);
     } else {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

@@ -5,7 +5,7 @@
 extern s32 D_800771C8[];
 
 void func_8004B1FC(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (*(s8*)(g + 5) != 0x29) {
         obj[4] = 3;

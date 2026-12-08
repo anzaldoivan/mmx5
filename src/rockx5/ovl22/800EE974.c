@@ -30,7 +30,7 @@ void func_800EE974_ovl22(u8* obj) {
     *(s32*)(obj + 8) = *(s16*)e << 16;
     *(s32*)(obj + 0xC) = *(s16*)(D_800EEBC0_ovl22 + n + 2) << 16;
     obj[0x47] = e[4];
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
@@ -66,10 +66,10 @@ void func_800EEA40_ovl22(u8* obj) {
     if ((u8)(obj[2] - 4) < 2) {
         obj[3] = 0;
         if (D_8009A420_as_s32 & 0x10) {
-            func_8002D89C(obj);
+            is_on_screen(obj);
         }
     } else {
         obj[3] = 1;
-        func_8002D89C(obj);
+        is_on_screen(obj);
     }
 }

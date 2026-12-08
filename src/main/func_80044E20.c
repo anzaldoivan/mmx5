@@ -24,7 +24,7 @@ void func_80044E20(u8* obj) {
     src = *(u8**)(obj + 0x7C);
     off = *(s32*)(sp + 4);
     *(u8**)(obj + 0x30) = g_visual_animation_tables.u;
-    g = g_Player;
+    g = (u8*)&g_Player;
     *(s16*)(obj + 0x40) = 0;
     obj[0x16] = 1;
     *(u8**)(obj + 0x3C) = sp + off;

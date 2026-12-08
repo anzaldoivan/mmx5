@@ -43,8 +43,8 @@ void func_800EF560_ovl07(u8* obj) {
             default:
                 goto skip; // !FAKE: goto kept for the matching branch layout
             }
-            g_Player[0xD8] = v;
-            g_Player[6] = 0;
+            g_Player.unkD8 = v;
+            g_Player.action_step = 0;
         skip:;
         }
     }

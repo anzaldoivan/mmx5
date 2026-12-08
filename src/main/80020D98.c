@@ -7,7 +7,6 @@ extern void func_80012BD8(void);
 extern void start_fade_out(s8 arg);
 extern void run_stage_frame(void);
 extern void func_800272B4(void);
-extern s8 D_8009A0A4;
 extern u8 D_800D51A0[];
 
 void check_menu_open(u8* arg0) {
@@ -25,7 +24,7 @@ void check_menu_open(u8* arg0) {
             return;
         }
     }
-    if (D_8009A0A4 == 3) {
+    if (g_Player.unk4 == 3) {
         arg0[1]++;
         start_fade_out(8);
     }
@@ -34,29 +33,28 @@ void check_menu_open(u8* arg0) {
     func_800272B4();
 }
 
-extern s8 D_8009A424;
-extern u8 g_player_dark_hold_state;
+extern s8 g_fade_dir;
 extern s32 D_80091D54;
 
 extern void run_stage_frame(void);
 extern void func_800272B4(void);
 extern void func_800205AC(u8*);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_80017D88(void);
 extern void func_80012BD8(void);
 
 void func_80020E94(u8* arg0) {
     u8* p;
 
-    if (D_8009A424 != 0) {
+    if (g_fade_dir != 0) {
         run_stage_frame();
         func_800272B4();
         return;
     }
     func_800205AC(arg0);
-    g_player_dark_hold_state = 0;
+    g_Player.dark_hold_state = 0;
     D_800C9310.b = 1;
-    silence_sound(0xFF, 0);
+    stop_sound(0xFF, 0);
     if (arg0[0x43] == 0) {
         func_80017D88();
     }

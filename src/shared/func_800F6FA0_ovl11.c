@@ -14,7 +14,7 @@ void func_800F6FA0_ovl11(u8* obj) {
     set_animation(obj, 5);
     animate_object(obj);
     obj[0x60] = 8;
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (((s8*)p)[2] == 0 && p[0xFA] == 0) {
         obj[0x62] = 8;
     } else {

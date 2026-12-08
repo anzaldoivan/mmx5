@@ -11,7 +11,7 @@ extern s8 D_800D1C0F;
 void func_800F0FEC_ovl12(void* arg0) {
     if (M2C_FIELD(arg0, s8*, 0x46) == 0) {
         D_800D1C0F = 0x10;
-        clear_object_slot();
+        ZeroObjectState();
         return;
     }
     if (M2C_FIELD(arg0, s8*, 0x45) == 1) {

@@ -7,13 +7,13 @@
 extern void func_8004F654(u8* obj, u8* base);
 
 void func_8004F0B4(u8* obj) {
-    u8* base = g_Player;
+    u8* base = (u8*)&g_Player;
     s32 flag;
     u8* scr;
     s32 off;
 
     if (((s8*)base)[5] == 0x14) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     if (((s8*)obj)[4] == 0) {
@@ -44,9 +44,9 @@ void func_8004F0B4(u8* obj) {
             flag = 1;
         }
         if (flag != 0) {
-            clear_object_slot(obj);
+            ZeroObjectState(obj);
             return;
         }
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

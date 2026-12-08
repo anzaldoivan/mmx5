@@ -35,7 +35,7 @@ void func_800F2E80_ovl09(u8* o) {
     *(s32*)(o + 0x20) *= scale;
     *(s32*)(o + 0x24) *= scale;
     if (*(s16*)(o + 0x7C) == t1) {
-        r = func_8002E024(o, g_Player);
+        r = func_8002E024(o, (u8*)&g_Player);
         o[0x92] = r;
         if ((u8)r < 9) {
             o[0x92] = 0x1F;

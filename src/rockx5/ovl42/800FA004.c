@@ -6,7 +6,7 @@ extern void (*D_800FA41C_ovl42[])(u8*);
 extern void func_800223E4(void);
 extern void func_80022618(void);
 extern void func_8002272C(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
@@ -16,7 +16,7 @@ void func_800FA004_ovl42(u8* arg0) {
     func_800223E4();
     func_80022618();
     func_8002272C();
-    run_text_box();
+    update_dialogue();
     func_8002C2C0();
     func_8002BD8C();
     func_800272B4();
@@ -31,8 +31,8 @@ extern void start_fade_in(s32);
 void func_800FA0E4_ovl42(u8* arg0) {
     u8* p;
 
-    D_8009A1F8.u[3] = 0;
-    D_8009A1F8.u[0x57] = 0;
+    background_objects.u[3] = 0;
+    background_objects.u[0x57] = 0;
     p = alloc_class6_slot();
     if (p != 0) {
         p[0] = 1;
@@ -44,11 +44,11 @@ void func_800FA0E4_ovl42(u8* arg0) {
     arg0[1]++;
 }
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern void start_xa_bgm(s32, s32);
 
 void func_800FA150_ovl42(Ovl45State* s) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         s->unk4 = 0;
         s->unk1++;
         start_xa_bgm(0xF, 0x7F);
@@ -60,7 +60,7 @@ void func_800FA150_ovl42(Ovl45State* s) {
 extern s32 D_800FA43C_ovl42;
 
 void func_800FA1C0_ovl42(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     *(s32*)(p + 0xB4) += 0x15555;
     if (++*(s16*)(arg0 + 4) >= 0x60) {
@@ -86,7 +86,7 @@ void func_800FA280_ovl42(UnkObj* arg0) {
     s32 odd;
 
     if (D_80091C44 == 0) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         arg0->unk4--;
         ((D_8009A1F8_t*)p)->unk5E = 0x200;
         odd = arg0->unk4 & 1;
@@ -96,9 +96,9 @@ void func_800FA280_ovl42(UnkObj* arg0) {
         } else {
             *(s32*)(p + 0x5C) += D_800FA43C_ovl42;
         }
-        D_8009A1F8.u[0xA0] = 1;
+        background_objects.u[0xA0] = 1;
         if (arg0->unk4 == 0) {
-            *(s16*)(D_8009A1F8.u + 0x5E) = 0x200;
+            *(s16*)(background_objects.u + 0x5E) = 0x200;
             open_message_box(0xD, 0xFF, 0);
             arg0->unk1++;
         }
@@ -110,17 +110,17 @@ void func_800FA280_ovl42(UnkObj* arg0) {
 #undef func_800FA2C0_ovl43
 
 extern u8 D_800D1F3C;
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void end_dynamo_scene_ovl42(u8* arg0) {
     s32 i;
     u8* p;
 
-    if (D_800D1F3C == 0 && D_8009A424 == 0) {
+    if (D_800D1F3C == 0 && g_fade_dir == 0) {
         func_8001E668();
-        D_8009A1F8.u[0x3] = 0;
-        D_8009A1F8.u[0x57] = 0;
-        D_8009A1F8.u[0xAB] = 0;
+        background_objects.u[0x3] = 0;
+        background_objects.u[0x57] = 0;
+        background_objects.u[0xAB] = 0;
         func_8002C50C();
         i = 15;
         p = arg0 + 0x35;

@@ -9,7 +9,6 @@ extern void func_8003258C(u8*);
 extern u8 D_800767E0[];
 extern u8 D_800F3FD0_ovl08[];
 extern u8 D_800F3FCC_ovl08[];
-extern u8 D_8009A198;
 
 void func_800F2EE4_ovl08(u8* p) {
     if (*(s8*)(p + 6) == 0) {
@@ -23,7 +22,7 @@ void func_800F2EE4_ovl08(u8* p) {
         if (*(s8*)(p + 3) != 0) {
             func_80032F70(p);
             ((void (*)())func_80033024)(p);
-            if (D_8009A198 == 0) {
+            if (g_Player.unkF8 == 0) {
                 func_8003240C(p);
             }
             func_800326BC(p);

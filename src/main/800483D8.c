@@ -15,11 +15,11 @@ void func_800483D8(u8* obj) {
     }
 }
 
-void func_80048448(s8* e) {
+void double_cyclone_charged_despawn(s8* e) {
     *(s32*)(e + 0x50) = 0;
     if (e[2] == 0) {
-        g_Player[0x98]--;
-        g_Player[0x99]--;
+        g_Player.shot_count--;
+        g_Player.special_shot_count--;
     }
-    clear_object_slot(e);
+    ZeroObjectState(e);
 }

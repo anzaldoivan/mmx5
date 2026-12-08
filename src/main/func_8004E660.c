@@ -60,5 +60,5 @@ void func_8004E660(u8* o) {
         o[0x47] = o[2];
         o[4]++;
     }
-    func_8002D89C(o);
+    is_on_screen(o);
 }

@@ -11,7 +11,7 @@ void func_800EFC90_ovl12(EntFC90* obj) {
         func_8002D9EC(obj, 0x40, 0x40);
         return;
     }
-    D_8009A1F8.t.unk26 = obj->unk94;
+    background_objects.t.unk26 = obj->unk94;
     if (obj->unk5C < g_boss_bar_size) {
         if (--obj->unk7C == 0) {
             play_sound(0, 0xE, 0);
@@ -21,7 +21,7 @@ void func_800EFC90_ovl12(EntFC90* obj) {
         func_8002D9EC(obj, 0x40, 0x40);
         return;
     }
-    D_8009A1F8.t.unk48 = 8;
+    background_objects.t.unk48 = 8;
     func_8003D2C4();
     animate_object(obj);
     apply_object_motion(obj);

@@ -17,18 +17,18 @@ void func_800F4B20_ovl06(u8* o) {
     if (*(s8*)(o + 5) < 2) {
         return;
     }
-    p = g_Player;
+    p = (u8*)&g_Player;
     d = *(s16*)(o + 0xA) - *(s16*)(p + 0xA);
     if ((d >= 0) ? (d < 0x41) : (*(s16*)(p + 0xA) - *(s16*)(o + 0xA) < 0x41)) {
         o[0x87] = 1;
     } else if (*(s8*)(o + 2) == 0) {
-        q = g_Player;
+        q = (u8*)&g_Player;
         d = *(s16*)(o + 0xA) - *(s16*)(q + 0xA);
         if ((d >= 0) ? (d >= 0x98)
                      : (*(s16*)(q + 0xA) - *(s16*)(o + 0xA) >= 0x98)) {
             o[0x88] = 1;
         }
-        u = g_Player;
+        u = (u8*)&g_Player;
         if (*(s16*)(o + 0xA) - *(s16*)(u + 0xA) < 0) {
             o[0x8A] = 1;
         } else {

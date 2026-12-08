@@ -15,7 +15,7 @@ void func_80053B68(s32 arg0, u8 arg1) {
 
         n = 4;
         lvl = 1;
-        q = g_Player;
+        q = (u8*)&g_Player;
         if (*(s32*)(q + 0xFC) & 0x40) {
             n = 6;
             lvl = 2;
@@ -25,7 +25,7 @@ void func_80053B68(s32 arg0, u8 arg1) {
 
         n = 0x10;
         lvl = 2;
-        q = g_Player;
+        q = (u8*)&g_Player;
         if (*(s32*)(q + 0xFC) & 0x40) {
             n = 0x16;
             lvl = 3;
@@ -35,7 +35,7 @@ void func_80053B68(s32 arg0, u8 arg1) {
         if (arg1 == 7) {
             u8* q;
 
-            q = g_Player;
+            q = (u8*)&g_Player;
             n = *(u16*)(q + 0x148);
             lvl = 4;
         } else {
@@ -43,7 +43,7 @@ void func_80053B68(s32 arg0, u8 arg1) {
         }
     }
     n = n * 6;
-    base = g_Player;
+    base = (u8*)&g_Player;
     if (*(s8*)(base + 2) == 0) {
         p = (s16*)(base + 0xA8);
         for (i = 1; i < 9; i++) {

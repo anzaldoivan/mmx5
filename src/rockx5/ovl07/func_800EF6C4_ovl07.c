@@ -18,13 +18,13 @@ extern u8 D_801008C0_ovl07[];
 extern u8 D_801008C4_ovl07[];
 
 static inline void func_800EF6C4_ovl07_snd(s32 v) {
-    g_Player[6] = 0;
-    g_Player[0xD8] = v;
+    g_Player.action_step = 0;
+    g_Player.unkD8 = v;
 }
 
 static inline void func_800EF6C4_ovl07_snd2(s32 v) {
-    g_Player[0xD8] = v;
-    g_Player[6] = 0;
+    g_Player.unkD8 = v;
+    g_Player.action_step = 0;
 }
 
 void func_800EF6C4_ovl07(u8* obj) {
@@ -51,7 +51,7 @@ void func_800EF6C4_ovl07(u8* obj) {
         obj[0x80] |= 1;
         *(s32*)(obj + 0x90) = 0x1000;
         *(s32*)(obj + 0x94) = 0;
-        D_8009A1F8.u[*(s8*)(obj + 0x14) * 0x54 + 0x47] = 8;
+        background_objects.u[*(s8*)(obj + 0x14) * 0x54 + 0x47] = 8;
         set_animation(obj, D_801008B0_ovl07[obj[0x82]]);
         func_800EF6C4_ovl07_snd(D_801008BC_ovl07[obj[0x82]]);
         apply_object_motion(obj);
@@ -136,7 +136,7 @@ void func_800EF6C4_ovl07(u8* obj) {
         obj[5] = 1;
         obj[6] = 0;
         obj[0x7D] = 0;
-        D_8009A1F8.u[*(s8*)(obj + 0x14) * 0x54 + 0x47] = 6;
+        background_objects.u[*(s8*)(obj + 0x14) * 0x54 + 0x47] = 6;
         set_animation(obj, D_801008B8_ovl07[obj[0x82]]);
         func_800EF6C4_ovl07_snd(D_801008C4_ovl07[obj[0x82]]);
         apply_object_motion(obj);

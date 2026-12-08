@@ -8,7 +8,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 #define FIXED(x) ((s32)((x) * 0x10000))
 
-void func_8003D72C(X4_Obj* self) {
+void player_entry_beam_in(X4_Obj* self) {
     func_8003B33C(self, 1);
     play_sound(1, 0xD, self);
     self->x_vel.val = 0;

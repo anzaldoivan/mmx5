@@ -9,7 +9,7 @@ void func_800EF5C8_ovl29(u8* o) {
     o[6] = 1;
 }
 
-void func_800EF604_ovl29(ObjEF604* obj) {
+void spike_marl_turn_flip_ovl29(ObjEF604* obj) {
     if (obj->unk45 != 0) {
         obj->unk28 = 0;
         obj->unk15 ^= 0x40;

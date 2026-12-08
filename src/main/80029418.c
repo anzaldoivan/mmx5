@@ -6,11 +6,11 @@ void func_80029418(s16* p) {
     s16 a;
     s16 d;
 
-    t = D_8009A1F8.h[5] >> 1;
+    t = background_objects.h[5] >> 1;
     a = t + p[0x20];
     p[5] = a;
     d = a - p[0xB];
-    p[7] = D_8009A1F8.h[7] + p[0x21];
+    p[7] = background_objects.h[7] + p[0x21];
     if (d >= 0) {
         if (d >= 0x10) {
             if (d < 0x148) {
@@ -61,10 +61,10 @@ void func_80029528(X4_BackgroundObj* arg0) {
     u16 y;
     u16 t2;
 
-    q2 = (D_8009A1F8.bg[0].x_pos.i.hi * 3) / 4;
+    q2 = (background_objects.bg[0].x_pos.i.hi * 3) / 4;
     x = q2 + (s16)arg0->unk40;
     arg0->x_pos.i.hi = x;
-    q = (D_8009A1F8.bg[0].y_pos.i.hi * 3) / 4;
+    q = (background_objects.bg[0].y_pos.i.hi * 3) / 4;
     arg0->y_pos.i.hi = q + (s16)arg0->unk42;
     t = arg0->unk14.u.hi;
     d = x - t;

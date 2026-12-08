@@ -11,9 +11,9 @@ void func_800FB6A0_ovl06(Obj800FB6A0* o) {
     } else {
         o->x20 = -0x40000;
     }
-    d = D_8009A0AA - o->xA;
+    d = g_Player.x_pos.i.hi - o->xA;
     if (d < 0) {
-        d = o->xA - D_8009A0AA;
+        d = o->xA - g_Player.x_pos.i.hi;
     }
     if (d < 5) {
         d = 1;

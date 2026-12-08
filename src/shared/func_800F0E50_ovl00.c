@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "mmx5/object.h"
 
@@ -29,17 +30,16 @@ void func_800F0E50_ovl00(Obj0E50* obj) {
     obj->u4 = 1;
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FA970_ovl00[])(Ent50*);
 
 void func_800F0F0C_ovl00(Ent50* arg0) {
     s8 state = arg0->unk50->unk4;
 
     if (state != 1) {
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
         return;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         arg0->unk18 = arg0->unk8;
         arg0->unk1C = arg0->unkC;
         D_800FA970_ovl00[arg0->unk5](arg0);

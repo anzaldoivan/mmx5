@@ -46,7 +46,6 @@ void func_800F5A38_ovl04(u8* obj) {
 }
 
 extern u8 D_80074EE0[];
-extern u8 g_player_no_damage;
 extern void* D_80101C0C_ovl04[];
 
 void func_800F5B20_ovl04(u8* arg0) {
@@ -61,7 +60,7 @@ void func_800F5B20_ovl04(u8* arg0) {
         arg0[4] = 2;
         arg0[5] = 0;
         *(u16*)(arg0 + 0x42) &= 0x7FFF;
-        g_player_no_damage = 1;
+        g_Player.no_damage = 1;
         return;
     }
     animate_object(arg0);
@@ -75,17 +74,15 @@ void func_800F5BEC_ovl04(u8* arg0) {
     arg0[6] = 0;
 }
 
-extern u8 g_player_facing;
-
 void func_800F5BF8_ovl04(u8* obj) {
-    start_player_event(0x14, g_player_facing);
+    start_player_event(0x14, g_Player.facing);
     obj[5]++;
     set_animation(obj, 0x1C);
     *(s16*)(obj + 0x7C) = 0x7F;
     *(s16*)(obj + 0x7E) = 0x19;
     obj[0x89] = 0x19;
     animate_object(obj);
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 extern u8* alloc_class3_slot(void);
@@ -105,7 +102,7 @@ void func_800F5C64_ovl04(u8* obj) {
             *(u8**)(obj + 0x80) = p;
         }
     }
-    ((s32(*)())func_8002D89C)(obj);
+    ((s32(*)())is_on_screen)(obj);
     if (--*(s16*)(obj + 0x7E) == -1) {
         *(u16*)(obj + 0x42) ^= 0x8000;
         *(s8*)(obj + 0x89) -= 5;
@@ -126,7 +123,7 @@ void func_800F5D48_ovl04(u8* obj) {
                 *(u16*)(obj + 0x7E) = 5;
                 *(u16*)(obj + 0x42) ^= 0x8000;
             }
-            func_8002D89C(obj);
+            is_on_screen(obj);
         }
     } else {
         base = g_playthrough_state.u;
@@ -137,6 +134,6 @@ void func_800F5D48_ovl04(u8* obj) {
             base[((s8*)base)[0x1D] + 0x2C] = 1;
             base[0x1D] += 9;
         }
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

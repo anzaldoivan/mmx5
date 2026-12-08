@@ -20,9 +20,9 @@ void func_800470EC(u8* arg0) {
 }
 
 void end_dark_hold(void* arg0) {
-    g_Player[0xF7] = 0;
+    g_Player.dark_hold_state = 0;
     D_800C9310.b = 1;
-    g_Player[0x98]--;
-    g_Player[0x99]--;
-    clear_object_slot(arg0);
+    g_Player.shot_count--;
+    g_Player.special_shot_count--;
+    ZeroObjectState(arg0);
 }

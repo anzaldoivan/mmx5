@@ -46,7 +46,7 @@ void func_800F7620_ovl00(u8* obj) {
     *(s32*)(obj + 0x2C) = 0;
     obj[0x5C] = 1;
     obj[0x60] = 4;
-    obj[0x8C] = func_8002E024(obj, g_Player);
+    obj[0x8C] = func_8002E024(obj, (u8*)&g_Player);
     r = random_byte() % 5 - 2;
     *(u16*)(obj + 0x8E) = 0x400;
     *(u16*)(obj + 0x90) = 0x20;
@@ -90,7 +90,7 @@ s32 func_800F777C_ovl00(u8* obj) {
     } else {
         if (--*(u16*)(obj + 0x92) == 0) {
             func_8002E0F8((s32*)(obj + 0x20), (s32*)(obj + 0x24),
-                          func_8002E024(obj, g_Player));
+                          func_8002E024(obj, (u8*)&g_Player));
             x = *(s32*)(obj + 0x20);
             y = *(s32*)(obj + 0x24);
             x <<= 2;
@@ -113,7 +113,7 @@ s32 func_800F777C_ovl00(u8* obj) {
         r = func_8004FC64(obj);
         goto inc; // !FAKE: goto kept for the matching branch layout
     }
-    if (func_8002E274(obj, g_Player) == 0) {
+    if (func_8002E274(obj, (u8*)&g_Player) == 0) {
         if (obj[0x70] != 0) {
             r = ((s32(*)())func_8004FD24)(obj);
         inc:

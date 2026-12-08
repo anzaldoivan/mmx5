@@ -22,7 +22,7 @@ void func_800F3780_ovl06(u8* o) {
     o[5] = 2;
     o[6] = 0;
     o[7] = 0x3C;
-    g = g_Player;
+    g = (u8*)&g_Player;
     x = g[0x14];
     o[0x15] = 0x40;
     *(u8**)(o + 0x30) = D_800FE5F4_ovl06;
@@ -48,7 +48,7 @@ void func_800F3780_ovl06(u8* o) {
     o[0x8C] = 0;
     o[0x8D] = 0;
     D_800D1C26 = 0;
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     t = *(u16*)(p + 0xA);
     *(u16*)(o + 0xA) = t;
     *(u16*)(p + 0x26) = t;

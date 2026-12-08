@@ -31,17 +31,16 @@ void func_800F0068_ovl10(u8* arg0) {
     set_animation(arg0, 0);
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FB474_ovl10[])(Ent0110*);
 extern s32 D_800FB45C_ovl10[];
 
 void func_800F0110_ovl10(Ent0110* self) {
     func_8002FB58(self);
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         D_800FB474_ovl10[self->state](self);
     }
     self->animPtr = self->animBase = &D_800FB45C_ovl10[self->anim];
     func_80031DD0(self);
     damage_player(self);
-    func_8002D89C(self);
+    is_on_screen(self);
 }

@@ -12,7 +12,7 @@ extern u8 D_800F7EA0_ovl18[];
 void func_800F5320_ovl18(Ent5320* obj) {
     obj->unk4++;
     obj->unk5 = 2;
-    obj->unk14 = g_Player[0x14];
+    obj->unk14 = g_Player.bg_offset;
     obj->unk15 = 0;
     obj->unk30 = D_800F7EA0_ovl18;
     obj->unk16 = 6;
@@ -38,12 +38,11 @@ void func_800F5320_ovl18(Ent5320* obj) {
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern int func_8002D7A0();
-extern u8 g_player_dark_hold_state;
 extern void* D_800F7ED0_ovl18[];
 extern u8 D_800F7EBC_ovl18[];
 
 void func_800F53EC_ovl18(u8* o) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         ((void (*)(u8*))D_800F7ED0_ovl18[*(s8*)(o + 5)])(o);
     }
     damage_player(o);
@@ -63,7 +62,7 @@ void func_800F53EC_ovl18(u8* o) {
 }
 
 #define D_800EEBA0_ovl00 func_800F54C0_ovl18
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

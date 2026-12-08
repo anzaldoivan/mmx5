@@ -14,7 +14,6 @@ extern u8 D_8007D764;
 extern u8 D_8007D76A;
 extern u8 D_80091D50;
 extern u8 D_8009811C;
-extern s8 g_player_character;
 extern s32 D_8009A758;
 extern u8 D_800D1598;
 extern u8 D_800D1F3C;
@@ -72,7 +71,7 @@ void func_80056708(u8* arg0) {
         }
         q = g_playthrough_state.u;
         if (((s8*)q)[0xC] == 0x12) {
-            if (g_player_character == 0) {
+            if (g_Player.character == 0) {
                 D_8007D76A = ID_7D76A_A;
             } else {
                 D_8007D76A = ID_7D76A_B;

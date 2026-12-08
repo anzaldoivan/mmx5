@@ -20,13 +20,13 @@ void func_800F1160_ovl20(u8* arg0) {
     u8* c;
     u8* p;
 
-    b = D_8009A1F8.u;
+    b = background_objects.u;
     if (*(s16*)(b + 0x5E) < 0x281) {
         *(s16*)(b + 0x5E) -= 8;
     } else {
         *(s16*)(b + 0x5E) += 8;
     }
-    c = D_8009A1F8.u;
+    c = background_objects.u;
     if ((u16)(*(u16*)(c + 0x5E) - 0x141) >= 0x3BF) {
         *(s16*)(c + 0x5E) = 0x140;
         c[0xA0] = 1;
@@ -90,17 +90,17 @@ void func_800F1344_ovl20(u8* arg0) {
     u8* e;
     s16 d;
 
-    b = D_8009A1F8.u;
+    b = background_objects.u;
     if (*(s16*)(b + 0x5E) < 0x281) {
         *(s16*)(b + 0x5E) += 8;
     } else {
         *(s16*)(b + 0x5E) -= 8;
     }
-    c = D_8009A1F8.u;
+    c = background_objects.u;
     d = (*(s16*)(c + 0x5E) - 0x280) < 0 ? (0x280 - *(s16*)(c + 0x5E))
                                         : (*(s16*)(c + 0x5E) - 0x280);
     if (d < 8) {
-        e = D_8009A1F8.u;
+        e = background_objects.u;
         *(s16*)(e + 0x5E) = 0x280;
         arg0[1] = 4;
         arg0[2] = 0;

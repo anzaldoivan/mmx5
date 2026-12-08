@@ -9,7 +9,6 @@
 extern s32 D_800F9634_ovl26[];
 extern s32 D_800F9E30_ovl26[];
 extern s32 D_800761A0[];
-extern u8 D_8009A0B4;
 extern u32* D_80098118;
 
 void func_800F2074_ovl26(Ent2074* o) {
@@ -56,21 +55,21 @@ void func_800F2074_ovl26(Ent2074* o) {
             break;
         }
         o->unk16 = 5;
-        o->unk14 = D_8009A0B4;
+        o->unk14 = g_Player.bg_offset;
         o->unk58 = D_800761A0;
         o->unk5 = 6;
     } else if (o->unk2 == 2) {
         o->unk54 = D_800F9634_ovl26;
         set_animation(o, 0xB);
         o->unk16 = 5;
-        o->unk14 = D_8009A0B4;
+        o->unk14 = g_Player.bg_offset;
         o->unk58 = D_800761A0;
         o->unk5 = 6;
         o->unk6 = 9;
     } else {
         o->unk5C = 0;
         o->unk40 = (*D_80098118 >> 7) + 0xB0;
-        o->unk14 = D_8009A0B4;
+        o->unk14 = g_Player.bg_offset;
         o->unk16 = 6;
         o->unk15 = 0;
         o->unk3 = 0;
@@ -105,7 +104,6 @@ void func_800F2074_ovl26(Ent2074* o) {
 extern void* D_800FA0D0_ovl26[];
 extern u8 D_800FA682_ovl26;
 extern s32 D_800761A0[];
-extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 
 void func_800F23D4_ovl26(u8* o) {
@@ -146,7 +144,7 @@ void func_800F23D4_ovl26(u8* o) {
                 if (o[0x47] == 0x4B) {
                     o[0x47] = 0x32;
                 }
-                g_player_no_damage = c;
+                g_Player.no_damage = c;
                 o[4] = 2;
                 o[5] = 0;
                 return;
@@ -221,7 +219,7 @@ void func_800F23D4_ovl26(u8* o) {
             *(void**)(*(u8**)(D_1F80004C.bytes + 0x80) + 0x58);
         func_8002D9EC(o, 0x60, 0x60);
         if ((*(s8**)(D_1F80004C.bytes + 0x80))[4] == 2) {
-            clear_object_slot(o);
+            ZeroObjectState(o);
         }
     }
 }

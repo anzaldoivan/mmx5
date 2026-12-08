@@ -25,5 +25,5 @@ void func_8005007C(u8* arg0) {
         play_sound(0, FX(arg0, u8, 0x5C), arg0);
     }
     FX(arg0, u8, 0x4)++;
-    func_8002D89C(arg0);
+    is_on_screen(arg0);
 }

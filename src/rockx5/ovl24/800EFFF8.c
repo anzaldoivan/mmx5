@@ -19,8 +19,8 @@ void func_800EFFF8_ovl24(u8* a0) {
     g_playthrough_state.u[0x28] = 0;
     D_800F5F7A_ovl24 = 0;
     D_800F5F80_ovl24 = 0;
-    g_Player[0xC9] = a0[0x4C];
-    g_Player[2] = D_800F5F7F_ovl24.u;
+    g_Player.stages_cleared = a0[0x4C];
+    g_Player.character = D_800F5F7F_ovl24.u;
     a0[2]++;
 }
 

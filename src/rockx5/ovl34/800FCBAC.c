@@ -33,7 +33,7 @@
 #undef func_800FC9E0_ovl07
 
 #define func_800F9E20_ovl27 func_800FCD2C_ovl34
-#define clear_object_slot func_800FB988_ovl34
+#define ZeroObjectState func_800FB988_ovl34
 #include "shared/func_800F9E20_ovl27.c"
 #undef func_800F9E20_ovl27
-#undef clear_object_slot
+#undef ZeroObjectState

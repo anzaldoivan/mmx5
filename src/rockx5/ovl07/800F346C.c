@@ -9,11 +9,10 @@
 #undef func_800EEA80_ovl05
 #undef D_800F4844_ovl05
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_8010112C_ovl07[])(u8*);
 
 void func_800F34A8_ovl07(u8* obj) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_8010112C_ovl07[*(signed char*)(obj + 5)](obj);
@@ -29,7 +28,7 @@ void func_800F34A8_ovl07(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F3554_ovl07
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

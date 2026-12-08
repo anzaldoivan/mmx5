@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/ovl01.h"
 #include "mmx5/title.h"
 #include "mmx5/object.h"
@@ -27,15 +28,14 @@ void func_800F7B50_ovl01(u8* a0) {
 #undef D_800FD408_ovl01_as_u8_rows
 
 extern void func_800F79C0_ovl01(u8* a0);
-extern u8 g_player_dark_hold_state;
 
 void func_800F7BEC_ovl01(u8* a0) {
     if (*(*(u8**)(a0 + 0x20) + 0x87) >= 2) {
-        clear_object_slot(a0);
+        ZeroObjectState(a0);
     } else {
         if (is_off_screen(a0, D_800FD408_ovl01[*(s8*)(a0 + 2)][1],
                           D_800FD408_ovl01[*(s8*)(a0 + 2)][2]) == 0 &&
-            g_player_dark_hold_state == 0 &&
+            g_Player.dark_hold_state == 0 &&
             !(*(u16*)(*(u8**)(a0 + 0x20) + 0x42) & 0x8000)) {
             func_800F79C0_ovl01(a0);
         }

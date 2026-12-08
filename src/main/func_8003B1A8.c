@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern void start_xa_bgm(s32, s32);
-extern void start_player_beam_out(u8* obj);
+extern void player_enter_beam_out(u8* obj);
 extern void func_8003CE64(u8* obj);
 extern void set_stand_animation_by_hp(u8* obj);
 extern void func_8003EC00(u8* obj);
@@ -41,5 +41,5 @@ void func_8003B1A8(u8* obj) {
     if (((s8*)obj)[2] != 0) {
         obj[0x93] = 0;
     }
-    start_player_beam_out(obj);
+    player_enter_beam_out(obj);
 }

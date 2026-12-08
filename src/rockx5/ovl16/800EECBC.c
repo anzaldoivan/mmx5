@@ -34,7 +34,7 @@ void func_800EECBC_ovl16(u8* arg0) {
         i = *(s8*)(arg0 + 0x54);
         func_80028B18(D_800F1F48_ovl16[i], D_800F1F64_ovl16[i][0],
                       D_800F1F64_ovl16[i][1], D_800F1F98_ovl16[i]);
-        D_8009A1F8.u[D_800F1F48_ovl16[i] * 0x54 + 0x4C] = st;
+        background_objects.u[D_800F1F48_ovl16[i] * 0x54 + 0x4C] = st;
     } else {
         set_animation(arg0, 2);
         play_sound(2, 0x49, 0);
@@ -58,7 +58,7 @@ void func_800EEE20_ovl16(u8* arg0) {
             p = &D_800F1F48_ovl16[i];
             func_80028B18(*p, D_800F1F64_ovl16[i][0], D_800F1F64_ovl16[i][1],
                           D_800F1F98_ovl16[i]);
-            D_8009A1F8.u[*p * 0x54 + 0x4C] = 1;
+            background_objects.u[*p * 0x54 + 0x4C] = 1;
             arg0[3] = 0;
         }
         D_800D1C04 = 0;

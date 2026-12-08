@@ -4,7 +4,7 @@
 extern u8 D_80093E10[];
 
 void func_80022F90(void) {
-    u8* src = g_Player;
+    u8* src = (u8*)&g_Player;
     u8* dst = D_80093E10;
 
     if (*(s8*)dst != 0) {

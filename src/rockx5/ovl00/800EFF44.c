@@ -21,14 +21,14 @@ void func_800EFF44_ovl00(u8* obj) {
         *(u8**)(obj + 0x54) = D_800FA758_ovl00;
     }
     *(u8**)(obj + 0x68) = D_800FA788_ovl00;
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s32*)(p + 8) < *(s32*)(obj + 8)) {
         *(s32*)(obj + 0x20) = -0x20000;
     } else {
         *(s32*)(obj + 0x20) = 0x20000;
     }
     set_animation(obj, 0);
-    q = g_Player;
+    q = (u8*)&g_Player;
     obj[0x15] = (*(s32*)(obj + 8) <= *(s32*)(q + 8)) << 6;
     D_1F80004C.bytes[0x91] = 1;
     obj[6]++;

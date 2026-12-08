@@ -29,9 +29,9 @@
 #undef D_800FDA5C_ovl01
 #undef D_800FDAC4_ovl01
 
-#define func_800F8948_ovl01 func_800FA580_ovl30
-#include "shared/func_800F8948_ovl01.c"
-#undef func_800F8948_ovl01
+#define slash_beast_death_finish_ovl01 slash_beast_death_finish_ovl30
+#include "shared/slash_beast_death_finish_ovl01.c"
+#undef slash_beast_death_finish_ovl01
 
 #define D_800FD590_ovl01 D_800FD778_ovl30
 #define D_800FD594_ovl01 D_800FD77C_ovl30

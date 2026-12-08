@@ -7,7 +7,6 @@ extern s32 func_8002B5B4(s32);
 extern u8 D_800750C0[];
 extern u8 D_80076A60;
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800F3EFC_ovl08;
 extern u8 D_800F3F38_ovl08;
 extern u8 D_800F3F3C_ovl08;
@@ -29,7 +28,7 @@ void func_800F22E8_ovl08(u8* p) {
     p[0x76] = 0;
     p[0x67] = 0;
     *(u8**)(p + 0x30) = &D_800F3EFC_ovl08;
-    p[0x14] = D_8009A0B4;
+    p[0x14] = g_Player.bg_offset;
     mode = ((s8*)p)[2];
     p[0x16] = 6;
     p[0x15] = 0;
@@ -78,7 +77,7 @@ void func_800F24C0_ovl08(u8* obj) {
 
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    func_8002D89C(obj);
+    is_on_screen(obj);
     func_8003240C(obj);
     r = func_80031DD0(obj);
     if (r < 0) {

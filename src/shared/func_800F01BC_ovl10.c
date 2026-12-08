@@ -15,10 +15,10 @@ void func_800F01BC_ovl10(Obj01BC* obj) {
             set_animation(obj, 1);
         }
         obj->sub = 0;
-        /* non-struct store: keeps the D_8009A0AA load after it (alias heuristic) */
-        /* non-struct store: keeps the D_8009A0AA load after it (alias heuristic) */
+        /* non-struct store: keeps the g_Player.x_pos.i.hi load after it (alias heuristic) */
+        /* non-struct store: keeps the g_Player.x_pos.i.hi load after it (alias heuristic) */
         *(s16*)((u8*)obj + 0x7C) = 0;
-        if (D_8009A0AA > obj->x) {
+        if (g_Player.x_pos.i.hi > obj->x) {
             obj->f20 = 0x10000;
         } else {
             obj->f20 = -0x10000;

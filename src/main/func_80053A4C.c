@@ -19,7 +19,7 @@ void func_80053A4C(u8* a0) {
         p = q;
         if (q[4] == 0) {
             a0[0x84] = 2;
-            t = g_Player;
+            t = (u8*)&g_Player;
             v = t[0x5C];
             hi = v & 0x80;
             r = g_playthrough_state.u;

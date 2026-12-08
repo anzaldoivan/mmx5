@@ -6,7 +6,7 @@ extern s16 D_8009A21E;
 extern s32 func_8002A600(s32, s32, s32);
 
 void func_800EF6E0_ovl01(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* q;
 
     if (((s8*)p)[5] == 0x14) {
@@ -14,7 +14,7 @@ void func_800EF6E0_ovl01(u8* arg0) {
         arg0[5]++;
     }
     if (p[0xF7] == 0) {
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         if (*(s16*)(q + 0x2A) == *(s16*)(q + 0x28)) {
             if (--arg0[0x1C] == 0) {
                 func_8002A600(0x30, 2, 1);
@@ -26,17 +26,16 @@ void func_800EF6E0_ovl01(u8* arg0) {
     }
 }
 
-extern u8 g_player_dark_hold_state;
 extern s32 func_8002A600(s32, s32, s32);
 
 void func_800EF790_ovl01(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     if (*(s16*)(p + 0xA) == *(s16*)(p + 0x26)) {
         arg0[0x18] = 0;
         arg0[5]++;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         if (*(s16*)(p + 0x2A) == *(s16*)(p + 0x28)) {
             if (--arg0[0x1C] == 0) {
                 func_8002A600(0x30, 2, 1);
@@ -49,10 +48,9 @@ void func_800EF790_ovl01(u8* arg0) {
 }
 
 extern s32 func_8002A600(s32, s32, s32);
-extern u8 g_player_dark_hold_state;
 
 void func_800EF838_ovl01(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
     s32 t;
     s32 u;
     u8* q;
@@ -66,8 +64,8 @@ void func_800EF838_ovl01(u8* arg0) {
             arg0[5]++;
         }
     }
-    if (g_player_dark_hold_state == 0) {
-        q = D_8009A1F8.u;
+    if (g_Player.dark_hold_state == 0) {
+        q = background_objects.u;
         if (*(s16*)(q + 0x2A) == *(s16*)(q + 0x28)) {
             u = arg0[0x1C] - 1;
             arg0[0x1C] = u;
@@ -112,7 +110,7 @@ void func_800EF920_ovl01(u8* arg0) {
 }
 
 void func_800EF9C8_ovl01(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     *(s16*)(p + 0xE) = 0x100;
     *(s16*)(p + 0xA) = 0x2080;
@@ -138,18 +136,17 @@ void func_800EFA2C_ovl01(u8* p) {
     }
 }
 
-extern s8 g_player_action;
 extern s16 D_8009A21E;
 
 void func_800EFAD8_ovl01(u8* arg0) {
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         D_8009A21E = 0x2200;
         arg0[5]++;
     }
 }
 
 void func_800EFB10_ovl01(u8* arg0) {
-    if (D_8009A1F8.h[5] == D_8009A1F8.h[0x13]) {
+    if (background_objects.h[5] == background_objects.h[0x13]) {
         ((s32(*)())func_8003D2C4)();
         arg0[4]++;
     }

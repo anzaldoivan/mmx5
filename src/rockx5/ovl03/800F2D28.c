@@ -4,7 +4,6 @@
 extern u8 D_80093E66;
 extern u8 D_8009A42C;
 extern u8 D_800D50DC;
-extern u8 g_player_dark_hold_state;
 
 void func_800F2D28_ovl03(u8* a0) {
     a0[0x7D]++;
@@ -16,7 +15,7 @@ void func_800F2D28_ovl03(u8* a0) {
         D_800D50DE = 0x1F;
         D_8009A42E = 0x3E0;
         D_80093E68 = 0x7C00;
-        g_player_dark_hold_state = 0;
+        g_Player.dark_hold_state = 0;
         a0[6]++;
     }
 }
@@ -34,7 +33,7 @@ void func_800F2DBC_ovl03(u8* a0) {
         b |= 1;
     }
     t = D_800F9D0C_ovl03[b][0];
-    if (D_8009A0AA < t - 40 || t + 40 < D_8009A0AA) {
+    if (g_Player.x_pos.i.hi < t - 40 || t + 40 < g_Player.x_pos.i.hi) {
         a0[5] = 1;
         a0[6] = 0;
     }

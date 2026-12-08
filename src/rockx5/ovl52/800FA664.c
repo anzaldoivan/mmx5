@@ -21,11 +21,11 @@ void func_800FA6A8_ovl52(Actor50* a) {
     }
 }
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern void start_fade_in(s32);
 
 void func_800FA6EC_ovl52(Actor50* a) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         start_fade_in(8);
         a->step++;
     }
@@ -72,7 +72,7 @@ void func_800FA820_ovl52(u8* arg) {
     u8* p;
 
     if (D_80091C44 == 0) {
-        p = (u8*)&D_8009A1F8.t;
+        p = (u8*)&background_objects.t;
         p[0xAB] = 1;
         *(u16*)(p + 0xB6) = 0x100;
         *(u16*)(p + 0xB2) = 0;
@@ -109,13 +109,13 @@ void func_800FA8C8_ovl52(u8* arg0) {
 extern u8* D_800FB960_ovl52;
 
 void func_800FA99C_ovl52(u8* arg0) {
-    D_8009A1F8.t99C.unkA0 = 1;
-    D_8009A1F8.t99C.unk60.val += -0x44444;
-    if (D_8009A1F8.t99C.unk60.val <= 0) {
+    background_objects.t99C.unkA0 = 1;
+    background_objects.t99C.unk60.val += -0x44444;
+    if (background_objects.t99C.unk60.val <= 0) {
         D_800FB960_ovl52[0x36] = 0x21;
-        D_8009A1F8.t99C.unk60.val = 0;
-        D_8009A1F8.t99C.unk5E = 0;
-        D_8009A1F8.t99C.unk60.i.hi = 0x200;
+        background_objects.t99C.unk60.val = 0;
+        background_objects.t99C.unk5E = 0;
+        background_objects.t99C.unk60.i.hi = 0x200;
         open_message_box(0x48, 0xFF, 0);
         arg0[1]++;
     }
@@ -143,10 +143,10 @@ extern u8 D_80091C44;
 
 void func_800FAABC_ovl52(u8* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.u[0xA0] = 1;
-        *(s32*)(D_8009A1F8.u + 0x5C) += -0x99999;
-        if (*(s32*)(D_8009A1F8.u + 0x5C) <= 0) {
-            *(s32*)(D_8009A1F8.u + 0x5C) = 0;
+        background_objects.u[0xA0] = 1;
+        *(s32*)(background_objects.u + 0x5C) += -0x99999;
+        if (*(s32*)(background_objects.u + 0x5C) <= 0) {
+            *(s32*)(background_objects.u + 0x5C) = 0;
             open_message_box(0x4B, 0xFF, 0);
             arg0[1]++;
         }
@@ -157,10 +157,10 @@ extern u8 D_80091C44;
 
 void func_800FAB34_ovl52(u8* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.u[0x4C] = 1;
-        *(s32*)(D_8009A1F8.u + 8) += -0xB3333;
-        if (*(s32*)(D_8009A1F8.u + 8) <= 0x1200000) {
-            *(s32*)(D_8009A1F8.u + 8) = 0x1200000;
+        background_objects.u[0x4C] = 1;
+        *(s32*)(background_objects.u + 8) += -0xB3333;
+        if (*(s32*)(background_objects.u + 8) <= 0x1200000) {
+            *(s32*)(background_objects.u + 8) = 0x1200000;
             open_message_box(0x4C, 0xFF, 0);
             arg0[1]++;
         }
@@ -174,16 +174,16 @@ extern s32 D_800FB964_ovl52;
 void func_800FABB4_ovl52(u8* arg0) {
     if (D_80091C44 == 0) {
         D_800FB960_ovl52[0x36] = 0x21;
-        D_8009A1F8.u[3] = 0;
-        D_8009A1F8.u[0x4C] = 1;
-        D_8009A1F8.u[0x57] = 1;
-        *(s16*)(D_8009A1F8.u + 0x5E) = 0x200;
-        *(s16*)(D_8009A1F8.u + 0x62) = 0x200;
-        D_8009A1F8.u[0xA0] = 1;
-        D_8009A1F8.u[0xAB] = 1;
-        *(s16*)(D_8009A1F8.u + 0xB2) = 0;
-        *(s16*)(D_8009A1F8.u + 0xB6) = 0x200;
-        D_8009A1F8.u[0xF4] = 1;
+        background_objects.u[3] = 0;
+        background_objects.u[0x4C] = 1;
+        background_objects.u[0x57] = 1;
+        *(s16*)(background_objects.u + 0x5E) = 0x200;
+        *(s16*)(background_objects.u + 0x62) = 0x200;
+        background_objects.u[0xA0] = 1;
+        background_objects.u[0xAB] = 1;
+        *(s16*)(background_objects.u + 0xB2) = 0;
+        *(s16*)(background_objects.u + 0xB6) = 0x200;
+        background_objects.u[0xF4] = 1;
         *(s16*)(arg0 + 4) = 0;
         D_800FB964_ovl52 = 0;
         play_sound(2, 0x53, 0);
@@ -194,7 +194,7 @@ void func_800FABB4_ovl52(u8* arg0) {
 #include "shared/func_800FAC54_ovl52.c"
 
 void func_800FACFC_ovl52(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     p[0xA0] = 1;
     *(s32*)(p + 0x5C) += 0x100000;

@@ -18,7 +18,7 @@ void func_800FA104_ovl53(u8* arg0) {
 
     if (D_80091C44 == 0) {
         if (++*(s16*)(arg0 + 4) > 0x3C) {
-            p = D_8009A1F8.u;
+            p = background_objects.u;
             *(s16*)(p + 0xA) = 0;
             *(s16*)(p + 0xE) = 0x100;
             p[0x3] = 1;

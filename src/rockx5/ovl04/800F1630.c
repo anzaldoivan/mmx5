@@ -13,7 +13,7 @@
 #include "shared/func_800F166C_ovl04.c"
 
 #define D_800EEBA0_ovl00 func_800F17CC_ovl04
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

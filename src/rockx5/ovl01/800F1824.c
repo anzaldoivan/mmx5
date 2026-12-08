@@ -5,12 +5,12 @@
 
 #define func_800F09F0_ovl28 func_800F1090_ovl01
 #define func_800F1184_ovl28 func_800F1824_ovl01
-#define func_800F1224_ovl28 func_800F18C4_ovl01
-#define func_800F1344_ovl28 func_800F19E4_ovl01
+#define sentry_drone_spread_fire_ovl28 sentry_drone_spread_fire_ovl01
+#define sentry_drone_spread_repeat_ovl28 sentry_drone_spread_repeat_ovl01
 #define func_800F0B70_ovl28 func_800F1210_ovl01
 #include "shared/func_800F1184_ovl28.c"
 #undef func_800F1184_ovl28
 #undef func_800F09F0_ovl28
-#undef func_800F1224_ovl28
-#undef func_800F1344_ovl28
+#undef sentry_drone_spread_fire_ovl28
+#undef sentry_drone_spread_repeat_ovl28
 #undef func_800F0B70_ovl28

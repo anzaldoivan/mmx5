@@ -7,7 +7,7 @@ void func_800F2948_ovl20(u8* obj) {
         animate_object(obj);
         func_8002D9EC(obj, 0x40, 0x40);
     } else {
-        func_8002D89C(obj);
+        is_on_screen(obj);
     }
 }
 
@@ -26,7 +26,7 @@ void func_800F29A0_ovl20(u8* a0) {
 }
 
 #define D_800EEBA0_ovl00 func_800F2A08_ovl20
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -35,7 +35,7 @@ extern u8 g_sub_tank2_level[];
 
 void func_800F2A28_ovl20(u8* a0) {
     if (g_sub_tank2_level[1] >= 5) {
-        clear_object_slot();
+        ZeroObjectState();
     } else {
         func_8002D9EC(a0, 0x40, 0x40);
     }

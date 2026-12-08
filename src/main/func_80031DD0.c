@@ -14,7 +14,7 @@ s32 func_80031DD0(u8* arg0) {
     s32 ok;
     s32 v;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (*(s8*)(arg0 + 0x7A) == 0) {
         if (*(u8**)(arg0 + 0x58) == D_80074E40) {
             ok = 0;

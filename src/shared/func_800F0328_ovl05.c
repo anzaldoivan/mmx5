@@ -5,8 +5,9 @@
 #include "addr.h"
 
 void func_800F0328_ovl05(Obj0328* e) {
-    if (((D_8009A0AA - e->unkA) >= 0 ? (D_8009A0AA - e->unkA)
-                                     : (e->unkA - D_8009A0AA)) > 0x90) {
+    if (((g_Player.x_pos.i.hi - e->unkA) >= 0
+             ? (g_Player.x_pos.i.hi - e->unkA)
+             : (e->unkA - g_Player.x_pos.i.hi)) > 0x90) {
         e->unk5 = 5;
         e->unk6 = 0;
         return;

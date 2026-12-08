@@ -20,8 +20,8 @@ void func_800EEA68_ovl09(u8* obj) {
     q = random_byte() & 0xF;
     if (((s8*)obj)[7] != 0) {
         for (i = 0; i < 8; i++) {
-            e = D_8009A1F8.u;
-            p = g_Player;
+            e = background_objects.u;
+            p = (u8*)&g_Player;
             d = *(s16*)(p + 0xA) - *(s16*)(e + 0xA);
             if (d < 0x6E) {
                 switch (((s8*)obj)[2]) {
@@ -99,8 +99,8 @@ void func_800EEA68_ovl09(u8* obj) {
         }
     } else {
         for (i = 0; i < 8; i++) {
-            e2 = D_8009A1F8.u;
-            p2 = g_Player;
+            e2 = background_objects.u;
+            p2 = (u8*)&g_Player;
             d2 = *(s16*)(p2 + 0xA) - *(s16*)(e2 + 0xA);
             if (d2 < 0x6E) {
                 if (q < 2) {
@@ -169,7 +169,6 @@ void func_800EEA68_ovl09(u8* obj) {
 extern void func_80054440(u8* a0, s32 a1);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern int func_8002D7A0();
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FA614_ovl09[];
 extern u8 D_800FA618_ovl09[];
 extern u8 D_800FA760_ovl09[];
@@ -199,7 +198,7 @@ void func_800EEE50_ovl09(u8* a0) {
     } else {
         *(s8*)(a0 + 5) = 5;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         ((void (*)(u8*))D_800FA79C_ovl09[*(s8*)(a0 + 5)])(a0);
     }
     ((void (*)())damage_player)(a0);

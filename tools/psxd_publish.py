@@ -164,6 +164,11 @@ GOVERNANCE_DEFAULT = ("config/public-paths.txt", "config/psxdecomp.toml", ".gith
                       "CONTRIBUTING.md")
 ACTIONS_APP = 15368                              # GitHub Actions' app id: a required check must come from Actions
 TRUSTED_WORKFLOW = ".github/workflows/build.yml"
+# GitHub blocks pull_request_target runs unless a repository Actions policy allows them (since about 2026-12-02, R723).
+POLICY_WANT = {"name": "build: allow pull_request_target", "target": "actions", "enforcement": "active",
+               "conditions": {"workflow_path": {"include": [TRUSTED_WORKFLOW], "exclude": []}},
+               "rules": [{"type": "restrict_action_events",
+                          "parameters": {"allowed_events": ["push", "pull_request_target"]}}]}
 PUB_REF = "refs/psxdecomp/public-main"
 # Agent working files never reach the public repository, even when the list names them (a prefix ends in `/`).
 AGENT_DENY = ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md", "HOW_WE_WORK.md", "PROJECT_CONTEXT.md", "GENERATION_PLAN.md",
@@ -2295,6 +2300,15 @@ def settings_drift(cfg: dict, api) -> list[dict]:
             row("environment %s branch policies" % env, names, ["main"],
                 ("POST", ep + "/deployment-branch-policies", {"name": "main", "type": "branch"})
                 if "main" not in names else None)
+    pols = [api("GET", "%s/actions/policies/%s" % (R, x.get("id"))) or {}
+            for x in (api("GET", R + "/actions/policies") or {}).get("policies") or []]
+    if not any(x.get("enforcement") == "active"
+               and TRUSTED_WORKFLOW in ((x.get("conditions") or {}).get("workflow_path") or {}).get("include", [])
+               and any(r.get("type") == "restrict_action_events"
+                       and "pull_request_target" in (r.get("parameters") or {}).get("allowed_events", [])
+                       for r in x.get("rules") or []) for x in pols):
+        row("actions policy for pull_request_target", sorted(x.get("name") for x in pols) or "absent",
+            POLICY_WANT["name"], ("POST", R + "/actions/policies", POLICY_WANT))
     if all(api("GET", R + "/actions/secrets/" + s) is None for s in ("PRIVATE_DEPLOY_KEY", "PRIVATE_REPO_TOKEN")):
         row("secret PRIVATE_DEPLOY_KEY", "absent", "gh secret set PRIVATE_DEPLOY_KEY --repo %s < <key file> (or a "
             "fine-grained PAT as PRIVATE_REPO_TOKEN, build.yml's `token:`)" % cfg["repo"])
@@ -3789,7 +3803,16 @@ def _fake_store(cfg: dict) -> dict:
             R + "/environments/ci": env(False), R + "/environments/fork-review/deployment-branch-policies": pol(),
             R + "/environments/ci/deployment-branch-policies": pol(),
             R + "/actions/secrets/PRIVATE_DEPLOY_KEY": {"name": "PRIVATE_DEPLOY_KEY"},
-            R + "/contents/.github/CODEOWNERS": {"name": "CODEOWNERS"}}
+            R + "/contents/.github/CODEOWNERS": {"name": "CODEOWNERS"},
+            R + "/actions/policies": {"total_count": 1, "policies": [
+                {"id": 26403, "name": "build: allow pull_request_target", "target": "actions",
+                 "source_type": "Repository", "enforcement": "active"}]},
+            R + "/actions/policies/26403": {     # the live mmx5 policy, trimmed
+                "id": 26403, "name": "build: allow pull_request_target", "target": "actions",
+                "source_type": "Repository", "enforcement": "active",
+                "conditions": {"workflow_path": {"exclude": [], "include": [".github/workflows/build.yml"]}},
+                "rules": [{"type": "restrict_action_events",
+                           "parameters": {"allowed_events": ["push", "pull_request_target"]}}]}}
 
 
 def _fake_api(store: dict, writes: list):
@@ -3812,6 +3835,9 @@ def _fake_api(store: dict, writes: list):
             n = len(store[path]) + 1
             store[path].append({"id": n, "name": body["name"]})
             store["%s/%d" % (path, n)] = body | {"id": n}
+        elif method == "POST" and path.endswith("/actions/policies"):
+            store[path]["policies"].append({"id": 9, "name": body["name"]})
+            store[path + "/9"] = body | {"id": 9}
         elif method == "POST":
             store.setdefault(path, {"branch_policies": []})["branch_policies"].append(
                 {"id": 9, "name": body["name"], "type": "branch"})
@@ -4451,7 +4477,11 @@ def _public_self_test(check, td: str):
             ("sha pinning off", setv(R + "/actions/permissions", "sha_pinning_required", False), "sha_pinning"),
             ("vulnerability alerts off", lambda s: s.pop(R + "/vulnerability-alerts"), "vulnerability-alerts"),
             ("ruleset absent", lambda s: s.update({R + "/rulesets": [{"id": 1, "name": "main-integrity"}]}),
-             "ruleset main-review")]
+             "ruleset main-review"),
+            ("no actions policy", setv(R + "/actions/policies", "policies", []), "pull_request_target"),
+            ("actions policy not naming build.yml", setv(R + "/actions/policies/26403", "conditions", "workflow_path",
+                                                         "include", [".github/workflows/other.yml"]),
+             "pull_request_target")]
         for label, mut, word in muts:
             s = _fake_store(cfg)
             mut(s)

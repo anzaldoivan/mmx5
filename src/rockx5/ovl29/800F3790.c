@@ -8,7 +8,7 @@ void func_800F3790_ovl29(u8* obj) {
     u8* p;
     s32 v;
 
-    if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+    if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
         obj[0x15] = 0;
@@ -66,7 +66,7 @@ void func_800F389C_ovl29(u8* obj) {
         play_sound(2, 0xAF, obj);
     }
     if (*(s8*)(obj + 0x45) == 2) {
-        d = D_8009A0AA;
+        d = g_Player.x_pos.i.hi;
         x = *(s16*)(obj + 0xA);
         if (x < d) {
             if (x < D_800FA648_ovl29 - 0x50) {

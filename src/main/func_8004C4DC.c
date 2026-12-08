@@ -10,7 +10,7 @@ extern void func_80017348(u8* a0, s32 a1, s32 a2);
 extern u8 D_8007B3D8[];
 
 void func_8004C4DC(u8* arg0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8* s;
     u8* t;
     s32 flag;
@@ -24,7 +24,7 @@ void func_8004C4DC(u8* arg0) {
         flag = 1;
     }
     if (flag != 0) {
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
         return;
     }
     if (FX(arg0, s8, 0x4) == 0) {

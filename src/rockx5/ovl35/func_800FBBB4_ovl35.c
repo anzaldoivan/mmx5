@@ -13,7 +13,7 @@ void func_800FBBB4_ovl35(u8* obj) {
     s32 n;
     s16 lim;
 
-    if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+    if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
         obj[0x15] = 0;

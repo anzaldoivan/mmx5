@@ -3,7 +3,7 @@
 #include "mmx5/object.h"
 
 void func_8004CC70(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     arg0[3] = 1;
     *(s32*)(arg0 + 0x38) = *(s32*)(p + 0x38);
@@ -30,6 +30,6 @@ void func_8004CC70(u8* arg0) {
 }
 
 void func_8004CD40(s8* e) {
-    g_Player[0xA6]--;
-    clear_object_slot(e);
+    g_Player.unkA6--;
+    ZeroObjectState(e);
 }

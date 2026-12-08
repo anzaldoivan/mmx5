@@ -2,20 +2,19 @@
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
 
-extern s8 g_player_action;
 extern s16 D_80102FD4_ovl04;
 extern u8 D_800D1F20[];
 extern u8 D_8009A296;
 
 void func_800F012C_ovl04(u8* a0) {
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         play_sound(5, 10, 0);
         a0[0x1C] = 0;
         D_80102FD4_ovl04 = 0x100;
         a0[6]++;
         D_800D1F20[2] = 7;
         D_8009A296 = 8;
-    } else if (g_player_action == 2) {
+    } else if (g_Player.action == 2) {
         start_player_event(0x14, 0x40);
     }
 }
@@ -30,7 +29,7 @@ void func_800F01F8_ovl04(u8* obj) {
 
     if (g[0x26] & 4) {
         obj[6]++;
-        b = D_8009A1F8.u;
+        b = background_objects.u;
         ((s8*)b)[0xA6] = -1;
         *(s16*)(b + 0x5E) = 0;
         *(s16*)(b + 0x62) = 0;

@@ -5,7 +5,6 @@
 #include "mmx5/movement.h"
 #include "mmx5/graphics.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F52EC_ovl05[])(u8*);
 extern u8 D_800F52B4_ovl05[];
 extern void func_800F0990_ovl05(u8* obj);
@@ -15,7 +14,7 @@ extern void func_80054440(u8* a0, s32 a1);
 void func_800EF9BC_ovl05(u8* obj) {
     s32 r;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         func_800F0990_ovl05(obj);
@@ -61,13 +60,15 @@ void func_800EFB28_ovl05(u8* o) {
     if (--*(s16*)(o + 0x7C) == -1 || D_1F80004C.bytes[0x85] != 0) {
         o[6]++;
     } else if (g_character == 0) {
-        d = D_8009A0AA - *(s16*)(o + 0xA);
-        if ((d >= 0) ? (d < 0x90) : (*(s16*)(o + 0xA) - D_8009A0AA < 0x90)) {
+        d = g_Player.x_pos.i.hi - *(s16*)(o + 0xA);
+        if ((d >= 0) ? (d < 0x90)
+                     : (*(s16*)(o + 0xA) - g_Player.x_pos.i.hi < 0x90)) {
             o[6]++;
         }
     } else {
-        d = D_8009A0AA - *(s16*)(o + 0xA);
-        if ((d >= 0) ? (d < 0x70) : (*(s16*)(o + 0xA) - D_8009A0AA < 0x70)) {
+        d = g_Player.x_pos.i.hi - *(s16*)(o + 0xA);
+        if ((d >= 0) ? (d < 0x70)
+                     : (*(s16*)(o + 0xA) - g_Player.x_pos.i.hi < 0x70)) {
             o[6]++;
         }
     }
@@ -76,12 +77,12 @@ void func_800EFB28_ovl05(u8* o) {
 extern u8 D_800F52C8_ovl05[];
 
 void func_800EFBFC_ovl05(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (((*(s16*)(p + 0xA) - *(s16*)(obj + 0xA)) < 0
              ? (*(s16*)(obj + 0xA) - *(s16*)(p + 0xA))
              : (*(s16*)(p + 0xA) - *(s16*)(obj + 0xA))) >= 3) {
-        u8* q = g_Player;
+        u8* q = (u8*)&g_Player;
 
         if (*(s16*)(q + 0xA) < *(s16*)(obj + 0xA)) {
             *(s32*)(obj + 0x20) = 0xFFFF0000;

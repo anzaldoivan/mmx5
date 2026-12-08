@@ -12,9 +12,9 @@ void func_800F2978_ovl04(u8* arg0) {
     if (func_800F2224_ovl04(arg0)) {
         arg0[0x62] = 0;
         D_1F80004C.bytes[0x84] = 0;
-        g_Player[0xCA] = 0;
-        if (g_Player[0x5C] & 0x7F) {
-            g_Player[3] = 1;
+        g_Player.unkCA = 0;
+        if (g_Player.hp.u & 0x7F) {
+            g_Player.unk3 = 1;
         }
         func_8004D4F4(5, D_80101640_ovl04, arg0);
         arg0[3] = 0;

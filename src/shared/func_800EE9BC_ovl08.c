@@ -5,8 +5,6 @@
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-#define PLAYER (*(X4_Obj*)&g_Player)
-
 void func_800EE9BC_ovl08(X4_Obj* self) {
     if (M2C_FIELD(self, s8*, 0x67) != 0) {
         return;
@@ -18,17 +16,17 @@ void func_800EE9BC_ovl08(X4_Obj* self) {
         M2C_FIELD(self, u8*, 0x83)--;
         return;
     }
-    if ((self->y_pos.i.hi - PLAYER.y_pos.i.hi >= 0
-             ? self->y_pos.i.hi - PLAYER.y_pos.i.hi
-             : PLAYER.y_pos.i.hi - self->y_pos.i.hi) < 0x28) {
+    if ((self->y_pos.i.hi - g_Player.y_pos.i.hi >= 0
+             ? self->y_pos.i.hi - g_Player.y_pos.i.hi
+             : g_Player.y_pos.i.hi - self->y_pos.i.hi) < 0x28) {
         if (self->unk15 != 0) {
-            if (PLAYER.x_pos.i.hi < self->x_pos.i.hi + 0x50) {
+            if (g_Player.x_pos.i.hi < self->x_pos.i.hi + 0x50) {
                 M2C_FIELD(self, u8*, 0x81)++;
             } else {
                 M2C_FIELD(self, u8*, 0x81) = 0;
             }
         } else {
-            if (self->x_pos.i.hi - 0x50 < PLAYER.x_pos.i.hi) {
+            if (self->x_pos.i.hi - 0x50 < g_Player.x_pos.i.hi) {
                 M2C_FIELD(self, u8*, 0x81)++;
             } else {
                 M2C_FIELD(self, u8*, 0x81) = 0;

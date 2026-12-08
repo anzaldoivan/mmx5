@@ -4,13 +4,12 @@
 #include "mmx5/object.h"
 
 extern s32 func_80024548(s32);
-extern signed char g_player_action;
 extern u8 D_80102A50_ovl04[];
 
 void func_800FE66C_ovl04(u8* arg0) {
     u8* g;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         g = g_playthrough_state.u;
         g[0x24] = 1;
         g[0x25] = 0;
@@ -57,7 +56,6 @@ void func_800FE720_ovl04(u8* p) {
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 extern void func_8002A600(s32, s32, s32);
-extern s8 g_player_action;
 extern u16 D_8009A22C;
 
 void func_800FE7E4_ovl04(u8* p) {
@@ -80,7 +78,7 @@ void func_800FE7E4_ovl04(u8* p) {
     if (D_8009A22C == 0) {
         func_8002A600(0x30, 3, 2);
     }
-    if (*(s16*)(p + 0x7C) >= 0xB4 && g_player_action == 0x14) {
+    if (*(s16*)(p + 0x7C) >= 0xB4 && g_Player.action == 0x14) {
         p[5]++;
     }
 }
@@ -92,6 +90,6 @@ void func_800FE8F8_ovl04(void) {
     if (D_8009A22C == 0) {
         u8* p = g_playthrough_state.u;
         p[0x26] |= 4;
-        clear_object_slot();
+        ZeroObjectState();
     }
 }

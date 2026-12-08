@@ -4,12 +4,11 @@
 #include "mmx5/graphics.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char g_player_action;
 
 void func_800F80F4_ovl00(Obj3DD4* a) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -156,7 +155,7 @@ void func_800F84F4_ovl00(u8* obj) {
 
     if (--*(s16*)(obj + 0x7C) == 0) {
         set_animation(obj, 0);
-        g = D_8009A1F8.u;
+        g = background_objects.u;
         g[0x98] = 0;
         g[0xA6] = 0;
         obj[0x90] = 1;

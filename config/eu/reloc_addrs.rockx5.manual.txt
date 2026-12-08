@@ -1,6 +1,19 @@
 # symport: config/eu/reloc_addrs.rockx5.manual.txt -- manual rows for config/eu/reloc_addrs.rockx5.txt, kept by tools/build/symport.py port.
 # symport: One row per key: <key> TAB <US value> TAB <EU value or -> TAB # <why>.
 # symport: Fill an EU value only from evidence. Then run symport.py port again.
+rom:0x1B10C.addend	0x78	0x78	# symbol sentry_drone_burst_repeat_ovl01: no US address in the name (5.5 T4: was func_800F16E0_ovl01 addend 0x78); EU retail word 0x800F17B0
+rom:0x2DB14.addend	0x10	0x10	# symbol bomb_bat_drop_release_ovl03: no US address in the name (5.5 T4: was func_800EF658_ovl03 addend 0x10); EU retail word 0x800EF6C0
+rom:0x5ADD4.addend	0xEC	0xEC	# symbol missile_smoke_main_ovl06: no US address in the name (5.5 T4: was func_800F3658_ovl06 addend 0xEC); EU retail word 0x800F379C
+rom:0x8DDFC.addend	0xC4	0xC4	# symbol water_wake_main_ovl10: no US address in the name (5.5 T4: was func_800EF1D4_ovl10 addend 0xC4); EU retail word 0x800EF2F0
+rom:0x8DFBC.addend	0x98	0x98	# symbol water_wake_main_ovl10: no US address in the name (5.5 T4: was func_800EF1D4_ovl10 addend 0x98); EU retail word 0x800EF2C4
 rom:0xC53A4.addend	0x68	0x68	# symbol complete_upgrade_timer_ovl24: no US address in the name (5.4 T17: was func_800EFAF8_ovl24 addend 0x68); EU retail word 0x800EFBB8
 rom:0xC53B8.addend	0x14C	0x14C	# symbol add_part_report_lines_ovl24: no US address in the name (5.4 T17: was func_800EF14C_ovl24 addend 0x14C); EU retail word 0x800EF2F0
 rom:0xC5578.addend	0x120	0x120	# symbol add_part_report_lines_ovl24: no US address in the name (5.4 T17: was func_800EF14C_ovl24 addend 0x120); EU retail word 0x800EF2C4
+rom:0xE3788.addend	0x24	0x24	# symbol sentry_drone_burst_wait_ovl27: no US address in the name (5.5 T4: was func_800F375C_ovl27 addend 0x24); EU retail word 0x800F37D8
+rom:0x100358.addend	0x34	0x34	# symbol sentry_drone_dash_move_ovl29: no US address in the name (5.5 T4: was func_800F1724_ovl29 addend 0x34); EU retail word 0x800F17B0
+rom:0x100360.addend	0x6C	0x6C	# symbol sentry_drone_burst_repeat_ovl29: no US address in the name (5.5 T4: was func_800F184C_ovl29 addend 0x6C); EU retail word 0x800F1910
+rom:0x100388.addend	0xE4	0xE4	# symbol spike_marl_track_player_side_ovl29: no US address in the name (5.5 T4: was func_800EF2B8_ovl29 addend 0xE4); EU retail word 0x800EF3F4
+rom:0x1003E4.addend	0x7C	0x7C	# symbol spike_marl_uncurl_update_ovl29: no US address in the name (5.5 T4: was func_800EFAE4_ovl29 addend 0x7C); EU retail word 0x800EFBB8
+rom:0x1003F8.addend	0x108	0x108	# symbol spike_marl_detect_player_ovl29: no US address in the name (5.5 T4: was func_800EF190_ovl29 addend 0x108); EU retail word 0x800EF2F0
+rom:0x1005B8.addend	0xDC	0xDC	# symbol spike_marl_detect_player_ovl29: no US address in the name (5.5 T4: was func_800EF190_ovl29 addend 0xDC); EU retail word 0x800EF2C4
+rom:0x1005D8.addend	0xB8	0xB0	# symbol jump_shooter_jump_launch_ovl29: no US address in the name (5.5 T4: was func_800F0640_ovl29 addend 0xB0); EU retail word 0x800F0748

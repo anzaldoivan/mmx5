@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 CdControlB(s32, s32, u8*);
-extern void SsSetSerialAttr(s32, s32, s32);
+extern void SsSetSerialAttr(char s_num, char attr, char mode);
 extern void func_80017E98(u8 vol);
 extern u8 D_800E805C;
 extern s32 D_800E8060;

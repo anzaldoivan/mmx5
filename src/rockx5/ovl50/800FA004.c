@@ -15,13 +15,13 @@ void func_800FA004_ovl50(u8* arg0) {
     s32 m;
 
     if (++*(u16*)(arg0 + 6) & 1) {
-        u8* p1 = D_8009A1F8.u;
+        u8* p1 = background_objects.u;
         *(s16*)(p1 + 0xB6) = random_byte() % 5 + 0x104;
     } else {
-        u8* p2 = D_8009A1F8.u;
+        u8* p2 = background_objects.u;
         *(s16*)(p2 + 0xB6) = 0x100;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0x60) += 0xFFFBBBBC;
     if (++*(s16*)(arg0 + 4) >= 0x1E) {
         *(s32*)(p + 0x60) = 0x1000000;
@@ -47,7 +47,7 @@ extern void (*D_800FB3F8_ovl50[])(u8*);
 extern void func_800223E4(void);
 extern void func_80022618(void);
 extern void func_8002272C(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
@@ -57,7 +57,7 @@ void func_800FA14C_ovl50(u8* arg0) {
     func_800223E4();
     func_80022618();
     func_8002272C();
-    run_text_box();
+    update_dialogue();
     func_8002C2C0();
     func_8002BD8C();
     func_800272B4();

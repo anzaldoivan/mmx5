@@ -4,7 +4,6 @@
 #include "addr.h"
 
 extern u8 D_800750C0[];
-extern u8 D_8009A0B4;
 extern u8 D_800FB410_ovl09[];
 
 void func_800F7B58_ovl09(u8* obj) {
@@ -15,7 +14,7 @@ void func_800F7B58_ovl09(u8* obj) {
 
     *(u8**)(obj + 0x58) = D_800750C0;
     obj[0x61] = 0;
-    b = D_8009A0B4;
+    b = g_Player.bg_offset;
     *(u8**)(obj + 0x30) = D_800FB410_ovl09;
     kind = obj[2];
     *(s32*)(obj + 0x20) = 0;

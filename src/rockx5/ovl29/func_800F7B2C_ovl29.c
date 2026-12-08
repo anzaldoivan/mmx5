@@ -30,5 +30,5 @@ void func_800F7B2C_ovl29(u8* a0) {
         *(s32*)(a0 + 0x2C) = D_800FA5A8_ovl29[random_byte() & 7];
     }
     a0[4]++;
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }

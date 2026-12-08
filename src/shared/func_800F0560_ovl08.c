@@ -12,6 +12,6 @@ void func_800F0560_ovl08(signed char* arg0) {
     if (arg0[4] == 4) {
         func_8002D7A0(arg0);
     } else {
-        func_8002D760(arg0);
+        despawn_object(arg0);
     }
 }

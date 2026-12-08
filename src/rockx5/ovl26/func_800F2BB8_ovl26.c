@@ -15,7 +15,7 @@ void func_800F2BB8_ovl26(u8* obj) {
     if (t == 0) {
         start_player_event(0x14, 0x40);
     } else if (t == 0x90) {
-        h = D_8009A1F8.u;
+        h = background_objects.u;
         *(s16*)(h + 0x26) = *(s16*)(h + 0x24) -= 0x10;
     }
     if (**(s8**)(D_1F80004C.bytes + 0x84) == 0) {

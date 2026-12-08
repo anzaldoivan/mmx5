@@ -127,7 +127,7 @@ void func_800F5EB0_ovl06(u8* o) {
 extern u8 D_800FE914_ovl06[];
 extern u8 D_800FE918_ovl06[];
 
-void func_800F5FAC_ovl06(u8* arg0) {
+void ride_armor_pilot_return_to_idle_ovl06(u8* arg0) {
     arg0[5] = 2;
     arg0[6] = 0;
     arg0[0x88] = 0;

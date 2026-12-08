@@ -131,7 +131,7 @@ void func_80057BD4(u8* p) {
 
 extern s8 D_800D1C1C;
 
-void func_80057C60(void) {
+void final_cutscene_despawn(void) {
     D_800D1C1C = 1;
-    ((M2C_UNK(*)())clear_object_slot)();
+    ((M2C_UNK(*)())ZeroObjectState)();
 }

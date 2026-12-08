@@ -6,12 +6,12 @@ void func_80029AE0(s16* p) {
     s16 a;
     s16 d;
 
-    t = D_8009A1F8.h[5] >> 1;
+    t = background_objects.h[5] >> 1;
     t = t + (t >> 1);
     a = t + p[0x20];
     p[5] = a;
     d = a - p[0xB];
-    t = D_8009A1F8.h[7] >> 1;
+    t = background_objects.h[7] >> 1;
     t = t + (t >> 1);
     p[7] = t + p[0x21];
     if (d >= 0) {

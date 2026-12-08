@@ -4,7 +4,6 @@
 #include "mmx5/object.h"
 #include "mmx5/graphics.h"
 
-extern signed char g_player_action;
 extern u8 D_800FA064_ovl11[];
 extern u8* alloc_class3_slot(void);
 
@@ -12,9 +11,9 @@ void func_800F6CD4_ovl11(u8* obj) {
     u8* g = g_playthrough_state.u;
     u8* child;
 
-    if (((signed char*)g)[0xF] == 0 && g_player_action == 0x14) {
-        D_8009A1F8.u[0x47] = 2;
-        D_800FA064_ovl11[2] = D_8009A1F8.u[0x48];
+    if (((signed char*)g)[0xF] == 0 && g_Player.action == 0x14) {
+        background_objects.u[0x47] = 2;
+        D_800FA064_ovl11[2] = background_objects.u[0x48];
         if (((signed char*)g)[0xC] != 0xC) {
             g[0x27] = 1;
             start_player_event(0x1D, 0x40);

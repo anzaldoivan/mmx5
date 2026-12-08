@@ -3,10 +3,10 @@
 #include "mmx5/sound.h"
 
 void func_800EFC34_ovl04(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if ((s8)p[5] == 0x14) {
-        u8* q = D_8009A1F8.u;
+        u8* q = background_objects.u;
         u16 v = *(u16*)(q + 0xA);
         *(s16*)(q + 0x26) = v;
         *(s16*)(q + 0x1E) = v;
@@ -20,7 +20,7 @@ extern u8* func_8002C938();
 extern s8 D_800D1C26;
 
 void func_800EFCAC_ovl04(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
     u8* q;
 
     if (*(s16*)(p + 0xA) >= 0xB40) {
@@ -52,7 +52,7 @@ void func_800EFD94_ovl04(u8* arg0) {
 
     if (D_800D1C26 & 4) {
         D_800E92F8 = 1;
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0x24) = 0xC80;
         ((s32(*)())func_8003D2C4)();
         arg0[6]++;
@@ -67,18 +67,17 @@ void func_800EFD94_ovl04(u8* arg0) {
 extern s16 D_8009A21E;
 
 void func_800EFE20_ovl04(u8* arg0) {
-    if (D_8009A0AA >= 0xCBD) {
+    if (g_Player.x_pos.i.hi >= 0xCBD) {
         start_player_event(0x14, 0x40);
         D_8009A21E = 0xC80;
         arg0[6]++;
     }
 }
 
-extern s8 g_player_action;
 extern s16 g_camera_x;
 
 void func_800EFE78_ovl04(u8* a0) {
-    if (g_player_action == 20 && g_camera_x == 0xC80) {
+    if (g_Player.action == 20 && g_camera_x == 0xC80) {
         play_sound(5, 10, 0);
         a0[6]++;
     }
@@ -93,8 +92,8 @@ void func_800EFED8_ovl04(u8* a0) {
 
     if (*D_80102FD8_ovl04 == 0) {
         g_checkpoint = 4;
-        func_8003B65C(g_Player);
-        p = D_8009A1F8.u;
+        func_8003B65C((u8*)&g_Player);
+        p = background_objects.u;
         *(s16*)(p + 0x2A) = 0x2D0;
         *(s16*)(p + 0x22) = 0x2D0;
         a0[6] = 0;

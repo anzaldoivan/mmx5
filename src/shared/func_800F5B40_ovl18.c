@@ -32,7 +32,7 @@ void func_800F5BEC_ovl18(u8* arg0) {
 
 void func_800F5C40_ovl18(u8* obj) {
     func_800F5C70_ovl18(0);
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }
 
 void func_800F5C70_ovl18(s32 a0) {

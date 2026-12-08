@@ -46,7 +46,7 @@ void func_80028328(s32 idx, s32 x, s32 y) {
         col = (x % 512) / 16;
         row = (y % 512) / 16;
         py = row & 0xF;
-        base = D_8009A1F8.bg;
+        base = background_objects.bg;
         obj = base + idx;
         b1 = obj->pad4C[1];
         px = col & 0xF;
@@ -59,7 +59,7 @@ void func_80028328(s32 idx, s32 x, s32 y) {
                 return;
             }
         }
-        base2 = D_8009A1F8.bg;
+        base2 = background_objects.bg;
         obj2 = base2 + idx;
         b1 = obj2->pad4C[2];
         if (b1 < tx) {

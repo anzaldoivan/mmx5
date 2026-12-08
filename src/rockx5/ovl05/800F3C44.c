@@ -8,7 +8,7 @@ extern s16 g_camera_x;
 void func_800F3C44_ovl05(u8* o) {
     u8* p;
 
-    if (D_8009A0AA < 0x471) {
+    if (g_Player.x_pos.i.hi < 0x471) {
         return;
     }
     if (++*(s16*)(o + 0x7C) >= 0xF0) {

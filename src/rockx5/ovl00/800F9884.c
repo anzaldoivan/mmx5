@@ -2,15 +2,13 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern u8 g_player_facing;
-
 void func_800F9884_ovl00(Ent657C* e) {
     e->unk7C = 0x7F;
     e->unk7E = 0x19;
     e->unk61 = 0x19;
     e->unk42 &= 0x7FFF;
     e->unk5++;
-    start_player_event(0x14, g_player_facing);
+    start_player_event(0x14, g_Player.facing);
     func_8002D9EC(e, 0xFF, 0xFF);
 }
 
@@ -73,6 +71,6 @@ void func_800F99F8_ovl00(u8* obj) {
         }
     } else {
         D_800D1C0F = 0x10;
-        clear_object_slot();
+        ZeroObjectState();
     }
 }

@@ -15,7 +15,7 @@ extern void func_80022618(void);
 extern void func_8002272C(void);
 extern void func_8002AE50(void);
 extern void func_800223E4(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002A440(void);
 extern void func_8002A4E4(void);
 extern void func_8002A554(void);
@@ -31,7 +31,7 @@ void run_stage_frame(void) {
 
     func_8002F338();
     read_player_input();
-    p = g_Player;
+    p = (u8*)&g_Player;
     func_80022960();
     apply_slow_motion();
     func_80022084();
@@ -44,7 +44,7 @@ void run_stage_frame(void) {
     func_8002272C();
     func_8002AE50();
     func_800223E4();
-    run_text_box();
+    update_dialogue();
     func_8002FB58(p);
     func_8002A440();
     func_8002A4E4();

@@ -66,7 +66,7 @@ void func_800F6880_ovl06(u8* a0) {
     }
     a0[3] ^= 1;
     if (a0[3] != 0) {
-        func_8002D89C(a0);
+        is_on_screen(a0);
     }
     if (*(s16*)(a0 + 0x80) == 0) {
         a0[4] = 3;

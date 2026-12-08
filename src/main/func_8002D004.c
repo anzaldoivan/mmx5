@@ -7,11 +7,11 @@ void func_8002D004() {
     s8 fill = 0;
     u32 i;
     for (i = 0; i < 3; i++) {
-        s8* a0 = (u8*)&D_8009A1F8.bg[i];
+        s8* a0 = (u8*)&background_objects.bg[i];
         s32 v1 = sizeof(X4_BackgroundObj) - 1;
         do {
             *a0++ = fill;
         } while (v1-- != 0);
-        D_8009A1F8.bg[i].pad0[2] = i;
+        background_objects.bg[i].pad0[2] = i;
     }
 }

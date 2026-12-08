@@ -14,7 +14,6 @@ extern u8 D_800FDB6C_ovl27[];
 extern u8 D_800FDB70_ovl27[];
 extern u8 D_800767E0[];
 extern u8 D_800FDB74_ovl27[];
-extern s8 g_player_character;
 extern u8 g_armor_id;
 extern u8 D_800FDB7C_ovl27[];
 extern u8 D_800FDB80_ovl27[];
@@ -58,7 +57,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(u8**)(obj + 0x68) = D_800FDB68_ovl27;
         *(u8**)(obj + 0x54) = D_800FDB6C_ovl27;
         *(u8**)(obj + 0x50) = D_800FDB70_ovl27;
-        p = g_Player;
+        p = (u8*)&g_Player;
         dx = *(s16*)(p + 0xA);
         dy = *(s16*)(p + 0xE);
         angle = ratan2(*(s16*)(obj + 0xE) - dy, dx - *(s16*)(obj + 0xA));
@@ -103,7 +102,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(s32*)(obj + 0x50) = 0;
         *(s32*)(obj + 0x24) = 0;
         obj[6] = u;
-        if (g_player_character == 0 && g_armor_id == 3) {
+        if (g_Player.character == 0 && g_armor_id == 3) {
             *(u8**)(obj + 0x68) = D_800FDB7C_ovl27;
             func_800FB308_ovl27(obj, 2);
         }
@@ -127,7 +126,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(s32*)(obj + 0x50) = 0;
         *(s32*)(obj + 0x24) = 0;
         obj[6] = u;
-        if (g_player_character == 0 && g_armor_id == 3) {
+        if (g_Player.character == 0 && g_armor_id == 3) {
             *(u8**)(obj + 0x68) = D_800FDB88_ovl27;
             func_800FB308_ovl27(obj, 2);
         }
@@ -149,7 +148,7 @@ void func_800F9400_ovl27(u8* obj) {
         *(s32*)(obj + 0x20) = 0;
         *(s32*)(obj + 0x24) = 0;
         obj[6] = u;
-        if (g_player_character == 0 && g_armor_id == 3) {
+        if (g_Player.character == 0 && g_armor_id == 3) {
             *(u8**)(obj + 0x68) = D_800FDB94_ovl27;
             func_800FB308_ovl27(obj, 3);
         }

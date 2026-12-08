@@ -6,7 +6,7 @@ extern void (*D_800FE6E4_ovl28[])(u8* obj);
 
 void func_800F92EC_ovl28(u8* obj) {
     D_800FE6E4_ovl28[((s8*)obj)[6]](obj);
-    if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+    if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
         obj[0x15] = 0;

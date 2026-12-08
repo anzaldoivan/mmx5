@@ -24,6 +24,6 @@ void func_800F6700_ovl09(u8* arg0) {
             d[*(signed char*)(d + 0x1D) + 0x2C] = 1;
             d[0x1D] += 9;
         }
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
     }
 }

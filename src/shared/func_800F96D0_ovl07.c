@@ -5,7 +5,6 @@
 
 extern u8 D_80075D40[];
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_80101804_ovl07[];
 extern u8 D_80101808_ovl07[];
 extern u8 D_80101814_ovl07[];
@@ -36,7 +35,7 @@ void func_800F96D0_ovl07(u8* o) {
         *(s16*)(o + 0x42) = 0x7CCC;
         *(u8**)(o + 0x3C) = p + n;
     }
-    t = D_8009A0B4;
+    t = g_Player.bg_offset;
     *(s32*)(o + 0x20) = 0;
     *(u8**)(o + 0x30) = D_80101B10_ovl07;
     o[0x16] = 5;
@@ -82,7 +81,6 @@ void func_800F96D0_ovl07(u8* o) {
 
 #define SCR D_1F80004C.bytes
 extern void (*D_80101C24_ovl07[])(u8*);
-extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_80075D40[];
 extern void func_800FB3A4_ovl07(u8* a0);
@@ -104,7 +102,7 @@ void func_800F991C_ovl07(u8* obj) {
     damage_player(obj);
     r = func_80031DD0(obj);
     if (r < 0) {
-        g_player_no_damage = 1;
+        g_Player.no_damage = 1;
         obj[4] = 2;
         obj[5] = 0;
         return;

@@ -6,7 +6,7 @@ extern s32 D_800771C8[];
 extern s32 D_800771EC[];
 
 void func_8004B014(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 v;
 
     if (*(s8*)(g + 5) != 0x29) {

@@ -11,12 +11,12 @@ void func_800F0EF0_ovl09(u8* a0) {
     s16 y2;
     s32 d2;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     x = *(s16*)(p + 0xA);
     y = *(s16*)(a0 + 0xA);
     d = x - y;
     if ((d >= 0 ? (x - y) : (y - x)) < 0x141) {
-        q = g_Player;
+        q = (u8*)&g_Player;
         x2 = *(s16*)(q + 0xE);
         y2 = *(s16*)(a0 + 0xE);
         d2 = x2 - y2;

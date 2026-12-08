@@ -73,7 +73,7 @@ extern s32 func_8004FC64(u8* a0);
 extern s32 func_8002D800(u8* a0);
 
 void func_800F3230_ovl11(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (g[0xF7] == 0) {
         animate_object(obj);
@@ -110,7 +110,7 @@ void func_800F3230_ovl11(u8* obj) {
     return;
 tail:
     if (func_8002D800(obj) == 0) {
-        func_8002D89C(obj);
+        is_on_screen(obj);
         return;
     }
 inc:

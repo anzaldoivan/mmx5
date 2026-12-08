@@ -13,7 +13,7 @@ void func_800F9938_ovl01(u8* p) {
     *(s32*)(p + 0x20) = D_800FDB9C_ovl01[random_byte() & 7];
     *(s32*)(p + 0x24) = D_800FDBBC_ovl01[random_byte() & 7];
     p[4]++;
-    ((s32(*)())func_8002D89C)(p);
+    ((s32(*)())is_on_screen)(p);
     switch ((s8)p[2]) {
     case 1:
         *(s32*)(p + 0x24) = 0x60000;

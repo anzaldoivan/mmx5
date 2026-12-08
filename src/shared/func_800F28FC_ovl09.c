@@ -15,7 +15,7 @@ void func_800F28FC_ovl09(u8* arg) {
 
     if (g_playthrough_state.s[0xF] == 0) {
         if (*(s16*)(arg + 0x7C) == 0x28) {
-            w = D_8009A1F8.u;
+            w = background_objects.u;
             D_800FB660_ovl09.w = *(s16*)(w + 0x26);
             *(s16*)(w + 0x26) = *(s16*)(w + 0x24) - 0x10;
         }

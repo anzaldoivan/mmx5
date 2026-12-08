@@ -3,13 +3,12 @@
 #include "mmx5/globals.h"
 #include "mmx5/title.h"
 
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FCF80_ovl01[];
 extern void (*D_800FD244_ovl01[])(Obj6298*);
 extern void func_8004D4F4(s32 a0, void* a1, Obj6298* a2);
 
 void func_800F6298_ovl01(Obj6298* obj) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         obj->unk18 = obj->x_pos;
         obj->unk1C = obj->y_pos;
         D_800FD244_ovl01[obj->unk5](obj);
@@ -28,11 +27,10 @@ void func_800F6298_ovl01(Obj6298* obj) {
     }
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FD258_ovl01[])(u8*);
 
 void func_800F6360_ovl01(u8* a0) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
         *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
         D_800FD258_ovl01[*(s8*)(a0 + 5)](a0);
@@ -46,7 +44,7 @@ extern void (*D_800FD2B4_ovl01[])(u8*);
 extern s16 D_800FD204_ovl01[][2];
 
 void func_800F63E4_ovl01(u8* a0) {
-    u8* base = g_Player;
+    u8* base = (u8*)&g_Player;
     s16 v;
     s32 i;
 
@@ -97,7 +95,7 @@ void func_800F6538_ovl01(u8* a0) {
 extern s16 D_8009A220[];
 
 void func_800F65B4_ovl01(void) {
-    if ((u16)(D_8009A0AA - 0x8C0) < 0xA9) {
+    if ((u16)(g_Player.x_pos.i.hi - 0x8C0) < 0xA9) {
         D_8009A220[1] = 0x60;
     }
 }

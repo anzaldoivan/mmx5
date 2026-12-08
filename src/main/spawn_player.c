@@ -16,7 +16,7 @@ extern s8 D_80074834[];
 extern u32* D_80098118;
 
 void spawn_player(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* q = g_playthrough_state.u;
     u8* e;
     u8* f;
@@ -34,7 +34,7 @@ void spawn_player(void) {
     s8* tb;
     u8 b14;
 
-    g_Player[0] = 1;
+    g_Player.unk0 = 1;
     p[3] = 0;
     p[0x14] = 0;
     p[0xF8] = 0;
@@ -117,7 +117,7 @@ void spawn_player(void) {
         if (i != 0) {
             *(u8**)(f + 0x50) = prev;
         } else {
-            *(u8**)(f + 0x50) = g_Player;
+            *(u8**)(f + 0x50) = (u8*)&g_Player;
         }
         prev = f;
         f += 0x60;
@@ -206,7 +206,7 @@ void spawn_player(void) {
         D_80093E10[0] = 0;
     }
 
-    D_8009A1F8.u[0x44] = 0;
-    D_8009A1F8.u[0x98] = 0;
-    D_8009A1F8.u[0xEC] = 0;
+    background_objects.u[0x44] = 0;
+    background_objects.u[0x98] = 0;
+    background_objects.u[0xEC] = 0;
 }

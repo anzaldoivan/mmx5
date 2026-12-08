@@ -1,5 +1,6 @@
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80049478.c, AGPL-3.0 (THIRD_PARTY.md). */
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/object.h"
 
 #define M2C_UNK s32
@@ -7,11 +8,10 @@
 
 void func_8004F1FC(X4_Obj*);
 M2C_UNK func_8004F6DC(void*, void*);
-extern s8 g_player_action;
 
 void update_buster_shot_visual(void* arg0) {
-    if (g_player_action == 0x14) {
-        clear_object_slot(arg0, arg0);
+    if (g_Player.action == 0x14) {
+        ZeroObjectState(arg0, arg0);
         return;
     }
     if (M2C_FIELD(arg0, s8*, 4) == 0) {

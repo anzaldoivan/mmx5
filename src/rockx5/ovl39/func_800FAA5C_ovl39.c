@@ -3,7 +3,6 @@
 #include "mmx5/graphics.h"
 
 extern u8* find_free_visual_obj(void);
-extern u8 D_8009A0B4;
 extern u8 D_800FEC18_ovl39[];
 extern u8 D_800FEC14_ovl39[];
 extern u8 D_800750C0[];
@@ -14,7 +13,7 @@ void func_800FAA5C_ovl39(u8* obj) {
     u8 id;
 
     obj[0x16] = 3;
-    id = D_8009A0B4;
+    id = g_Player.bg_offset;
     obj[0x60] = 8;
     obj[0x5C] = 0x20;
     *(u8**)(obj + 0x54) = D_800FEC18_ovl39;

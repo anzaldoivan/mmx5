@@ -50,13 +50,13 @@ void func_800EFDE8_ovl10(u8* obj) {
 }
 
 void func_800EFF54_ovl10(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 d;
 
     d = *(s16*)(g + 0xA) - *(s16*)(obj + 0xA);
     if ((d >= 0) ? (d < 0x40)
                  : (*(s16*)(obj + 0xA) - *(s16*)(g + 0xA) < 0x40)) {
-        u8* h = g_Player;
+        u8* h = (u8*)&g_Player;
 
         d = *(s16*)(h + 0xE) - *(s16*)(obj + 0xE);
         if (d >= 0) {

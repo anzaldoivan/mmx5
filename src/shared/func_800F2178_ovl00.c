@@ -1,12 +1,12 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 void func_800F2178_ovl00(Obj800F2688* arg0) {
     if (--arg0->unk7C != -1) {
         if (((Ent2*)arg0)->unk2 == 1) {
-            silence_sound(2, 0xF);
+            stop_sound(2, 0xF);
         }
         func_8002D720(arg0);
     }

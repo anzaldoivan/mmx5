@@ -29,7 +29,7 @@ s32 func_800F29B4_ovl05(s16 x, s16 y) {
     if (y >= 0xC40) {
         return 0;
     }
-    p = g_Player;
+    p = (u8*)&g_Player;
     page = func_80028FF0(((s8*)p)[0x14], x >> 8, y >> 8);
     cx = (x & 0xF0) / 16;
     cy = (y & 0xF0) / 16;

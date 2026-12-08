@@ -16,15 +16,15 @@ void func_800F637C_ovl11(Obj637C* obj) {
             if (obj->unkA > D_800FA05A_ovl11) {
                 obj->unk15 = 0;
                 obj->unk20 = 0xFFFC0000;
-                obj->unkA = (obj->unk14 + D_8009A1F8.row)->unkA + 0x1A0;
+                obj->unkA = (obj->unk14 + background_objects.row)->unkA + 0x1A0;
             } else {
                 obj->unk15 = 0x40;
                 obj->unk20 = 0x40000;
-                obj->unkA = (obj->unk14 + D_8009A1F8.row)->unkA - 0x60;
+                obj->unkA = (obj->unk14 + background_objects.row)->unkA - 0x60;
             }
         }
     } else {
-        if (obj->unkA > D_8009A0AA) {
+        if (obj->unkA > g_Player.x_pos.i.hi) {
             obj->unk15 = 0;
         } else {
             obj->unk15 = 0x40;

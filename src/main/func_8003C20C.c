@@ -48,7 +48,7 @@ void func_8003C20C(u8* arg0) {
     p[0x1C] = 0;
     func_8003CD08(arg0);
     func_8003A670(arg0);
-    D_8009A1F8.u[0x44] = 1;
-    D_8009A1F8.u[0x98] = 1;
-    D_8009A1F8.u[0xEC] = 1;
+    background_objects.u[0x44] = 1;
+    background_objects.u[0x98] = 1;
+    background_objects.u[0xEC] = 1;
 }

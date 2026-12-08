@@ -4,7 +4,6 @@
 
 extern u8 D_80074EE0[];
 extern u8 D_80075C00[];
-extern u8 g_player_no_damage;
 extern void* D_800FDAC4_ovl01[];
 
 void func_800F86D8_ovl01(u8* a0) {
@@ -40,7 +39,7 @@ void func_800F86D8_ovl01(u8* a0) {
     a0[0x82] = 0;
     if (*(s8*)(a0 + 0x80) == 0) {
         if (r < 0) {
-            g_player_no_damage = 1;
+            g_Player.no_damage = 1;
             a0[4] = 2;
             a0[5] = 0;
             return;

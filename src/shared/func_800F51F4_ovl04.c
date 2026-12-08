@@ -20,13 +20,11 @@ void func_800F5254_ovl04(Obj5254* obj) {
     obj->unk6++;
 }
 
-extern s16 D_8009A0AE;
-
 void func_800F5298_ovl04(u8* obj) {
     move_object(obj);
     animate_object(obj);
     if (--*(s16*)(obj + 0x7C) == 0) {
-        *(s16*)(obj + 0xE) = D_8009A0AE;
+        *(s16*)(obj + 0xE) = g_Player.y_pos.i.hi;
         *(u8*)(obj + 0x15) = 0x40;
         *(u8*)(obj + 0x6) += 1;
         *(s32*)(obj + 0x20) = 0x20000;

@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 void func_800EEACC_ovl11(u8* a0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
     s8* g;
 
     *(s32*)(p + 0xB0) -= *(s32*)(a0 + 0x14);
@@ -38,7 +38,7 @@ void func_800EEB74_ovl11(u8* a0) {
 }
 
 void func_800EEBC4_ovl11(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     p[0xAB] = 0;
     p[0xEC] = 0;

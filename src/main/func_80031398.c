@@ -1,6 +1,5 @@
 #include "types.h"
-
-extern u8 g_player_armor;
+#include "mmx5/globals.h"
 
 s32 func_80031398(u8* obj, u8 code, s32 mode) {
     if (mode == 0) {
@@ -27,7 +26,7 @@ s32 func_80031398(u8* obj, u8 code, s32 mode) {
     case 0x3E:
     case 0x3F:
     set_flag:
-        if (g_player_armor != 3) {
+        if (g_Player.armor != 3) {
             obj[0x79] = 1;
         }
         return -1;

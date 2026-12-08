@@ -26,9 +26,9 @@ void func_800EED50_ovl23(u8* arg0) {
     init_checkpoint_positions();
     func_8002906C();
     func_80027238();
-    D_8009A1F8.u[3] = 0;
-    D_8009A1F8.u[0x57] = 0;
-    D_8009A1F8.u[0xAB] = 1;
+    background_objects.u[3] = 0;
+    background_objects.u[0x57] = 0;
+    background_objects.u[0xAB] = 1;
     start_xa_bgm(0x15, 0x70);
     for (i = 2; i < 8; i++) {
         p = func_8002D27C();
@@ -48,13 +48,13 @@ void func_800EED50_ovl23(u8* arg0) {
     D_800EF894_ovl23[1] = 0;
 }
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_800EEE74_ovl23(u8* a0) {
     s32 i;
     u8* p;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         for (i = 0; i < 2; i++) {
             p = func_8002D27C();
             if (p != 0) {
@@ -86,14 +86,14 @@ void func_800EEF0C_ovl23(u8* arg0) {
     }
 }
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void func_800EEF78_ovl23(u8* a0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         ((s32(*)())func_8001E668)();
-        D_8009A1F8.u[3] = 0;
-        D_8009A1F8.u[0x57] = 0;
-        D_8009A1F8.u[0xAB] = 0;
+        background_objects.u[3] = 0;
+        background_objects.u[0x57] = 0;
+        background_objects.u[0xAB] = 0;
         ((s32(*)())func_8002C50C)();
         if (a0[0x79] == 0) {
             a0[0] = 0x13;

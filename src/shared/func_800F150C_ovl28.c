@@ -3,7 +3,7 @@
 #include "mmx5/graphics.h"
 
 void func_800F150C_ovl28(Obj150C* s) {
-    if (D_8009A0AA - s->b.unkA > 0) {
+    if (g_Player.x_pos.i.hi - s->b.unkA > 0) {
         s->b.unk15 = 0x40;
     }
     set_animation(s, 1);

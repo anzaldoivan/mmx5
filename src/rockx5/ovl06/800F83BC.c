@@ -21,7 +21,7 @@ void func_800F83BC_ovl06(u8* obj) {
     *(s32**)(obj + 0x50) = D_800FF1DC_ovl06.w;
     ((s32**)obj)[0x54 / 4] = D_800FF1E0_ovl06.w;
     i = 0;
-    if (D_8009A0AA > D_800FF94C_ovl06 + 0x1260) {
+    if (g_Player.x_pos.i.hi > D_800FF94C_ovl06 + 0x1260) {
         obj[0x15] = 0x40;
         dx = D_800FF4F4_ovl06[i][0] + D_800FF94C_ovl06 - *(s16*)(obj + 0xA);
     } else {

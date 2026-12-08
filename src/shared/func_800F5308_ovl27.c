@@ -1,8 +1,8 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_800FD3D8_ovl27[];
 extern u8 D_80075980[];
 extern u8 D_800FD344_ovl27[];
@@ -14,7 +14,7 @@ void func_800F5308_ovl27(Ent5308* e) {
     e->unk5C = 0x20;
     e->unk60 = 0xA;
     e->unk61 = 0;
-    e->unk14 = D_8009A0B4;
+    e->unk14 = g_Player.bg_offset;
     e->unk67 = 0;
     e->unk30 = D_800FD3D8_ovl27;
     e->unk16 = 6;

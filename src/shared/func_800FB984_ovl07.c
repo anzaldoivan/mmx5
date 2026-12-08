@@ -6,12 +6,11 @@
 #include "mmx5/object.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char g_player_action;
 
 void func_800FB984_ovl07(Obj3DD4* a) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;

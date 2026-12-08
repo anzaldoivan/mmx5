@@ -59,13 +59,12 @@ void func_800F1210_ovl11(void* arg0) {
     M2C_FIELD(arg0, s8*, 0x8C) = M2C_FIELD(arg0, s8*, 2) * 0x14 + 0x1E;
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F9918_ovl11[])(u8*);
 
 void func_800F136C_ovl11(u8* a0) {
     *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
     *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         D_800F9918_ovl11[*(s8*)(a0 + 5)](a0);
         animate_object(a0);
         apply_object_motion(a0);
@@ -104,7 +103,7 @@ void func_800F14AC_ovl11(u8* p) {
         }
         p[0x8D]--;
         y = *(s16*)(p + 0xE) + 8;
-        b = g_Player;
+        b = (u8*)&g_Player;
         d = *(s16*)(b + 0xE) - y;
         if (d >= 0) {
             if (d < 3) {
@@ -114,7 +113,7 @@ void func_800F14AC_ovl11(u8* p) {
             }
         } else if (y - *(s16*)(b + 0xE) >= 3) {
         cmp:
-            c = g_Player;
+            c = (u8*)&g_Player;
             if (*(s16*)(c + 0xE) - 8 >= *(s16*)(p + 0xE)) {
                 *(s32*)(p + 0x24) = -0x20000;
             } else {

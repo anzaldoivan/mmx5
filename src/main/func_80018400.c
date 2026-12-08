@@ -23,7 +23,7 @@ void func_80019130(void);
 void func_80019C4C(void);
 
 static inline s32 func_80018400_d2(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     return ((s8*)p)[2];
 }
 
@@ -180,7 +180,7 @@ void func_80018400(void) {
     func_80018AEC(w[0x45] + 6, 0x8A, 0x18, 0x23, 0, 0);
     y = D_800D4F40.u;
     func_80018AEC(y[0x2C] + 0x10, 0x50, 0x11, 0x23, 0, 0);
-    x = g_Player;
+    x = (u8*)&g_Player;
     if (((s8*)x)[2] == 0) {
         if (((s8*)y)[0x14] == 9) {
             if (x[0xFA] == 2) {

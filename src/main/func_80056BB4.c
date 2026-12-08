@@ -7,7 +7,7 @@ extern s8 D_8007D784[];
 extern s16 D_8007D824[][4];
 
 void func_80056BB4(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s8* tbl;
     u8* base;
     u8* flags;

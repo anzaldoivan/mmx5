@@ -7,7 +7,7 @@ void func_800F3560_ovl00(Obj3560* obj) {
 
     if (state == 0) {
         damage_player(obj);
-        func_8002D89C(obj);
+        is_on_screen(obj);
         animate_object(obj);
         t = obj->unk45;
         if (t == 1) {
@@ -17,7 +17,7 @@ void func_800F3560_ovl00(Obj3560* obj) {
             obj->unk7++;
         }
     } else if (state == 1) {
-        func_8002D89C(obj);
+        is_on_screen(obj);
         t = obj->unk46;
         if (t < 0) {
             obj->unk4 = 3;

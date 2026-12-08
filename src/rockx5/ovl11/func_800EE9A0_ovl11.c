@@ -2,14 +2,13 @@
 #include "mmx5/globals.h"
 
 extern s32 rsin(s32);
-extern u8 g_player_dark_hold_state;
 extern void* D_800F8F94_ovl11[];
 
 void func_800EE9A0_ovl11(u8* obj) {
     s32 v;
     u8* p;
 
-    if (g_player_dark_hold_state != 0) {
+    if (g_Player.dark_hold_state != 0) {
         return;
     }
     ((void (*)(u8*))D_800F8F94_ovl11[(s8)obj[4]])(obj);
@@ -29,7 +28,7 @@ void func_800EE9A0_ovl11(u8* obj) {
         if (v < 0xF1) {
             v = 0xF1;
         }
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0x2A) = v;
         *(s16*)(p + 0x28) = v;
         *(s32*)(obj + 0x18) += 0x110000;

@@ -2,7 +2,6 @@
 #include "mmx5/globals.h"
 
 extern void func_800F0C00_ovl24(s32 a0, u8 a1, s8 a2);
-extern u8 g_player_stages_cleared;
 extern s16 D_800F5F78_ovl24;
 
 void func_800EEC0C_ovl24(u8* arg0) {
@@ -20,7 +19,7 @@ void func_800EEC0C_ovl24(u8* arg0) {
         t = (u32)t < 8;
         if (t) {
             sh = (s8)g_playthrough_state.u[0x26] - 1;
-            if ((g_player_stages_cleared >> sh) & 1) {
+            if ((g_Player.stages_cleared >> sh) & 1) {
                 D_800F5F78_ovl24 = 7;
                 break;
             }

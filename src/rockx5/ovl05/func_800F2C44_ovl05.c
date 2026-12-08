@@ -1,8 +1,8 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "addr.h"
 
 extern s32 func_80028FF0(s32 a, s32 x, s32 y);
-extern u8 D_8009A0B4;
 extern s16 D_800F5960_ovl05;
 extern s16 D_800F5962_ovl05;
 
@@ -13,7 +13,7 @@ static inline s32 func_800F2C44_ovl05_hit(u8* o, s16 x, s16 y) {
 
     if (x >= D_800F5960_ovl05 && D_800F5962_ovl05 >= x && y >= 0xA44 &&
         y < 0xC40) {
-        page = func_80028FF0((s8)D_8009A0B4, x >> 8, y >> 8);
+        page = func_80028FF0((s8)g_Player.bg_offset, x >> 8, y >> 8);
         cx = (x & 0xF0) / 16;
         cy = (y & 0xF0) / 16;
         if (!(((u16(*)[16][16])D_1F800008)[page][cy][cx] & 0x8000)) {

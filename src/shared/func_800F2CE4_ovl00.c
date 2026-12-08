@@ -187,7 +187,6 @@ void func_800F3014_ovl00(u8* obj) {
     obj[4]++;
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FADCC_ovl00[])(u8* obj);
 extern u8 D_800FADB8_ovl00[];
 
@@ -196,7 +195,7 @@ void func_800F3224_ovl00(u8* obj) {
     s32 off;
     s32 r;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         D_800FADCC_ovl00[(s8)obj[5]](obj);
         animate_object(obj);
     }
@@ -250,11 +249,11 @@ void func_800F33B0_ovl00(u8* o) {
     s32 a;
 
     if (o[0x15] != 0) {
-        q0 = g_Player;
+        q0 = (u8*)&g_Player;
         if (((*(s16*)(q0 + 0xA) - *(s16*)(o + 0xA)) < 0
                  ? (*(s16*)(o + 0xA) - *(s16*)(q0 + 0xA))
                  : (*(s16*)(q0 + 0xA) - *(s16*)(o + 0xA))) >= 0x48) {
-            q1 = g_Player;
+            q1 = (u8*)&g_Player;
             a = *(s16*)(q1 + 0xA);
             t = *(s16*)(o + 0xA) + 0x24;
             e = a - t;
@@ -268,11 +267,11 @@ void func_800F33B0_ovl00(u8* o) {
             *(s32*)(o + 0x20) = 0x170A3;
         }
     } else {
-        q2 = g_Player;
+        q2 = (u8*)&g_Player;
         if (((*(s16*)(q2 + 0xA) - *(s16*)(o + 0xA)) < 0
                  ? (*(s16*)(o + 0xA) - *(s16*)(q2 + 0xA))
                  : (*(s16*)(q2 + 0xA) - *(s16*)(o + 0xA))) >= 0x48) {
-            q3 = g_Player;
+            q3 = (u8*)&g_Player;
             a = *(s16*)(q3 + 0xA);
             t = *(s16*)(o + 0xA) - 0x24;
             e = a - t;

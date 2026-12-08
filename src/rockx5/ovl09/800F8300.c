@@ -1,12 +1,11 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 g_player_facing;
 extern void (*D_800FB510_ovl09[])(u8*);
 
 void func_800F8300_ovl09(u8* a0) {
     if (((s8*)a0)[5] != 0 && ((s8*)a0)[0x5C] <= 0) {
-        start_player_event(0x14, g_player_facing);
+        start_player_event(0x14, g_Player.facing);
         a0[0x5C] = 0;
         a0[4] = 2;
         a0[5] = 0;

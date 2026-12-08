@@ -14,7 +14,7 @@ extern u8 D_800774F0[];
 extern u8 D_8007B3D8[];
 
 void func_8004BF64(u8* arg0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8* s;
     s32 n;
 
@@ -49,8 +49,8 @@ void func_8004BF64(u8* arg0) {
         animate_object(arg0);
         move_object(arg0);
     } else {
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
         return;
     }
-    func_8002D89C(arg0, 0x20, 0x20);
+    is_on_screen(arg0, 0x20, 0x20);
 }

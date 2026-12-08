@@ -8,7 +8,7 @@ void func_800EFC30_ovl07(u8* obj) {
     s8* p;
 
     if ((u32)(obj[6] - 1) < 4) {
-        base = D_8009A1F8.u;
+        base = background_objects.u;
         v = *(s32*)(obj + 0x94) + *(s32*)(obj + 0x90);
         *(s32*)(obj + 0x94) = v;
         (base + ((s8*)obj)[0x14] * 0x54)[0x47] -= v >> 16;

@@ -368,7 +368,7 @@ do       = "prove a preset through the kit's decompme_replica before saving it; 
 [[ref]]
 name     = "mmx4"
 url      = "https://github.com/sozud/mmx4"
-ref      = "4010f6d3d291f14857b9d5e073016946ab2e56bd"
+ref      = "bc0dbde148ef30995a5dbfa47836e859a0a509bc"
 licence  = "AGPL-3.0"
 class    = "copyleft"
 tier     = "optional"
@@ -376,8 +376,8 @@ when     = "the compiler ladder (its US triple is a rung), or a function shared 
 covers   = "Mega Man X4 (SLUS_005.61 US / JP / EU) main exe only; PsyQ 4.0 headers; not X5's addresses or its 4.7 libraries"
 topics   = ["sibling", "compiler-ladder", "gcc-2.7.2", "aspsx-2.56", "expand-div", "capcom-engine", "splat-config"]
 paths    = ["LICENSE", "build.py", "compiler.sh", "requirements.txt", "config", "include", "src"]
-used_by  = "S3 lead 2026-10-03 (research/repo-mmx4.md); phase-1.6 T2 L8 leaf signatures at 7569876 (src/main compiled to ignored scratch, never copied); 2026-10-12 tools/sig/x4adapter.py partner and names tables (docs/oracle/x4-*: names, addresses, keys and mmx4 paths only; compiled to ignored scratch, never copied); 2026-11-15 repinned from 34f37a46 to 4e16dfc7, the mmx4 ref of mmx6 93515c1f (R51), and the X4 tables rebuilt; 2026-11-28 repinned from 4e16dfc7 to 4010f6d3 (upstream HEAD) and the X4 tables rebuilt, x4-xref.tsv kept at 4e16dfc (5.1 T1, I69)"
-checked  = "2026-11-28"
+used_by  = "S3 lead 2026-10-03 (research/repo-mmx4.md); phase-1.6 T2 L8 leaf signatures at 7569876 (src/main compiled to ignored scratch, never copied); 2026-10-12 tools/sig/x4adapter.py partner and names tables (docs/oracle/x4-*: names, addresses, keys and mmx4 paths only; compiled to ignored scratch, never copied); 2026-11-15 repinned from 34f37a46 to 4e16dfc7, the mmx4 ref of mmx6 93515c1f (R51), and the X4 tables rebuilt; 2026-11-28 repinned from 4e16dfc7 to 4010f6d3 (upstream HEAD) and the X4 tables rebuilt, x4-xref.tsv kept at 4e16dfc (5.1 T1, I69); 2026-12-07 repinned to bc0dbde (PR 461) and the X4 tables rebuilt (5.4 T24)"
+checked  = "2026-12-07"
 
 [[ref]]
 name     = "mmx6"

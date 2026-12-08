@@ -11,7 +11,7 @@ extern u8 D_8007706C[];
 extern u8 D_8007B424[];
 
 void func_80047FB8(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s8 kind = *(s8*)(obj + 2);
     s32 off;
     u8* t;

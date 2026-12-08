@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 s32 func_800F033C_ovl04(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s32 r;
 
     r = 0;

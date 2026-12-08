@@ -16,7 +16,7 @@ void func_80027BFC(void) {
     i = 0;
     D_1F80011C = 0;
     while (1) {
-        p = &D_8009A1F8.bg[i];
+        p = &background_objects.bg[i];
         if (((u8*)p)[0x4C] != 0 || ((s8*)p)[0x52] >= 0) {
             func_800278E8(i);
         }
@@ -25,7 +25,7 @@ void func_80027BFC(void) {
             break;
         }
     }
-    p = D_8009A1F8.bg;
+    p = background_objects.bg;
     func_80028278();
     i = 0;
     D_1F800108 = D_800BE9B0 + (D_1F800000 << 14);

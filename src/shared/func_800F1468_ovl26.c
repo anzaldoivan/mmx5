@@ -2,20 +2,19 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
-#define g_Player_as_Plr1468 (*(Plr1468*)&g_Player)
 
 extern u8 D_800750C0[];
 extern u8 D_800F95A0_ovl26[];
 extern u8 g_unlock_flags;
 
 void func_800F1468_ovl26(Ent1468* o) {
-    Plr1468* plr = &g_Player_as_Plr1468;
+    PlayerObj* plr = &g_Player;
 
     o->unk5C = 1;
     o->unk60 = -10;
     o->unk61 = 0;
     o->unk58 = D_800750C0;
-    o->unk14 = plr->unk14;
+    o->unk14 = plr->bg_offset;
     o->unk18 = o->unk8;
     o->unk1C = o->unkC;
     o->unk30 = D_800F95A0_ovl26;
@@ -24,13 +23,13 @@ void func_800F1468_ovl26(Ent1468* o) {
     o->unk54 = 0;
     o->unk50 = 0;
     o->unk68 = 0;
-    if (plr->unk2 == 0) {
-        if (plr->unkFC & 0x400) {
+    if (plr->character == 0) {
+        if (plr->parts & 0x400) {
             D_1F80004C.scr84->unk85 = 1;
         } else {
             D_1F80004C.scr84->unk85 = 0;
         }
-    } else if ((g_unlock_flags & 0x10) || (plr->unkFC & 0x400)) {
+    } else if ((g_unlock_flags & 0x10) || (plr->parts & 0x400)) {
         D_1F80004C.scr84->unk85 = 1;
     } else {
         D_1F80004C.scr84->unk85 = 0;

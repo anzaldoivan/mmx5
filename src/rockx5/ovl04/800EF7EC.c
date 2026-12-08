@@ -3,12 +3,11 @@
 
 extern void func_8002A600(s32, s32, s32);
 extern u8* func_8002C938();
-extern signed char g_player_action;
 
 void func_800EF7EC_ovl04(u8* arg0) {
     u8* p;
 
-    if (g_player_action == 2) {
+    if (g_Player.action == 2) {
         start_player_event(0x1D, 0x40);
         func_8002A600(0x20, 2, 1);
         p = func_8002C938();

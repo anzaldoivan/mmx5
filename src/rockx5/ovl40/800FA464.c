@@ -10,7 +10,7 @@ void func_800FA464_ovl40(Ovl45State* a0) {
     if (D_80091C44 == 0) {
         D_800FA688_ovl40 = 0x700000;
         a0->unk4 = 0x3C;
-        p = &D_8009A1F8.t8;
+        p = &background_objects.t8;
         ((s16*)&p->unk8)[1] = 0x220;
         ((u8*)p)[3] = 1;
         ((s16*)p)[7] = 0;
@@ -28,7 +28,7 @@ void func_800FA4D0_ovl40(Ovl45State* a0) {
     s32 v;
 
     a0->unk4--;
-    p = &D_8009A1F8.t8;
+    p = &background_objects.t8;
     ((s16*)&p->unk8)[1] = 0x220;
     v = D_800FA688_ovl40 - 0x1DC28;
     D_800FA688_ovl40 = v;
@@ -37,7 +37,7 @@ void func_800FA4D0_ovl40(Ovl45State* a0) {
     } else {
         p->unk8 += v;
     }
-    q = &D_8009A1F8.t8;
+    q = &background_objects.t8;
     ((u8*)q)[0x4C] = 1;
     if (a0->unk4 == 0) {
         open_message_box(3, 0xFF, 0);
@@ -48,15 +48,15 @@ void func_800FA4D0_ovl40(Ovl45State* a0) {
 
 #include "shared/func_800FA594_ovl40.c"
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void func_800FA5D8_ovl40(u8* a0) {
     s32 i;
     u8* p;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         func_8001E668();
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[3] = 0;
         p[0x57] = 0;
         p[0xAB] = 0;

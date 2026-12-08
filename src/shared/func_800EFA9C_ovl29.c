@@ -16,7 +16,7 @@ extern u8 D_800750C0[];
 extern u8 D_800F8FB8_ovl29[];
 extern u8 D_800F8FBC_ovl29[];
 
-void func_800EFAE4_ovl29(ObjEFAE4* obj) {
+void spike_marl_uncurl_update_ovl29(ObjEFAE4* obj) {
     switch (obj->unk45) {
     case 1:
         obj->unk5 = 2;

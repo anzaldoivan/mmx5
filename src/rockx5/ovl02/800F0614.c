@@ -9,7 +9,7 @@
 extern u8 D_800F44E8_ovl02[];
 extern ObjFAFFC D_800F44D8_ovl02;
 
-void func_800F0614_ovl02(void* arg0) {
+void bomb_bat_flee_start_ovl02(void* arg0) {
     // !FAKE: pins tbl to $3; gcc 2.7.2 allocates another register without it (byte mismatch)
     register s32 tbl asm("$3");
     // !FAKE: pins v to $4; gcc 2.7.2 allocates another register without it (byte mismatch)

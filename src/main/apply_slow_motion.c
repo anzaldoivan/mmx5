@@ -11,7 +11,7 @@ extern void* D_800745E0[];
 extern u8 D_800C9318;
 
 void apply_slow_motion(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* q = g_playthrough_state.u;
 
     *(u8**)(q + 0x38) = p;

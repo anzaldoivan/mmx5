@@ -28,8 +28,8 @@ void func_800F092C_ovl28(Obj092C* arg0) {
         }
         return;
     }
-    d = D_8009A0AA - arg0->unkA;
-    if ((d >= 0) ? (d <= lim) : (arg0->unkA - D_8009A0AA <= lim)) {
+    d = g_Player.x_pos.i.hi - arg0->unkA;
+    if ((d >= 0) ? (d <= lim) : (arg0->unkA - g_Player.x_pos.i.hi <= lim)) {
         arg0->unk5 = 4;
         arg0->unk6 = 0;
     }

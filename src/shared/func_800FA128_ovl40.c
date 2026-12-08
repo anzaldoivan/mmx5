@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void func_800FA128_ovl40(Ovl45State* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         arg0->unk4 = 0;
         arg0->unk1++;
     }

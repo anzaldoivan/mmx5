@@ -198,7 +198,7 @@ void func_800F3B18_ovl03(u8* obj) {
     s32 e;
 
     set_animation(obj, 1);
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s16*)(p + 0xA) > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
@@ -218,7 +218,7 @@ void func_800F3B18_ovl03(u8* obj) {
         *(s32*)(obj + 0x28) = 0;
         *(s32*)(obj + 0x2C) = 0;
         obj[6] += 1;
-    } else if (q = g_Player, ((s8*)q)[2] == 0) {
+    } else if (q = (u8*)&g_Player, ((s8*)q)[2] == 0) {
         if (*(s16*)(obj + 0xA) < D_800FA248_ovl03) {
             x = D_800FA240_ovl03 - 1;
         } else {
@@ -257,7 +257,7 @@ extern s16 D_800FA242_ovl03;
 extern s16 D_800FA244_ovl03;
 
 void func_800F3DD4_ovl03(Obj3DD4* o) {
-    if (D_8009A0AA > o->unkA) {
+    if (g_Player.x_pos.i.hi > o->unkA) {
         o->unk15 = 0x40;
     } else {
         o->unk15 = 0;
@@ -307,7 +307,7 @@ void func_800F3EEC_ovl03(Obj3EEC* o) {
                 }
             }
             {
-                Obj3EEC* p = (Obj3EEC*)g_Player;
+                Obj3EEC* p = (Obj3EEC*)&g_Player;
                 if (p->unkA > o->unkA) {
                     o->unk15 = 0x40;
                 } else {
@@ -334,7 +334,7 @@ void func_800F3EEC_ovl03(Obj3EEC* o) {
                 }
             }
             {
-                Obj3EEC* p = (Obj3EEC*)g_Player;
+                Obj3EEC* p = (Obj3EEC*)&g_Player;
                 if (p->unkA > o->unkA) {
                     o->unk15 = 0x40;
                 } else {
@@ -354,7 +354,7 @@ extern s16 D_800FA242_ovl03;
 extern s16 D_800FA246_ovl03;
 
 void func_800F40A8_ovl03(Obj3DD4* o) {
-    if (D_8009A0AA > o->unkA) {
+    if (g_Player.x_pos.i.hi > o->unkA) {
         o->unk15 = 0x40;
     } else {
         o->unk15 = 0;
@@ -404,7 +404,7 @@ void func_800F41BC_ovl03(Obj3EEC* o) {
                 }
             }
             {
-                Obj3EEC* p = (Obj3EEC*)g_Player;
+                Obj3EEC* p = (Obj3EEC*)&g_Player;
                 if (p->unkA > o->unkA) {
                     o->unk15 = 0x40;
                 } else {
@@ -431,7 +431,7 @@ void func_800F41BC_ovl03(Obj3EEC* o) {
                 }
             }
             {
-                Obj3EEC* p = (Obj3EEC*)g_Player;
+                Obj3EEC* p = (Obj3EEC*)&g_Player;
                 if (p->unkA > o->unkA) {
                     o->unk15 = 0x40;
                 } else {
@@ -451,7 +451,7 @@ extern s16 D_800FA242_ovl03;
 extern s16 D_800FA246_ovl03;
 
 void func_800F4378_ovl03(Obj3DD4* o) {
-    if (D_8009A0AA > o->unkA) {
+    if (g_Player.x_pos.i.hi > o->unkA) {
         o->unk15 = 0x40;
     } else {
         o->unk15 = 0;

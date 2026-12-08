@@ -38,13 +38,13 @@ void func_800F7368_ovl09(u8* p) {
         if (g_checkpoint != 0) {
             p[4] = 3;
         } else {
-            clear_object_slot(p);
+            ZeroObjectState(p);
             return;
         }
     } else if (g_checkpoint < mode) {
         p[4] = 1;
     } else {
-        clear_object_slot(p);
+        ZeroObjectState(p);
         return;
     }
     p[5] = 0;

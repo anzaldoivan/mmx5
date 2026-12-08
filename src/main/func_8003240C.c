@@ -22,7 +22,7 @@ void func_8003240C(u8* arg0) {
     s16 y;
 
     if (*(s32*)(arg0 + 0x68) != 0 && FUNC_8003240C_GUARD) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         x = *(s16*)(p + 0xA);
         y = *(s16*)(p + 0xE);
         if (func_80032844(arg0, p) == 0) {

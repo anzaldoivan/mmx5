@@ -27,7 +27,7 @@ void func_800498F4(u8* obj) {
     *(u8**)(obj + 0x30) = D_8007B44C;
     *(s16*)(obj + 0x40) = 0x520;
     *(s16*)(obj + 0x42) = 0x7801;
-    base = g_Player;
+    base = (u8*)&g_Player;
     if (mode == 0) {
         obj[0x16] = 2;
         obj[0x15] = base[0x15];

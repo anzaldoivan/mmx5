@@ -11,8 +11,8 @@ extern void func_8002BD8C(void);
 extern void func_800272B4(void);
 
 void func_800EEBB8_ovl21(u8* arg0) {
-    D_8009A1F8.w[5] = D_8009A1F8.w[2];
-    D_8009A1F8.w[6] = D_8009A1F8.w[3];
+    background_objects.w[5] = background_objects.w[2];
+    background_objects.w[6] = background_objects.w[3];
     D_800EFA28_ovl21[*(signed char*)(arg0 + 1)](arg0);
     func_800223E4();
     func_800222D0();

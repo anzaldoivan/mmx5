@@ -7,7 +7,7 @@
 #include "mmx5/movement.h"
 
 static inline u8 func_800F62DC_ovl10_check(u8* obj) {
-    u8* d = g_Player;
+    u8* d = (u8*)&g_Player;
 
     if (((s8*)d)[0xCA] == 0) {
         if (damage_player(obj) == 0) {
@@ -70,8 +70,8 @@ void func_800F62DC_ovl10(u8* obj) {
         child[2] = 5;
         child[4] = 0xE;
         *(s32*)(child + 0x24) = 0;
-        child[0x15] = g_Player[0x15];
-        *(s32*)(child + 8) = *(s32*)(g_Player + 8);
+        child[0x15] = g_Player.facing;
+        *(s32*)(child + 8) = g_Player.x_pos.val;
         *(s32*)(child + 0xC) = *(s32*)(obj + 0xC);
         *(u16*)(child + 0x40) = *(u16*)(parent + 0x40);
         *(u16*)(child + 0x42) = *(u16*)(obj + 0x42) & 0x7FFF;
@@ -80,14 +80,14 @@ void func_800F62DC_ovl10(u8* obj) {
         child[0x14] = obj[0x14];
         *(u8**)(child + 0x7C) = obj;
     }
-    d = g_Player;
+    d = (u8*)&g_Player;
     *(s32*)(d + 0xC) = *(s32*)(child + 0xC);
 }
 
 #include "shared/func_800F64E4_ovl10.c"
 
 #define D_800EEBA0_ovl00 func_800F70E0_ovl10
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

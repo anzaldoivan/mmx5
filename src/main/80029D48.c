@@ -60,11 +60,11 @@ void func_80029F70(s16* p) {
     s16 a;
     s16 d;
 
-    t = D_8009A1F8.h[5] >> 2;
+    t = background_objects.h[5] >> 2;
     a = t + p[0x20];
     p[5] = a;
     d = a - p[0xB];
-    p[7] = D_8009A1F8.h[7] + p[0x21];
+    p[7] = background_objects.h[7] + p[0x21];
     if (d >= 0) {
         if (d >= 0x10) {
             if (d < 0x148) {

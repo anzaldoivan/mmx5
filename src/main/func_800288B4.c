@@ -11,10 +11,10 @@ void func_800288B4(s32 arg0) {
     s32 y;
 
     for (i = 0; i < 3; i++) {
-        y = D_8009A1F8.bg[i].y_pos.i.hi / 16 + arg0;
+        y = background_objects.bg[i].y_pos.i.hi / 16 + arg0;
         for (j = 0; j < 32; y++, j++) {
             if (y >= 0) {
-                x = D_8009A1F8.bg[i].x_pos.i.hi / 16 + arg0;
+                x = background_objects.bg[i].x_pos.i.hi / 16 + arg0;
                 for (k = 0; k < 32; k++, x++) {
                     if (x >= 0) {
                         func_80028CE4(i, x, y);

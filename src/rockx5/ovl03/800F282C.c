@@ -16,7 +16,7 @@ void func_800F282C_ovl03(u8* arg0) {
     s32 v;
 
     {
-        u8* a = g_Player;
+        u8* a = (u8*)&g_Player;
         *(s16*)(a + 0xA) = D_800F9D0C_ovl03[arg0[0x7C]][0];
         if (arg0[0x7C] & 1) {
             *(s16*)(a + 0xE) = 0x18B;
@@ -25,7 +25,7 @@ void func_800F282C_ovl03(u8* arg0) {
         }
     }
     {
-        u8* a = g_Player;
+        u8* a = (u8*)&g_Player;
         if (*(s8*)(a + 2) != 0) {
             *(s16*)(a + 0xE) += 2;
         }
@@ -33,7 +33,7 @@ void func_800F282C_ovl03(u8* arg0) {
         *(s32*)(a + 0x1C) = *(s32*)(a + 0xC);
     }
     {
-        u8* b = D_8009A1F8.u;
+        u8* b = background_objects.u;
         v = (u16)D_800F9D0C_ovl03[arg0[0x7C]][0] - 0x28;
         *(s16*)(b + 0x26) = v;
         *(s16*)(b + 0x1E) = v;
@@ -73,8 +73,8 @@ void func_800F282C_ovl03(u8* arg0) {
         }
     }
     {
-        u8* a = g_Player;
-        u8* b = D_8009A1F8.u;
+        u8* a = (u8*)&g_Player;
+        u8* b = background_objects.u;
         b[0x4C] = 1;
         b[0xA0] = 1;
         b[0xF4] = 1;
@@ -90,8 +90,8 @@ void func_800F282C_ovl03(u8* arg0) {
         }
     }
     {
-        u8* a = g_Player;
-        u8* b = D_8009A1F8.u;
+        u8* a = (u8*)&g_Player;
+        u8* b = background_objects.u;
         g_playthrough_state.u[0x1C] = 0;
         a[0xF3] = 0;
         a[0x15] = 0x40;
@@ -104,7 +104,6 @@ void func_800F282C_ovl03(u8* arg0) {
 
 extern void func_8002C1C8(void);
 extern void func_800F2E3C_ovl03(s32);
-extern s8 g_player_character;
 
 void func_800F2AE0_ovl03(u8* a0) {
     Obj8002CD14* p;
@@ -114,7 +113,7 @@ void func_800F2AE0_ovl03(u8* a0) {
     a0[0x7D]++;
     if (a0[0x7D] >= 10) {
         func_8002C1C8();
-        (&g_player_character)[1] = 1;
+        g_Player.unk3 = 1;
         func_800F2E3C_ovl03(0);
         mask = ~8;
         D_800FA238_ovl03.u = 0;

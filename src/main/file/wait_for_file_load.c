@@ -16,7 +16,7 @@ extern void* CdReadyCallback(void* func);
 extern u8 D_80091D50;
 extern s32 D_80091D54;
 extern u8 D_8009811C;
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern s32 D_800E5A18;
 extern u8* D_800E5A1C;
 extern s32 D_800E5A20;
@@ -46,7 +46,7 @@ void wait_for_file_load(s32 a0, s32 a1) {
     D_800E5BE8 = 0;
     D_80091D54 = 0;
     while (D_8009811C != 2 || D_80091D50 != 0) {
-        if (D_800E5BE8 == 0 && arg1 == 0 && D_8009A424 == 0) {
+        if (D_800E5BE8 == 0 && arg1 == 0 && g_fade_dir == 0) {
             ((void (*)(s32))start_fade_in)(8);
             D_800E5BE8++;
         }

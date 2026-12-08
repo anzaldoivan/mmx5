@@ -8,11 +8,11 @@ void func_80049364(s8* e) {
 
     ((s32*)e)[6] = ((s32*)e)[2];
     ((s32*)e)[7] = ((s32*)e)[3];
-    f = (s8)g_Player[0xD3] != 0;
-    if ((s8)g_Player[0xD4] != 0) {
+    f = (s8)g_Player.unkD3 != 0;
+    if ((s8)g_Player.unkD4 != 0) {
         f = 1;
     }
-    if ((s8)g_Player[0x93] != 5) {
+    if ((s8)g_Player.weapon != 5) {
         f = 1;
     }
     if (f) {

@@ -33,7 +33,7 @@ void func_800F0F78_ovl11(u8* arg0) {
 
 extern u8 D_800F9854_ovl11[];
 
-void func_800F1074_ovl11(u8* arg0) {
+void fortress_cannon_fire_volley_ovl11(u8* arg0) {
     u8* p;
     u8 i;
 
@@ -57,7 +57,7 @@ void func_800F1074_ovl11(u8* arg0) {
 
 extern u8 D_800F9854_ovl11[];
 
-void func_800F1148_ovl11(Obj1148* arg0) {
+void fortress_cannon_fire_double_shot_ovl11(Obj1148* arg0) {
     Obj1148* obj;
     u8 i;
 

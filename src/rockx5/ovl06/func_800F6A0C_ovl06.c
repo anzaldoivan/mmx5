@@ -11,9 +11,9 @@ void func_800F6A0C_ovl06(u8* obj) {
         apply_object_motion(obj);
         obj[3] ^= 1;
         if (obj[3] != 0) {
-            func_8002D89C(obj);
+            is_on_screen(obj);
         }
     } else {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

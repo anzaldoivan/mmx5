@@ -2,18 +2,17 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
-#define g_Player_as_Plr1468 (*(Plr1468*)&g_Player)
 
 extern u8 D_800FA424_ovl26[];
 extern u16 D_800FA478_ovl26[];
 
 void func_800F6864_ovl26(Ent6864* o) {
-    Plr1468* plr = &g_Player_as_Plr1468;
+    PlayerObj* plr = &g_Player;
 
     o->unk5C = 0;
     o->unk60 = 0;
     o->unk61 = 0;
-    o->unk14 = plr->unk14;
+    o->unk14 = plr->bg_offset;
     o->unk67 = 0;
     o->unk30 = D_800FA424_ovl26;
     o->unk16 = 6;

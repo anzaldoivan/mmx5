@@ -4,7 +4,7 @@
 #include "mmx5/title.h"
 
 void func_80055798(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s16 d;
 
     d = *(u16*)(p + 0xA) - *(u16*)(obj + 0xA);
@@ -56,12 +56,11 @@ void start_capsule_scene_bgm(u8* obj) {
 
 extern u8 D_800D1F3C;
 extern u8 D_8007C3B0[];
-extern s8 g_player_character;
 
 void func_80055920(u8* obj) {
     if (D_800D1F3C == 2) {
         if (((s8*)obj)[2] == 8) {
-            if (g_player_character < 0) {
+            if (g_Player.character < 0) {
                 open_message_box(0x55, 0xFF, 0);
             } else {
                 open_message_box(0x55, 0xFF, 0);
@@ -117,7 +116,7 @@ void func_80055AD0(u8* obj) {
 
     if (obj[0x72] & 8) {
         set_animation(obj, 1);
-        g = g_Player;
+        g = (u8*)&g_Player;
         start_player_event(0x18, g[0x15]);
         p = find_free_visual_obj();
         if (p != 0) {
@@ -150,7 +149,7 @@ void func_80055B78(u8* obj) {
     u8 st;
     u8 id;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     st = g[0xF5];
     *(s32*)(g + 8) = *(s32*)(obj + 8);
     if (st == 2) {
@@ -204,7 +203,7 @@ void func_80055B78(u8* obj) {
 }
 
 void func_80055C90(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     *(s32*)(g + 8) = *(s32*)(obj + 8);
     if (g[0xF5] == 3) {
@@ -218,12 +217,10 @@ void func_80055C90(u8* obj) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s32 D_8009A0A8;
-
 void func_80055CEC(void* arg0) {
     s32 temp_v0;
 
-    D_8009A0A8 = M2C_FIELD(arg0, s32*, 8);
+    g_Player.x_pos.val = M2C_FIELD(arg0, s32*, 8);
     temp_v0 = M2C_FIELD(arg0, s32*, 0x7C);
     if (temp_v0 == 0) {
         M2C_FIELD(arg0, u8*, 5) = (u8)(M2C_FIELD(arg0, u8*, 5) + 1);
@@ -238,7 +235,7 @@ extern u8 g_ultimate_unlocked;
 extern u8 D_8007C370[];
 
 void func_80055D24(u8* obj) {
-    u8* player = g_Player;
+    u8* player = (u8*)&g_Player;
 
     *(s32*)(player + 8) = *(s32*)(obj + 8);
     player[0xF5] = 4;

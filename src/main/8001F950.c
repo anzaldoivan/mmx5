@@ -61,9 +61,9 @@ void func_8001F950(u8* arg0) {
         arg0[1] = arg0[1] + 3;
     }
     addr = D_801F3000 + D_801F3004;
-    D_8009A1F8.u[3] = 0;
-    D_8009A1F8.u[0x57] = 0;
-    D_8009A1F8.u[0xAB] = 0;
+    background_objects.u[3] = 0;
+    background_objects.u[0x57] = 0;
+    background_objects.u[0xAB] = 0;
     LoadImage(&D_80071040, addr);
     start_fade_in(8);
 }
@@ -107,7 +107,7 @@ void func_8001FBCC(u8* arg0) {
             return;
         case 2: // !FAKE: rebalances the case tree
         default:
-            p = D_8009A1F8.u;
+            p = background_objects.u;
             *(s16*)(p + 0xA) = 0;
             *(s16*)(p + 0xE) = 0;
             p[0x4C] = 1;

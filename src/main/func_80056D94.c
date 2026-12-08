@@ -6,7 +6,7 @@ extern void func_8002DC44(void);
 extern s8 D_8007D784[];
 
 void func_80056D94(u8* arg0) {
-    if ((s8)g_Player[5] == 0x14) {
+    if (g_Player.action == 0x14) {
         g_playthrough_state.u[0x1C] = 1;
         func_8002DC44();
         arg0[0] |= 8;
@@ -22,6 +22,6 @@ void func_80056D94(u8* arg0) {
             D_8007D784[((s8*)arg0)[2] + get_launch_variant() * 0x35] - 1, 0xFF,
             0);
         arg0[5]++;
-        g_Player[0x71] |= 8;
+        g_Player.unk71 |= 8;
     }
 }

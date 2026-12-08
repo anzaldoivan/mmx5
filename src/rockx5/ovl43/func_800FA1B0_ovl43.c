@@ -6,7 +6,7 @@ void func_800FA1B0_ovl43(u8* a0) {
 
     if (*(s16*)(a0 + 4) == 0) {
         open_message_box(0xE, 0xFF, 0);
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0xB2) = 0;
         *(s16*)(p + 0xB6) = 0;
         p[0xF4] = 1;

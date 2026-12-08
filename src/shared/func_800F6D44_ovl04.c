@@ -12,7 +12,7 @@ void func_800F6D44_ovl04(Obj6D44* e) {
         e->unk24 = -e->unk24;
         e->unkE = 0x20;
         e->unkA = e->unk8C;
-        if (e->unkA < D_8009A0AA) {
+        if (e->unkA < g_Player.x_pos.i.hi) {
             e->unk91 = 0;
             e->unk15 = 0;
         } else {

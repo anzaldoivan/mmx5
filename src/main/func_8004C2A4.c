@@ -10,7 +10,7 @@ extern void func_8004B8E4(u8* obj, u8* g);
 extern void* D_80077504[];
 
 void func_8004C2A4(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s8 st;
     s32 f;
 
@@ -36,7 +36,7 @@ void func_8004C2A4(u8* obj) {
         return;
     }
     if (FX(g, s8, 0xA6) == 0) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     FX(obj, u8, 0x1) = FX(obj, u8, 0x99);
@@ -67,7 +67,7 @@ void func_8004C2A4(u8* obj) {
             animate_object(obj);
             if (FX(obj, s8, 0x46) == 0) {
             kill: // !FAKE: label kept for the matching branch layout
-                clear_object_slot(obj);
+                ZeroObjectState(obj);
                 FX(obj, u8, 0x3) = 0;
                 goto tail; // !FAKE: goto kept for the matching branch layout
             }

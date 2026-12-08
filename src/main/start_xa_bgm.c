@@ -4,7 +4,7 @@
 #include "mmx5/version.h"
 
 extern void CdIntToPos(s32, void*);
-extern void SsSetSerialAttr(s32, s32, s32);
+extern void SsSetSerialAttr(char s_num, char attr, char mode);
 extern s32 func_80015BA4(s32 arg0, s32* arg1);
 extern void func_80017E98(u8 vol);
 extern s32 D_800705DC[][4];

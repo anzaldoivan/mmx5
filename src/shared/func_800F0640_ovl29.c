@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-void func_800F0640_ovl29(Ent0640* obj) {
+void jump_shooter_jump_launch_ovl29(Ent0640* obj) {
     u8 mode;
 
     animate_object(obj);
@@ -48,7 +48,7 @@ void func_800F06F8_ovl29(Ent06F8* obj) {
     }
 }
 
-void func_800F077C_ovl29(u8* arg0) {
+void jump_shooter_jump_land_ovl29(u8* arg0) {
     animate_object();
     if (*(s8*)(arg0 + 0x45) != 0) {
         arg0[0x80] = 0;

@@ -37,7 +37,7 @@ void func_800F2814_ovl20(u8* obj) {
         }
         set_animation_frame(obj, 1, n);
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 #define D_800F4844_ovl05 D_800F5510_ovl20

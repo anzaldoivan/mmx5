@@ -19,5 +19,5 @@ void func_8004EB7C(u8* obj) {
     obj[0x16] = 0x10;
     obj[4]++;
     set_animation(obj, 0);
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

@@ -27,7 +27,7 @@ void func_800F2634_ovl08(u8* arg0) {
 extern s8 D_800D1C0F;
 
 void func_800F26C8_ovl08(u8* arg0) {
-    if (D_8009A0AA >= 0xEB1) {
+    if (g_Player.x_pos.i.hi >= 0xEB1) {
         D_800D1C0F = 0x40;
         func_8002D720(arg0);
     }

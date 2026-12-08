@@ -6,7 +6,7 @@ extern u8 D_80077260[];
 extern u8 D_80077264[];
 
 void func_8004C898(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 t;
 
     obj[2] = 1;

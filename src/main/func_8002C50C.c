@@ -24,7 +24,7 @@ void func_8002C50C(void) {
     u32 j;
     u32 k;
 
-    p0 = g_Player;
+    p0 = (u8*)&g_Player;
     n0 = 0x158;
     while (n0--) {
         *p0++ = z0;

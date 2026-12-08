@@ -11,7 +11,7 @@ void func_800F1A2C_ovl07(u8* arg0) {
     if (g_checkpoint > 0) {
         func_8002D720(arg0);
     } else {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(u16*)(arg0 + 0x18) = *(u16*)(p + 0x2A);
         *(u16*)(arg0 + 0x1A) = *(u16*)(p + 0x28);
         *(u16*)(p + 0x26) = D_80100E94_ovl07[((s8*)arg0)[2]][0];
@@ -28,7 +28,7 @@ void func_800F1A2C_ovl07(u8* arg0) {
 extern s16 g_camera_x;
 extern u16 D_80100E94_ovl07[][2];
 
-void func_800F1AD8_ovl07(u8* arg0) {
+void autoscroll_segment_wait_ovl07(u8* arg0) {
     if (g_camera_x >= (s16)D_80100E94_ovl07[((s8*)arg0)[2]][0]) {
         arg0[4]++;
     }
@@ -39,7 +39,7 @@ extern u16 D_80100E94_ovl07[][2];
 void func_800F1B24_ovl07(u8* arg0) {
     u8* p;
 
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(u16*)(p + 0x24) = D_80100E94_ovl07[((s8*)arg0)[2]][1];
     *(u16*)(p + 0x2A) = *(u16*)(arg0 + 0x18);
     *(u16*)(p + 0x28) = *(u16*)(arg0 + 0x1A);

@@ -8,7 +8,7 @@ void func_80052F60(u8* obj) {
     u8* p;
 
     x = *(s16*)(obj + 0xA);
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     obj[3] = 0;
     d = x - *(s16*)(p + 0xA);
     if (d < 0x20) {
@@ -26,7 +26,7 @@ void func_80052F60(u8* obj) {
             return;
         }
         {
-            if (D_8009A0AA < x) {
+            if (g_Player.x_pos.i.hi < x) {
                 obj[0x84] = 0;
                 obj[0x15] = 0;
             } else {

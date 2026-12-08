@@ -1,14 +1,12 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 g_player_stages_cleared;
-
 void func_800F0254_ovl24(u8* a0) {
     u8* p = g_playthrough_state.u;
     u8* q;
 
     if (((s8*)p)[0x27] == 0 &&
-        !((g_player_stages_cleared >> (((s8*)p)[0x26] - 1)) & 1)) {
+        !((g_Player.stages_cleared >> (((s8*)p)[0x26] - 1)) & 1)) {
         a0[2] = 1;
         return;
     }

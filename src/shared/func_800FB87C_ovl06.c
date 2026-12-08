@@ -7,7 +7,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 
 void func_800FB87C_ovl06(Obj3700* obj) {
-    Obj3700* plr = (Obj3700*)g_Player;
+    Obj3700* plr = (Obj3700*)&g_Player;
     s32 px;
     s32 py;
     s32 angle;

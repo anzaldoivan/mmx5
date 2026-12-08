@@ -65,7 +65,7 @@ void func_800F0FB8_ovl20(u8* arg0) {
 #include "shared/func_800F0820_ovl24.c"
 #undef func_800F0820_ovl24
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void func_800F101C_ovl20(u8* a0) {
     s32 i;
@@ -73,7 +73,7 @@ void func_800F101C_ovl20(u8* a0) {
     u8* p;
     u8 b;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         for (i = 15, p = a0 + 0x35; i >= 0; i--) {
             *p-- = 0;
         }

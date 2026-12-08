@@ -4,7 +4,6 @@
 
 extern u8 D_800FB74C_ovl10[];
 extern u8 D_800FB750_ovl10[];
-extern s32 D_8009A0A8;
 
 void func_800F2BA0_ovl10(u8* o) {
     apply_object_motion(o);
@@ -17,7 +16,7 @@ void func_800F2BA0_ovl10(u8* o) {
         *(s32*)(o + 0x20) = 0;
         *(s32*)(o + 0x28) = 0;
         o[0x67] = 0;
-        if (D_8009A0A8 <= *(s32*)(o + 8)) {
+        if (g_Player.x_pos.val <= *(s32*)(o + 8)) {
             o[0x90] = 0;
             o[0x15] = 0;
             o[5] = 4;

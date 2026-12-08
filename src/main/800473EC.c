@@ -4,7 +4,7 @@
 extern void (*D_80076FD8[])(u8*);
 
 void func_800473EC(u8* a0) {
-    s8* g = (s8*)g_Player;
+    s8* g = (s8*)&g_Player;
     s32 flag;
 
     *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
@@ -31,7 +31,7 @@ void func_800473EC(u8* a0) {
 extern void (*D_80077054[])(u8*);
 
 void func_800474B4(u8* a0) {
-    s8* g = (s8*)g_Player;
+    s8* g = (s8*)&g_Player;
     s32 flag;
 
     *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);

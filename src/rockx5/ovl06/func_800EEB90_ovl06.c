@@ -4,7 +4,7 @@
 extern u8* find_free_visual_obj(void);
 extern u8* func_8002D078();
 extern s32 func_8002B5B4(s32);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 void func_800EEB90_ovl06(u8* obj) {
     u8* p;
@@ -106,7 +106,7 @@ void func_800EEB90_ovl06(u8* obj) {
         } else {
             obj[0x94] = 0;
             *(u16*)(obj + 0xA6) = 0;
-            silence_sound(5, 8);
+            stop_sound(5, 8);
         }
         return;
     }

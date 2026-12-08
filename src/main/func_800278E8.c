@@ -32,14 +32,14 @@ void func_800278E8(u8 idx) {
     s8 i;
     s8 j;
 
-    link = D_8009A1F8.bg[idx].pad4C[6];
-    obj = &D_8009A1F8.bg[idx];
+    link = background_objects.bg[idx].pad4C[6];
+    obj = &background_objects.bg[idx];
     if (link < 0) {
         x = obj->x_pos.i.hi / 16;
         y = obj->y_pos.i.hi / 16;
     } else {
-        x = (obj->x_pos.i.hi + D_8009A1F8.bg[link].x_pos.i.hi) / 16;
-        y = (obj->y_pos.i.hi + D_8009A1F8.bg[link].y_pos.i.hi) / 16;
+        x = (obj->x_pos.i.hi + background_objects.bg[link].x_pos.i.hi) / 16;
+        y = (obj->y_pos.i.hi + background_objects.bg[link].y_pos.i.hi) / 16;
     }
     tx = x / 16;
     tx0 = tx;
@@ -72,5 +72,5 @@ void func_800278E8(u8 idx) {
             ty++;
         }
     }
-    D_8009A1F8.bg[idx].pad4C[0] = 0;
+    background_objects.bg[idx].pad4C[0] = 0;
 }

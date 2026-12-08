@@ -11,18 +11,18 @@ void func_800F3A4C_ovl06(u8* obj) {
     if (*(s8*)(obj + 0x45) == 7) {
         set_animation(obj, 0);
     }
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (((*(s16*)(obj + 0xE) - *(s16*)(p + 0xE)) < 0
              ? (*(s16*)(p + 0xE) - *(s16*)(obj + 0xE))
              : (*(s16*)(obj + 0xE) - *(s16*)(p + 0xE))) > 16) {
-        q = g_Player;
+        q = (u8*)&g_Player;
         t = *(u16*)(obj + 0xE);
         if (*(s16*)(obj + 0xE) > *(s16*)(q + 0xE)) {
             *(s16*)(obj + 0xE) = t - 1;
         } else if (*(s16*)(obj + 0xE) < *(s16*)(q + 0xE)) {
             *(s16*)(obj + 0xE) = t + 1;
         }
-        r = g_Player;
+        r = (u8*)&g_Player;
         if (((*(s16*)(obj + 0xE) - *(s16*)(r + 0xE)) < 0
                  ? (*(s16*)(r + 0xE) - *(s16*)(obj + 0xE))
                  : (*(s16*)(obj + 0xE) - *(s16*)(r + 0xE))) <= 16) {
@@ -63,7 +63,7 @@ void func_800F3B7C_ovl06(u8* obj) {
             *(s32*)(child + 0x30) = *(s32*)(obj + 0x30);
             *(u8**)(child + 0x7C) = obj;
             child[2] = 0;
-            pl = g_Player;
+            pl = (u8*)&g_Player;
             ang = ratan2(*(s16*)(pl + 0xE) - *(s16*)(child + 0xE),
                          *(s16*)(pl + 0xA) - *(s16*)(child + 0xA));
             *(s32*)(child + 0x20) = rcos(ang);
@@ -86,11 +86,11 @@ void func_800F3B7C_ovl06(u8* obj) {
 #define PY(p) (*(s16*)((p) + 0xE))
 
 void func_800F3D08_ovl06(u8* o) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if ((OY - PY(p)) >= 0 ? (OY - PY(p)) >= 9 : (PY(p) - OY) >= 9) {
         {
-            u8* q = g_Player;
+            u8* q = (u8*)&g_Player;
             if (OY > PY(q)) {
                 OY--;
             } else if (OY < PY(q)) {
@@ -98,7 +98,7 @@ void func_800F3D08_ovl06(u8* o) {
             }
         }
         {
-            u8* r = g_Player;
+            u8* r = (u8*)&g_Player;
             if ((OY - PY(r)) >= 0 ? (OY - PY(r)) < 9 : (PY(r) - OY) < 9) {
                 *(s32*)(o + 0xC) = *(s32*)(o + 0x1C);
             }

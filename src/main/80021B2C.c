@@ -157,10 +157,10 @@ void func_80021DC8(u8* arg0) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_80021EC8(void* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         M2C_FIELD(arg0, u8*, 6) = (u8)(M2C_FIELD(arg0, u8*, 6) + 1);
         func_8002BBF8();
         M2C_FIELD(arg0, s8*, 7) = 0;

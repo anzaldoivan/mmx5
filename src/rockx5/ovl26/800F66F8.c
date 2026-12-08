@@ -7,12 +7,11 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern u8 D_8009A0B4;
 extern s32 D_800FA2AC_ovl26[];
 extern s32 D_800FA2CC_ovl26[];
 
 void func_800F66F8_ovl26(u8* obj) {
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     if (((s8*)obj)[2] == 0) {
         play_sound(2, 0x64, obj);
         obj[0x16] = 4;
@@ -34,7 +33,7 @@ void func_800F67C8_ovl26(u8* p) {
     s32 b;
 
     animate_object(p);
-    func_8002D89C(p);
+    is_on_screen(p);
     b = ((s8*)p)[2];
     if (b == 0) {
         b = ((s8*)p)[0x45];
@@ -51,7 +50,7 @@ void func_800F67C8_ovl26(u8* p) {
 }
 
 #define D_800EEBA0_ovl00 func_800F6844_ovl26
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

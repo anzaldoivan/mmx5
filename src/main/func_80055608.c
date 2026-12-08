@@ -4,7 +4,6 @@
 #include "mmx5/globals.h"
 
 extern void func_80055E2C(void* arg0, void* arg1);
-extern s8 D_8009A195;
 
 void func_80055608(u8* obj) {
     void* a1 = *(void**)(obj + 0x50);
@@ -14,8 +13,8 @@ void func_80055608(u8* obj) {
         *(s16*)(obj + 0x54) = 0x78;
         play_sound(0, 0x24, 0);
     } else if (*(s16*)(obj + 0x54) == 0) {
-        D_8009A195 = 2;
-        clear_object_slot(obj);
+        g_Player.unkF5 = 2;
+        ZeroObjectState(obj);
         return;
     } else {
         animate_object(obj);

@@ -27,7 +27,7 @@ void func_800EF140_ovl27(u8* arg0) {
     D_800D50DE = n;
     D_8009A42E = 0x3E0;
     D_80093E68 = 0x7C00;
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     p[0xF4] = one;
     p[0xAB] = 0;
     *(u16*)(p + 0xB2) = D_800FC4F4_ovl27[0][0];
@@ -46,9 +46,9 @@ void func_800EF234_ovl27(u8* arg0) {
     if (++*(s16*)(arg0 + 0x16) >= 0x79) {
         *(s16*)(arg0 + 0x16) = 0;
         arg0[0x1C] = 0;
-        D_8009A1F8.u[0x58] = 2;
-        D_8009A1F8.u[0xA0] = 1;
-        D_8009A1F8.u[0x57] = 1;
+        background_objects.u[0x58] = 2;
+        background_objects.u[0xA0] = 1;
+        background_objects.u[0x57] = 1;
         func_8002C3CC(D_800FDF58_ovl27, D_800FDD58_ovl27.u, 0x100,
                       0x1F - arg0[0x1C], 0x1F);
         ((s32(*)())load_palette)(0x50, D_800FDF58_ovl27, 0x10);

@@ -7,7 +7,7 @@ extern u8 D_800D50DC;
 extern s32 D_80093DD0[];
 
 void func_800FA2E4_ovl47(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     *(s32*)(p + 0x5C) += 0x14CCCC;
     if (++*(s16*)(arg0 + 4) >= 10) {

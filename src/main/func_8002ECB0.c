@@ -1,6 +1,5 @@
 #include "types.h"
-
-extern u8 D_8009A199;
+#include "mmx5/globals.h"
 
 #define HB(o) (*(u8**)((o) + 0x68))
 
@@ -101,6 +100,6 @@ void func_8002ECB0(u8* arg0, u8* arg1, u32 arg2) {
         }
     }
     if (flags != 0) {
-        D_8009A199 = arg0[0x60];
+        g_Player.unkF9 = arg0[0x60];
     }
 }

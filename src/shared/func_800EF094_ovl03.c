@@ -3,7 +3,6 @@
 #include "mmx5/title.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_800750C0[];
 extern u8 D_800F9624_ovl03[];
 extern u8 D_800F959C_ovl03[];
@@ -14,7 +13,7 @@ void func_800EF094_ovl03(ObjEF094* e) {
     e->unk5C = 3;
     e->unk60 = 3;
     e->unk61 = 0;
-    e->unk14 = D_8009A0B4;
+    e->unk14 = g_Player.bg_offset;
     e->unk58 = D_800750C0;
     e->unk20 = 0;
     e->unk30 = D_800F9624_ovl03;
@@ -65,11 +64,10 @@ void func_800EF094_ovl03(ObjEF094* e) {
     }
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F9660_ovl03[])(ObjEF094*);
 extern void* D_800F9658_ovl03[];
 extern u8 D_800F9644_ovl03[];
-extern void func_800EFD08_ovl03(ObjEF094*);
+extern void bomb_bat_drop_bomb_ovl03(ObjEF094*);
 extern void func_8004D4F4(s32, void*, ObjEF094*);
 extern void func_80054440(ObjEF094*, s32);
 
@@ -79,7 +77,7 @@ void func_800EF220_ovl03(ObjEF094* e) {
     s32 r;
     s32 state;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         e->unk18 = e->unk8;
         e->unk1C = e->unkC;
         D_800F9660_ovl03[e->unk5](e);
@@ -98,7 +96,7 @@ void func_800EF220_ovl03(ObjEF094* e) {
             r = func_80031DD0(e);
             if (r < 0) {
                 if (i == 0 && e->unk88 == 0) {
-                    func_800EFD08_ovl03(e);
+                    bomb_bat_drop_bomb_ovl03(e);
                 }
                 func_8004FD24(e);
                 func_8004D4F4(4, D_800F9644_ovl03, e);

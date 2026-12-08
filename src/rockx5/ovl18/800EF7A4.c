@@ -5,7 +5,7 @@
 extern s32 func_800EF57C_ovl18(u8* obj, u8* base);
 
 void func_800EF7A4_ovl18(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (func_800EF57C_ovl18(obj, p) != 0) {
         *(u16*)(p + 0xA) = *(u16*)(obj + 0xA);
@@ -15,34 +15,28 @@ void func_800EF7A4_ovl18(u8* obj) {
     }
 }
 
-extern s8 g_player_action;
-
 void func_800EF818_ovl18(u8* arg0) {
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         *(s16*)(arg0 + 0x7C) = 0x2A;
         arg0[6]++;
         play_sound(5, 0x16, arg0);
     }
 }
 
-extern u8 g_player_facing;
-
 void func_800EF864_ovl18(u8* a0) {
     if (--*(s16*)(a0 + 0x7C) == 0) {
-        ((s32(*)())start_player_event)(0x16, g_player_facing);
+        ((s32(*)())start_player_event)(0x16, g_Player.facing);
         *(s16*)(a0 + 0x7C) = 0x28;
         a0[6] = a0[6] + 1;
     }
 }
-
-extern s8 D_8009A170;
 
 void func_800EF8C0_ovl18(u8* p) {
     u8* d;
     u8 t;
 
     if (*(s16*)(p + 0x7C) == 0 || --*(s16*)(p + 0x7C) == 0) {
-        if (D_8009A170 < 0) {
+        if (g_Player.unkD0 < 0) {
             func_8003D2C4();
             d = g_playthrough_state.u;
             t = p[2];

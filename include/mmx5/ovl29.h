@@ -4,7 +4,7 @@
 #include "types.h"
 
 void func_800EEF84_ovl29();
-void func_800EF190_ovl29();
-void func_800EF2B8_ovl29();
+void spike_marl_detect_player_ovl29();
+void spike_marl_track_player_side_ovl29();
 
 #endif

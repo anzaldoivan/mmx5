@@ -25,7 +25,7 @@ void func_800F768C_ovl11(u8* obj) {
 void func_800F7724_ovl11(Ent7724* e) {
     u32 r;
 
-    if (e->unkA > D_8009A0AA) {
+    if (e->unkA > g_Player.x_pos.i.hi) {
         e->unk15 = 0;
     } else {
         e->unk15 = 0x40;
@@ -44,7 +44,7 @@ void func_800F7724_ovl11(Ent7724* e) {
 void func_800F77E8_ovl11(Obj77E8* obj) {
     animate_object(obj);
     if (--obj->timer == 0) {
-        if (obj->x > D_8009A0AA) {
+        if (obj->x > g_Player.x_pos.i.hi) {
             obj->flip = 0;
         } else {
             obj->flip = 0x40;

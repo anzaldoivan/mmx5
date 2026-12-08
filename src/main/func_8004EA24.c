@@ -33,5 +33,5 @@ void func_8004EA24(u8* obj) {
         }
     }
     animate_object(obj);
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

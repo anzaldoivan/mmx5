@@ -2,7 +2,6 @@
 #include "mmx5/movement.h"
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
-#define g_Player_as_Scr0C8 (*(Scr0C8*)&g_Player)
 
 extern void func_80032F70(Obj0C8*);
 extern s32 func_8003240C(Obj0C8*);
@@ -15,14 +14,13 @@ void func_800EF0C8_ovl02(Obj0C8* o) {
 
     func_80032F70(o);
     ((void (*)())func_80033024)(o);
-    if (g_Player_as_Scr0C8.unkF3 == 0) {
+    if ((s8)g_Player.unkF3 == 0) {
         D_800F44C0_ovl02[o->unk6](o);
-    } else if ((u8)(g_Player_as_Scr0C8.unkFA - 2) >= 2) {
+    } else if ((u8)(g_Player.armor - 2) >= 2) {
         D_800F44C0_ovl02[o->unk6](o);
     }
     if (o->unk84 == 0) {
-        if (g_Player_as_Scr0C8.unkF3 == 0 ||
-            (u8)(g_Player_as_Scr0C8.unkFA - 2) >= 2) {
+        if ((s8)g_Player.unkF3 == 0 || (u8)(g_Player.armor - 2) >= 2) {
             apply_object_motion(o);
         }
     } else if (--o->unk84 == 0) {
@@ -30,17 +28,16 @@ void func_800EF0C8_ovl02(Obj0C8* o) {
     }
     animate_object(o);
     func_8002D9EC(o, 0x30, 0x20);
-    if (g_Player_as_Scr0C8.unkF8 == 0) {
+    if (g_Player.unkF8 == 0) {
         func_8003240C(o);
         if (o->unk2 != 1 && o->unk76 != 0 && (o->unk72 & 3)) {
-            t = g_Player_as_Scr0C8.unkC;
-            g_Player_as_Scr0C8.unkC = t - g_Player_as_Scr0C8.unk24;
+            t = g_Player.y_pos.val;
+            g_Player.y_pos.val = t - g_Player.unk24;
             func_8003240C(o);
             if (o->unk76 == 0) {
-                g_Player_as_Scr0C8.unkC =
-                    g_Player_as_Scr0C8.unkC - g_Player_as_Scr0C8.unk24;
+                g_Player.y_pos.val = g_Player.y_pos.val - g_Player.unk24;
             } else {
-                g_Player_as_Scr0C8.unkC = t;
+                g_Player.y_pos.val = t;
             }
         }
     }

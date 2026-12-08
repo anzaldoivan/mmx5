@@ -226,17 +226,33 @@ directory entry. Also, the RAM word `table[type]` must equal the static word.
 
 ## Player state
 
-- 8009A0FC g_player_hp: X's health byte. Bit 7 marks a hit this frame. The value 0x80 means X is dead.
-  Source: debugger docs/oracle/probes.tsv:4. `proven` on retail
-- g_Player (8009A0A0, 0x158 bytes) offsets named in 5.4 T17. Each has two sources: a workbook row and a line of our C.
-  Source: the config/names.tsv row named below. `proven` (static, two sources)
-  - +0x05 g_player_action: the action number (config/names.tsv:2333).
-  - +0x06 g_player_action_step: the step inside the action, reset when the action changes (config/names.tsv:2395).
-  - +0x7A g_player_no_damage: damage_player returns at once while it is 1 (config/names.tsv:2339).
-  - +0x7C g_player_pad_held: the held pad bits (config/names.tsv:2396).
-  - +0xC9 g_player_stages_cleared: one bit per cleared stage (config/names.tsv:2355).
-  - +0xFA g_player_armor: the armor id copied at spawn. It picks the parts word (config/names.tsv:2368).
-  - +0xFC g_player_parts: the worn parts bits (config/names.tsv:2356).
+g_Player is at 8009A0A0. It is 0x158 bytes, typed `PlayerObj` in include/types.h (5.5 T6).
+Each named field has a static assert on its offset. Other bytes are `unkXX` or padding.
+
+- +0x02 character: the player character (config/names.tsv:2337). `proven` (static, two sources)
+- +0x05 action: the action number (config/names.tsv:2333). `proven` (static, two sources)
+- +0x06 action_step: the step inside the action. It resets when the action changes (config/names.tsv:2395).
+  `proven` (static, two sources)
+- +0x08 x_pos, +0x0C y_pos, +0x14 bg_offset: the object header words of mmx4 (refs/mmx4/include/obj.h:29, :33).
+  Our C reads them as object fields (src/rockx5/ovl00/800F889C.c:49, src/rockx5/ovl00/func_800F6324_ovl00.c:27).
+  `provisional`
+- +0x15 facing: the facing byte (config/names.tsv:2342). `proven` (static, two sources)
+- +0x5C hp: X's health byte. Bit 7 marks a hit this frame. The value 0x80 means X is dead.
+  Source: debugger docs/oracle/probes.tsv:4 and config/names.tsv:2323. `proven` on retail
+- +0x7A no_damage: damage_player returns at once while it is 1 (config/names.tsv:2339).
+  mmx4 calls this byte spike_immune. Our C does not show that use. `proven` (static, two sources)
+- +0x7C pad_held: the held pad bits (config/names.tsv:2396). `proven` (static, two sources)
+- +0x80 pad_pressed: the newly pressed pad bits (config/names.tsv:2367). `proven` (static, two sources)
+- +0x93 weapon: the weapon number. mmx4 has it at the same offset (refs/mmx4/include/obj.h:1274).
+  Our C copies it into a shot (src/main/func_800205AC.c:103). `provisional`
+- +0x98 shot_count, +0x99 special_shot_count: the live shot counts (refs/mmx4/include/obj.h:1278, :1279).
+  Our C lowers them when a shot ends (src/shared/func_80046A6C.c:6, src/shared/func_8004B1AC.c:8). `provisional`
+- +0xC9 stages_cleared: one bit per cleared stage (config/names.tsv:2355). `proven` (static, two sources)
+- +0xF7 dark_hold_state: the Dark Hold state (config/names.tsv:2327). `provisional`
+- +0xFA armor: the armor id copied at spawn. It picks the parts word (config/names.tsv:2368).
+  `proven` (static, two sources)
+- +0xFC parts: the worn parts bits (config/names.tsv:2356). `proven` (static, two sources)
+- +0x118 dash_speed: the dash speed (config/names.tsv:2397). `provisional`
 
 ## Datapoints
 

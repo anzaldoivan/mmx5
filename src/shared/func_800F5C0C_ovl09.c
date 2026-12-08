@@ -5,7 +5,7 @@
 
 void func_800F5C0C_ovl09(Obj5C0C* e) {
     set_animation(e, 3);
-    if (D_8009A0AA > e->unkA) {
+    if (g_Player.x_pos.i.hi > e->unkA) {
         e->unk15 = 0x40;
     } else {
         e->unk15 = 0;

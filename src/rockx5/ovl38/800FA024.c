@@ -5,7 +5,6 @@
 #include "mmx5/system.h"
 
 extern u8 D_80076600[];
-extern u8 D_8009A0B4;
 extern u8 D_800FD574_ovl38[];
 extern u8 D_800FD578_ovl38[];
 extern u8 D_800FD57C_ovl38[];
@@ -29,7 +28,7 @@ void func_800FA024_ovl38(u8* obj) {
         *(s16*)(obj + 0x42) = 0x7CCC;
         load_palette(0x13C, D_1F800030, 4);
         load_palette(0x12C, D_1F800030 + 0x200, 4);
-        obj[0x14] = D_8009A0B4;
+        obj[0x14] = g_Player.bg_offset;
         obj[0x67] = 0;
         *(u8**)(obj + 0x30) = D_800FD824_ovl38;
         obj[0x16] = 5;
@@ -96,7 +95,6 @@ void func_800FA024_ovl38(u8* obj) {
 
 extern void func_800FCD04_ovl38(u8* obj, s32 arg1);
 extern void* D_800FD8A4_ovl38[];
-extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_80076600[];
 
@@ -112,7 +110,7 @@ void func_800FA2D4_ovl38(u8* obj) {
         damage_player(obj);
         r = func_80031DD0(obj);
         if (r < 0) {
-            g_player_no_damage = 1;
+            g_Player.no_damage = 1;
             obj[4] = 2;
             obj[5] = 0;
             return;
