@@ -12,7 +12,6 @@
 
 extern s32 rsin(s32);
 extern s32 rcos(s32);
-extern s16 D_8009A0AE;
 void func_800F47D4_ovl18(u8* o) {
     u16 w;
     u16 y;
@@ -29,7 +28,7 @@ void func_800F47D4_ovl18(u8* o) {
     *(s16*)(o + 0x84) = (*(u16*)(o + 0x84) + 1) & 0x3F;
     *(s16*)(o + 0xE) = z;
     *(s16*)(o + 0xA) = x;
-    if ((s16)y < D_8009A0AE) {
+    if ((s16)y < g_Player.y_pos.i.hi) {
         *(s32*)(o + 0x8C) += 0x8000;
     } else {
         *(s32*)(o + 0x8C) -= 0x8000;

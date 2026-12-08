@@ -5,7 +5,6 @@
 #include "mmx5/globals.h"
 
 void func_80055E2C(void* arg0, void* arg1);
-extern s8 D_8009A195;
 
 #define P8(o) (*(s8*)((u8*)arg0 + (o)))
 #define PU8(o) (*(u8*)((u8*)arg0 + (o)))
@@ -34,12 +33,12 @@ void func_8005532C(void* arg0) {
         play_sound(0, 0x25, 0);
     } else {
         if (P8(0x46) == 0) {
-            ((void (*)())clear_object_slot)(arg0, a1);
+            ((void (*)())ZeroObjectState)(arg0, a1);
             return;
         }
         ((void (*)())animate_object)(arg0, a1);
         if (P8(0x45) == 1) {
-            D_8009A195 = 3;
+            g_Player.unkF5 = 3;
         }
     }
     ((void (*)())func_8002D9EC)(arg0, 0x88, 0x88);

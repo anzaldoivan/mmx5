@@ -31,7 +31,7 @@ void func_80049200(u8* obj) {
         play_sound(1, 0x10, obj);
         *(void**)(obj + 0x50) = D_800770AC;
         r = random_byte();
-        d = D_8009A1F8.u;
+        d = background_objects.u;
         *(s16*)(obj + 0xA) = *(u16*)(d + 0xA) + (r % 150) * 2 + 0xA;
         *(s16*)(obj + 0xE) = *(u16*)(d + 0xE) - 0x50;
         obj[5]--;

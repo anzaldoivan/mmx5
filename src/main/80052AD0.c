@@ -4,7 +4,7 @@
 /* Adapted from sozud/mmx4 @29b62af src/main/quads/quad_07_ready_line.c:ready_line_init, AGPL-3.0; proven shared with X6 by exact signature 2100185f1445 (see THIRD_PARTY.md). */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void func_80052AD0(struct X4_QuadObj* arg0) {
+void ready_line_init(struct X4_QuadObj* arg0) {
     M2C_FIELD(arg0, s8*, 0x0) |= 0x92;
     if (arg0->unk2 == 0) {
         M2C_FIELD(arg0, s8*, 0x36) = 0x10;

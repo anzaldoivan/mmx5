@@ -16,8 +16,6 @@ void func_800F5950_ovl27(Obj5820* arg0) {
     }
 }
 
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
-
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 void func_800F59D8_ovl27(X4_Obj* arg0) {
@@ -27,7 +25,7 @@ void func_800F59D8_ovl27(X4_Obj* arg0) {
     u8 v;
 
     D_1F80004C.bytes[0x86]++;
-    off = arg0->y_pos.u.hi - (g_Player_as_X4_Obj.y_pos.u.hi - 0x19);
+    off = arg0->y_pos.u.hi - (g_Player.y_pos.u.hi - 0x19);
     if (arg0->unk15 == 0) {
         t = off - 0x2C;
         x = arg0->x_pos.i.hi + t;
@@ -35,7 +33,7 @@ void func_800F59D8_ovl27(X4_Obj* arg0) {
         t = off - 0x2C;
         x = arg0->x_pos.i.hi - t;
     }
-    if (ABS(g_Player_as_X4_Obj.x_pos.i.hi - x) < 0x21) {
+    if (ABS(g_Player.x_pos.i.hi - x) < 0x21) {
         v = 5;
     } else {
         v = 4;

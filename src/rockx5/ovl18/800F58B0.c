@@ -14,7 +14,7 @@ void func_800F58B0_ovl18(u8* arg0) {
     func_800326BC(arg0);
     D_800F7F88_ovl18[*(s8*)(arg0 + 6)](arg0);
     if (*(s8*)(arg0 + 6) >= 2) {
-        func_8002D89C(arg0);
+        is_on_screen(arg0);
     }
     func_8003240C(arg0);
     func_8003258C(arg0);
@@ -33,7 +33,7 @@ void func_800F58B0_ovl18(u8* arg0) {
 }
 
 #define D_800EEBA0_ovl00 func_800F5970_ovl18
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

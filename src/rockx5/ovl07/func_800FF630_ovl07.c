@@ -6,7 +6,6 @@
 #define D_800D1C28_as_u8 (*(u8*)&D_800D1C28)
 
 extern u8* find_free_visual_obj(void);
-extern s8 g_player_character;
 
 void func_800FF630_ovl07(u8* obj) {
     u8* e;
@@ -21,7 +20,7 @@ void func_800FF630_ovl07(u8* obj) {
         if (e != 0) {
             e[0] = 0x21;
             e[1] = 3;
-            if (g_player_character == 0) {
+            if (g_Player.character == 0) {
                 e[2] = 3;
             } else {
                 e[2] = 0xC;
@@ -43,5 +42,5 @@ void func_800FF630_ovl07(u8* obj) {
         obj[4]++;
         return;
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

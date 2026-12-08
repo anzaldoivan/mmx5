@@ -34,10 +34,10 @@ void start_title_bgm(u8* a0) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_8001EF0C(void* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         M2C_FIELD(arg0, s8*, 0) = 3;
         M2C_FIELD(arg0, s8*, 1) = 0;
         M2C_FIELD(arg0, s8*, 2) = 0;

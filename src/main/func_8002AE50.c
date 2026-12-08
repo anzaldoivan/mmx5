@@ -5,7 +5,7 @@
 void func_8002B070(s16, s16, s16, s16, u8);
 
 void func_8002AE50(void) {
-    X4_BackgroundObj* bg = D_8009A1F8.bg;
+    X4_BackgroundObj* bg = background_objects.bg;
 
     if (bg->unk14.i.hi != bg->x_pos.i.hi) {
         if (bg->unk14.i.hi < bg->x_pos.i.hi) {

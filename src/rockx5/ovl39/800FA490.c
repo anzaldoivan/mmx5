@@ -10,13 +10,13 @@ void func_800FA490_ovl39(u8* arg0) {
     u8* child;
 
     if (!(D_8009A420_as_s32 & 1)) {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0x94) = 4;
     } else {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0x94) = 0;
     }
-    D_8009A1F8.u[0xA0] = 1;
+    background_objects.u[0xA0] = 1;
     if (--*(s16*)(arg0 + 0x7C) == 0) {
         arg0[5]++;
         child = alloc_class3_slot();
@@ -31,13 +31,13 @@ void func_800FA490_ovl39(u8* arg0) {
     if (--*(s16*)(arg0 + 0x7E) == -1) {
         *(u16*)(arg0 + 0x42) ^= 0x8000;
         if (*(u16*)(arg0 + 0x42) & 0x8000) {
-            u8* p = D_8009A1F8.u;
+            u8* p = background_objects.u;
             *(s16*)(p + 0x96) = 0x200;
         } else {
-            u8* p = D_8009A1F8.u;
+            u8* p = background_objects.u;
             *(s16*)(p + 0x96) = 0;
         }
-        D_8009A1F8.u[0xA0] = 1;
+        background_objects.u[0xA0] = 1;
         arg0[0x61] -= 5;
         if ((s8)arg0[0x61] >= 0x1A) {
             arg0[0x61] = 0;
@@ -55,13 +55,13 @@ void func_800FA60C_ovl39(u8* arg0) {
     s32 one;
 
     if (!(D_8009A420_as_s32 & 1)) {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0x94) = 4;
     } else {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0x94) = 0;
     }
-    base = D_8009A1F8.u;
+    base = background_objects.u;
     one = 1;
     base[0xA0] = one;
     if (D_800D50DE == 0x1F) {
@@ -76,11 +76,11 @@ void func_800FA60C_ovl39(u8* arg0) {
             if (--*(s16*)(arg0 + 0x7E) == -1) {
                 *(u16*)(arg0 + 0x42) ^= 0x8000;
                 if (*(u16*)(arg0 + 0x42) & 0x8000) {
-                    *(s16*)(D_8009A1F8.u + 0x96) = 0x200;
+                    *(s16*)(background_objects.u + 0x96) = 0x200;
                 } else {
-                    *(s16*)(D_8009A1F8.u + 0x96) = 0;
+                    *(s16*)(background_objects.u + 0x96) = 0;
                 }
-                D_8009A1F8.u[0xA0] = 1;
+                background_objects.u[0xA0] = 1;
                 *(s16*)(arg0 + 0x7E) = 5;
             }
         }

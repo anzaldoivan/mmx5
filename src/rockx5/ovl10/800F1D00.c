@@ -13,7 +13,7 @@ void func_800F1D08_ovl10(u8* obj) {
     if (obj[0x70] & 8) {
         *(s32*)(obj + 0x2C) = 0;
         *(s32*)(obj + 0x24) = 0;
-        if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+        if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
             obj[0x15] = 0x40;
             set_animation(obj, 9);
             *(s32*)(obj + 0x20) = 0x13000;

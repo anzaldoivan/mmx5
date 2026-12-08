@@ -11,7 +11,7 @@ void func_8004E360(Obj8004E360* o) {
     switch (o->unk2) {
     case 1:
         if (D_800C9320.u != 0) {
-            clear_object_slot(o);
+            ZeroObjectState(o);
             break;
         }
         if (--o->unk56 == 0) {
@@ -22,17 +22,17 @@ void func_8004E360(Obj8004E360* o) {
             o->unk3 = 0;
             break;
         }
-        func_8002D89C(o);
+        is_on_screen(o);
         break;
     case 2:
         if (D_80091C38[0xC] == 0) {
-            clear_object_slot(o);
+            ZeroObjectState(o);
             break;
         }
         if (D_80091C38[0xD] == 0 || D_80091C38[0xD] == 4) {
             ((s32(*)())animate_object)(o);
         }
-        func_8002D89C(o);
+        is_on_screen(o);
         break;
     case 3:
         if (o->unk50[D_80091C38[0xE]] != 0 && (s1 = D_80091C38[0xC]) == 1) {
@@ -54,11 +54,11 @@ void func_8004E360(Obj8004E360* o) {
         } else {
             set_animation(o, 0);
         }
-        func_8002D89C(o);
+        is_on_screen(o);
         break;
     case 4:
         ((s32(*)())animate_object)(o);
-        func_8002D89C(o);
+        is_on_screen(o);
         break;
     case 5:
         if (o->unk50[D_80091C38[0xE]] == 0 && (s1 = D_80091C38[0xC]) == 1) {
@@ -80,7 +80,7 @@ void func_8004E360(Obj8004E360* o) {
         } else {
             set_animation(o, o->unk54);
         }
-        func_8002D89C(o);
+        is_on_screen(o);
         break;
     case 6:
     case 7:
@@ -96,11 +96,11 @@ void func_8004E360(Obj8004E360* o) {
                 o->unkC = *(s32*)(o->unk50 + 0xC);
             }
         case 0: /* shared update tail; the dead arm stays after it, as in the target */
-            func_8002D89C(o);
+            is_on_screen(o);
             break;
         }
         o->unk3 = 0;
-        clear_object_slot(o);
+        ZeroObjectState(o);
         break;
     }
 }

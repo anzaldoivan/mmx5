@@ -10,7 +10,6 @@
 extern s32 func_8002B5B4(s32);
 extern u8 D_80076CE0[];
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern Blk4 D_801016D0_ovl07;
 extern u8 D_801016D4_ovl07[];
 
@@ -22,7 +21,7 @@ void func_800F8128_ovl07(u8* p) {
     p[6] = 2;
     p[0] = 0x41;
     p[0x15] = 0;
-    p[0x14] = D_8009A0B4;
+    p[0x14] = g_Player.bg_offset;
     *(s16*)(p + 0x40) = D_80098118[func_8002B5B4(0x98)] >> 7;
     *(s32*)(p + 0x3C) =
         (s32)D_1F800020.s32s + D_1F800020.s32s[func_8002B5B4(0x98)];
@@ -57,7 +56,7 @@ void func_800F8128_ovl07(u8* p) {
     if (((s8*)p)[2] == 0x11) {
         Blk0A4* d = (Blk0A4*)g_class4_slots.u;
         d[63] = *(Blk0A4*)p;
-        clear_object_slot(p);
+        ZeroObjectState(p);
     }
 }
 
@@ -108,7 +107,7 @@ void func_800F8330_ovl07(u8* arg0) {
         return;
     }
     if (is_off_screen(arg0, 0x80, 0x80) == 0) {
-        func_8002D89C(arg0);
+        is_on_screen(arg0);
     } else {
         val = g_playthrough_state.s[0xC];
         if (val == 7) {
@@ -210,7 +209,7 @@ void func_800F851C_ovl07(u8* o) {
         *(s32*)(o + 0x2C) = 0;
         *(u8*)(o + 0x6) = 2;
     }
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (p[0xF8] == 0) {
         d = *(s16*)(p + 0xA) - *(s16*)(o + 0xA);
         if (d >= 0 ? d < 0x30 : *(s16*)(o + 0xA) - *(s16*)(p + 0xA) < 0x30) {
@@ -253,7 +252,7 @@ void func_800F88F0_ovl07(u8* o) {
         *(s32*)(o + 0x24) = -0x20000;
     }
     apply_object_motion(o);
-    p = g_Player;
+    p = (u8*)&g_Player;
     *(u8*)(o + 0x85) += 1;
     if (p[0xF8] == 0) {
         d = *(s16*)(p + 0xA) - *(s16*)(o + 0xA);
@@ -280,17 +279,17 @@ void func_800F8AD0_ovl07(u8* o) {
     r2 = ((s32(*)(u8*, s16, s16))func_800F7FF4_ovl07)(
         o, *(s16*)(o + 0xA) + (s8)o[0x80] - o[0x82],
         *(s16*)(o + 0xE) + (s8)o[0x81] + o[0x83]);
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (!(o[0x70] & 8) && r1 == 0 && r2 == 0) {
         *(s32*)(o + 0x2C) = 0x1000;
         o[6] = 1;
         o[0x85] = 0;
     } else {
         o[0x84] = g[0x71];
-        if (g_Player[0xF8] == 0) {
-            if (((*(s16*)(g_Player + 0xA) - *(s16*)(o + 0xA)) < 0
-                     ? (*(s16*)(o + 0xA) - *(s16*)(g_Player + 0xA))
-                     : (*(s16*)(g_Player + 0xA) - *(s16*)(o + 0xA))) < 0x30) {
+        if (g_Player.unkF8 == 0) {
+            if (((g_Player.x_pos.i.hi - *(s16*)(o + 0xA)) < 0
+                     ? (*(s16*)(o + 0xA) - g_Player.x_pos.i.hi)
+                     : (g_Player.x_pos.i.hi - *(s16*)(o + 0xA))) < 0x30) {
                 func_8003240C(o);
             }
         }

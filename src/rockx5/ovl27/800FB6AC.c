@@ -1,6 +1,6 @@
 #include "types.h"
+#include "mmx5/globals.h"
 
-extern s8 g_player_character;
 extern u8 g_armor_id;
 extern u8 D_800FDB90_ovl27[];
 
@@ -12,7 +12,7 @@ void func_800FB6AC_ovl27(u8* a0) {
     }
     if (--*(s16*)(a0 + 0x88) == 0) {
         a0[3] = 1;
-        if (g_player_character == 0 && g_armor_id == 3) {
+        if (g_Player.character == 0 && g_armor_id == 3) {
             *(s32*)(a0 + 0x50) = 0;
         } else {
             *(u8**)(a0 + 0x50) = D_800FDB90_ovl27;
@@ -21,14 +21,13 @@ void func_800FB6AC_ovl27(u8* a0) {
     }
 }
 
-extern s8 g_player_character;
 extern u8 g_armor_id;
 
 void func_800FB740_ovl27(u8* a0) {
     u8* p = *(u8**)(a0 + 0x7C);
 
     if (((s8*)p)[4] == 2) {
-        if (g_player_character != 0 || g_armor_id != 3) {
+        if (g_Player.character != 0 || g_armor_id != 3) {
             *(s32*)(a0 + 0x50) = 0;
             *(s16*)(a0 + 0x88) = 0x1E;
             a0[7]++;

@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
 
@@ -15,7 +16,6 @@ void func_800FBE60_ovl38(u8* arg0) {
 }
 
 extern void func_800FAC40_ovl38(void);
-extern s16 D_8009A0AE;
 
 void func_800FBEB8_ovl38(u8* a0) {
     u8* g = D_1F80004C.bytes;
@@ -27,7 +27,7 @@ void func_800FBEB8_ovl38(u8* a0) {
         return;
     }
     x = *(s16*)(a0 + 0xE);
-    y = D_8009A0AE;
+    y = g_Player.y_pos.i.hi;
     if (((x - y) < 0 ? (y - x) : (x - y)) >= 0x30) {
         a0[5] = 5;
         a0[6] = 0;

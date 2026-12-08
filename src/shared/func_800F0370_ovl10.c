@@ -6,7 +6,7 @@
 extern s32 func_8002E274(u8* a0, u8* a1);
 
 void func_800F0370_ovl10(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (g[0xF7] == 0) {
         animate_object(obj);

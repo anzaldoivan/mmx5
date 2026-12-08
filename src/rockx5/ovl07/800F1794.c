@@ -6,7 +6,7 @@
 /* Adapted from sozud/mmx4 @29b62af src/main/visuals/visual_13_ride_chaser_jet.c:ride_chaser_jet_init, AGPL-3.0; proven shared with X6 by exact signature 561f8a99cfb3 (see THIRD_PARTY.md). */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void func_800F1794_ovl07(X4_Obj* arg0) {
+void ride_chaser_jet_init_ovl07(X4_Obj* arg0) {
     arg0->state = 1;
     arg0->on_screen = 1;
     M2C_FIELD(arg0, s16*, 0x54) = 0xFF;
@@ -24,7 +24,7 @@ void func_800F1794_ovl07(X4_Obj* arg0) {
 extern u8 D_80100924_ovl07[16];
 void set_animation_frame(X4_Obj*, s32, s32);
 
-void func_800F17D4_ovl07(ObjFAF30* arg0) {
+void ride_chaser_jet_main_ovl07(ObjFAF30* arg0) {
     Obj5E5C* player;
     u8 animation;
     s16 previous_frame;

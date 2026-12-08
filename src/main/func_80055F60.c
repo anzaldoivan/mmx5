@@ -14,12 +14,12 @@ void func_80055F60(u8* a0) {
 
     if (func_8002D800(a0) == 0) {
         r = *(u8**)(a0 + 0x18);
-        g = g_Player;
+        g = (u8*)&g_Player;
         x = *(s16*)(g + 0xA);
         if (*(u16*)(r + 2) >= x && x >= *(u16*)(r + 0)) {
             x = *(s16*)(g + 0xE);
             if (*(u16*)(r + 6) >= x && x >= *(u16*)(r + 4)) {
-                d = D_8009A1F8.u;
+                d = background_objects.u;
                 d[0x47] = 2;
                 v = *(u16*)(*(u8**)(a0 + 0x18) + 8);
                 if (v != 0xFFFF) {
@@ -39,11 +39,11 @@ void func_80055F60(u8* a0) {
                 }
                 if (((s8*)a0)[2] & 0x80) {
                     D_800E92F8 = 1;
-                    clear_object_slot(a0, g);
+                    ZeroObjectState(a0, g);
                 }
             }
         }
     } else {
-        func_8002D760(a0);
+        despawn_object(a0);
     }
 }

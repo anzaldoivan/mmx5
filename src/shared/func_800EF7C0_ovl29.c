@@ -15,12 +15,10 @@ void func_800EF7C0_ovl29(ObjEF7C0* obj) {
     animate_object(obj);
 }
 
-extern s32 D_8009A0A8;
-
-void func_800EF82C_ovl29(ObjEF82C* self) {
+void spike_marl_roll_update_ovl29(ObjEF82C* self) {
     self->unk84 += 4;
-    if (self->unk84 < 0 ||
-        (self->unk15 == 0 ? D_8009A0A8 > self->x : D_8009A0A8 < self->x)) {
+    if (self->unk84 < 0 || (self->unk15 == 0 ? g_Player.x_pos.val > self->x
+                                             : g_Player.x_pos.val < self->x)) {
         self->unk28 = -0x1800;
         self->unk6 = 2;
     }

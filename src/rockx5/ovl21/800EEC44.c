@@ -18,11 +18,11 @@ void func_800EEC44_ovl21(u8* arg0) {
 
 #include "shared/func_800EEC94_ovl21.c"
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern void start_xa_bgm(s32, s32);
 
 void start_boss_intro_bgm_ovl21(Ovl45State* s) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         s->unk4 = 0;
         s->unk1++;
         start_xa_bgm(0x18, 0x7F);
@@ -35,7 +35,7 @@ void func_800EED08_ovl21(u8* a0) {
     u8* p;
 
     if (D_800D1F3C == 2) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s32*)(p + 0xC) += -0x88888;
         p[0x4C] = 1;
         *(s16*)(a0 + 4) += 1;
@@ -55,7 +55,7 @@ void func_800EED08_ovl21(u8* a0) {
 void func_800EED98_ovl21(u8* a0) {
     u8* p;
 
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0x8) += -0x40000;
     *(s32*)(p + 0xC) += -0x80000;
     *(s16*)(a0 + 4) += 1;
@@ -69,7 +69,7 @@ void func_800EED98_ovl21(u8* a0) {
 void func_800EEE00_ovl21(u8* a0) {
     u8* p;
 
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0x5C) += 0x2AAAA;
     *(s16*)(a0 + 4) += 1;
     if (*(s16*)(a0 + 4) >= 60) {
@@ -161,7 +161,7 @@ void func_800EF0B8_ovl21(u8* a0) {
 
     *(s16*)(a0 + 4) += 1;
     if (*(s16*)(a0 + 4) >= 9) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s32*)(p + 0x8) = 0x4000000;
         *(s32*)(p + 0xC) = 0;
         p[0x4C] = 1;

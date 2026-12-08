@@ -7,7 +7,6 @@
 
 s32 func_8002DFF8(void* arg0, s32 arg1, s32 arg2);
 void set_velocity_from_angle(void*, s32);
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
 
 void func_800EFC38_ovl03(X4_Obj* self) {
     ((void (*)())animate_object)();
@@ -19,10 +18,8 @@ void func_800EFC38_ovl03(X4_Obj* self) {
     M2C_FIELD(self, s32*, 0x90) = M2C_FIELD(self, u8*, 0x90) & 3;
     if (M2C_FIELD(self, u8*, 0x90) == 0) {
         set_velocity_from_angle(
-            self, func_8002DFF8(self, g_Player_as_X4_Obj.x_pos.val,
-                                g_Player_as_X4_Obj.y_pos.val) &
-                      0xFF);
+            self,
+            func_8002DFF8(self, g_Player.x_pos.val, g_Player.y_pos.val) & 0xFF);
     }
     move_object(self);
 }
-#undef g_Player_as_X4_Obj

@@ -4,7 +4,7 @@
 #include "mmx5/movement.h"
 
 extern s32 func_800439A8(u8* obj);
-extern void spawn_dash_burst(u8* obj);
+extern void player_spawn_dash_dust(u8* obj);
 
 void func_80036D2C(u8* obj) {
     if (func_800439A8(obj) != 0) {
@@ -17,7 +17,7 @@ void func_80036D2C(u8* obj) {
     } else {
         if (obj[0x45] & 0x40) {
             obj[0x45] &= 0x3F;
-            spawn_dash_burst(obj);
+            player_spawn_dash_dust(obj);
         }
         if (*(s8*)(obj + 0x45) & 0x80) {
             obj[0x45] &= 0x3F;
@@ -31,7 +31,7 @@ void func_80036D2C(u8* obj) {
 extern s32 func_800439A8(u8* obj);
 extern s32 func_800398E8(u8* obj);
 extern void func_8003AC44(u8* obj);
-extern void spawn_dash_burst(u8* obj);
+extern void player_spawn_dash_dust(u8* obj);
 
 void func_80036DD4(u8* obj) {
     if (func_800439A8(obj) != 0) {
@@ -45,7 +45,7 @@ void func_80036DD4(u8* obj) {
         func_8003AC44(obj);
     } else if (obj[0x45] & 0x40) {
         obj[0x45] &= 0x3F;
-        spawn_dash_burst(obj);
+        player_spawn_dash_dust(obj);
     }
 }
 

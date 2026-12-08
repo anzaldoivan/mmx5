@@ -22,13 +22,12 @@ void func_800FA4E8_ovl27(u8* obj) {
 
 /* func_800FA550_ovl27: hub match, decompdecomp workspace 814f8ac71 */
 
-extern s16 D_8009A0AE;
 void func_800FA550_ovl27(u8* obj) {
     if (*(s32*)(obj + 0x24) > 0) {
-        if (D_8009A0AE < *(s16*)(obj + 0xE)) {
+        if (g_Player.y_pos.i.hi < *(s16*)(obj + 0xE)) {
             goto done; // !FAKE: goto kept for the matching branch layout
         }
-    } else if (D_8009A0AE > *(s16*)(obj + 0xE)) {
+    } else if (g_Player.y_pos.i.hi > *(s16*)(obj + 0xE)) {
         goto done; // !FAKE: goto kept for the matching branch layout
     }
     *(s16*)(obj + 0x7C) = 0x50;
@@ -45,7 +44,7 @@ void func_800FA5C0_ovl27(u8* obj) {
     if (t == 0) {
         set_animation(obj, 0x19);
         *(s32*)(obj + 0x24) = 0;
-        if (D_8009A0AA < *(s16*)(obj + 0xA)) {
+        if (g_Player.x_pos.i.hi < *(s16*)(obj + 0xA)) {
             play_sound(2, 0x66, obj);
             *(s32*)(obj + 0x20) = -0x20000;
             obj[6]++;

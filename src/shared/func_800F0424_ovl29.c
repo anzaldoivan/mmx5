@@ -16,7 +16,7 @@ void func_800F0424_ovl29(u8* obj) {
     obj[6] = 1;
 }
 
-void func_800F0488_ovl29(u8* obj) {
+void jump_shooter_fire_ready_ovl29(u8* obj) {
     animate_object(obj);
     if (*(s8*)(obj + 0x45) != 0) {
         obj[6] = 2;

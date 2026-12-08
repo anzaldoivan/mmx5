@@ -4,7 +4,7 @@
 #include "mmx5/graphics.h"
 
 void func_800F83D0_ovl03(u8* p) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (((signed char*)g)[0xCA] != 0) {
         g[0xCA] = 0;

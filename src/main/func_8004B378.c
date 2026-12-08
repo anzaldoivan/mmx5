@@ -6,7 +6,7 @@ extern void func_8004B49C(u8* obj, u8* g);
 extern void func_8004B8E4(u8* obj, u8* g);
 
 void func_8004B378(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 hit;
     u8 t;
 
@@ -36,7 +36,7 @@ void func_8004B378(u8* obj) {
             goto second; // !FAKE: goto kept for the matching branch layout
         }
     }
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
     return;
 first: // !FAKE: label kept for the matching branch layout
     func_8004B49C(obj, g);

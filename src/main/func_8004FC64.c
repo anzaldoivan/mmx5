@@ -3,7 +3,6 @@
 #include "addr.h"
 
 extern X4_Obj* find_free_visual_obj(void);
-extern u8 D_8009A0B4;
 
 void func_8004FC64(X4_Obj* arg0) {
     X4_Obj* obj;
@@ -13,7 +12,7 @@ void func_8004FC64(X4_Obj* arg0) {
         obj->active = 0x21;
         obj->id = 3;
         obj->unk2 = 1;
-        obj->bg_offset = D_8009A0B4;
+        obj->bg_offset = g_Player.bg_offset;
         obj->state = 0;
         obj->unk5 = 0;
         obj->unk6 = 0;

@@ -1,9 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A16D;
-extern s32 g_player_parts;
-
 void play_hit_sound(u8* a0, s32 a1);
 
 s32 func_80031F60(u8* a0, u8* a1) {
@@ -40,7 +37,7 @@ s32 func_80031F60(u8* a0, u8* a1) {
     case 61:
     case 62:
         if (((s8*)a0)[0x63] != 7) {
-            D_8009A16D = 1;
+            g_Player.unkCD = 1;
         }
         break;
     }
@@ -58,7 +55,7 @@ s32 func_80031F60(u8* a0, u8* a1) {
     }
     dmg = ((s8*)tbl)[idx * 2 + 1];
     if (dmg != 0) {
-        if (g_player_parts & 0x100) {
+        if (g_Player.parts & 0x100) {
             switch (idx) {
             case 0:
             case 9:
@@ -72,7 +69,7 @@ s32 func_80031F60(u8* a0, u8* a1) {
                 dmg++;
                 break;
             }
-        } else if (g_player_parts & 0x4000) {
+        } else if (g_Player.parts & 0x4000) {
             switch (idx) {
             case 24:
             case 25:

@@ -9,11 +9,11 @@ void func_800F40C0_ovl04(u8* obj) {
     animate_object(obj);
     if (func_80044DE0() == 0 && *(s8*)(obj + 0x45) == 1) {
         if (D_800D1C00_as_Glb800F3EA0.unkC != 0xC) {
-            D_8009A1F8.bg3EA0.unk26 = 0x1550;
-            D_8009A1F8.bg3EA0.unk24 = 0x1590;
+            background_objects.bg3EA0.unk26 = 0x1550;
+            background_objects.bg3EA0.unk24 = 0x1590;
         } else {
-            D_8009A1F8.bg3EA0.unk26 = 0x440;
-            D_8009A1F8.bg3EA0.unk24 = 0x480;
+            background_objects.bg3EA0.unk26 = 0x440;
+            background_objects.bg3EA0.unk24 = 0x480;
         }
         if (*(s8*)(obj + 0x5C) < D_800D1C00_as_Glb800F3EA0.unkA2) {
             if (--*(s16*)(obj + 0x7C) == 0) {

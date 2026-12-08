@@ -26,7 +26,7 @@ extern u8 D_800F8BB0_ovl26[];
 extern void* D_800F8C44_ovl26[];
 
 void func_800EEE34_ovl26(u8* a0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (g[0xF7] == 0) {
         ((void (*)(u8*))D_800F8C44_ovl26[((s8*)a0)[5]])(a0);

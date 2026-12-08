@@ -4,7 +4,7 @@
 
 extern void func_80027288(void);
 extern void func_80017D88(void);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002D004(void);
 extern void func_8002CF20(void);
 extern void read_dat_file(s32, s32);
@@ -20,7 +20,7 @@ void start_demo(u8* a0) {
     D_8009A426 = 1;
     func_80027288();
     func_80017D88();
-    silence_sound(0xFF, 0);
+    stop_sound(0xFF, 0);
     func_8002C50C();
     func_8002D004();
     func_8002CF20();
@@ -83,16 +83,16 @@ void func_8001E95C(u8* arg0) {
     func_800272B4();
 }
 
-#define g_Player_as_s8 ((s8*)g_Player)
+#define g_Player_as_s8 ((s8*)&g_Player)
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern void start_fade_out(s8 arg);
 extern s32 func_80023728(void);
 extern void run_demo_frame(void);
 extern void func_800272B4(void);
 
 void func_8001EA54(u8* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         arg0[0xD] = 0;
     }
     if (--*(s16*)(arg0 + 4) == 0 || g_Player_as_s8[0] == 0 ||
@@ -110,7 +110,7 @@ void func_8001EA54(u8* arg0) {
 
 extern void func_80027288(void);
 extern void func_80017D88(void);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002D004(void);
 extern void func_8002CF20(void);
 extern void func_800272B4(void);
@@ -123,7 +123,7 @@ void func_8001EAFC(u8* obj) {
         p[6] = 0;
         func_80027288();
         func_80017D88();
-        silence_sound(0xFF, 0);
+        stop_sound(0xFF, 0);
         func_8002C50C();
         func_8002D004();
         func_8002CF20();

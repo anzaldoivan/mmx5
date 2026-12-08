@@ -14,9 +14,9 @@ void func_80053E3C(u8* obj, u8 arg1, u8 arg2) {
     s8 t;
     u8 v;
 
-    hi = g_Player[0x5C] & 0x80;
-    if ((g_Player[0x5C] & 0x7F) <
-        (s8)D_800D1C00_as_Gm1C00.lim[*(s8*)(g_Player + 2)]) {
+    hi = g_Player.hp.u & 0x80;
+    if ((g_Player.hp.u & 0x7F) <
+        (s8)D_800D1C00_as_Gm1C00.lim[g_Player.character]) {
         func_800545DC(1);
         obj[0x83] = arg1;
         obj[0x84] = 2;
@@ -27,7 +27,7 @@ void func_80053E3C(u8* obj, u8 arg1, u8 arg2) {
     } else {
         obj[4] = 3;
     }
-    b = g_Player;
+    b = (u8*)&g_Player;
     c = &D_800D1C00_as_Gm1C00;
     v = c->lim[*(s8*)(b + 2)];
     if (!((b[0x5C] & 0x7F) < (s8)v)) {

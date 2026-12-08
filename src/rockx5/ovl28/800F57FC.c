@@ -21,7 +21,6 @@ void func_800F57FC_ovl28(u8* obj) {
 #undef G
 
 extern u8 D_800FE198_ovl28[][3];
-extern s32 D_8009A0A8;
 extern void func_800F6A8C_ovl28(u8* obj);
 extern s32 player_spawn_dash_spark(void* arg0);
 
@@ -44,7 +43,7 @@ void func_800F5884_ovl28(u8* obj) {
     *(s32*)(obj + 0x24) = 0;
     *(s32*)(obj + 0x2C) = 0;
     *(s16*)(obj + 0x7C) = 0x1E;
-    if (*(s32*)(obj + 0x8) < D_8009A0A8) {
+    if (*(s32*)(obj + 0x8) < g_Player.x_pos.val) {
         *(s32*)(obj + 0x20) = 0x68000;
         obj[0x15] = 0x40;
     } else {

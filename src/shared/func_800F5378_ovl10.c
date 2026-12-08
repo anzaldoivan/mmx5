@@ -11,7 +11,7 @@ void func_800F5378_ovl10(u8* obj) {
     u8* p;
     u8* q;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s16*)(p + 0xA) < *(s16*)(obj + 0xA)) {
         obj[0x15] = 0;
         off = 0x400000;
@@ -19,7 +19,7 @@ void func_800F5378_ovl10(u8* obj) {
         obj[0x15] = 0x40;
         off = 0xFFC00000;
     }
-    q = g_Player;
+    q = (u8*)&g_Player;
     d = ABS(*(s32*)(q + 8) + off - *(s32*)(obj + 8));
     *(s32*)(obj + 0x28) = 0;
     *(s32*)(obj + 0x24) = 0x64000;

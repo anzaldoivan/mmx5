@@ -9,7 +9,7 @@ extern u8 D_8007B478[];
 extern u8 D_80076F94[];
 
 void func_80046AA8(u8* o) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8* sp;
     s32 off;
 
@@ -43,7 +43,7 @@ void func_80046AA8(u8* o) {
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 void func_80046B8C(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 t;
 
     *(u16*)(obj + 0xA) = *(u16*)(g + 0xA);
@@ -72,10 +72,10 @@ void func_80046C50(u8* obj) {
     u8* p;
 
     if (((s8*)obj)[2] == 0) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         p[0x98]--;
         p[0x99]--;
         p[0xA6]--;
     }
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

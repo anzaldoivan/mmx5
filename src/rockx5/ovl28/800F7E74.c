@@ -39,7 +39,7 @@ void func_800F7E74_ovl28(u8* o) {
     }
     x = *(s16*)(o + 0xA);
     e = *(u16*)(*(u8**)(o + 0x7C) + 0xE) - 0xA;
-    g = g_Player;
+    g = (u8*)&g_Player;
     *(u16*)(o + 0xE) = e;
     ang = (*(s16*)(g + 0xA) >= x) << 6;
     if (o[0x15] == ang) {
@@ -104,11 +104,11 @@ void func_800F8040_ovl28(u8* o) {
     st = *(s8*)(o + 5);
     switch (st) {
     case 0:
-        g = g_Player;
+        g = (u8*)&g_Player;
         dx = (*(s16*)(g + 0xA) - *(s16*)(o + 0xA) < 0)
                  ? *(s16*)(o + 0xA) - *(s16*)(g + 0xA)
                  : *(s16*)(g + 0xA) - *(s16*)(o + 0xA);
-        g2 = g_Player;
+        g2 = (u8*)&g_Player;
         dy = (*(s16*)(g2 + 0xE) - *(s16*)(o + 0xE) >= 0)
                  ? *(s16*)(g2 + 0xE) - *(s16*)(o + 0xE)
                  : *(s16*)(o + 0xE) - *(s16*)(g2 + 0xE);
@@ -124,13 +124,13 @@ void func_800F8040_ovl28(u8* o) {
         break;
     case 1:
         if (++*(u32*)(o + 0x8C) == 0x78) {
-            g3 = g_Player;
+            g3 = (u8*)&g_Player;
             if (*(s16*)(g3 + 0xA) < *(s16*)(o + 0xA)) {
                 o[0x15] = 0;
             } else {
                 o[0x15] = 0x40;
             }
-            g4 = g_Player;
+            g4 = (u8*)&g_Player;
             ang = ratan2(*(s16*)(g4 + 0xE) - *(s16*)(o + 0xE),
                          *(s16*)(g4 + 0xA) - *(s16*)(o + 0xA));
             *(s32*)(o + 0x20) = rcos(ang) << 6;

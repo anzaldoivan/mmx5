@@ -15,7 +15,7 @@ Unchanged:
 - the healing / negative-damage branch
 - 0x7F instant kill
 - the difficulty scale (applied before the halving, as before)
-- crush damage (`D_8009A199`, `func_800389E8`): does not go through the scaler, not in v1
+- crush damage (`g_Player.unkF9`, `func_800389E8`): does not go through the scaler, not in v1
 
 Files:
 - `main/func_80031670.c`: replaces `src/main/func_80031670.c` in a patched build

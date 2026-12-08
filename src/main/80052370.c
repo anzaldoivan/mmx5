@@ -9,7 +9,7 @@
 #define NULL ((void*)0)
 extern u16 D_8007BABC[8];
 
-void func_80052370(struct X4_QuadObj* arg0) {
+void ready_line_sweep(struct X4_QuadObj* arg0) {
     u16* verts;
     Ent3CC* temp_s1;
     X4_Obj* misc_obj;
@@ -33,7 +33,7 @@ void func_80052370(struct X4_QuadObj* arg0) {
         M2C_FIELD(arg0, s32*, 0x3C) = 0;
         M2C_FIELD(arg0, s32*, 0x40) = 0;
         M2C_FIELD(arg0, s32*, 0x44) = 0;
-        func_80052BA0(arg0);
+        ready_line_move(arg0);
         return;
     case 1:
         temp_s1 = M2C_FIELD(arg0, Ent3CC**, 0x58);
@@ -64,7 +64,7 @@ void func_80052370(struct X4_QuadObj* arg0) {
             M2C_FIELD(arg0, s8*, 0x5) = 2;
             return;
         }
-        func_80052BA0(arg0);
+        ready_line_move(arg0);
         return;
     case 2:
         temp_s1 = M2C_FIELD(arg0, Ent3CC**, 0x58);
@@ -205,7 +205,7 @@ void func_80052534(u8* p) {
 extern u16 D_8007BC20[];
 extern u8 D_8007BC6C[];
 
-void func_80052868(struct X4_QuadObj* arg0) {
+void ready_line_streak(struct X4_QuadObj* arg0) {
     u16* p;
     s32 n;
     u8* t;
@@ -262,7 +262,7 @@ void func_80052868(struct X4_QuadObj* arg0) {
             break;
         }
     call:
-        func_80052BA0(arg0);
+        ready_line_move(arg0);
         break;
     case 2:
         ((u8*)M2C_FIELD(arg0, void**, 0x58))[0x14]--;

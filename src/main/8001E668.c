@@ -3,13 +3,13 @@
 
 void func_80027288(void);
 void func_80017D88(void);
-void silence_sound(s32, s32);
+void stop_sound(s32, s32);
 void func_8002D004(void);
 
 void func_8001E668(void) {
     func_80027288();
     func_80017D88();
-    silence_sound(0xFF, 0);
+    stop_sound(0xFF, 0);
     func_8002C50C();
     func_8002D004();
 }
@@ -37,10 +37,10 @@ void func_8001E6AC(void) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_8001E6F0(void* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         M2C_FIELD(arg0, s8*, 0xD) = 0;
         M2C_FIELD(arg0, u8*, 1) = (u8)(M2C_FIELD(arg0, u8*, 1) + 1);
     }
@@ -49,18 +49,18 @@ void func_8001E6F0(void* arg0) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void silence_sound(s32, s32);
+void stop_sound(s32, s32);
 void func_80017D88(void);
 void func_80027288(void);
 void func_8002D004(void);
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_8001E71C(void* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         M2C_FIELD(arg0, s8*, 0xD) = 1;
         func_80027288();
         func_80017D88();
-        silence_sound(0xFF, 0);
+        stop_sound(0xFF, 0);
         func_8002C50C();
         func_8002D004();
         M2C_FIELD(arg0, s8*, 1) = 0;

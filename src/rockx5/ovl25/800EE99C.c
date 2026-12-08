@@ -39,9 +39,9 @@ void func_800EE99C_ovl25(u8* arg0) {
     init_checkpoint_positions();
     func_8002906C();
     func_80027238();
-    D_8009A1F8.u[3] = 0;
-    D_8009A1F8.u[0x57] = 1;
-    D_8009A1F8.u[0xAB] = 0;
+    background_objects.u[3] = 0;
+    background_objects.u[0x57] = 1;
+    background_objects.u[0xAB] = 0;
     D_800C9310.b |= 1;
     src = D_1F800028 + 0xA00;
     D_800F0CF4_ovl25_as_Blk200 = *(Blk200*)src;
@@ -70,7 +70,7 @@ void func_800EE99C_ovl25(u8* arg0) {
 #undef D_800F1CF4_ovl25_as_Blk200
 #undef D_800F20F4_ovl25_as_Blk200
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern u8 D_800D1F3C;
 extern u8 D_8009A2A3;
 extern u8 D_800F0EF4_ovl25[];
@@ -83,7 +83,7 @@ extern u8 D_800F22F4_ovl25[];
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800EEE48_ovl25(u8* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         if (((s8*)arg0)[2] == 0) {
             if (D_800D1F3C == 2) {
                 arg0[2]++;

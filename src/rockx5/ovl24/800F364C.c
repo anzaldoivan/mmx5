@@ -60,7 +60,7 @@ void func_800F3754_ovl24(u8* arg0) {
     }
 }
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 void func_8001E6AC(void);
 void func_80012EAC(void);
 
@@ -69,7 +69,7 @@ void func_800F37EC_ovl24(u8* a0) {
     u8* p;
     u8 v;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         if (((s8*)a0)[3] == 0) {
             v = a0[0x194];
             if (v == 0xFF) {

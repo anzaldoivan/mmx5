@@ -4,10 +4,8 @@
 #include "addr.h"
 #include "mmx5/object.h"
 
-extern u8 g_player_facing;
-
 void func_800FB550_ovl38(u8* obj) {
-    start_player_event(0x14, g_player_facing);
+    start_player_event(0x14, g_Player.facing);
     obj[5]++;
     *(u16*)(obj + 0x42) &= 0x7FFF;
     set_animation(obj, 0x13);
@@ -60,8 +58,6 @@ void func_800FB5C8_ovl38(u8* obj) {
 #undef U16
 #undef S8
 
-extern u8 g_player_no_damage;
-
 #define S16(p, o) (*(s16*)((p) + (o)))
 #define U16(p, o) (*(u16*)((p) + (o)))
 #define S8(p, o) (*(signed char*)((p) + (o)))
@@ -84,7 +80,7 @@ void func_800FB6D0_ovl38(u8* obj) {
         g = g_playthrough_state.u;
         g[0x24] = 0;
         *(s32*)(g + 0x20) = 0;
-        g_player_no_damage = 0;
+        g_Player.no_damage = 0;
         obj[5]++;
     }
 }
@@ -93,13 +89,13 @@ void func_800FB6D0_ovl38(u8* obj) {
 #undef S8
 
 #define D_800EEBA0_ovl00 func_800FB788_ovl38
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
 
 #define D_800EEBA0_ovl00 func_800FB7A8_ovl38
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

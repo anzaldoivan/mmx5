@@ -37,7 +37,7 @@ void func_800F82C0_ovl28(u8* o) {
     }
     x = *(s16*)(o + 0xA);
     e = *(u16*)(*(u8**)(o + 0x7C) + 0xE);
-    g = g_Player;
+    g = (u8*)&g_Player;
     *(u16*)(o + 0xE) = e;
     ang = (*(s16*)(g + 0xA) >= x) << 6;
     if (o[0x15] == ang) {

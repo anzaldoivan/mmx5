@@ -4,7 +4,6 @@
 #include "mmx5/graphics.h"
 
 extern s32 func_8002D800(u8* a0);
-extern u8 g_player_dark_hold_state;
 
 void func_800EF848_ovl09(u8* o) {
     u8* c;
@@ -15,10 +14,10 @@ void func_800EF848_ovl09(u8* o) {
 
     p = *(u8**)(o + 0x7C);
     if (*(s8*)(p + 4) == 2 || *(s8*)(p + 7) == 0) {
-        clear_object_slot(o);
+        ZeroObjectState(o);
         return;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         c = func_8002D1A4();
         if (c != 0) {
             a = *(s16*)(o + 0xE);
@@ -65,7 +64,7 @@ void func_800EF848_ovl09(u8* o) {
     }
     damage_player(o);
     if (func_8002D800(o) == 0) {
-        func_8002D89C(o);
+        is_on_screen(o);
         return;
     }
     o[4] = 2;

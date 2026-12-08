@@ -531,13 +531,13 @@ address	image	kind	size	verdict	cite	rows
 0x80039BA8	main	function	-	provisional	-	18
 0x80039BF0	main	function	-	provisional	-	36
 0x8003A1FC	main	function	204	provisional	-	52
-0x8003A9AC	main	function	160	agree	src/main/land_player.c:15	39
+0x8003A9AC	main	function	160	agree	src/main/player_enter_land.c:15	39
 0x8003ABD0	main	function	116	provisional	src/main/dash/player_enter_air_dash.c:6	28
 0x8003AC44	main	function	84	provisional	-	21
 0x8003AC98	main	function	88	provisional	-	23
 0x8003AE20	main	data	-	disagree	-	1
 0x8003AE80	main	function	112	provisional	-	25
-0x8003B28C	main	function	88	agree	src/main/start_player_beam_out.c:17	21
+0x8003B28C	main	function	88	agree	src/main/player_enter_beam_out.c:17	21
 0x8003B33C	main	function	-	provisional	-	1
 0x8003B65C	main	function	464	provisional	-	111
 0x8003B670	main	data	-	disagree	-	1
@@ -551,7 +551,7 @@ address	image	kind	size	verdict	cite	rows
 0x8003CFA8	main	function	-	provisional	-	1
 0x8003D0A0	main	function	128	provisional	src/main/graphics/set_stand_animation_by_hp.c:5	33
 0x8003D120	main	function	224	provisional	-	57
-0x8003D200	main	function	80	agree	src/main/spawn_dash_burst.c:9	21
+0x8003D200	main	function	80	agree	src/main/player_spawn_dash_dust.c:9	21
 0x8003D29C	main	function	40	agree	src/main/start_player_event.c:10	11
 0x8003D3A8	main	function	136	provisional	src/main/weapon/player_spawn_weapon.c:8	35
 0x8003D5E0	main	function	168	agree	src/main/load_player_armor.c:12	39

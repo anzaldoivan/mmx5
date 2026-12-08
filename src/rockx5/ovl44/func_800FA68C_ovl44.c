@@ -9,7 +9,7 @@ void func_800FA68C_ovl44(u8* arg0) {
 
     if (D_80091C44 == 0) {
         play_sound(2, 0x4B, 0);
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0xB6) = 0x100;
         p[0xF4] = 1;
         open_message_box(0x14, 0xFF, 0);

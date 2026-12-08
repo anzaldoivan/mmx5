@@ -17,7 +17,7 @@ void func_800FB07C_ovl39(u8* p) {
 
     *(u16*)(p + 0x42) &= 0x7FFF;
     D_800FECAC_ovl39[((s8*)p)[5]](p);
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (((s8*)g)[2] != 0) {
         r = func_80031DD0(p);
     } else {
@@ -46,7 +46,7 @@ void func_800FB07C_ovl39(u8* p) {
         }
     }
     func_8002D9EC(p, 0x60, 0x60);
-    h = g_Player;
+    h = (u8*)&g_Player;
     if (h[0xF8] == 0) {
         func_8003240C(p);
     }
@@ -83,7 +83,7 @@ void func_800FB1DC_ovl39(u8* a0) {
         if ((*(u8**)(a0 + 0x7C))[0x8C] == 0) {
             (*(u8**)(a0 + 0x7C))[0x8C] = (random_byte() & 1) + 2;
         }
-        clear_object_slot(a0);
+        ZeroObjectState(a0);
         return;
     }
     q = a0 + 0x7C;

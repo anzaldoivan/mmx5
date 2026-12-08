@@ -237,7 +237,7 @@ void func_800F80CC_ovl04(u8* obj) {
         p[0x28] = 0;
         p[0x29] = 0;
         p[0x2B] = 0;
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         *(s32*)(obj + 0x84) = 0;
         obj[0x8C] = 0;
         obj[0x90] = 0x40;

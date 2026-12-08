@@ -14,7 +14,7 @@ extern u8 D_800774FC[];
 #endif
 
 void func_8004C10C(u8* arg0) {
-    u8* src = g_Player;
+    u8* src = (u8*)&g_Player;
 
     *(s32*)(arg0 + 0x38) = *(s32*)(src + 0x38);
     *(s32*)(arg0 + 0x3C) = *(s32*)(src + 0x3C);

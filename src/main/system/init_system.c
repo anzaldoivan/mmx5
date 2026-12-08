@@ -12,7 +12,7 @@ extern void SetGeomScreen(s32);
 extern void InitCARD(s32);
 extern void StartCARD(void);
 extern void _bu_init(void);
-extern void func_8001D220(void);
+extern void InitMemcards(void);
 extern void PadInitDirect(u8*, u8*);
 extern void PadStartCom(void);
 extern void func_80015FAC(void);
@@ -69,7 +69,7 @@ void init_system(void) {
     env = D_800C933C;
     disp0 = env - 0x14;
     _bu_init();
-    func_8001D220();
+    InitMemcards();
     PadInitDirect(D_800D51A0, D_800D50F0);
     PadStartCom();
     func_80015FAC();

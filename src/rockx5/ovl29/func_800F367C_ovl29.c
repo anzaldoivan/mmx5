@@ -8,7 +8,7 @@ void func_800F367C_ovl29(u8* obj) {
     u32 r;
     u8 b;
 
-    if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+    if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
         obj[0x15] = 0;

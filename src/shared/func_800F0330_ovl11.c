@@ -11,7 +11,7 @@ void func_800F0330_ovl11(u8* arg0) {
     u8* p;
     s32 r;
 
-    if ((g_Player[0x5C] & 0x7F) && func_8002E804(arg0, g_Player)) {
+    if ((g_Player.hp.u & 0x7F) && func_8002E804(arg0, (u8*)&g_Player)) {
         arg0[5] = 0;
         p = g_playthrough_state.u;
         if ((signed char)++p[0x45] >= 10) {

@@ -37,7 +37,7 @@ void func_8004C620(u8* arg0) {
         }
         animate_object(arg0);
         if (FX(arg0, s8, 0x4) >= 0x29) {
-            clear_object_slot(arg0);
+            ZeroObjectState(arg0);
             return;
         }
     }

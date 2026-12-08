@@ -3,7 +3,7 @@
 #include "mmx5/graphics.h"
 #include "addr.h"
 
-void func_800F2D48_ovl11(u8* obj) {
+void train_soldier_shoot_aim_ovl11(u8* obj) {
     u8 flags;
 
     animate_object(obj);

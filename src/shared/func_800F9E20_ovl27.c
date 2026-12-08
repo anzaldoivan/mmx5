@@ -4,6 +4,6 @@
 
 void func_800F9E20_ovl27(void* arg0) {
     if (--*(s16*)((u8*)arg0 + 0x7C) == 0) {
-        clear_object_slot();
+        ZeroObjectState();
     }
 }

@@ -25,7 +25,7 @@ void func_80034140(u8* obj) {
         p = q + idx;
         v = *p & 0x7F;
         if (v != 0) {
-            u8* x = g_Player;
+            u8* x = (u8*)&g_Player;
             s32 t = x[0x5C];
             s32 lim;
             idx = v - 1;
@@ -40,7 +40,7 @@ void func_80034140(u8* obj) {
                 play_sound(0, 0x17, 0);
             }
         } else {
-            u8* x = g_Player;
+            u8* x = (u8*)&g_Player;
             s32 lim = ((D1C00*)base)->unk47[((s8*)x)[2]];
             if (((s8*)x)[0x5C] != lim) {
                 idx = (s8)((x[0x5C] & 0x7F) + 1);
@@ -71,7 +71,7 @@ void func_80034140(u8* obj) {
         p2 = q2 + idx;
         v2 = *p2 & 0x7F;
         if (v2 != 0) {
-            u8* x2 = g_Player;
+            u8* x2 = (u8*)&g_Player;
             s32 t2 = x2[0x5C];
             s32 lim2;
             s32 hi;
@@ -114,7 +114,7 @@ void func_8003432C(u8* obj) {
         flag = 0;
         if (*(s32*)(obj + 0x34) != 0) {
             for (i = 0; i < 9; i++) {
-                b = g_Player;
+                b = (u8*)&g_Player;
                 p = (s16*)(b + 0xA8) + i;
                 if (*p >= *(s16*)(b + 0x148)) {
                     *p = *(s16*)(b + 0x148);
@@ -142,7 +142,7 @@ void func_8003432C(u8* obj) {
         }
         i = 0;
         if (g_playthrough_state.u[0x78] & 0x7F) {
-            b = g_Player;
+            b = (u8*)&g_Player;
             for (p = (s16*)(b + 0xA8); i < 9; i++, p++) {
                 if (!(*p < *(s16*)(b + 0x148))) {
                     *p = *(s16*)(b + 0x148);
@@ -188,7 +188,7 @@ extern void func_80011FD4(s8 arg0, s8 arg1);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern u16 D_800733C4[][6];
 extern u8* D_800E9538[];
 
@@ -215,7 +215,7 @@ void func_80034508(u8* obj) {
         func_800272DC();
         return;
     case 1:
-        if (D_8009A424 != 0) {
+        if (g_fade_dir != 0) {
             func_800272DC();
         } else {
             func_800183E8();
@@ -238,7 +238,7 @@ void func_80034508(u8* obj) {
                 D_800E9538[i][0] = 1;
                 D_800E9538[i][1] = 0xB;
                 D_800E9538[i][0x36] = 0xFF;
-                if ((s8)g_Player[2] != 0) {
+                if (g_Player.character != 0) {
                     *(s16*)(D_800E9538[i] + 0x34) = 0x1F;
                 } else {
                     *(s16*)(D_800E9538[i] + 0x34) = 0x7C00;
@@ -264,13 +264,13 @@ void func_80034508(u8* obj) {
         func_800231B4();
         return;
     case 3:
-        if (D_8009A424 == 0) {
+        if (g_fade_dir == 0) {
             obj[6]++;
         }
         func_800231B4();
         D_800C9310.b |= 1;
-        if (g_Player[0xF7] == 2) {
-            g_Player[0xF7] = 1;
+        if (g_Player.dark_hold_state == 2) {
+            g_Player.dark_hold_state = 1;
         }
         func_8002C2C0();
         func_8002BD8C();
@@ -309,8 +309,8 @@ void func_80034508(u8* obj) {
         func_80011FD4(g_playthrough_state.u[0x1B8],
                       g_playthrough_state.u[0x1B9]);
         func_800231B4();
-        if (g_Player[0xF7] == 2) {
-            g_Player[0xF7] = 1;
+        if (g_Player.dark_hold_state == 2) {
+            g_Player.dark_hold_state = 1;
         }
         func_8002C2C0();
         func_8002BD8C();
@@ -321,8 +321,8 @@ void func_80034508(u8* obj) {
             obj[6]++;
         }
         func_800231B4();
-        if (g_Player[0xF7] == 2) {
-            g_Player[0xF7] = 1;
+        if (g_Player.dark_hold_state == 2) {
+            g_Player.dark_hold_state = 1;
         }
         func_8002C2C0();
         func_8002BD8C();
@@ -331,15 +331,15 @@ void func_80034508(u8* obj) {
     case 6:
         for (i = 0; i < 4; i++) {
             if (D_800E9538[i] != 0) {
-                clear_object_slot(D_800E9538[i]);
+                ZeroObjectState(D_800E9538[i]);
             }
         }
         g_playthrough_state.u[1] = 0;
         obj[4] = 0;
         obj[5] = 0;
         func_800231B4();
-        if (g_Player[0xF7] == 2) {
-            g_Player[0xF7] = 1;
+        if (g_Player.dark_hold_state == 2) {
+            g_Player.dark_hold_state = 1;
         }
         func_8002C2C0();
         func_8002BD8C();

@@ -7,13 +7,13 @@ void func_800FA004_ovl49(u8* arg0) {
     u8* p;
 
     if (++*(u16*)(arg0 + 6) & 1) {
-        u8* p1 = D_8009A1F8.u;
+        u8* p1 = background_objects.u;
         *(s16*)(p1 + 0xB6) = random_byte() % 5 + 0x104;
     } else {
-        u8* p2 = D_8009A1F8.u;
+        u8* p2 = background_objects.u;
         *(s16*)(p2 + 0xB6) = 0x100;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0x5C) += 0xAAAAA;
     if (++*(s16*)(arg0 + 4) >= 0x1E) {
         *(s32*)(p + 0x5C) = 0x2000000;

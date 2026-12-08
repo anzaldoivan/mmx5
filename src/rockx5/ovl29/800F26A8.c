@@ -14,7 +14,7 @@ void func_800F26BC_ovl29(u8* arg0) {
     s32 v;
 
     if (*(s16*)(arg0 + 0x7C) == 0) {
-        set_velocity_from_angle(arg0, func_8002E024(arg0, g_Player));
+        set_velocity_from_angle(arg0, func_8002E024(arg0, (u8*)&g_Player));
         if (arg0[0x15] == 0) {
             v = *(s32*)(arg0 + 0x20);
             if (v < 0) {

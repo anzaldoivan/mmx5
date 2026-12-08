@@ -36,8 +36,8 @@ void func_800F1108_ovl06(u8* arg0) {
         }
         set_animation(arg0, 8);
         if (arg0[0x8D] == 0) {
-            g_Player[0xD8] = 0x3F;
-            g_Player[6] = 0;
+            g_Player.unkD8 = 0x3F;
+            g_Player.action_step = 0;
         }
         play_sound(5, 7, 0);
     }
@@ -79,8 +79,8 @@ void func_800F12E8_ovl06(u8* arg0) {
         if (*(u16*)(arg0 + 0x88) & 8) {
             set_animation(arg0, 9);
             if (arg0[0x8D] == 0) {
-                g_Player[0xD8] = 0x33;
-                g_Player[6] = 0;
+                g_Player.unkD8 = 0x33;
+                g_Player.action_step = 0;
             }
             if (arg0[0x86] < 3) {
                 o = func_8002D078();
@@ -197,8 +197,8 @@ void func_800F1630_ovl06(u8* arg0) {
         *(s32*)(arg0 + 0x24) = 0;
         set_animation(arg0, 0xC);
         if (arg0[0x8D] == 0) {
-            g_Player[0xD8] = 0x2F;
-            g_Player[6] = 0;
+            g_Player.unkD8 = 0x2F;
+            g_Player.action_step = 0;
         }
         play_sound(5, 2, 0);
     }
@@ -210,7 +210,7 @@ void func_800F1630_ovl06(u8* arg0) {
         }
     } else {
         flag = 1;
-        if (g_player_hp.s != -0x80) {
+        if (g_Player.hp.s != -0x80) {
         clear:
             flag = 0;
         }
@@ -315,8 +315,8 @@ void func_800F1838_ovl06(u8* arg0) {
             }
             set_animation(arg0, 10);
             if (arg0[0x8D] == 0) {
-                g_Player[0xD8] = 0x37;
-                g_Player[6] = 0;
+                g_Player.unkD8 = 0x37;
+                g_Player.action_step = 0;
             }
         } else if (arg0[0x86] < 3) {
             o = func_8002D078();
@@ -401,8 +401,8 @@ void func_800F1C0C_ovl06(u8* obj) {
         *(s16*)(obj + 0x98) = 0x160;
         set_animation(obj, 0xD);
         if (obj[0x8D] == 0) {
-            g_Player[0xD8] = 0x3C;
-            g_Player[6] = 0;
+            g_Player.unkD8 = 0x3C;
+            g_Player.action_step = 0;
         }
         obj[0x87] = 0;
         play_sound(5, 5, 0);
@@ -416,7 +416,7 @@ void func_800F1C0C_ovl06(u8* obj) {
             goto zero; // !FAKE: goto kept for the matching branch layout
         }
         hit = 1;
-    } else if (g_player_hp.s == -0x80) {
+    } else if (g_Player.hp.s == -0x80) {
         hit = 1;
     } else {
     zero:
@@ -502,7 +502,7 @@ static inline s32 func_800F1DD8_ovl06_test(u8* obj) {
         if (*(u16*)(obj + 0x8A) & 0x80) {
             return 1;
         }
-    } else if (g_player_hp.s == -0x80) {
+    } else if (g_Player.hp.s == -0x80) {
         return 1;
     }
     return 0;
@@ -552,8 +552,8 @@ void func_800F1DD8_ovl06(u8* obj) {
             }
             set_animation(obj, 0xB);
             if (obj[0x8D] == 0) {
-                g_Player[0xD8] = 0x3D;
-                g_Player[6] = 0;
+                g_Player.unkD8 = 0x3D;
+                g_Player.action_step = 0;
             }
         } else if (obj[0x86] < 3) {
             p = func_8002D078();
@@ -597,15 +597,15 @@ void func_800F1DD8_ovl06(u8* obj) {
                     }
                     set_animation(obj, 0xB);
                     if (obj[0x8D] == 0) {
-                        g_Player[0xD8] = 0x3D;
-                        g_Player[6] = 0;
+                        g_Player.unkD8 = 0x3D;
+                        g_Player.action_step = 0;
                     }
                     return;
                 }
                 set_animation(obj, 0xD);
                 if (obj[0x8D] == 0) {
-                    g_Player[0xD8] = 0x3C;
-                    g_Player[6] = 0;
+                    g_Player.unkD8 = 0x3C;
+                    g_Player.action_step = 0;
                 }
                 if (obj[0x86] < 3) {
                     p = func_8002D078();

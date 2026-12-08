@@ -55,10 +55,10 @@ void func_8004CFCC(u8* obj) {
             }
         }
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
-void func_8004D174(u8* obj) {
+void menu_text_cursor(u8* obj) {
     u8* p;
 
     if (*(s8*)(obj + 2) == -1) {
@@ -69,7 +69,7 @@ void func_8004D174(u8* obj) {
         }
         animate_object(obj);
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 extern u8 D_8009A427;
@@ -80,7 +80,7 @@ void func_8004D1F4(u8* a0) {
     } else {
         *(s16*)(a0 + 0x42) = 0x7800;
     }
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }
 
 extern u16 g_button_map[];
@@ -106,7 +106,7 @@ void func_8004D238(u8* obj) {
             break;
         }
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 extern u8 D_8006FADB;
@@ -118,5 +118,5 @@ void func_8004D344(u8* obj) {
     } else {
         obj[0x47] = 12;
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

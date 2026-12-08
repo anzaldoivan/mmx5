@@ -49,8 +49,6 @@ void func_800FD558_ovl39(u8* a0) {
     }
 }
 
-extern s32 D_8009A0A8;
-
 void func_800FD63C_ovl39(u8* obj) {
     if (*(s8*)(*(u8**)(obj + 0x7C) + 7) != 0x11) {
         obj[0x84] = 0;
@@ -60,7 +58,7 @@ void func_800FD63C_ovl39(u8* obj) {
         if (--*(s16*)(obj + 0x82) == 0) {
             *(s32*)(obj + 0x20) = 0;
             *(s32*)(obj + 0x24) = -0x18000;
-            *(s32*)(obj + 0x8) = D_8009A0A8 + 0x140000;
+            *(s32*)(obj + 0x8) = g_Player.x_pos.val + 0x140000;
             *(s16*)(obj + 0xE) = 0x710;
             set_animation(obj, 0xB);
             obj[6]++;
@@ -68,10 +66,8 @@ void func_800FD63C_ovl39(u8* obj) {
     }
 }
 
-extern s32 D_8009A0A8;
-
 void func_800FD6F4_ovl39(u8* obj) {
-    *(s32*)(obj + 0x8) = D_8009A0A8 + 0x140000;
+    *(s32*)(obj + 0x8) = g_Player.x_pos.val + 0x140000;
     move_object(obj);
     if (*(s16*)(obj + 0xE) >= 0x770) {
         *(s16*)(obj + 0x82) = 0x5A;
@@ -80,10 +76,8 @@ void func_800FD6F4_ovl39(u8* obj) {
     }
 }
 
-extern s32 D_8009A0A8;
-
 void func_800FD758_ovl39(u8* obj) {
-    *(s32*)(obj + 0x8) = D_8009A0A8 + 0x140000;
+    *(s32*)(obj + 0x8) = g_Player.x_pos.val + 0x140000;
     if (--*(s16*)(obj + 0x82) == 0) {
         obj[6]++;
     }

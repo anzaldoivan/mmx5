@@ -13,5 +13,5 @@ void func_8002D7A0(u8* arg0) {
             q[3] &= 0xF;
         }
     }
-    clear_object_slot(arg0);
+    ZeroObjectState(arg0);
 }

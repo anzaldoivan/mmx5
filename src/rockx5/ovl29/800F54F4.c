@@ -28,7 +28,7 @@ void func_800F54F4_ovl29(u8* obj) {
     obj[6]++;
 }
 
-void func_800F5590_ovl29(Ent08D8* e) {
+void magma_dragoon_stagger_rise_ovl29(Ent08D8* e) {
     animate_object(e);
     apply_object_motion(e);
     if (e->unk24 < 0) {

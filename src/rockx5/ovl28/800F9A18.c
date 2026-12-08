@@ -6,7 +6,7 @@
 
 void func_800F9A18_ovl28(Obj3DD4* e) {
     set_animation(e, 5);
-    if (D_8009A0AA > e->unkA) {
+    if (g_Player.x_pos.i.hi > e->unkA) {
         e->unk15 = 0x40;
     } else {
         e->unk15 = 0;
@@ -24,7 +24,7 @@ extern s32 player_spawn_dash_spark(void* arg0);
 void func_800F9A9C_ovl28(u8* obj) {
     if (*(s8*)(obj + 0x45) == 1) {
         obj[0x45] = 0;
-        if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+        if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
             obj[0x15] = 0x40;
         } else {
             obj[0x15] = 0;
@@ -49,7 +49,7 @@ void func_800F9B74_ovl28(u8* obj) {
     s16 d;
 
     if (++*(s16*)(obj + 0x7C) >= 11) {
-        d = D_8009A0AA - *(s16*)(obj + 0xA);
+        d = g_Player.x_pos.i.hi - *(s16*)(obj + 0xA);
         if (*(s32*)(obj + 0x20) < 0) {
             if (d < -0x40) {
                 goto end; // !FAKE: goto kept for the matching branch layout

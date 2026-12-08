@@ -12,7 +12,7 @@ void func_800FA004_ovl41(u8* arg0) {
     s32 one;
     s32 r;
 
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     p[3] = 0;
     p[0x57] = 0;
     p[0xAB] = 0;

@@ -16,7 +16,7 @@ void func_800F3B54_ovl05(u8* arg0) {
     u16 a;
 
     if (g_checkpoint == 2) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         a = *(u16*)(p + 0xA);
         *(s16*)(arg0 + 0xE) = 0xB40;
         *(s16*)(arg0 + 0xA) = a - 0x10;
@@ -36,7 +36,7 @@ void func_800F3B54_ovl05(u8* arg0) {
 }
 
 #define D_800EEBA0_ovl00 func_800F3C24_ovl05
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

@@ -65,7 +65,7 @@ extern u8 D_800FD500_ovl56[];
 
 void func_800FA5C8_ovl56(u8* arg) {
     if (D_800D1F3C == 2) {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0x62) = 0x500;
         p[0xA0] = 1;
         *(s16*)(arg + 4) = 0;
@@ -121,7 +121,7 @@ void func_8002C1C8(void);
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800FA834_ovl56(Ovl45State* arg0) {
-    u8* g = D_8009A1F8.u;
+    u8* g = background_objects.u;
 
     g[0xF4] = 1;
     *(s32*)(g + 0xB0) += 0x22222;

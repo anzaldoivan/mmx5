@@ -7,7 +7,6 @@
 extern void func_800F6ABC_ovl28(u8* a0);
 extern u8 D_80074EE0[];
 extern u8 D_800764C0[];
-extern u8 g_player_no_damage;
 extern void* D_800FE1C4_ovl28[];
 
 void func_800F2880_ovl28(u8* arg0) {
@@ -24,7 +23,7 @@ void func_800F2880_ovl28(u8* arg0) {
         damage_player(arg0);
         r = func_80031DD0(arg0);
         if (r < 0) {
-            g_player_no_damage = 1;
+            g_Player.no_damage = 1;
             arg0[4] = 2;
             arg0[5] = 0;
             return;

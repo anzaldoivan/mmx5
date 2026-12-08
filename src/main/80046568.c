@@ -10,7 +10,7 @@ void func_80046568(u8* obj) {
         func_8002D9EC(obj, 0x40, 0x40);
     }
     if (((s8*)obj)[0x46] == 0) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }
 

@@ -6,13 +6,11 @@
 #include "mmx5/movement.h"
 #include "addr.h"
 
-extern s32 D_8009A0A8;
-
 void func_800F6008_ovl28(u8* obj) {
     set_animation(obj, 4);
     animate_object(obj);
     obj[0x67] = 1;
-    if (D_8009A0A8 > *(s32*)(obj + 8)) {
+    if (g_Player.x_pos.val > *(s32*)(obj + 8)) {
         *(s32*)(obj + 0x20) = -0x20000;
         obj[0x15] = 0;
     } else {

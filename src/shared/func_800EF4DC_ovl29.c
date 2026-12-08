@@ -3,7 +3,7 @@
 #include "mmx5/object.h"
 #include "mmx5/graphics.h"
 
-void func_800EF4DC_ovl29(u8* obj) {
+void spike_marl_patrol_begin_ovl29(u8* obj) {
     s32 v;
 
     v = 0xFFFF3334;

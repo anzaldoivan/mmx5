@@ -8,7 +8,7 @@ extern u8 D_800F3DA8_ovl02[];
 extern void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800EE988_ovl02(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     u8* s;
 
     if (*(s16*)(g + 0xA) > 0x1520) {
@@ -16,13 +16,13 @@ void func_800EE988_ovl02(u8* obj) {
             g_playthrough_state.s[0xF] = 1;
         }
     }
-    if (g_Player[0xF7] != 0) {
-        u8* t = D_8009A1F8.u;
+    if (g_Player.dark_hold_state != 0) {
+        u8* t = background_objects.u;
         *(s16*)(t + 0xB6) = 0x2F0;
         t[0xF4] = 1;
         return;
     }
-    s = D_8009A1F8.u;
+    s = background_objects.u;
     *(s16*)(s + 0xB6) = 0x1E0;
     s[0xF4] = 1;
     ((void (*)(u8*))D_800F3DC8_ovl02[(s8)obj[4]])(obj);

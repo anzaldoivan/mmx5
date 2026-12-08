@@ -27,9 +27,9 @@ void func_800F54A8_ovl11(u8* arg0) {
             d[*(signed char*)(d + 0x1D) + 0x2C] = 1;
             d[0x1D] += 9;
         }
-        D_8009A1F8.t.unk2A = D_8009A1F8.t.unkE;
+        background_objects.t.unk2A = background_objects.t.unkE;
         g_playthrough_state.u[0x24] = 0;
         *(s32*)(g_playthrough_state.u + 0x20) = 0;
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
     }
 }

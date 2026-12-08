@@ -7,7 +7,6 @@
 extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
 
 extern Tbl800EEB44 D_800EEB44_ovl03;
-extern u8 D_8009A0B4;
 extern u8 D_800F9E70_ovl03[];
 extern u8 D_800F9E74_ovl03[];
 extern u8 D_800750C0[];
@@ -27,7 +26,7 @@ void func_800F69FC_ovl03(u8* obj) {
     e->unk42 = *(u16*)(par + 0x42) & 0x7FFF;
     e->unk30 = *(void**)(par + 0x30);
     e->unk3C = *(s32*)(par + 0x3C);
-    e->unk14 = D_8009A0B4;
+    e->unk14 = g_Player.bg_offset;
     e->unk16 = 4;
     dir = par[0x15];
     e->unk67 = 0;

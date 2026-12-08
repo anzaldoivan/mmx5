@@ -2,13 +2,12 @@
 #include "mmx5/globals.h"
 
 extern u8* alloc_class3_slot(void);
-extern signed char g_player_action;
 extern u8 D_8009A23F;
 
 void func_800F4D84_ovl10(Ent8EF0* a) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         D_8009A23F = 2;
         if (g_stage.s != 0xC) {
             start_player_event(0x1D, 0x40);

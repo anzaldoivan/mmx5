@@ -11,7 +11,7 @@ void func_800F41C4_ovl04(u8* arg0) {
     u8* p;
     u8* q;
 
-    base = g_Player;
+    base = (u8*)&g_Player;
     i = 5;
     do {
         p = func_8002D27C();

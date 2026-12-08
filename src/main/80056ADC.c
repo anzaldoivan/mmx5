@@ -7,17 +7,16 @@
 
 extern s8 g_checkpoint;
 
-void func_80056ADC(void* arg0) {
+void checkpoint_trigger_init(void* arg0) {
     M2C_FIELD(arg0, s8*, 0x14) = 0;
     M2C_FIELD(arg0, u8*, 4) = (u8)(M2C_FIELD(arg0, u8*, 4) + 1);
     if ((M2C_FIELD(arg0, u8*, 2) & 0xF) == g_checkpoint) {
-        func_8002D760(arg0, arg0);
+        despawn_object(arg0, arg0);
     }
 }
 #undef M2C_FIELD
 
 extern s32 func_8002D800(u8* a0);
-extern s16 D_8009A0AE;
 extern s8 g_checkpoint;
 
 void func_80056B28(u8* a0) {
@@ -27,15 +26,15 @@ void func_80056B28(u8* a0) {
     if (func_8002D800(a0) == 0) {
         b = a0[2];
         if (((s8*)a0)[2] & 0x80) {
-            hit = *(s16*)(a0 + 0xE) > D_8009A0AE;
+            hit = *(s16*)(a0 + 0xE) > g_Player.y_pos.i.hi;
         } else {
-            hit = *(s16*)(a0 + 0xA) > D_8009A0AA;
+            hit = *(s16*)(a0 + 0xA) > g_Player.x_pos.i.hi;
         }
         if (!hit) {
             g_checkpoint = b & 0x7F;
-            func_8002D760(a0);
+            despawn_object(a0);
         }
     } else {
-        func_8002D760(a0);
+        despawn_object(a0);
     }
 }

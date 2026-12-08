@@ -14,7 +14,7 @@ void func_8004A470(u8* arg0) {
     u8* base;
     u8 t;
 
-    base = g_Player;
+    base = (u8*)&g_Player;
     arg0[3] = 1;
     *(u8**)(arg0 + 0x38) = D_1F800014 + *(s32*)(D_1F800014 + 0x20);
     *(u8**)(arg0 + 0x3C) = D_1F80001C.bytes + *(s32*)(D_1F80001C.bytes + 0x40);

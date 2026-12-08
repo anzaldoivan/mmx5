@@ -10,7 +10,7 @@ void func_800490BC(u8* obj) {
 
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    g = g_Player;
+    g = (u8*)&g_Player;
     hit = ((s8*)g)[0xD3] != 0;
     if (((s8*)g)[0xD4] != 0) {
         hit = 1;

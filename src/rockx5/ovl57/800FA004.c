@@ -13,12 +13,12 @@ extern void start_fade_in(s32);
 void func_800FA004_ovl57(u8* arg0) {
     Blk200* s;
 
-    D_8009A1F8.u[0x3] = 0;
-    D_8009A1F8.u[0x57] = 0;
-    D_8009A1F8.u[0xAB] = 1;
-    *(s16*)(D_8009A1F8.u + 0xB2) = 0;
-    *(s16*)(D_8009A1F8.u + 0xB6) = 0;
-    D_8009A1F8.u[0xF4] = 1;
+    background_objects.u[0x3] = 0;
+    background_objects.u[0x57] = 0;
+    background_objects.u[0xAB] = 1;
+    *(s16*)(background_objects.u + 0xB2) = 0;
+    *(s16*)(background_objects.u + 0xB6) = 0;
+    background_objects.u[0xF4] = 1;
     s = (Blk200*)(D_1F800028 + 0x800);
     D_800FABE8_ovl57_as_Blk200 = *s;
     s = (Blk200*)(D_1F800028 + 0xA00);
@@ -47,7 +47,7 @@ void func_800FA25C_ovl57(u8* arg0) {
         func_8002C3CC(D_800FB5E8_ovl57, D_800FB3E8_ovl57, 0x100,
                       0x3C - *(s16*)(arg0 + 4), 0x3C);
         load_palette(0x90, D_800FB5E8_ovl57, 0x10);
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[0x57] = 1;
         *(s16*)(p + 0x5E) = 0x20;
         *(s16*)(p + 0x62) = 0;

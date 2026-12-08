@@ -1,0 +1,18 @@
+#include "types.h"
+#include "mmx5/globals.h"
+#include "mmx5/object.h"
+#include "mmx5/movement.h"
+
+extern s32 func_8002D800(u8* a0);
+
+void rubble_fall_ovl00(u8* obj) {
+    if (func_8002D800(obj) == 0) {
+        apply_object_motion(obj);
+        obj[3] ^= 1;
+        if (obj[3] != 0) {
+            is_on_screen(obj);
+        }
+    } else {
+        ZeroObjectState(obj);
+    }
+}

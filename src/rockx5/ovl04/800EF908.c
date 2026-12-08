@@ -2,7 +2,6 @@
 #include "mmx5/globals.h"
 
 extern u8* func_8002C938();
-extern s8 g_player_action;
 
 void func_800EF908_ovl04(u8* arg0) {
     u8* base = g_playthrough_state.u;
@@ -19,7 +18,7 @@ void func_800EF908_ovl04(u8* arg0) {
         }
         base[0x26] = 0;
         arg0[6] = 6;
-    } else if (g_player_action == 20) {
+    } else if (g_Player.action == 20) {
         one = 1;
         p = func_8002C938();
         if (p != 0) {
@@ -29,7 +28,7 @@ void func_800EF908_ovl04(u8* arg0) {
         }
         base[0x26] = 0;
         arg0[6]++;
-    } else if (g_player_action == 2) {
+    } else if (g_Player.action == 2) {
         start_player_event(0x14, 0);
     }
 }
@@ -40,7 +39,7 @@ void func_800EF9D8_ovl04(u8* arg0) {
     u8* q;
     u8* p;
 
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     *(s32*)(q + 0x14) = *(s32*)(q + 0x8);
     *(s32*)(q + 0x18) = *(s32*)(q + 0xC);
     if (*(s16*)(q + 0x1C) < *(s16*)(q + 0xA)) {
@@ -65,28 +64,28 @@ void func_800EF9D8_ovl04(u8* arg0) {
 }
 
 void func_800EFAC8_ovl04(u8* a0) {
-    if (D_8009A0AA - D_8009A1F8.h[5] <= (u16)D_8009A1F8.h[0x18]) {
-        D_8009A1F8.h[0xE] = 0xB40;
-        D_8009A1F8.h[0x12] = 0xB40;
+    if (g_Player.x_pos.i.hi - background_objects.h[5] <=
+        (u16)background_objects.h[0x18]) {
+        background_objects.h[0xE] = 0xB40;
+        background_objects.h[0x12] = 0xB40;
         a0[5] = 3;
         a0[6] = 0;
         func_8003D2C4();
     } else {
-        D_8009A1F8.h[5] += 2;
-        D_8009A1F8.h[0xE] += 2;
-        D_8009A1F8.h[0x12] += 2;
+        background_objects.h[5] += 2;
+        background_objects.h[0xE] += 2;
+        background_objects.h[0x12] += 2;
     }
 }
 
-extern signed char g_player_action;
 extern s8 D_800D1C26;
 
 void func_800EFB50_ovl04(u8* a0) {
     u8* d;
 
-    if (g_player_action == 2) {
+    if (g_Player.action == 2) {
         D_800D1C26 = 1;
-        d = D_8009A1F8.u;
+        d = background_objects.u;
         a0[6] = 3;
         d[0x44] = 0;
         *(s32*)(a0 + 0x14) = *(s32*)(d + 0x8);

@@ -4,7 +4,7 @@
 
 extern s32 get_weapon_energy_cost(void*, s8);
 extern void player_clear_dash(u8*);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_80043DBC(u8* obj);
 
 s32 try_fire_special_weapon(u8* obj) {
@@ -25,7 +25,7 @@ s32 try_fire_special_weapon(u8* obj) {
     }
     player_clear_dash(obj);
     func_8003B33C(obj, 0x64);
-    silence_sound(0xFF, 0);
+    stop_sound(0xFF, 0);
     play_sound(1, 0x13, obj);
     obj[5] = 0x3F;
     obj[6] = 0;

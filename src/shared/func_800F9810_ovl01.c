@@ -17,13 +17,13 @@ void func_800F9810_ovl01(u8* obj) {
     if (func_80044DE0() == 0) {
         d = g_playthrough_state.u;
         if ((s8)d[0xC] != 0xC) {
-            h = D_8009A1F8.u;
+            h = background_objects.u;
             *(s16*)(h + 0x26) = 0x24D0;
         } else {
-            k = D_8009A1F8.u;
+            k = background_objects.u;
             *(s16*)(k + 0x26) = 0x1D0;
         }
-        g = D_8009A1F8.u;
+        g = background_objects.u;
         g[0x48] = 2;
         if (*(s16*)(obj + 0x7C) != 0) {
             *(s16*)(obj + 0x7C) -= 1;

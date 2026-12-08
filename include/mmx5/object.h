@@ -13,12 +13,12 @@ typedef union {
 
 // 0x9C slot of D_80092090 (48), D_80098120 (32), g_projectiles (32)
 typedef struct Obj8002CC08 {
-    s8 active;          // +0x00 read by func_8002CC08
-    s8 id;              // +0x01 read by func_8004B378; X4_Obj +0x01 id, compared with ids 0x2C, 0x18..0x1A
-    u8 pad2;            // +0x02 read by func_80023058
-    s8 on_screen;       // +0x03 written by func_80023108; X4_Obj +0x03 on_screen
-    u8 pad4[0x4C];      // +0x04 read by func_80019FD0
-    s32 unk50;          // +0x50 written by func_8002CC08
+    s8 active; // +0x00 read by func_8002CC08
+    s8 id; // +0x01 read by func_8004B378; X4_Obj +0x01 id, compared with ids 0x2C, 0x18..0x1A
+    u8 pad2;       // +0x02 read by func_80023058
+    s8 on_screen;  // +0x03 written by func_80023108; X4_Obj +0x03 on_screen
+    u8 pad4[0x4C]; // +0x04 read by func_80019FD0
+    s32 unk50;     // +0x50 written by func_8002CC08
     Word8002CC08 unk54; // +0x54 written by func_8002CC08
     u8 pad58[0x10];     // +0x58 written by func_80023058
     s32 unk68;          // +0x68 written by func_8002CC08
@@ -122,7 +122,7 @@ extern union {
     Slot8002D27C d27c[1];
 } D_800A11A0;
 
-void clear_object_slot();
+void ZeroObjectState();
 void move_object();
 Slot8002D27C* alloc_class6_slot();
 

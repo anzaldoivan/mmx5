@@ -11,7 +11,7 @@ void func_800F001C_ovl12(Obj001C* obj) {
         if ((random_byte() & 3) == 0) {
             play_sound(2, 0x3D, obj);
             set_animation(obj, 8);
-            if (D_8009A0AA > obj->unkA) {
+            if (g_Player.x_pos.i.hi > obj->unkA) {
                 obj->unk15 = 0x40;
             } else {
                 obj->unk15 = 0;

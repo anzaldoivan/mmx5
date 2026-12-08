@@ -14,9 +14,9 @@ void func_8004F8E8(u8* obj) {
     s8 state;
     u8 b;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (((s8*)g)[5] == 0x14) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     if (((s8*)obj)[2] == 0x10) {
@@ -43,7 +43,7 @@ void func_8004F8E8(u8* obj) {
             kill = 1;
         }
         if (kill) {
-            clear_object_slot(obj);
+            ZeroObjectState(obj);
             return;
         }
         b = g[0x15];
@@ -96,7 +96,7 @@ void func_8004F8E8(u8* obj) {
                       D_8007B5FC[((s8*)obj)[2]][1]);
         break;
     case 2:
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         break;
     }
 }

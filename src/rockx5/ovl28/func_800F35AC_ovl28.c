@@ -43,7 +43,7 @@ void func_800F35AC_ovl28(u8* o) {
         *(s32*)(p + 0x3C) = *(s32*)(o + 0x3C);
         p[0x15] = o[0x15];
         *(u16*)(p + 0xA) = *(u16*)(o + 0xA);
-        g = g_Player;
+        g = (u8*)&g_Player;
         *(u16*)(p + 0xE) = *(u16*)(o + 0xE);
         ang = ratan2(*(s16*)(g + 0xE) - *(s16*)(o + 0xE),
                      *(s16*)(g + 0xA) - *(s16*)(o + 0xA));

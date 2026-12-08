@@ -4,20 +4,19 @@
 
 extern s32 D_80076E24[];
 extern s32 D_80076E44[];
-extern s32 g_player_parts;
 
 void func_80045114(u8* obj) {
     obj[3] = 1;
     if (((s8*)obj)[1] == 9) {
         obj[2] = 0;
-        if (!(g_player_parts & 0x200)) {
+        if (!(g_Player.parts & 0x200)) {
             *(s32*)(obj + 0x20) = 0x80000;
         } else {
             *(s32*)(obj + 0x20) = 0xA0000;
         }
     } else {
         obj[2] = 1;
-        if (!(g_player_parts & 0x200)) {
+        if (!(g_Player.parts & 0x200)) {
             *(s32*)(obj + 0x20) = 0xA0000;
         } else {
             *(s32*)(obj + 0x20) = 0xC0000;

@@ -7,17 +7,17 @@
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void silence_sound(u8, u8);
+void stop_sound(u8, u8);
 void func_80017D88();
 void func_80027288();
 void func_8002D004();
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_8001EF88(void* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         func_80027288();
         func_80017D88();
-        silence_sound(0xFF, 0);
+        stop_sound(0xFF, 0);
         func_8002C50C();
         func_8002D004();
         M2C_FIELD(arg0, s16*, 4) = 0;

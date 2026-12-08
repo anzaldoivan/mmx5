@@ -6,7 +6,7 @@ extern s16 g_camera_x;
 extern u8 D_800FB47C_ovl09[];
 
 void func_800F83C4_ovl09(u8* arg0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (*(s8*)(p + 5) == 0x14) {
         if (*(s16*)(p + 0xA) - g_camera_x < 0xA0) {
@@ -28,7 +28,7 @@ void func_800F83C4_ovl09(u8* arg0) {
 extern s16 g_camera_x;
 
 void func_800F84B8_ovl09(u8* a0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (p[0x15] == 0) {
         if (*(s16*)(p + 0xA) - g_camera_x > 0xA0) {
@@ -52,7 +52,7 @@ void func_800F8560_ovl09(u8* arg0) {
 
     if (--*(s16*)(arg0 + 0x7C) == 0) {
         ((s32(*)())func_8003D2C4)();
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         D_800D1C26 = 0;
         *(u16*)(q + 0x26) = *(u16*)(D_1F80004C.bytes + 0x80);
         *(u16*)(q + 0x24) = *(u16*)(D_1F80004C.bytes + 0x82);

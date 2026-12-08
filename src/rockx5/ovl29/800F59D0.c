@@ -39,10 +39,8 @@ void func_800F59D0_ovl29(u8* obj) {
     set_animation(obj, 8);
 }
 
-extern u8 g_player_dark_hold_state;
-
 void func_800F5AB4_ovl29(u8* a0) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         animate_object();
         move_object(a0);
     }
@@ -68,7 +66,7 @@ void func_800F5AB4_ovl29(u8* a0) {
 }
 
 #define D_800EEBA0_ovl00 func_800F5B7C_ovl29
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

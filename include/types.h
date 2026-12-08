@@ -52,7 +52,7 @@ typedef struct {
     /* 0x7E */ s16 unk7E;
 } Obj800F2688;
 
-// D_8009A1F8: union of its views
+// background_objects: union of its views
 typedef struct {
     u8 pad0[0xA];
     u16 unkA;
@@ -513,7 +513,7 @@ typedef struct Ent2BF8 {
     /* 0x20 */ s32 unk20;
     /* 0x24 */ u8 pad24
         [0x70 -
-         0x24]; /* 0x24/0x2C stored by raw offset: a /s store lets D_8009A0AA float above */
+         0x24]; /* 0x24/0x2C stored by raw offset: a /s store lets g_Player.x_pos.i.hi float above */
     /* 0x70 */ u8 unk70;
 } Ent2BF8;
 
@@ -905,20 +905,6 @@ typedef struct Obj0C8 {
     /* 0x8B */ u8 unk8B;
 } Obj0C8;
 
-// g_Player view
-typedef struct Scr0C8 {
-    /* 0x00 */ u8 pad0[0xC];
-    /* 0x0C */ s32 unkC;
-    /* 0x10 */ u8 pad10[0x24 - 0x10];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ u8 pad28[0xF3 - 0x28];
-    /* 0xF3 */ signed char unkF3;
-    /* 0xF4 */ u8 padF4[4];
-    /* 0xF8 */ u8 unkF8;
-    /* 0xF9 */ u8 padF9;
-    /* 0xFA */ u8 unkFA;
-} Scr0C8;
-
 typedef struct Scr85 {
     /* 0x00 */ u8 pad0[0x85];
     /* 0x85 */ s8 unk85;
@@ -967,16 +953,6 @@ typedef struct {
     /* 0x67 */ u8 unk67;
     /* 0x68 */ s32 unk68;
 } Ent1468;
-
-/* player g_Player view */
-typedef struct {
-    /* 0x00 */ u8 pad0[2];
-    /* 0x02 */ s8 unk2;
-    /* 0x03 */ u8 pad3[0x11];
-    /* 0x14 */ u8 unk14;
-    /* 0x15 */ u8 pad15[0xFC - 0x15];
-    /* 0xFC */ u32 unkFC;
-} Plr1468;
 
 typedef struct {
     /* 0x00 */ u8 pad0[6];
@@ -1773,13 +1749,13 @@ typedef struct Ent8EF4 {
     /* 0x8E */ u8 unk8E;
 } Ent8EF4;
 
-/* D_8009A1F8 view: the word at 0xB0; its high half is also stored as the s16 at 0xB2 */
+/* background_objects view: the word at 0xB0; its high half is also stored as the s16 at 0xB2 */
 typedef struct {
     u8 pad0[0xB0];
     s32 unkB0;
 } D_8009A1F8_B0_t;
 
-/* D_8009A1F8 view: the word at 0x8; its high half is also stored as the s16 at 0xA */
+/* background_objects view: the word at 0x8; its high half is also stored as the s16 at 0xA */
 typedef struct {
     u8 pad0[0x8];
     s32 unk8;
@@ -2660,7 +2636,7 @@ typedef struct Obj6298 {
     /* 0x7E */ s16 unk7E;
 } Obj6298;
 
-/* D_8009A1F8 view: the word at 0x60 and the flag byte at 0xA0 */
+/* background_objects view: the word at 0x60 and the flag byte at 0xA0 */
 typedef struct {
     u8 pad0[0x60];
     s32 unk60;
@@ -4743,37 +4719,37 @@ typedef struct {
 
 typedef struct {
     u8 pad0;
-    u8 f1;
+    u8 stage_select_status;
     u8 f2;
     u8 pad3;
-    u32 f4;
+    u32 parts_owned;
     u32 a8[6];
-    u32 f20;
-    u16 f24;
+    u32 heart_tanks_owned;
+    u16 sub_tanks_owned;
     u16 a26[16];
     u8 f46;
     u8 f47;
     u8 f48;
     u8 f49;
-    u8 f4A;
+    u8 beaten_stages;
     u8 a4B[6];
     u8 f51;
     u8 a52[6];
     u8 f58;
-    u8 f59;
+    u8 armor_parts_owned;
     u8 f5A;
-    u8 f5B;
-    u8 f5C;
+    u8 hunter_rank_x;
+    u8 hunter_rank_zero;
     u8 f5D;
     u8 f5E;
     u8 f5F;
     u32 a60[32];
-    u32 fE0;
+    u32 time_left;
     u32 fE4;
     u8 aE8[4];
     u8 aEC[4];
     u8 fF0;
-    u8 fF1;
+    u8 launch_mode;
     u8 aF2[32];
     u8 a112[32];
     u8 a132[32];
@@ -4888,7 +4864,7 @@ typedef struct Obj9630 {
     s32 unk68;
 } Obj9630;
 
-/* D_8009A1F8 view: the flags at 0x3/0x57/0xA0/0xAB and the words at 0x5C/0x60 */
+/* background_objects view: the flags at 0x3/0x57/0xA0/0xAB and the words at 0x5C/0x60 */
 typedef struct {
     u8 pad0[3];
     u8 unk3;
@@ -4954,6 +4930,259 @@ typedef struct {
     /* 0x81 */ u8 pad81[3];
     /* 0x84 */ s32 unk84;
 } Ent5320;
+
+/* Primitive tag word: addr : 24 (low), len : 8 (byte 3). */
+typedef union {
+    u32 word;
+    u8 b[4];
+} PrimTag8001303C;
+
+/* 16-byte rectangle primitive (len 3, code 0x62). */
+typedef struct {
+    /* 0x0 */ PrimTag8001303C tag;
+    /* 0x4 */ u8 r0;
+    /* 0x5 */ u8 g0;
+    /* 0x6 */ u8 b0;
+    /* 0x7 */ u8 code;
+    /* 0x8 */ s16 x0;
+    /* 0xA */ s16 y0;
+    /* 0xC */ s16 w;
+    /* 0xE */ s16 h;
+} Tile8001303C;
+
+/* 8-byte mode primitive (len 1, one command word). */
+typedef struct {
+    /* 0x0 */ PrimTag8001303C tag;
+    /* 0x4 */ u32 code;
+} Mode8001303C;
+
+/* View of *D_8009E794: the ordering-table slot word at 0x78. */
+typedef struct {
+    /* 0x00 */ u8 pad0[0x78];
+    /* 0x78 */ PrimTag8001303C ot78;
+} Draw8001303C;
+
+/* 0x60 slot of D_800D1F40 as func_8001B984 fills it; fields by offset from this function's accesses only */
+typedef struct {
+    s8 active;      // +0x00
+    s8 unk1;        // +0x01 compared with 0x2A
+    s8 unk2;        // +0x02
+    u8 pad3[7];     // +0x03
+    s16 unkA;       // +0x0A
+    u8 padC[2];     // +0x0C
+    s16 unkE;       // +0x0E
+    u8 pad10[0x37]; // +0x10
+    s8 unk47;       // +0x47
+    u8 pad48[0xC];  // +0x48
+    u8 unk54;       // +0x54
+    u8 unk55;       // +0x55
+    u8 unk56;       // +0x56
+    u8 pad57[9];    // +0x57
+} View8001B984Obj;
+
+/* D_800E81D8 block: +0xC holds the D_800E81E4 pointer */
+typedef struct {
+    u8 pad0[0xC];
+    D_800E81E4_t8001C904* unkC; // +0x0C
+} View8001B984Blk;
+
+/* row of the D_80070DFC spawn table */
+typedef struct {
+    s32 mask;
+    u8 type;
+    u8 z;
+    u8 pad6[2];
+} View8001B984Row8;
+
+/* D_800E8380: s16 count, s16 flag, then 4-byte entries */
+typedef struct {
+    s16 unk0;
+    s16 unk2;
+    u8 unk4[1][4];
+} Struct800E8380;
+
+/* the halves of a u16 code, read as the code and as its low byte */
+typedef union {
+    u16 h;
+    u8 b;
+} Code8002414C;
+
+/* a halfword read whole and as its low byte */
+typedef union {
+    s16 h;
+    u8 b;
+} Half8002414C;
+
+/* the argument object (func_80023CC0 drives it) */
+typedef struct {
+    /* 0x00 */ u16* unk0;
+    /* 0x04 */ Code8002414C unk4;
+    /* 0x06 */ Half8002414C unk6;
+    /* 0x08 */ Half8002414C unk8;
+    /* 0x0A */ s16 unkA;
+    /* 0x0C */ u8 unkC;
+    /* 0x0D */ u8 unkD;
+    /* 0x0E */ u8 unkE;
+    /* 0x0F */ u8 unkF;
+} Arg8002414C;
+
+/* POLY_FT4 layout; the SPRT_16 path writes its first 0x10 bytes */
+typedef struct {
+    /* 0x00 */ PrimTag8001303C tag;
+    /* 0x04 */ u8 r0;
+    /* 0x05 */ u8 g0;
+    /* 0x06 */ u8 b0;
+    /* 0x07 */ u8 code;
+    /* 0x08 */ s16 x0;
+    /* 0x0A */ s16 y0;
+    /* 0x0C */ u8 u0;
+    /* 0x0D */ u8 v0;
+    /* 0x0E */ u16 clut;
+    /* 0x10 */ s16 x1;
+    /* 0x12 */ s16 y1;
+    /* 0x14 */ u8 u1;
+    /* 0x15 */ u8 v1;
+    /* 0x16 */ u16 tpage;
+    /* 0x18 */ s16 x2;
+    /* 0x1A */ s16 y2;
+    /* 0x1C */ u8 u2;
+    /* 0x1D */ u8 v2;
+    /* 0x1E */ u16 pad1E;
+    /* 0x20 */ s16 x3;
+    /* 0x22 */ s16 y3;
+    /* 0x24 */ u8 u3;
+    /* 0x25 */ u8 v3;
+    /* 0x26 */ u16 pad26;
+} Poly80024C60;
+
+typedef struct {
+    u8 attr;
+    u8 tile;
+    s8 x;
+    s8 y;
+} Piece80024C60;
+
+/* one 4-byte record of the frame table: a frame header (count, first piece) or one 16x16 piece */
+typedef union {
+    Ent3CC_Half h;
+    Piece80024C60 p;
+} Frame80024C60;
+
+/* the object slot func_8002D27C returns: func_8002414C fills it, func_80024C60 draws it */
+typedef struct {
+    /* 0x00 */ u8 unk0;
+    /* 0x01 */ u8 unk1;
+    /* 0x02 */ u8 unk2;
+    /* 0x03 */ u8 pad3[5];
+    /* 0x08 */ Fix0418 unk8;
+    /* 0x0C */ Fix0418 unkC;
+    /* 0x10 */ u8 pad10[4];
+    /* 0x14 */ s8 unk14;
+    /* 0x15 */ u8 unk15;
+    /* 0x16 */ u8 unk16;
+    /* 0x17 */ u8 pad17[0x25];
+    /* 0x3C */ void* unk3C; /* Frame80024C60[] */
+    /* 0x40 */ u16 unk40;
+    /* 0x42 */ u16 unk42;
+    /* 0x44 */ u8 pad44[3];
+    /* 0x47 */ u8 unk47;
+    /* 0x48 */ u8 pad48[0xC];
+    /* 0x54 */ u8 unk54;
+    /* 0x55 */ u8 pad55;
+    /* 0x56 */ s16 unk56;
+} Obj80024C60;
+
+/* the weapon-select menu object this function steers */
+typedef struct {
+    /* 0x00 */ u8 pad0[4];
+    /* 0x04 */ u8 unk4;
+    /* 0x05 */ u8 unk5;
+    /* 0x06 */ u8 pad6[0xE];
+    /* 0x14 */ Byte800218E0 unk14;
+    /* 0x15 */ u8 pad15;
+    /* 0x16 */ u8 unk16[17];
+} Menu800336D4;
+
+/* Struct view of the object func_8003EA98 reads; names at 0x7C..0xFC follow PlayerObj (include/types.h). */
+typedef struct {
+    /* 0x00 */ u8 pad0[0x7C];
+    /* 0x7C */ u16 pad_held;
+    /* 0x7E */ u8 pad7E[0x15];
+    /* 0x93 */ u8 weapon;
+    /* 0x94 */ u8 pad94[7];
+    /* 0x9B */ s8 unk9B;
+    /* 0x9C */ u8 pad9C;
+    /* 0x9D */ u8 unk9D;
+    /* 0x9E */ u8 pad9E[0xA];
+    /* 0xA8 */ s16 unkA8[0x27];
+    /* 0xF6 */ u8 padF6;
+    /* 0xF7 */ u8 dark_hold_state;
+    /* 0xF8 */ u8 padF8[2];
+    /* 0xFA */ u8 armor;
+    /* 0xFB */ u8 padFB;
+    /* 0xFC */ s32 parts;
+} Obj8003EA98;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 unk2;
+    u8 pad3[7];
+    s16 unkA;
+    u8 padC[2];
+    s16 unkE;
+    u8 pad10[0x37];
+    s8 unk47;
+    u8 pad48[0xC];
+    u8 unk54;
+    u8 unk55;
+    u8 unk56;
+} HudObjOvl24;
+
+typedef struct {
+    u8 unk0;
+    u8 unk1;
+    u8 pad2[2];
+    u32 unk4;
+    u8 pad8[0x18];
+    u32 unk20;
+    u16 unk24;
+    u8 pad26[0x24];
+    u8 unk4A;
+    u8 pad4B[0xE];
+    u8 unk59;
+    u8 pad5A;
+    u8 unk5B;
+    u8 unk5C;
+    u8 pad5D[0x83];
+    s32 unkE0;
+    u8 padE4[0xD];
+    u8 unkF1;
+} HudGame;
+
+typedef struct {
+    u8 pad0[0xC];
+    HudGame* unkC;
+} HudCtx;
+
+typedef struct {
+    s8 unk0;
+    s8 unk1;
+    u8 pad2[0x5E];
+} HudSlot;
+
+typedef struct {
+    u32 mask;
+    s8 a;
+    s8 b;
+    u8 pad6[2];
+} Tbl8;
+
+/* g_playthrough_state (0x800D1C00): the 0x1BC game state block, read unsigned and signed; +0xC stage */
+typedef union {
+    u8 u[0x1BC];
+    s8 s[0x1BC];
+} PlaythroughState;
 /* lift: end */
 
 /* X4 object views shared by the X6 ports (adapted from mmx6 x4.h, AGPL-3.0, THIRD_PARTY.md); fields only where
@@ -5040,6 +5269,119 @@ typedef struct X4_Obj {
     /* 0x8C */ s8 afterimage; /* player */
 } X4_Obj;
 
+#define STATIC_ASSERT(n, c) typedef char static_assert_##n[(c) ? 1 : -1]
+#define OFFSET_OF(type, field) ((u32) & ((type*)0)->field)
+
+/* The player object at g_Player. Words from sozud/mmx4 PlayerObj (refs/mmx4/include/obj.h) only where our C
+ * shows the same use (M22); other names are config/names.tsv rows minus the g_player_ prefix. */
+typedef struct PlayerObj {
+    /* 0x00 */ s8 unk0;
+    /* 0x01 */ s8 pad1;
+    /* 0x02 */ s8 character;
+    /* 0x03 */ s8 unk3;
+    /* 0x04 */ s8 unk4;
+    /* 0x05 */ s8 action;
+    /* 0x06 */ s8 action_step;
+    /* 0x07 */ s8 unk7;
+    /* 0x08 */ X4_f32 x_pos;
+    /* 0x0C */ X4_f32 y_pos;
+    /* 0x10 */ s8 pad10[4];
+    /* 0x14 */ u8 bg_offset;
+    /* 0x15 */ u8 facing;
+    /* 0x16 */ s8 pad16;
+    /* 0x17 */ u8 unk17;
+    /* 0x18 */ X4_f32 unk18;
+    /* 0x1C */ X4_f32 unk1C;
+    /* 0x20 */ s8 pad20[4];
+    /* 0x24 */ s32 unk24;
+    /* 0x28 */ s8 pad28[0x34];
+    /* 0x5C */ Byte800218E0 hp; /* sign pair (cookbook C0463) */
+    /* 0x5D */ s8 pad5D[0x14];
+    /* 0x71 */ s8 unk71;
+    /* 0x72 */ s8 pad72[8];
+    /* 0x7A */ u8 no_damage;
+    /* 0x7B */ s8 pad7B;
+    /* 0x7C */ u16 pad_held;
+    /* 0x7E */ s8 pad7E[2];
+    /* 0x80 */ u16 pad_pressed;
+    /* 0x82 */ s8 pad82[0x11];
+    /* 0x93 */ u8 weapon;
+    /* 0x94 */ s8 pad94[2];
+    /* 0x96 */ u8 unk96;
+    /* 0x97 */ s8 pad97;
+    /* 0x98 */ u8 shot_count;
+    /* 0x99 */ u8 special_shot_count;
+    /* 0x9A */ s8 pad9A[0xC];
+    /* 0xA6 */ u8 unkA6;
+    /* 0xA7 */ s8 padA7[0x22];
+    /* 0xC9 */ u8 stages_cleared;
+    /* 0xCA */ s8 unkCA;
+    /* 0xCB */ s8 padCB;
+    /* 0xCC */ s8 unkCC;
+    /* 0xCD */ u8 unkCD;
+    /* 0xCE */ u8 unkCE;
+    /* 0xCF */ s8 padCF;
+    /* 0xD0 */ s8 unkD0;
+    /* 0xD1 */ s8 padD1[2];
+    /* 0xD3 */ u8 unkD3;
+    /* 0xD4 */ u8 unkD4;
+    /* 0xD5 */ u8 unkD5;
+    /* 0xD6 */ s8 padD6[2];
+    /* 0xD8 */ u8 unkD8;
+    /* 0xD9 */ s8 padD9[0x1A];
+    /* 0xF3 */ u8 unkF3;
+    /* 0xF4 */ s8 padF4;
+    /* 0xF5 */ s8 unkF5;
+    /* 0xF6 */ s8 padF6;
+    /* 0xF7 */ u8 dark_hold_state;
+    /* 0xF8 */ u8 unkF8;
+    /* 0xF9 */ u8 unkF9;
+    /* 0xFA */ u8 armor;
+    /* 0xFB */ u8 unkFB;
+    /* 0xFC */ s32 parts;
+    /* 0x100 */ s8 pad100[0xC];
+    /* 0x10C */ s32 unk10C;
+    /* 0x110 */ s8 pad110[8];
+    /* 0x118 */ s32 dash_speed;
+    /* 0x11C */ s8 pad11C[0x34];
+    /* 0x150 */ s32 unk150;
+    /* 0x154 */ s8 pad154[2];
+    /* 0x156 */ s8 unk156;
+    /* 0x157 */ s8 pad157;
+} PlayerObj;
+STATIC_ASSERT(player_character, OFFSET_OF(PlayerObj, character) == 0x02);
+STATIC_ASSERT(player_action, OFFSET_OF(PlayerObj, action) == 0x05);
+STATIC_ASSERT(player_action_step, OFFSET_OF(PlayerObj, action_step) == 0x06);
+STATIC_ASSERT(player_x_pos, OFFSET_OF(PlayerObj, x_pos) == 0x08);
+STATIC_ASSERT(player_y_pos, OFFSET_OF(PlayerObj, y_pos) == 0x0C);
+STATIC_ASSERT(player_bg_offset, OFFSET_OF(PlayerObj, bg_offset) == 0x14);
+STATIC_ASSERT(player_facing, OFFSET_OF(PlayerObj, facing) == 0x15);
+STATIC_ASSERT(player_unk24, OFFSET_OF(PlayerObj, unk24) == 0x24);
+STATIC_ASSERT(player_hp, OFFSET_OF(PlayerObj, hp) == 0x5C);
+STATIC_ASSERT(player_unk71, OFFSET_OF(PlayerObj, unk71) == 0x71);
+STATIC_ASSERT(player_no_damage, OFFSET_OF(PlayerObj, no_damage) == 0x7A);
+STATIC_ASSERT(player_pad_held, OFFSET_OF(PlayerObj, pad_held) == 0x7C);
+STATIC_ASSERT(player_pad_pressed, OFFSET_OF(PlayerObj, pad_pressed) == 0x80);
+STATIC_ASSERT(player_weapon, OFFSET_OF(PlayerObj, weapon) == 0x93);
+STATIC_ASSERT(player_shot_count, OFFSET_OF(PlayerObj, shot_count) == 0x98);
+STATIC_ASSERT(player_special_shot_count,
+              OFFSET_OF(PlayerObj, special_shot_count) == 0x99);
+STATIC_ASSERT(player_unkA6, OFFSET_OF(PlayerObj, unkA6) == 0xA6);
+STATIC_ASSERT(player_stages_cleared,
+              OFFSET_OF(PlayerObj, stages_cleared) == 0xC9);
+STATIC_ASSERT(player_unkD0, OFFSET_OF(PlayerObj, unkD0) == 0xD0);
+STATIC_ASSERT(player_unkD8, OFFSET_OF(PlayerObj, unkD8) == 0xD8);
+STATIC_ASSERT(player_unkF3, OFFSET_OF(PlayerObj, unkF3) == 0xF3);
+STATIC_ASSERT(player_dark_hold_state,
+              OFFSET_OF(PlayerObj, dark_hold_state) == 0xF7);
+STATIC_ASSERT(player_armor, OFFSET_OF(PlayerObj, armor) == 0xFA);
+STATIC_ASSERT(player_parts, OFFSET_OF(PlayerObj, parts) == 0xFC);
+STATIC_ASSERT(player_unk10C, OFFSET_OF(PlayerObj, unk10C) == 0x10C);
+STATIC_ASSERT(player_dash_speed, OFFSET_OF(PlayerObj, dash_speed) == 0x118);
+STATIC_ASSERT(player_unk150, OFFSET_OF(PlayerObj, unk150) == 0x150);
+STATIC_ASSERT(player_unk156, OFFSET_OF(PlayerObj, unk156) == 0x156);
+STATIC_ASSERT(player_size, sizeof(PlayerObj) == 0x158);
+
 /* after X4_f32 (X4_Obj differs in field types) */
 typedef struct Obj0DAC {
     /* 0x00 */ u8 pad0[2];
@@ -5094,7 +5436,7 @@ typedef struct X4_EngineObj {
     /* 0x1D */ s8 checkpoint;
 } X4_EngineObj; /* 0x1E; was 0x1A before checkpoint */
 
-/* D_8009A1F8[3] as background layers */
+/* background_objects[3] as background layers */
 typedef struct X4_BackgroundObj {
     /* 0x00 */ u8 pad0[3];
     /* 0x03 */ s8 unk3;

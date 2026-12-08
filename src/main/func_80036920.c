@@ -2,7 +2,7 @@
 #include "mmx5/movement.h"
 #include "mmx5/globals.h"
 
-extern void land_player(void);
+extern void player_enter_land(void);
 extern void func_8003A94C(u8* obj);
 extern s32 func_8003EFE0(u8* arg0);
 extern s32 func_800439A8(u8* obj);
@@ -12,7 +12,7 @@ void func_80036920(u8* obj) {
     s32 t;
 
     if (obj[0x89] & 8) {
-        land_player();
+        player_enter_land();
         return;
     }
     if (*(s8*)(obj + 0xD3) != 0) {

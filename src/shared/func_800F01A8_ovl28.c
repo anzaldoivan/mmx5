@@ -4,14 +4,13 @@
 #include "addr.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_800FD98C_ovl28[];
 extern u8 D_800FD9C8_ovl28[];
 extern u8 D_800FD9C0_ovl28[];
 extern u8 D_800750C0[];
 
 void func_800F01A8_ovl28(Ent01A8* e) {
-    s32 t = D_8009A0B4;
+    s32 t = g_Player.bg_offset;
     s32 r;
 
     e->unk30 = D_800FD98C_ovl28;
@@ -79,7 +78,7 @@ void func_800F0344_ovl28(u8* obj) {
         func_8004D4F4(5, D_800FD9D4_ovl28, obj);
         state = 2;
     } else {
-        p = g_Player;
+        p = (u8*)&g_Player;
         if (p[0xF7] == 0) {
             if (*(signed char*)(obj + 2) == 3) {
                 if (*(s32*)(obj + 8) > *(s32*)(p + 8)) {
@@ -97,7 +96,7 @@ void func_800F0344_ovl28(u8* obj) {
         }
         damage_player(obj);
         if (func_8002D800(obj) == 0) {
-            func_8002D89C(obj);
+            is_on_screen(obj);
             return;
         }
         state = 4;

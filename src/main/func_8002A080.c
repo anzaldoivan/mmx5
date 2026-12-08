@@ -3,8 +3,6 @@
 #include "mmx5/globals.h"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
-
 void func_8002A080(X4_BackgroundObj* arg0) {
     s32 spd1;
     s32 pos1;
@@ -35,11 +33,10 @@ void func_8002A080(X4_BackgroundObj* arg0) {
                 M2C_FIELD(arg0, s16*, 0x1E) = t;
                 goto block2; // !FAKE: control flow kept from the mmx6 twin
             } else {
-                t = g_Player_as_X4_Obj.x_pos.i.hi;
+                t = g_Player.x_pos.i.hi;
                 t = t - pos1;
                 if ((s16)(t - M2C_FIELD(arg0, s16*, 0x30)) >= 0) {
-                    t = g_Player_as_X4_Obj.x_pos.i.hi -
-                        g_Player_as_X4_Obj.unk18.i.hi;
+                    t = g_Player.x_pos.i.hi - g_Player.unk18.i.hi;
                     if (t >= 0) {
                         t = 0;
                     }
@@ -78,13 +75,12 @@ block2:
                 }
                 goto store2; // !FAKE: control flow kept from the mmx6 twin
             }
-            t = g_Player_as_X4_Obj.x_pos.i.hi;
+            t = g_Player.x_pos.i.hi;
             t = t - pos2;
             t = t - M2C_FIELD(arg0, s16*, 0x32);
             t = t + 2;
             if (t < 4) {
-                t = g_Player_as_X4_Obj.x_pos.i.hi -
-                    g_Player_as_X4_Obj.unk18.i.hi;
+                t = g_Player.x_pos.i.hi - g_Player.unk18.i.hi;
                 if (t < 0) {
                     t = 0;
                 }
@@ -124,11 +120,11 @@ block3:
             }
             goto block4; // !FAKE: control flow kept from the mmx6 twin
         }
-        t = g_Player_as_X4_Obj.y_pos.i.hi;
+        t = g_Player.y_pos.i.hi;
         t = t - pos3;
         t = t - M2C_FIELD(arg0, s16*, 0x2C);
         if (t < 0) {
-            t = g_Player_as_X4_Obj.y_pos.i.hi - g_Player_as_X4_Obj.unk1C.i.hi;
+            t = g_Player.y_pos.i.hi - g_Player.unk1C.i.hi;
             if (t >= 0) {
                 t = 0;
             }
@@ -152,12 +148,12 @@ block4:
             M2C_FIELD(arg0, s16*, 0x20) = t;
             return;
         }
-        t = g_Player_as_X4_Obj.y_pos.i.hi;
+        t = g_Player.y_pos.i.hi;
         t = t - pos4;
         t = t - M2C_FIELD(arg0, s16*, 0x2E);
         t = t + 2;
         if (t < 4) {
-            t = g_Player_as_X4_Obj.y_pos.i.hi - g_Player_as_X4_Obj.unk1C.i.hi;
+            t = g_Player.y_pos.i.hi - g_Player.unk1C.i.hi;
             if (t < 0) {
                 t = 0;
             }
@@ -172,4 +168,3 @@ block4:
         M2C_FIELD(arg0, s16*, 0x20) = M2C_FIELD(arg0, s16*, 0x28);
     }
 }
-#undef g_Player_as_X4_Obj

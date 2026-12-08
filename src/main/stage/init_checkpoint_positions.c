@@ -4,7 +4,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
 extern s16** D_80072D10[];
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
 #define D_800D1C00_as_X4_EngineObj (*(X4_EngineObj*)&g_playthrough_state)
 
 void init_checkpoint_positions(void) {
@@ -21,14 +20,14 @@ void init_checkpoint_positions(void) {
         register s32 v0 asm("$3");
         s32 v1;
         v0 = src[0] << 16;
-        g_Player_as_X4_Obj.x_pos.val = v0;
+        g_Player.x_pos.val = v0;
         v1 = src[1] << 16;
-        g_Player_as_X4_Obj.unk18.val = v0;
-        g_Player_as_X4_Obj.y_pos.val = v1;
-        g_Player_as_X4_Obj.unk1C.val = v1;
+        g_Player.unk18.val = v0;
+        g_Player.y_pos.val = v1;
+        g_Player.unk1C.val = v1;
     }
-    g_Player_as_X4_Obj.unk15 = ((u8*)src)[0x18];
-    bg = D_8009A1F8.bg;
+    g_Player.facing = ((u8*)src)[0x18];
+    bg = background_objects.bg;
     bg->x_pos.i.hi = src[2];
     bg->unk14.i.hi = src[2];
     bg->y_pos.i.hi = src[3];
@@ -60,6 +59,5 @@ void init_checkpoint_positions(void) {
         bg->unk14.i.hi = bg->x_pos.i.hi = a + src[6];
         bg->unk18.i.hi = bg->y_pos.i.hi = src[7] + b;
     }
-    ((u8*)&g_Player_as_X4_Obj)[0xCE] = ((u8*)src)[0x22];
+    g_Player.unkCE = ((u8*)src)[0x22];
 }
-#undef g_Player_as_X4_Obj

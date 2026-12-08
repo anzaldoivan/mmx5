@@ -13,7 +13,7 @@ void func_800F588C_ovl00(u8* arg0) {
     switch (*(s8*)(arg0 + 2)) {
     case 0:
         *(s32*)(arg0 + 0x80) = t & 0xF;
-        if (D_8009A0AA >= *(s16*)(arg0 + 0xA)) {
+        if (g_Player.x_pos.i.hi >= *(s16*)(arg0 + 0xA)) {
             *(s32*)(arg0 + 0x2C) = 0x1000;
             func_8002A5C4(0x18, 3, 1);
             arg0[6]++;
@@ -21,7 +21,7 @@ void func_800F588C_ovl00(u8* arg0) {
         break;
     case 1:
         *(s32*)(arg0 + 0x80) = t & 0x1F;
-        if (D_8009A0AA >= 0xB40) {
+        if (g_Player.x_pos.i.hi >= 0xB40) {
             *(s32*)(arg0 + 0x2C) = 0x1000;
             func_8002A5C4(0x18, 3, 1);
             arg0[6]++;
@@ -29,7 +29,7 @@ void func_800F588C_ovl00(u8* arg0) {
         break;
     case 2:
         *(s32*)(arg0 + 0x80) = t & 0x1F;
-        if (D_8009A0AA >= 0xBE8) {
+        if (g_Player.x_pos.i.hi >= 0xBE8) {
             *(s32*)(arg0 + 0x2C) = 0x1000;
             func_8002A5C4(0x18, 3, 1);
             arg0[6]++;

@@ -6,7 +6,6 @@ extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
 extern u8* find_free_visual_obj(void);
 extern s32 func_8002D800(u8* a0);
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FE928_ovl06[];
 extern void* D_800FE930_ovl06[];
 
@@ -15,7 +14,7 @@ void func_800F59CC_ovl06(u8* o) {
     u8 t;
     s32 s;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(o + 0x18) = *(s32*)(o + 0x8);
         *(s32*)(o + 0x1C) = *(s32*)(o + 0xC);
         t = o[0x8B];
@@ -62,7 +61,7 @@ void func_800F59CC_ovl06(u8* o) {
         }
     }
     if (func_8002D800(o) == 0) {
-        func_8002D89C(o);
+        is_on_screen(o);
         return;
     }
     o[4] = 3;

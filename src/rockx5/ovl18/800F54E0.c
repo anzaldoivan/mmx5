@@ -15,7 +15,7 @@ void func_800F5500_ovl18(u8* obj) {
 
     if (--*(s16*)(obj + 0x7C) == 0) {
         *(s16*)(obj + 0x7C) = 0x5A;
-        set_velocity_from_angle(obj, func_8002E024(obj, g_Player));
+        set_velocity_from_angle(obj, func_8002E024(obj, (u8*)&g_Player));
         vx = *(s32*)(obj + 0x20);
         vy = *(s32*)(obj + 0x24);
         *(s32*)(obj + 0x20) = 0;

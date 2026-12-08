@@ -13,14 +13,14 @@
 
 #define D_800F75FC_ovl18 D_800FAD80_ovl00
 #define animate_object func_800F2FC8_ovl00
-#define func_8002D89C func_800F2CE4_ovl00
+#define is_on_screen func_800F2CE4_ovl00
 
 #define func_800EF750_ovl18 func_800F2A18_ovl00
 #include "shared/func_800EF750_ovl18.c"
 #undef func_800EF750_ovl18
 #undef D_800F75FC_ovl18
 #undef animate_object
-#undef func_8002D89C
+#undef is_on_screen
 
 #include "shared/func_800F2A6C_ovl00.c"
 
@@ -65,7 +65,7 @@ extern void func_800F2038_ovl00();
 #include "shared/func_800F3560_ovl00.c"
 
 #define D_800EEBA0_ovl00 func_800F360C_ovl00
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

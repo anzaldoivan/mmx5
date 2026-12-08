@@ -16,11 +16,11 @@ void func_800EECFC_ovl04(u8* arg0) {
             p[0] = 1;
             p[1] = 0xE;
             p[2] = 0xC;
-            r = g_Player;
+            r = (u8*)&g_Player;
             *(s32*)(p + 0x8) = *(s32*)(r + 0x8);
             *(s32*)(p + 0xC) = *(s32*)(r + 0xC);
         }
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         q[0x44] = 0;
         *(s32*)(arg0 + 0x14) = *(s32*)(q + 0x8);
         *(s32*)(arg0 + 0x18) = *(s32*)(q + 0xC);
@@ -47,7 +47,7 @@ void func_800EEE00_ovl04(u8* arg0) {
     u8* q;
 
     flag = 0;
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s8*)(p + 0xF3) == 0 || (u32)(p[0xFA] - 2) >= 2) {
         flag = 1;
     }
@@ -71,7 +71,7 @@ void func_800EEE00_ovl04(u8* arg0) {
         arg0[6]++;
         g_checkpoint = 2;
     }
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     *(s16*)(q + 0x26) = *(s16*)(arg0 + 0x16);
     *(s16*)(q + 0x24) = *(s16*)(arg0 + 0x16);
     *(s16*)(q + 0x2A) = *(s16*)(arg0 + 0x1A);
@@ -106,14 +106,14 @@ void func_800EF00C_ovl04(u8* arg0) {
     u8* q;
 
     flag = 0;
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s8*)(p + 0xF3) == 0 || (u32)(p[0xFA] - 2) >= 2) {
         flag = 1;
     }
     if (flag != 0) {
         *(s32*)(arg0 + 0x14) += 0x4000;
     }
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     t = *(s32*)(q + 0x8);
     *(s16*)(q + 0x26) = *(s16*)(arg0 + 0x16);
     v = *(u16*)(arg0 + 0x16);

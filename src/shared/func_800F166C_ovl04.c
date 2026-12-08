@@ -18,8 +18,6 @@ void func_800F166C_ovl04(u8* obj) {
     obj[4] = 1;
 }
 
-extern u8 g_player_dark_hold_state;
-
 void func_800F16EC_ovl04(u8* obj) {
     u8* parent;
     s32 v;
@@ -29,7 +27,7 @@ void func_800F16EC_ovl04(u8* obj) {
         obj[4] = 2;
         obj[3] = 0;
     }
-    if (g_player_dark_hold_state == 0 || *(s8*)(obj + 2) != 0) {
+    if (g_Player.dark_hold_state == 0 || *(s8*)(obj + 2) != 0) {
         animate_object(obj);
         *(s32*)(obj + 8) = *(s32*)(parent + 8);
         *(s32*)(obj + 0xC) = *(s32*)(parent + 0xC);

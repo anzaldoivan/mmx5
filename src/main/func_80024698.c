@@ -37,7 +37,7 @@ void func_80024698(void) {
     }
     func_800272FC();
 
-    p = (s8*)g_Player;
+    p = (s8*)&g_Player;
     if (p[3] != 0) {
         kind = p[5];
         save = *(s16*)(p + 0xA);

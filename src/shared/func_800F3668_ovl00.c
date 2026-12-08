@@ -1,7 +1,6 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/object.h"
-
-extern s16 D_8009A0AE;
 
 s32 func_800F3668_ovl00(u8* obj) {
     s32 v;
@@ -11,7 +10,7 @@ s32 func_800F3668_ovl00(u8* obj) {
     *(s32*)(obj + 0x28) = 0;
     *(s32*)(obj + 0x24) = 0;
     *(s32*)(obj + 0x2C) = 0;
-    if (D_8009A0AE >= *(s16*)(obj + 0xE)) {
+    if (g_Player.y_pos.i.hi >= *(s16*)(obj + 0xE)) {
         v = 0xFFFF0000;
         n = 1;
     } else {
@@ -23,21 +22,17 @@ s32 func_800F3668_ovl00(u8* obj) {
     return v;
 }
 
-extern s16 D_8009A0AE;
-
 void func_800F36B4_ovl00(u8* obj) {
     move_object(obj);
-    if (D_8009A0AE <= *(s16*)(obj + 0xE)) {
+    if (g_Player.y_pos.i.hi <= *(s16*)(obj + 0xE)) {
         obj[5] = 1;
         obj[6] = 0;
     }
 }
 
-extern s16 D_8009A0AE;
-
 void func_800F36FC_ovl00(u8* obj) {
     move_object(obj);
-    if (D_8009A0AE >= *(s16*)(obj + 0xE)) {
+    if (g_Player.y_pos.i.hi >= *(s16*)(obj + 0xE)) {
         obj[5] = 1;
         obj[6] = 0;
     }

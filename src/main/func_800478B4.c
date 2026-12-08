@@ -7,7 +7,7 @@
 void func_800478B4(X4_Obj* arg0) {
     arg0->unk50 = 0;
     arg0->unk68 = 0;
-    g_Player[0x98]--;
-    g_Player[0x99]--;
-    clear_object_slot(arg0);
+    g_Player.shot_count--;
+    g_Player.special_shot_count--;
+    ZeroObjectState(arg0);
 }

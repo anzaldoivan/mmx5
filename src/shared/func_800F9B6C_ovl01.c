@@ -10,7 +10,7 @@ void func_800F9B6C_ovl01(u8* obj) {
     s32 k;
 
     if (((s8*)obj)[2] == 10) {
-        func_8002D89C(obj);
+        is_on_screen(obj);
         p = *(u8**)(obj + 0x50);
         if ((((s8*)p)[6] == 5 && *(s16*)(p + 0x7E) < 0x41) ||
             ((s8*)obj)[0x55] != 0) {
@@ -43,10 +43,10 @@ void func_800F9B6C_ovl01(u8* obj) {
             *(u16*)(obj + 0x42) &= 0x7FFF;
             return;
         }
-        func_8002D89C(obj);
+        is_on_screen(obj);
     } else {
     clear: // !FAKE: label for the shared call
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
     *(u16*)(obj + 0x42) &= 0x7FFF;
 }

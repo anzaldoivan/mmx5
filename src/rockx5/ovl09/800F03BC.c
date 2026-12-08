@@ -11,7 +11,7 @@
 #define func_800F03EC_ovl01 func_800F0484_ovl09
 #define func_800F049C_ovl01 func_800F0534_ovl09
 #define D_800FC65C_ovl01 D_800FA964_ovl09
-#define func_800F0568_ovl01 func_800F0600_ovl09
+#define func_800F0568_ovl01 wheel_charger_crash_ovl09
 #include "shared/func_800F0324_ovl01.c"
 #undef func_800F0324_ovl01
 #undef func_800F0364_ovl01

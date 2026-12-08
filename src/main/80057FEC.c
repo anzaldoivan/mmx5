@@ -24,20 +24,19 @@ void func_80057FEC(u8* a0) {
 }
 
 extern s16 D_8007DC74[][3];
-extern u8 g_player_dark_hold_state;
 extern void func_80057EDC(u8* a0);
 
 void func_80058074(u8* a0) {
     if (is_off_screen(a0, D_8007DC74[((s8*)a0)[2]][1],
                       D_8007DC74[((s8*)a0)[2]][2]) == 0) {
-        if (g_player_dark_hold_state == 0) {
+        if (g_Player.dark_hold_state == 0) {
             func_80057EDC(a0);
         }
     } else if (a0[0x15] == 0) {
         if (((s8*)a0)[2] == 8) {
-            func_8002D760(a0);
+            despawn_object(a0);
         } else {
-            func_8002D760(a0);
+            despawn_object(a0);
         }
     }
 }

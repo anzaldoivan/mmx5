@@ -16,7 +16,7 @@ void func_800F085C_ovl08(u8* obj) {
 
 extern s8 func_8002E024(Obj08B4*, u8*);
 
-void func_800F08B4_ovl08(Obj08B4* obj) {
+void dash_gunner_shoot_aim_ovl08(Obj08B4* obj) {
     animate_object(obj);
     if (--obj->timer != 0) {
         return;
@@ -26,7 +26,7 @@ void func_800F08B4_ovl08(Obj08B4* obj) {
     } else {
         obj->x += 6;
     }
-    obj->hit = func_8002E024(obj, g_Player);
+    obj->hit = func_8002E024(obj, (u8*)&g_Player);
     if (obj->flip == 0) {
         obj->x += 6;
     } else {

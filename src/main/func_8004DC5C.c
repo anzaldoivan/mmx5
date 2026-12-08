@@ -1,7 +1,7 @@
 #include "types.h"
 
 #define func_800EF4FC_ovl11 func_8004DB18
-#define func_800EF534_ovl11 func_8004DC9C
+#define func_800EF534_ovl11 death_orb_fly
 
 void func_800EF4FC_ovl11(void* arg0);
 void func_800EF534_ovl11(void* arg0);

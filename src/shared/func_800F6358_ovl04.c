@@ -31,7 +31,7 @@ void func_800F6358_ovl04(u8* o) {
             }
             animate_object(o);
             if (o[0x47] == 0x34 || ((s8*)o)[0x45] == 0x10) {
-                clear_object_slot(o);
+                ZeroObjectState(o);
                 return;
             }
         }
@@ -39,7 +39,7 @@ void func_800F6358_ovl04(u8* o) {
             func_8002D9EC(o, 0x30, 0x40);
         }
     } else {
-        clear_object_slot(o);
+        ZeroObjectState(o);
     }
 }
 
@@ -77,7 +77,7 @@ void func_800F64F8_ovl04(u8 n, u8* arg1, u8* src, s8 arg3) {
             *(s32*)(p + 0x3C) = *(s32*)(src + 0x3C);
             *(u16*)(p + 0x40) = *(u16*)(src + 0x40);
             *(u16*)(p + 0x42) = *(u16*)(src + 0x42);
-            p[0x14] = g_Player[0x14];
+            p[0x14] = g_Player.bg_offset;
         }
         n--;
     }

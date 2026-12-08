@@ -10,8 +10,8 @@
 #undef D_800FA214_ovl00
 
 void func_800FC09C_ovl39(u8* a0) {
-    u8* p = D_8009A1F8.u;
-    u8* q = g_Player;
+    u8* p = background_objects.u;
+    u8* q = (u8*)&g_Player;
     u8* r;
 
     *(s16*)(p + 0x94) = 0;
@@ -21,7 +21,7 @@ void func_800FC09C_ovl39(u8* a0) {
     } else {
         q[0x15] = 0x40;
     }
-    r = g_Player;
+    r = (u8*)&g_Player;
     start_player_event(0x49, r[0x15]);
     if ((s8)r[5] == 0x49) {
         open_message_box(0x4A, 0xFF, 0);
@@ -35,7 +35,7 @@ void func_800FC140_ovl39(u8* a0) {
     u8* p;
 
     if (D_80091C44 == 0) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         a0[5]++;
         *(s16*)(p + 0x96) = 0;
         p[0xA0] = 1;
@@ -46,14 +46,12 @@ void func_800FC140_ovl39(u8* a0) {
     }
 }
 
-extern u8 g_player_no_damage;
-
 void func_800FC19C_ovl39(void) {
     u8* p = g_playthrough_state.u;
 
     p[0xF] = 0x10;
     p[0x24] = 0;
     *(s32*)(p + 0x20) = 0;
-    g_player_no_damage = 0;
-    clear_object_slot();
+    g_Player.no_damage = 0;
+    ZeroObjectState();
 }

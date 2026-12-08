@@ -7,7 +7,7 @@
 
 void func_80032CEC(); /* was M2C_UNK */
 
-void func_80052270(void* arg0) {
+void flash_band_init(void* arg0) {
     M2C_FIELD(arg0, s16*, 0x34) = 3;
     M2C_FIELD(arg0, s32*, 0x38) = 0x40000;
     M2C_FIELD(arg0, s8*, 0x36) = 0;
@@ -34,7 +34,7 @@ void func_80052270(void* arg0) {
 
 #define M2C_UNK s32
 void func_80032CEC(); /* was M2C_UNK */
-void func_800522DC(struct X4_QuadObj* arg0) {
+void flash_band_widen(struct X4_QuadObj* arg0) {
     arg0->vertices[0].x.w += M2C_FIELD(arg0, s32*, 0x38);
     arg0->vertices[3].x.w -= M2C_FIELD(arg0, s32*, 0x38);
     M2C_FIELD(arg0, s32*, 0x38) += FIXED(4);

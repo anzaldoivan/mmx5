@@ -13,7 +13,7 @@ void func_800F55B4_ovl11(u8* obj) {
     if (t == 0) {
         start_player_event(0x14, 0x40);
     } else if (t == 0xA0) {
-        u8* a = D_8009A1F8.u;
+        u8* a = background_objects.u;
 
         *(u16*)D_800FA064_ovl11 = *(u16*)(a + 0x26);
         *(u16*)(a + 0x24) -= 0x10;

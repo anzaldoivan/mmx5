@@ -46,7 +46,7 @@
 #undef func_800F0990_ovl05
 
 #define D_800EEBA0_ovl00 func_800F03EC_ovl03
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

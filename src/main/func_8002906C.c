@@ -11,7 +11,7 @@ void func_8002906C(void) {
     u32 i;
     u8* p;
 
-    o = D_8009A1F8.u;
+    o = background_objects.u;
     for (i = 0; i < 3; i++) {
         o[0] = 1;
         o[3] = 1;
@@ -29,10 +29,10 @@ void func_8002906C(void) {
     D_800D1F20[1] = *p++;
     D_800D1F20[2] = *p++;
     D_800D1F20[3] = *p++;
-    D_8009A1F8.u[0x4B] = *p++;
-    D_8009A1F8.u[0x4A] = *p++;
-    D_8009A1F8.u[0x9F] = *p++;
-    D_8009A1F8.u[0x9E] = *p++;
-    D_8009A1F8.u[0xF3] = *p++;
-    D_8009A1F8.u[0xF2] = *p++;
+    background_objects.u[0x4B] = *p++;
+    background_objects.u[0x4A] = *p++;
+    background_objects.u[0x9F] = *p++;
+    background_objects.u[0x9E] = *p++;
+    background_objects.u[0xF3] = *p++;
+    background_objects.u[0xF2] = *p++;
 }

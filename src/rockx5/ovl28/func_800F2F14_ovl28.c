@@ -16,7 +16,7 @@ void func_800F2F14_ovl28(u8* obj) {
     r = random_byte() & 0xF;
     if (g_boss_bar_size / 2 < *(s8*)(obj + 0x5C)) {
         if (!(D_8009A420_as_s32 & 1)) {
-            u8* b = g_Player;
+            u8* b = (u8*)&g_Player;
             s32 dz = *(s16*)(obj + 0xE) - *(s16*)(b + 0xE);
 
             if ((dz >= 0) ? (dz >= 0x30)
@@ -27,7 +27,7 @@ void func_800F2F14_ovl28(u8* obj) {
                     D_1F80004C.bytes[0x89] = 2;
                 }
             } else {
-                u8* b2 = g_Player;
+                u8* b2 = (u8*)&g_Player;
 
                 d = *(s16*)(obj + 0xA) - *(s16*)(b2 + 0xA);
                 if (d >= 0) {
@@ -46,9 +46,9 @@ void func_800F2F14_ovl28(u8* obj) {
                 }
             }
         } else {
-            d = *(s16*)(obj + 0xA) - D_8009A0AA;
+            d = *(s16*)(obj + 0xA) - g_Player.x_pos.i.hi;
             if ((d >= 0) ? (d >= 0x60)
-                         : (D_8009A0AA - *(s16*)(obj + 0xA) >= 0x60)) {
+                         : (g_Player.x_pos.i.hi - *(s16*)(obj + 0xA) >= 0x60)) {
                 if (r < 8) {
                     D_1F80004C.bytes[0x89] = 1;
                 } else {
@@ -64,7 +64,7 @@ void func_800F2F14_ovl28(u8* obj) {
         }
     } else {
         if (!(D_8009A420_as_s32 & 1)) {
-            u8* b = g_Player;
+            u8* b = (u8*)&g_Player;
             s32 dz = *(s16*)(obj + 0xE) - *(s16*)(b + 0xE);
 
             if ((dz >= 0) ? (dz >= 0x30)
@@ -75,7 +75,7 @@ void func_800F2F14_ovl28(u8* obj) {
                     D_1F80004C.bytes[0x89] = 2;
                 }
             } else {
-                b2 = g_Player;
+                b2 = (u8*)&g_Player;
                 d = *(s16*)(obj + 0xA) - *(s16*)(b2 + 0xA);
                 if ((d >= 0)
                         ? (d >= 0x60)
@@ -92,9 +92,9 @@ void func_800F2F14_ovl28(u8* obj) {
                 }
             }
         } else {
-            d = *(s16*)(obj + 0xA) - D_8009A0AA;
+            d = *(s16*)(obj + 0xA) - g_Player.x_pos.i.hi;
             if ((d >= 0) ? (d >= 0x60)
-                         : (D_8009A0AA - *(s16*)(obj + 0xA) >= 0x60)) {
+                         : (g_Player.x_pos.i.hi - *(s16*)(obj + 0xA) >= 0x60)) {
                 if (r < 4) {
                     D_1F80004C.bytes[0x89] = 6;
                 } else if (r < 8) {

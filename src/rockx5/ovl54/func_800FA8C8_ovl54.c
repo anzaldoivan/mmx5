@@ -7,7 +7,7 @@ void func_800FA8C8_ovl54(u8* arg0) {
     u8* p;
 
     if (D_800D1F3C == 2) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0x5E) = 0x300;
         *(s16*)(p + 0x62) = 0x100;
         p[0x57] = 1;

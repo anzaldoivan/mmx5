@@ -4,7 +4,7 @@
 extern void (*D_80101BD0_ovl04[])(u8*);
 
 void func_800F5494_ovl04(u8* arg0) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (((signed char*)g)[0xF3] == 0) {
         D_80101BD0_ovl04[((signed char*)arg0)[6]](arg0);

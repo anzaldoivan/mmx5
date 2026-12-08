@@ -3,10 +3,8 @@
 #include "addr.h"
 #include "mmx5/object.h"
 
-extern u8 g_player_facing;
-
 void func_800F9CF0_ovl27(u8* arg0) {
-    ((s32(*)())start_player_event)(0x14, g_player_facing);
+    ((s32(*)())start_player_event)(0x14, g_Player.facing);
     arg0[5]++;
 }
 
@@ -18,7 +16,7 @@ void func_800F9D2C_ovl27(u8* a0) {
 
     p = alloc_class3_slot();
     if (p != 0) {
-        base = D_8009A1F8.u;
+        base = background_objects.u;
         p[0] = 1;
         p[1] = 0x1A;
         *(s16*)(p + 0xA) = *(s16*)(base + 0xA) + 0xA0;
@@ -36,6 +34,6 @@ void func_800F9DAC_ovl27(u8* a0) {
         p[0xF] = 0x10;
         p[0x24] = 0;
         *(s32*)(p + 0x20) = 0;
-        clear_object_slot(a0);
+        ZeroObjectState(a0);
     }
 }

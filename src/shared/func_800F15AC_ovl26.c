@@ -4,7 +4,7 @@
 
 extern s16 g_camera_x;
 
-#define PLR ((Ent15AC*)g_Player)
+#define PLR ((Ent15AC*)&g_Player)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 void func_800F15AC_ovl26(Ent15AC* o) {

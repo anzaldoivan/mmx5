@@ -5,11 +5,11 @@
 #include "shared/func_800FA078_ovl40.c"
 #undef func_800FA078_ovl40
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern void start_xa_bgm(s32, s32);
 
 void start_awakened_light_bgm_ovl57(Actor50* a) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         start_xa_bgm(0x13, 0x7F);
         a->step++;
     }
@@ -25,7 +25,7 @@ void func_800FA58C_ovl57(Ovl45State* arg0) {
 }
 
 void func_800FA5BC_ovl57(UnkObj* arg0) {
-    D_8009A1F8_t* p = &D_8009A1F8.t;
+    D_8009A1F8_t* p = &background_objects.t;
 
     p->unkF4 = 1;
     *(s32*)&p->padA1[0xB0 - 0xA1] += 0x19999;
@@ -58,7 +58,7 @@ void func_800FA65C_ovl57(u8* arg0) {
         D_800D50DE = 0x1F;
         D_8009A42E = 0x3E0;
         D_80093E68 = 0x7C00;
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[0x3] = 0;
         p[0x57] = 0;
         p[0xAB] = 1;
@@ -114,7 +114,7 @@ void func_800FA834_ovl57(UnkObj* arg0) {
     u8* p;
 
     if (D_80091C44 == 0) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[0x57] = 1;
         *(s16*)(p + 0x62) = 0x100;
         *(s16*)(p + 0x5E) = 0;
@@ -163,10 +163,10 @@ extern u8 D_800FAB94_ovl57[];
 void func_800FA99C_ovl57(u8* arg0) {
     if (D_80091C44 == 0) {
         func_80028B18(1, 0x10, 0x140, D_800FAB94_ovl57);
-        D_8009A1F8.u[0xA0] = 1;
-        *(s16*)(D_8009A1F8.u + 0xB2) = 0;
-        *(s16*)(D_8009A1F8.u + 0xB6) = 0x200;
-        D_8009A1F8.u[0xF4] = 1;
+        background_objects.u[0xA0] = 1;
+        *(s16*)(background_objects.u + 0xB2) = 0;
+        *(s16*)(background_objects.u + 0xB6) = 0x200;
+        background_objects.u[0xF4] = 1;
         open_message_box(0x72, 0xFF, 0);
         arg0[1]++;
     }
@@ -178,7 +178,7 @@ void func_800FAA20_ovl57(UnkObj* arg0) {
     D_8009A1F8_t* p;
 
     if (D_80091C44 == 0) {
-        p = &D_8009A1F8.t;
+        p = &background_objects.t;
         arg0->unk1++;
         arg0->unk4 = 0;
         *(s16*)&p->padA1[0xB2 - 0xA1] = 0;

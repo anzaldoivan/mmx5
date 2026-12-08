@@ -31,8 +31,8 @@ void func_800FA1C0_ovl50(u8* arg0) {
     D_800D50DC = 0;
     func_8002C1C8();
     s = (Blk200*)(D_1F800028 + 0x1800);
-    D_8009A1F8.u[0x3] = 0;
-    D_8009A1F8.u[0x57] = 0;
+    background_objects.u[0x3] = 0;
+    background_objects.u[0x57] = 0;
     D_800FB488_ovl50 = *s;
     s = (Blk200*)(D_1F800028 + 0x2200);
     D_800FB888_ovl50 = *s;
@@ -88,10 +88,10 @@ void func_800FAA38_ovl50(u8* arg0) {
     *(u16*)(arg0 + 6) = t;
     if (t & 1) {
         r = random_byte();
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0xB6) = r % 5 + 0x104;
     } else {
-        e = D_8009A1F8.u;
+        e = background_objects.u;
         *(s16*)(e + 0xB6) = 0x100;
     }
     if (*(s16*)(arg0 + 4) < 0x1E) {
@@ -100,7 +100,7 @@ void func_800FAA38_ovl50(u8* arg0) {
     }
     play_sound(2, 0x6C, 0);
     play_sound(2, 0x51, 0);
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     *(s32*)(q + 0x5C) = 0x02000000;
     *(s32*)(q + 0x60) = 0x01800000;
     q[0xA0] = 1;
@@ -157,7 +157,7 @@ void func_800FAC60_ovl50(u8* arg0) {
         D_8009A42C = 0;
         D_800D50DC = 0;
         func_8002C1C8();
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s32*)(p + 0xB4) = 0x02000000;
         p[3] = 0;
         p[0x57] = 0;
@@ -182,7 +182,7 @@ void func_800FAD30_ovl50(UnkObj* arg0) {
     u8* p;
 
     if (arg0->unk4 == 0) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         p[3] = 0;
         *(s32*)(p + 0x5C) = 0;
         *(s32*)(p + 0x60) = 0;
@@ -202,7 +202,7 @@ void func_800FAD9C_ovl50(u8* arg0) {
         (*(s16*)(arg0 + 6))++;
         return;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0xB4) += 0xCCCCC;
     (*(s16*)(arg0 + 4))++;
     if (*(s16*)(arg0 + 4) >= 20) {
@@ -267,7 +267,7 @@ void func_800FAFE8_ovl50(u8* a0) {
     D_8009A1F8_t* p;
 
     if (D_80091C44 == 0) {
-        p = &D_8009A1F8.t;
+        p = &background_objects.t;
         p->pad0[3] = 0;
         p->unk57 = 0;
         *(u16*)(p->padA1 + 0x11) = 0x200;
@@ -289,15 +289,15 @@ extern u8 D_800D50DC;
 
 void func_800FB074_ovl50(u8* arg0) {
     if (*(u16*)(arg0 + 4) & 1) {
-        u8* p1 = D_8009A1F8.u;
+        u8* p1 = background_objects.u;
         *(s16*)(p1 + 0xB6) = random_byte() % 5 + 0x404;
     } else {
-        u8* p2 = D_8009A1F8.u;
+        u8* p2 = background_objects.u;
         *(s16*)(p2 + 0xB6) = 0x400;
     }
     *(u16*)(arg0 + 4) += 1;
     if (D_80091C44 == 0) {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0xB6) = 0x400;
         D_80093E66 = 0;
         D_8009A42C = 0;
@@ -332,7 +332,7 @@ void func_800FB224_ovl50(UnkObj* arg0) {
 
     if (D_80091C44 == 0) {
         play_sound(2, 0x57, 0);
-        p = &D_8009A1F8.t;
+        p = &background_objects.t;
         *(s32*)(p->pad58 + 4) = 0x1400000;
         *(s32*)p->pad60 = 0x4000000;
         p->unk57 = 1;
@@ -343,10 +343,10 @@ void func_800FB224_ovl50(UnkObj* arg0) {
 }
 
 void func_800FB294_ovl50(Ovl45State* arg0) {
-    D_8009A1F8.w[0x5C / 4] -= 0xAAAAA;
+    background_objects.w[0x5C / 4] -= 0xAAAAA;
     arg0->unk4++;
     if (arg0->unk4 >= 30) {
-        D_8009A1F8.w[0x5C / 4] = 0;
+        background_objects.w[0x5C / 4] = 0;
         arg0->unk4 = 0;
         open_message_box(0x42, 0xFF, 0);
         arg0->unk1++;
@@ -357,17 +357,17 @@ void func_800FB294_ovl50(Ovl45State* arg0) {
 #include "shared/func_800FA594_ovl40.c"
 #undef func_800FA594_ovl40
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 
 void func_800FB35C_ovl50(u8* arg0) {
     s32 i;
     u8* p;
 
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         func_8001E668();
-        D_8009A1F8.u[0x3] = 0;
-        D_8009A1F8.u[0x57] = 0;
-        D_8009A1F8.u[0xAB] = 0;
+        background_objects.u[0x3] = 0;
+        background_objects.u[0x57] = 0;
+        background_objects.u[0xAB] = 0;
         func_8002C50C();
         i = 15;
         p = arg0 + 0x35;

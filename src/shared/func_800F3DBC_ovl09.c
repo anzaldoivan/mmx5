@@ -13,7 +13,7 @@ extern s16 D_800FB634_ovl09;
 
 void func_800F3DBC_ovl09(u8* obj) {
     set_animation(obj, 0);
-    if (D_8009A0AA <= D_800FB632_ovl09) {
+    if (g_Player.x_pos.i.hi <= D_800FB632_ovl09) {
         obj[0x15] = 0;
         func_8002E0F8(
             (s32*)(obj + 0x20), (s32*)(obj + 0x24),

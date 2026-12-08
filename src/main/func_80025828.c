@@ -15,7 +15,7 @@ void func_80025828(void) {
     s32 snd;
     s32 q;
 
-    o = g_Player;
+    o = (u8*)&g_Player;
     g = g_playthrough_state.u;
     if (*(s8*)(g + 0x1F) != 0) {
         func_800262D8(o, 0);

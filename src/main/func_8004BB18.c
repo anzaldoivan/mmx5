@@ -11,7 +11,7 @@ extern u8 D_8007725C[];
 extern u8 D_8007B3D8[];
 
 void func_8004BB18(u8* obj) {
-    u8* d = g_Player;
+    u8* d = (u8*)&g_Player;
     u8* p;
     u8* p2;
     s32 q;
@@ -55,7 +55,7 @@ void func_8004BB18(u8* obj) {
             goto tail; // !FAKE: goto kept for the matching branch layout
         }
     }
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
     return;
 tail: // !FAKE: shared tail placed last, as the target lays it out
     func_8002D9EC(obj, 0x10, 0x20);

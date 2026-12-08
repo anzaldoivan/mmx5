@@ -76,13 +76,12 @@ void func_800F09C8_ovl05(u8* obj) {
     obj[6] = 0;
 }
 
-extern u8 g_player_dark_hold_state;
 extern u8 D_800F5374_ovl05[];
 extern void (*D_800F538C_ovl05[])(u8*);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 
 void func_800F0BCC_ovl05(u8* obj) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_800F538C_ovl05[*(signed char*)(obj + 5)](obj);

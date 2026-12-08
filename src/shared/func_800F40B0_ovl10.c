@@ -1,8 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 g_player_character;
-
 void func_800F40B0_ovl10(u8* obj) {
     u8* p;
     u8 dir;
@@ -10,7 +8,7 @@ void func_800F40B0_ovl10(u8* obj) {
     if (obj[0x8A] == 2) {
         if (*(s8*)(obj + 2) != 0) {
             if (*(s8*)(*(u8**)(obj + 0x80) + 6) < 5) {
-                if (g_player_character != 0) {
+                if (g_Player.character != 0) {
                     *(s16*)(obj + 0x7E) = 0x3D;
                     return;
                 }

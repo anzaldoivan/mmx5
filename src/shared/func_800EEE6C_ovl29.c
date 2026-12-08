@@ -3,10 +3,9 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F9150_ovl29[])(u8*);
 extern u8 D_800F9138_ovl29[];
-extern void func_800EFC68_ovl29(u8* a0);
+extern void spike_marl_begin_fall_ovl29(u8* a0);
 extern void func_800EFCEC_ovl29(u8* a0);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
@@ -14,12 +13,12 @@ extern void func_80054440(u8* a0, s32 a1);
 void func_800EEE6C_ovl29(u8* obj) {
     u8 state;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         if (*(signed char*)(obj + 5) != 8) {
             func_800EEF84_ovl29();
-            func_800EFC68_ovl29(obj);
-            func_800EF2B8_ovl29(obj);
-            func_800EF190_ovl29(obj);
+            spike_marl_begin_fall_ovl29(obj);
+            spike_marl_track_player_side_ovl29(obj);
+            spike_marl_detect_player_ovl29(obj);
             func_800EFCEC_ovl29(obj);
         }
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
@@ -44,7 +43,6 @@ void func_800EEE6C_ovl29(u8* obj) {
 }
 
 extern u8 func_80030AE4(ObjEECF8*, s16, s16);
-extern s32 D_8009A0A8;
 
 void func_800EEF84_ovl29(ObjEECF8* e) {
     s16 x;
@@ -85,7 +83,7 @@ void func_800EEF84_ovl29(ObjEECF8* e) {
             }
         }
     } else {
-        dx = e->x.val - D_8009A0A8;
+        dx = e->x.val - g_Player.x_pos.val;
         if (e->unk15) {
             if (dx > 0 || (e->unk70 & 1)) {
                 e->unk5 = 3;

@@ -44,7 +44,7 @@ void func_800F3A28_ovl20(u8* o) {
     } else if (s == 0x21) {
         g = g_playthrough_state.s;
         if (g[0x32] == -1) {
-            clear_object_slot(o);
+            ZeroObjectState(o);
             return;
         }
         set_animation(o, 4);
@@ -55,7 +55,7 @@ void func_800F3A28_ovl20(u8* o) {
     } else if (s == 0x22) {
         s = D_800D1C32.s;
         if (s == -1) {
-            clear_object_slot(o);
+            ZeroObjectState(o);
             return;
         }
         set_animation_frame(o, 1, s);

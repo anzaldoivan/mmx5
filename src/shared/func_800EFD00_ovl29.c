@@ -6,7 +6,6 @@
 
 extern void func_800F0978_ovl29(u8* obj);
 extern u8 D_800750C0[];
-extern u8 D_8009A0B4;
 extern u8 D_800F91A8_ovl29[];
 extern u8 D_800F91AC_ovl29[];
 extern u8 D_800F91B0_ovl29[];
@@ -28,7 +27,7 @@ void func_800EFD00_ovl29(u8* obj) {
     obj[0x60] = 3;
     obj[0x61] = 0;
     *(u8**)(obj + 0x58) = D_800750C0;
-    b = D_8009A0B4;
+    b = g_Player.bg_offset;
     *(u8**)(obj + 0x30) = D_800F9304_ovl29;
     obj[0x16] = 6;
     *(u8**)(obj + 0x68) = D_800F91B0_ovl29;
@@ -69,7 +68,7 @@ void func_800EFD00_ovl29(u8* obj) {
 
 extern void set_velocity_from_angle(void*, s32);
 
-void func_800EFE38_ovl29(u8* obj) {
+void jump_shooter_fire_shots_ovl29(u8* obj) {
     u8* child;
 
     animate_object(obj);
@@ -128,7 +127,7 @@ void func_800EFF90_ovl29(u8* o) {
         goto kill; // !FAKE: goto kept for the matching branch layout
     }
     if (o[0x15] == 0) {
-        u8* d = g_Player;
+        u8* d = (u8*)&g_Player;
         if (*(s16*)(d + 0xA) - *(s16*)(o + 0xA) > 0x40) {
             o[0x15] = 0x40;
             *(s32*)(o + 0x20) = 0x1CCCC;
@@ -138,7 +137,7 @@ void func_800EFF90_ovl29(u8* o) {
             o[6] = 0;
         }
     } else {
-        u8* d = g_Player;
+        u8* d = (u8*)&g_Player;
         if (*(s16*)(o + 0xA) - *(s16*)(d + 0xA) > 0x40) {
             o[0x15] = 0;
             *(s32*)(o + 0x20) = -0x1CCCC;
@@ -150,7 +149,7 @@ void func_800EFF90_ovl29(u8* o) {
     }
     if (--*(s16*)(o + 0x7C) == 0) {
         o[0x8C] = 1;
-        d = g_Player;
+        d = (u8*)&g_Player;
         diff = *(s16*)(d + 0xE) - *(s16*)(o + 0xE);
         if (diff >= 0) {
             if (diff > 0x20) {

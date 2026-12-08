@@ -14,7 +14,8 @@ void func_800F5DF4_ovl11(u8* arg0) {
 
     move_object(arg0);
     animate_object(arg0);
-    dist = *(u16*)(arg0 + 0xE) - D_8009A1F8.bg[*(s8*)(arg0 + 0x14)].y_pos.i.hi;
+    dist = *(u16*)(arg0 + 0xE) -
+           background_objects.bg[*(s8*)(arg0 + 0x14)].y_pos.i.hi;
     func_8002D9EC(arg0, 0x40, 0x40);
     if (*(s8*)(arg0 + 3) == 0) {
         arg0[0x9A] = 0;
@@ -30,7 +31,7 @@ void func_800F5DF4_ovl11(u8* arg0) {
         D_1F80004C.bytes[0x92] = 3;
         if (*(s16*)(arg0 + 0x7E) == 0) {
             set_animation(arg0, 1);
-            x = D_8009A0AA;
+            x = g_Player.x_pos.i.hi;
             y = D_800FA05E_ovl11 + 0x60;
             *(u16*)(arg0 + 0xA) = x;
             *(u16*)(arg0 + 0xE) = y;

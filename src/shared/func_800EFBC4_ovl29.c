@@ -15,7 +15,7 @@ void func_800EFBC4_ovl29(Obj800EFBC4* arg0) {
     arg0->unk7C = 0x30;
 }
 
-void func_800EFBF8_ovl29(EntFBF8* obj) {
+void spike_marl_roll_entry_update_ovl29(EntFBF8* obj) {
     s32 v;
 
     animate_object(obj);

@@ -129,7 +129,7 @@ extern s32 get_weapon_energy_cost(void*, s8);
 extern s32 func_800390A4(u8* p);
 extern void player_set_animation_frame(u8* obj, s32 arg1, s32 arg2);
 extern void func_800443E4(u8* a0, s8 a1);
-extern void land_player(u8* arg0);
+extern void player_enter_land(u8* arg0);
 extern void func_800443A8(u8*, s8);
 extern s32 func_80044138(u8*);
 extern s32 func_80044328(u8*);
@@ -204,7 +204,7 @@ void func_80042B18(u8* o) {
             }
             o[0x8E] = 0;
         }
-        land_player(o);
+        player_enter_land(o);
         return;
     }
     if (((s8*)o)[6] == 0) {
@@ -318,7 +318,7 @@ void func_80042F00(u8* p) {
 }
 
 extern s32 get_weapon_energy_cost(void*, s8);
-extern void land_player(u8*);
+extern void player_enter_land(u8*);
 extern void func_8003A94C(u8*);
 extern s32 try_wall_jump(u8*);
 extern s32 is_pressing_into_wall(u8*);
@@ -362,7 +362,7 @@ void func_800430FC(u8* o) {
     t = o[0x89];
     if (t & 8) {
         o[0x8E] = 0;
-        land_player(o);
+        player_enter_land(o);
         return;
     }
     v = ((s8*)o)[0xD3] != 0;

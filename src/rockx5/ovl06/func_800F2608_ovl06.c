@@ -10,9 +10,8 @@ extern void func_800F23D8_ovl06(void* arg0);
 extern int func_8002DAA0();
 extern void func_8003CD08(u8* obj);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_800F2500_ovl06(u8* o);
-extern s8 g_player_character;
 extern s8 D_800D1C0F;
 extern void* D_800FDEB4_ovl06[];
 extern void* D_800FDEEC_ovl06[];
@@ -62,7 +61,7 @@ void func_800F2608_ovl06(u8* o) {
         o[0x8C]--;
         if (o[0x8C] == 0) {
             if (o[0x97] & 1) {
-                (&g_player_character)[1] = 1;
+                g_Player.unk3 = 1;
             }
         }
     }
@@ -87,7 +86,7 @@ void func_800F2608_ovl06(u8* o) {
         func_800F23D8_ovl06(o);
         ((s32(*)())func_8002FB58)(o);
         if (o[0x97] & 0x40) {
-            u8* pl = g_Player;
+            u8* pl = (u8*)&g_Player;
             *(s32*)(pl + 0x8) = *(s32*)(o + 0x8);
             *(s32*)(pl + 0xC) = *(s32*)(o + 0xC);
             pl[0x15] = o[0x15];
@@ -121,9 +120,9 @@ void func_800F2608_ovl06(u8* o) {
     case 1:
         o[0x8D] = 2;
         o[0x8C] = 0xFF;
-        g_Player[0xD5] = 0;
+        g_Player.unkD5 = 0;
         o[0x97] ^= 0x40;
-        func_8003CD08(g_Player);
+        func_8003CD08((u8*)&g_Player);
         o[0x90] = 0x1E;
         o[0x97] |= 4;
         func_8004D4F4(7, D_800FDE7C_ovl06, o);
@@ -134,7 +133,7 @@ void func_800F2608_ovl06(u8* o) {
             o[4] = 2;
             o[3] = 0;
             func_8004FD24(o);
-            silence_sound(5, 8);
+            stop_sound(5, 8);
         } else {
             func_8004FD90(o, 0, 0x1F, 0x1F);
         }

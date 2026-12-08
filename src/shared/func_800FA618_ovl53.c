@@ -7,7 +7,7 @@ void func_800FA618_ovl53(UnkObj* arg0) {
     u8* p;
 
     if (D_80091C44 == 0) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0xA) = 0x200;
         *(s16*)(p + 0xE) = 0;
         p[0x3] = 1;

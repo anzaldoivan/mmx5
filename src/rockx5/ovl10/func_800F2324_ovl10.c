@@ -16,7 +16,7 @@ void func_800F2324_ovl10(u8* obj) {
         *(s16*)(obj + 0x92) = 0x3C;
     }
     old = *(s16*)(obj + 0x90);
-    m = g_Player[0x5C] & 0x7F;
+    m = g_Player.hp.u & 0x7F;
     if (m != 0) {
         *(u16*)(obj + 0x90) += func_8002E198(m);
     }
@@ -25,11 +25,11 @@ void func_800F2324_ovl10(u8* obj) {
     } else {
         *(u16*)(obj + 0x42) &= 0x7FFF;
     }
-    if ((*(s16*)(obj + 0x90) >= 0x20 || (s8)g_Player[0xCA] == 0) &&
-        (g_Player[0x5C] & 0x7F)) {
+    if ((*(s16*)(obj + 0x90) >= 0x20 || g_Player.unkCA == 0) &&
+        (g_Player.hp.u & 0x7F)) {
         obj[0x62] = 0;
         *(u16*)(obj + 0x42) &= 0x7FFF;
-        g_Player[0xCA] = 0;
+        g_Player.unkCA = 0;
         obj[4] = 4;
         obj[5] = 0;
     }

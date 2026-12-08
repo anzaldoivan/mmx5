@@ -34,6 +34,6 @@ void func_800F4C50_ovl28(u8* obj) {
         D_800FE36C_ovl28[*(signed char*)(obj + 5)](obj, parent);
     }
     if (*(signed char*)(parent + 4) == 2) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

@@ -32,7 +32,7 @@ void func_800FA32C_ovl48(UnkObj* arg0) {
     u8* p;
 
     if (D_80091C44 == 0) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s32*)(p + 0x5C) = 0;
         *(s32*)(p + 0x60) = 0;
         p[0x57] = 1;
@@ -43,10 +43,10 @@ void func_800FA32C_ovl48(UnkObj* arg0) {
 }
 
 void func_800FA374_ovl48(Ovl45State* arg0) {
-    D_8009A1F8.w[0x5C / 4] += 0xB3333;
+    background_objects.w[0x5C / 4] += 0xB3333;
     arg0->unk4++;
     if (arg0->unk4 >= 10) {
-        D_8009A1F8.w[0x5C / 4] = 0x700000;
+        background_objects.w[0x5C / 4] = 0x700000;
         open_message_box(0x24, 0xFF, 0);
         arg0->unk4 = 0;
         arg0->unk1++;
@@ -58,7 +58,7 @@ void func_800FA374_ovl48(Ovl45State* arg0) {
 #undef func_800FA2C0_ovl43
 
 extern void func_800FA004_ovl48(u8* obj);
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 extern u8 D_800D1F3C;
 
 void func_800FA444_ovl48(u8* obj) {
@@ -67,11 +67,11 @@ void func_800FA444_ovl48(u8* obj) {
     s32 b;
     s32 c;
 
-    if (D_800D1F3C == 0 && D_8009A424 == 0) {
+    if (D_800D1F3C == 0 && g_fade_dir == 0) {
         func_8001E668();
-        D_8009A1F8.u[3] = 0;
-        D_8009A1F8.u[0x57] = 0;
-        D_8009A1F8.u[0xAB] = 0;
+        background_objects.u[3] = 0;
+        background_objects.u[0x57] = 0;
+        background_objects.u[0xAB] = 0;
         func_8002C50C();
         for (i = 0; i < 16; i++) {
             obj[0x26 + i] = 0;

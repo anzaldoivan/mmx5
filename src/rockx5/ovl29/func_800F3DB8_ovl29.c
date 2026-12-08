@@ -16,7 +16,7 @@ void func_800F3DB8_ovl29(u8* obj) {
         *(s32*)(obj + 0x2C) = 0x1C00;
         st = obj[6];
         obj[6] = st + 1;
-        b = g_Player;
+        b = (u8*)&g_Player;
         if (*(s16*)(obj + 0xA) > *(s16*)(b + 0xA)) {
             obj[0x15] = 0;
             *(s32*)(obj + 0x20) = 0xFFFA0000;
@@ -24,7 +24,7 @@ void func_800F3DB8_ovl29(u8* obj) {
             obj[0x15] = 0x40;
             *(s32*)(obj + 0x20) = 0x60000;
         }
-        b2 = g_Player;
+        b2 = (u8*)&g_Player;
         if (*(s16*)(obj + 0xA) - *(s16*)(b2 + 0xA) >= 0) {
             d = *(u16*)(obj + 0xA) - *(u16*)(b2 + 0xA);
         } else {

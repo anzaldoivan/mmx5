@@ -8,7 +8,6 @@
 extern void func_800F0C98_ovl00();
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FA86C_ovl00[];
 extern void* D_800FA88C_ovl00[];
 extern void* D_800FA89C_ovl00;
@@ -32,7 +31,7 @@ void func_800EF204_ovl00(u8* obj) {
     }
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         ((void (*)(u8*))D_800FA88C_ovl00[((s8*)obj)[5]])(obj);
         animate_object(obj);
     } else if (((s8*)obj)[5] == 4) {
@@ -91,7 +90,7 @@ void func_800EF400_ovl00(u8* obj) {
             p[0x87] = 1;
             start_pad_vibration(8);
             play_sound(5, 5, 0);
-            if (D_8009A1F8.h[0x10] == D_8009A1F8.h[7]) {
+            if (background_objects.h[0x10] == background_objects.h[7]) {
                 func_8002A600(8, 4, 2);
             }
             func_800EF91C_ovl00(
@@ -126,7 +125,7 @@ void func_800F0408_ovl27(Self780* self) {
         scr->unk80->unk87 = 1;
         start_pad_vibration(8);
         play_sound(5, 5, 0);
-        if (D_8009A1F8.h[0x10] == D_8009A1F8.h[7]) {
+        if (background_objects.h[0x10] == background_objects.h[7]) {
             func_8002A600(8, 4, 2);
         }
         func_800F0740_ovl27(0x11, self->unkA - 0x20, self->unkE - 0x14,
@@ -157,7 +156,7 @@ void func_800EF780_ovl00(Self780* self) {
         scr->unk80->unk87 = 1;
         start_pad_vibration(8);
         play_sound(5, 5, 0);
-        if (D_8009A1F8.h[0x10] == D_8009A1F8.h[7]) {
+        if (background_objects.h[0x10] == background_objects.h[7]) {
             func_8002A600(8, 4, 2);
         }
         func_800EF91C_ovl00(0x12, self->unkA + 0x10, self->unkE - 0x14,

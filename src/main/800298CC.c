@@ -6,7 +6,7 @@ void func_800298CC(s16* p) {
     s32 a;
     s16 d;
 
-    g = D_8009A1F8.h;
+    g = background_objects.h;
     a = (u16)g[5] + (u16)p[0x20];
     p[5] = a;
     d = a - p[0xB];

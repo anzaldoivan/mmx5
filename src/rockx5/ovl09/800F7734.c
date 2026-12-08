@@ -3,7 +3,6 @@
 #include "mmx5/graphics.h"
 #include "mmx5/sound.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_800FB278_ovl09[];
 
 void func_800F7734_ovl09(u8* e) {
@@ -15,7 +14,7 @@ void func_800F7734_ovl09(u8* e) {
             o[0] = 0x41;
             o[1] = 0x25;
             o[2] = 1;
-            o[0x14] = D_8009A0B4;
+            o[0x14] = g_Player.bg_offset;
             o[0x16] = 1;
             o[0x15] = e[0x15];
             *(u16*)(o + 0x40) = *(u16*)(e + 0x40);
@@ -32,7 +31,6 @@ void func_800F7734_ovl09(u8* e) {
     }
 }
 
-extern u8 D_8009A0B4;
 extern u8 D_800FB278_ovl09[];
 
 void func_800F7808_ovl09(u8* arg0) {
@@ -45,7 +43,7 @@ void func_800F7808_ovl09(u8* arg0) {
             p[1] = 0x25;
             p[2] = 2;
             p[0x16] = 0x10;
-            p[0x14] = D_8009A0B4;
+            p[0x14] = g_Player.bg_offset;
             p[0x15] = arg0[0x15];
             *(u16*)(p + 0x40) = *(u16*)(arg0 + 0x40);
             *(u16*)(p + 0x42) = *(u16*)(arg0 + 0x42);
@@ -62,8 +60,6 @@ void func_800F7808_ovl09(u8* arg0) {
     }
 }
 
-extern u8 g_player_facing;
-
 void func_800F78F4_ovl09(u8* obj) {
     u8* child = *(u8**)(obj + 0x80);
     s8 v = *(s8*)(child + 0x45);
@@ -72,12 +68,12 @@ void func_800F78F4_ovl09(u8* obj) {
         set_animation(child, 4);
         *(*(u8**)(obj + 0x7C) + 0x54) = v;
         *(s16*)(obj + 0x84) = 0;
-        ((s32(*)())start_player_event)(0x16, g_player_facing);
+        ((s32(*)())start_player_event)(0x16, g_Player.facing);
         obj[6]++;
     }
 }
 
-void func_800F796C_ovl09(u8* obj) {
+void teleporter_delay_ovl09(u8* obj) {
     if (++*(u16*)(obj + 0x84) == 50) {
         obj[5] = 3;
         obj[6] = 0;

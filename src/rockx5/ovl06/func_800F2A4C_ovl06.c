@@ -10,7 +10,7 @@ void func_800F2A4C_ovl06(u8* arg0) {
     u8 a;
     u8 t;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s8*)(p + 0xD0) == 0) {
         *(u16*)(arg0 + 0x88) = *(u16*)(p + 0x7C);
         *(u16*)(arg0 + 0x8A) = *(u16*)(p + 0x80);
@@ -18,7 +18,7 @@ void func_800F2A4C_ovl06(u8* arg0) {
         *(u16*)(arg0 + 0x88) = 0;
         *(u16*)(arg0 + 0x8A) = 0;
     }
-    q = g_Player;
+    q = (u8*)&g_Player;
     if (*(s8*)(q + 0xCC) != 0) {
         func_8002DAA0(arg0);
         return;

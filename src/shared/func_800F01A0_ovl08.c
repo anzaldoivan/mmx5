@@ -4,7 +4,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
@@ -12,10 +12,11 @@ void func_800F01A0_ovl08(Obj01A0* arg0) {
 
     arg0->timer8C--;
     if (arg0->timer8C == 0) {
-        if (arg0->facing == 0 ? D_8009A0AA < arg0->x : D_8009A0AA > arg0->x) {
+        if (arg0->facing == 0 ? g_Player.x_pos.i.hi < arg0->x
+                              : g_Player.x_pos.i.hi > arg0->x) {
             set_animation(arg0, 3);
             arg0->vx = 0;
-            silence_sound(2, 0x51);
+            stop_sound(2, 0x51);
             arg0->state = 5;
             goto set; // !FAKE: state changes share the target's single set tail
         }
@@ -34,19 +35,19 @@ void func_800F01A0_ovl08(Obj01A0* arg0) {
     }
     animate_object(arg0);
     if (arg0->fast == 0) {
-        if (ABS(((Player01A0*)g_Player)->y - arg0->y) < 0x31) {
+        if (ABS(((Player01A0*)&g_Player)->y - arg0->y) < 0x31) {
             if (arg0->facing == 0) {
-                if (arg0->posX - ((Player01A0*)g_Player)->posX > 0x3FFFF) {
+                if (arg0->posX - ((Player01A0*)&g_Player)->posX > 0x3FFFF) {
                     arg0->fast = 1;
                     set_animation(arg0, 7);
                 }
-            } else if (((Player01A0*)g_Player)->posX - arg0->posX > 0x3FFFF) {
+            } else if (((Player01A0*)&g_Player)->posX - arg0->posX > 0x3FFFF) {
                 arg0->fast = 1;
                 set_animation(arg0, 7);
             }
         }
     } else {
-        if (ABS(((Player01A0*)g_Player)->posX - arg0->posX) <= 0x3FFFF) {
+        if (ABS(((Player01A0*)&g_Player)->posX - arg0->posX) <= 0x3FFFF) {
             arg0->fast = 0;
             set_animation(arg0, 1);
         }
@@ -59,8 +60,8 @@ void func_800F01A0_ovl08(Obj01A0* arg0) {
         goto set; // !FAKE: state changes share the target's single set tail
     }
     if (arg0->timer89 == 0) {
-        if (arg0->facing == 0 ? ((PlayerA01A0*)g_Player)->x > arg0->x
-                              : ((PlayerA01A0*)g_Player)->x < arg0->x) {
+        if (arg0->facing == 0 ? ((PlayerA01A0*)&g_Player)->x > arg0->x
+                              : ((PlayerA01A0*)&g_Player)->x < arg0->x) {
             arg0->timer7C = 20;
             arg0->ay = -0x2000;
             arg0->vy = 0;

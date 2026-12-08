@@ -21,7 +21,7 @@ void func_800F2AC0_ovl11(u8* obj) {
     }
 }
 
-void func_800F2B50_ovl11(u8* obj) {
+void train_soldier_fall_land_ovl11(u8* obj) {
     s32 v;
 
     animate_object(obj);

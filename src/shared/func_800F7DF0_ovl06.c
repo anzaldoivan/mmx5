@@ -4,7 +4,6 @@
 
 #define SCR D_1F80004C.bytes
 extern void (*D_800FF54C_ovl06[])(u8*);
-extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_80075FC0[];
 
@@ -22,7 +21,7 @@ void func_800F7DF0_ovl06(u8* obj) {
     damage_player(obj);
     r = func_80031DD0(obj);
     if (r < 0) {
-        g_player_no_damage = 1;
+        g_Player.no_damage = 1;
         obj[4] = 2;
         obj[5] = 0;
         return;

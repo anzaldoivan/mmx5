@@ -11,7 +11,6 @@
 extern u8* find_free_visual_obj(void);
 extern u8 D_80075FC0[];
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800FED70_ovl33[];
 extern u8 D_800FEAD0_ovl33[];
 extern u8 D_800FEACC_ovl33[];
@@ -44,7 +43,7 @@ void func_800FA004_ovl33(u8* obj) {
         D_800FF054_ovl33 = -0x960;
         D_800FF056_ovl33 = 0x10;
     }
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     start_player_event(0x14, 0x40);
     x = D_800FF054_ovl33;
     y = D_800FF056_ovl33;
@@ -77,7 +76,7 @@ void func_800FA004_ovl33(u8* obj) {
     obj[0x4] = 1;
     obj[0x5] = 2;
     obj[0x6] = 0;
-    b = D_8009A1F8.u;
+    b = background_objects.u;
     *(s32*)(obj + 0x90) = ((s8*)b)[0x48];
     b[0x48] = 1;
     for (i = 0; i < 2; i++) {

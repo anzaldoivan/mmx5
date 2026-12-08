@@ -33,20 +33,20 @@ void func_80045208(u8* obj) {
         u8* b1;
 
         *(s32*)(obj + 0x24) = 0xFFF40000;
-        b1 = D_8009A1F8.u;
+        b1 = background_objects.u;
         *(s16*)(obj + 0xE) = *(s16*)(b1 + 0xE) - 0x20;
         set_animation(obj, 2);
     } else {
         u8* b2;
 
         *(s32*)(obj + 0x24) = 0xC0000;
-        b2 = D_8009A1F8.u;
+        b2 = background_objects.u;
         *(s16*)(obj + 0xE) = *(s16*)(b2 + 0xE) + 0x110;
         set_animation(obj, 1);
     }
     *(s32*)(obj + 0x2C) = 0;
     r = random_byte();
-    b = D_8009A1F8.u;
+    b = background_objects.u;
     t = *(u16*)(b + 0xA) + 8;
     obj[5] = 0;
     obj[4]++;

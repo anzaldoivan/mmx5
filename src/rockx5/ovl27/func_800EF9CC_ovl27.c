@@ -12,7 +12,7 @@ void func_800EF9CC_ovl27(u8* arg0) {
         if (++*(s16*)(arg0 + 0x18) >= 0x10) {
             *(s16*)(arg0 + 0x18) = 0;
         }
-        d = &D_8009A1F8.t;
+        d = &background_objects.t;
         *(u16*)((u8*)d + 0xB2) = D_800FC4F4_ovl27[*(s16*)(arg0 + 0x18)][0];
         d->unkB6 = D_800FC4F4_ovl27[*(s16*)(arg0 + 0x18)][1];
         d->unkF4 = 1;

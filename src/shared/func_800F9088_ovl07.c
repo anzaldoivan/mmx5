@@ -12,9 +12,9 @@ void func_800F9088_ovl07(u8* obj, s32 b1, s32 b2) {
     s8 v;
     u8* q;
 
-    hi = g_Player[0x5C] & 0x80;
-    if ((g_Player[0x5C] & 0x7F) <
-        (s8)D_800D1C00_as_Gm1C00.lim[(s8)g_Player[2]]) {
+    hi = g_Player.hp.u & 0x80;
+    if ((g_Player.hp.u & 0x7F) <
+        (s8)D_800D1C00_as_Gm1C00.lim[g_Player.character]) {
         func_800F94C8_ovl07(1);
         obj[0x85] = 4;
         obj[0x84] = a1;
@@ -25,9 +25,9 @@ void func_800F9088_ovl07(u8* obj, s32 b1, s32 b2) {
     } else {
         obj[4] = 3;
     }
-    if (!((g_Player[0x5C] & 0x7F) <
-          (s8)D_800D1C00_as_Gm1C00.lim[(s8)g_Player[2]])) {
-        g_Player[0x5C] = D_800D1C00_as_Gm1C00.lim[(s8)g_Player[2]] | hi;
+    if (!((g_Player.hp.u & 0x7F) <
+          (s8)D_800D1C00_as_Gm1C00.lim[g_Player.character])) {
+        g_Player.hp.u = D_800D1C00_as_Gm1C00.lim[g_Player.character] | hi;
     }
     for (i = 0; i < 2; i++) {
         q = &D_800D1C00_as_Gm1C00.cnt[i];

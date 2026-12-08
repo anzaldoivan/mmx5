@@ -83,7 +83,7 @@ void func_80018040(void) {
 
 s8 CdSync(M2C_UNK, u8*);
 s32 CdControlB(M2C_UNK, M2C_UNK, u8*);
-void SsSetSerialAttr(M2C_UNK, M2C_UNK, M2C_UNK);
+void SsSetSerialAttr(char s_num, char attr, char mode);
 void func_80017E98(u8 vol);
 extern u8 D_800E805C;
 extern s32 D_800E8060;

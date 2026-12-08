@@ -21,10 +21,8 @@ void func_800F08F8_ovl05(u8* arg0, u8 arg1) {
     }
 }
 
-extern s32 D_8009A0A8;
-
 void func_800F0990_ovl05(Ent800EFCD8* e) {
-    s32 d = D_8009A0A8;
+    s32 d = g_Player.x_pos.val;
 
     if (e->x >= d) {
         e->unk15 = 0;

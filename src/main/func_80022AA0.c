@@ -10,7 +10,7 @@ void func_80022AA0(u8* arg0) {
     s32 want;
     s32 v;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     kind = *(s8*)(arg0 + 2);
     *(s32*)(arg0 + 0x8) = *(s32*)(p + 0x8);
     *(s32*)(arg0 + 0xC) = *(s32*)(p + 0xC);

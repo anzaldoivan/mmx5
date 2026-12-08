@@ -8,7 +8,6 @@ extern s32 func_8002B5B4(s32);
 extern u8 D_800750C0[];
 extern u8 D_800769C0;
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern s8 g_checkpoint;
 extern s32 D_800E92F8;
 extern u8 D_800F5688_ovl05;
@@ -29,7 +28,7 @@ void func_800F2378_ovl05(u8* p) {
     *(s32*)(p + 0x3C) = (s32)D_1F800020.s32s + D_1F800020.s32s[idx];
     *(u16*)(p + 0x42) =
         ((idx * 4 + 0x18) % 16) | (((idx + 6) / 4 + 0x1E0) << 6);
-    p[0x14] = D_8009A0B4;
+    p[0x14] = g_Player.bg_offset;
     mode = ((s8*)p)[2];
     p[0x16] = 0x30;
     if (mode == 0) {
@@ -48,7 +47,7 @@ void func_800F2378_ovl05(u8* p) {
         *(u8**)(p + 0x54) = &D_800F5690_ovl05;
         *(u8**)(p + 0x58) = &D_800769C0;
         *(u8**)(p + 0x30) = &D_800F56D0_ovl05;
-        b = D_8009A1F8.u;
+        b = background_objects.u;
         *(u16*)(p + 0x7C) = *(u16*)(b + 0x26);
         *(u16*)(p + 0x7E) = *(u16*)(b + 0x24);
         p[5] = mode;

@@ -4,7 +4,6 @@
 
 extern void func_800F486C_ovl04(u8* a0);
 extern u8 D_80075CA0[];
-extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern void* D_80101C14_ovl04[];
 
@@ -39,7 +38,7 @@ void func_800F4CDC_ovl04(u8* p) {
         p[4]++;
         p[5] = 0;
         *(u16*)(p + 0x42) &= 0x7FFF;
-        g_player_no_damage = 1;
+        g_Player.no_damage = 1;
         return;
     }
     if (r > 0 && r != 0x7F) {
@@ -58,7 +57,7 @@ void func_800F4CDC_ovl04(u8* p) {
         }
     }
     ((void (*)(u8*))D_80101C14_ovl04[*(s8*)(p + 5)])(p);
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (*(s8*)(g + 0xF3) == 0) {
         if (*(s8*)(p + 5) == 5) {
             func_800F486C_ovl04(p);

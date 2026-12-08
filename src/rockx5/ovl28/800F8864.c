@@ -32,7 +32,7 @@ void func_800F8864_ovl28(u8* o) {
     *(u16*)(o + 0xA) = a;
     e = *(u16*)(p + 0xE);
     *(u16*)(o + 0xE) = e;
-    g = g_Player;
+    g = (u8*)&g_Player;
     ang = ratan2(*(s16*)(g + 0xE) - (s16)e, *(s16*)(g + 0xA) - (s16)a);
     *(s32*)(o + 0x20) = rcos(ang) << 7;
     *(s32*)(o + 0x24) = -rsin(ang) << 7;
@@ -46,7 +46,7 @@ void func_800F8864_ovl28(u8* o) {
 }
 
 void func_800F8978_ovl28(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s32 dx;
     s32 dy;
 

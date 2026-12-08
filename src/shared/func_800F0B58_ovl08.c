@@ -11,12 +11,12 @@ void func_800F0B58_ovl08(u8* obj) {
     }
     obj[0x8A] = 1;
     if (obj[0x15] == 0) {
-        if (D_8009A0AA > *(s16*)(obj + 0xA)) {
+        if (g_Player.x_pos.i.hi > *(s16*)(obj + 0xA)) {
             goto hit; // !FAKE: goto kept for the matching branch layout
         }
         goto miss; // !FAKE: goto kept for the matching branch layout
     }
-    if (D_8009A0AA < *(s16*)(obj + 0xA)) {
+    if (g_Player.x_pos.i.hi < *(s16*)(obj + 0xA)) {
     hit:
         set_animation(obj, 2);
         obj[5] = 4;
@@ -47,7 +47,7 @@ void func_800F0C30_ovl08(u8* obj) {
     }
 }
 
-void func_800F0CA4_ovl08(u8* obj) {
+void dash_gunner_dash_brake_ovl08(u8* obj) {
     if (*(s32*)(obj + 0x8C) != 1) {
         *(s32*)(obj + 0x8C) = *(s32*)(obj + 0x8C) - 1;
     }
@@ -70,8 +70,8 @@ void func_800F0D10_ovl08(Ent0D10* obj) {
     if (--obj->unk7C == 0) {
         obj->unk89 = 0;
         obj->unk8A = 0;
-        if ((obj->unk15 == 0 && D_8009A0AA > obj->unkA) ||
-            (obj->unk15 != 0 && D_8009A0AA < obj->unkA)) {
+        if ((obj->unk15 == 0 && g_Player.x_pos.i.hi > obj->unkA) ||
+            (obj->unk15 != 0 && g_Player.x_pos.i.hi < obj->unkA)) {
             obj->unk7C = 20;
             obj->unk28 = 0;
             obj->unk24 = 0;

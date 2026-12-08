@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 void func_800FA588_ovl44(Ovl45State* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     *(s32*)(p + 0xC) += 0xC0000;
     arg0->unk4++;

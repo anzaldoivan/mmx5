@@ -12,7 +12,7 @@ void func_800F3E7C_ovl05(u8* obj) {
 
     i = obj[0x80];
     if (i < 3) {
-        base = D_8009A1F8.u;
+        base = background_objects.u;
         do {
             dx = D_800F5894_ovl05[i] - *(u16*)(base + 0xA);
             if ((u16)dx < 0x141) {

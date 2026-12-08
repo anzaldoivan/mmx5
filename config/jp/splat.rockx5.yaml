@@ -122,12 +122,12 @@ segments:
       - [0x7C20, c, func_800F5D90_ovl00]  # carve was: - [0x7C20, asm, ovl00_800F5D90]  # carve
       - [0x7CE8, c, func_800F5E58_ovl00]  # carve
       - [0x7D28, c, func_800F5E98_ovl00]  # carve was: - [0x7D28, asm, ovl00_800F5E98]  # carve
-      - [0x7E18, c, func_800F5F88_ovl00]  # carve
+      - [0x7E18, c, rubble_fall_ovl00]  # carve
       - [0x7E78, c, func_800F5FE8_ovl00]  # carve was: - [0x7E78, asm, ovl00_800F5FE8]  # carve
       - [0x80C4, c, 800F6234]
       - [0x81B4, c, func_800F6324_ovl00]  # carve was: - [0x81B4, asm, ovl00_800F6324]  # carve
       - [0x8458, c, 800F65C8]
-      - [0x8A64, c, func_800F6BD4_ovl00]  # carve
+      - [0x8A64, c, eregion_fireball_update_ovl00]  # carve
       - [0x8ABC, c, 800F6C2C]
       - [0x8BE8, c, func_800F6D58_ovl00]  # carve was: - [0x8BE8, asm, ovl00_800F6D58]  # carve
       - [0x8E00, c, func_800F6F70_ovl00]  # carve was: - [0x8E00, asm, ovl00_800F6F70]  # carve
@@ -219,7 +219,7 @@ segments:
       - [0xF178, c, func_800F02E8_ovl01]  # carve
       - [0xF1B4, c, 800F0324]
       - [0xF49C, c, 800F060C]
-      - [0xF640, c, func_800F07B0_ovl01]  # carve was: - [0xF640, asm, ovl01_800F07B0]  # carve
+      - [0xF640, c, wheel_charger_check_fall_ovl01]  # carve was: - [0xF640, asm, ovl01_800F07B0]  # carve
       - [0xF6A0, c, func_800F0810_ovl01]  # carve
       - [0xF6D0, c, func_800F0840_ovl01]  # carve
       - [0xF6D8, c, 800F0848]
@@ -230,25 +230,25 @@ segments:
       - [0x100A0, c, func_800F1210_ovl01]  # carve was: - [0x100A0, asm, ovl01_800F1210]  # carve
       - [0x10138, c, func_800F12A8_ovl01]  # carve was: - [0x10138, asm, ovl01_800F12A8]  # carve
       - [0x10174, c, func_800F12E4_ovl01]  # carve was: - [0x10174, asm, ovl01_800F12E4]  # carve
-      - [0x1024C, c, func_800F13BC_ovl01]  # carve
+      - [0x1024C, c, sentry_drone_wait_for_player_ovl01]  # carve
       - [0x1028C, c, func_800F13FC_ovl01]  # carve
       - [0x10294, c, func_800F1404_ovl01]  # carve was: - [0x10294, asm, ovl01_800F1404]  # carve
-      - [0x102D0, c, func_800F1440_ovl01]  # carve
-      - [0x10334, c, func_800F14A4_ovl01]  # carve
+      - [0x102D0, c, sentry_drone_drift_start_ovl01]  # carve
+      - [0x10334, c, sentry_drone_drift_move_ovl01]  # carve
       - [0x10390, c, func_800F1500_ovl01]  # carve was: - [0x10390, asm, ovl01_800F1500]  # carve
-      - [0x103CC, c, func_800F153C_ovl01]  # carve was: - [0x103CC, asm, ovl01_800F153C]  # carve
-      - [0x10448, c, func_800F15B8_ovl01]  # carve
+      - [0x103CC, c, sentry_drone_dash_start_ovl01]  # carve was: - [0x103CC, asm, ovl01_800F153C]  # carve
+      - [0x10448, c, sentry_drone_dash_move_ovl01]  # carve
       - [0x104AC, c, func_800F161C_ovl01]  # carve was: - [0x104AC, asm, ovl01_800F161C]  # carve
       - [0x104F8, c, func_800F1668_ovl01]  # carve
-      - [0x10548, c, func_800F16B8_ovl01]  # carve was: - [0x10548, asm, ovl01_800F16B8]  # carve
-      - [0x10570, c, func_800F16E0_ovl01]  # carve
+      - [0x10548, c, sentry_drone_burst_wait_ovl01]  # carve was: - [0x10548, asm, ovl01_800F16B8]  # carve
+      - [0x10570, c, sentry_drone_burst_repeat_ovl01]  # carve
       - [0x105F8, c, func_800F1768_ovl01]  # carve was: - [0x105F8, asm, ovl01_800F1768]  # carve
       - [0x10668, c, func_800F17D8_ovl01]  # carve was: - [0x10668, asm, ovl01_800F17D8]  # carve
       - [0x106B4, c, 800F1824]
       - [0x108D4, c, func_800F1A44_ovl01]  # carve
       - [0x108E8, c, func_800F1A58_ovl01]  # carve was: - [0x108E8, asm, ovl01_800F1A58]  # carve
       - [0x10900, c, func_800F1A70_ovl01]  # carve was: - [0x10900, asm, ovl01_800F1A70]  # carve
-      - [0x1093C, c, func_800F1AAC_ovl01]  # carve
+      - [0x1093C, c, sentry_drone_drop_start_ovl01]  # carve
       - [0x1097C, c, func_800F1AEC_ovl01]  # carve was: - [0x1097C, asm, ovl01_800F1AEC]  # carve
       - [0x109A8, c, func_800F1B18_ovl01]  # carve was: - [0x109A8, asm, ovl01_800F1B18]  # carve
       - [0x10A3C, c, func_800F1BAC_ovl01]  # carve
@@ -403,7 +403,7 @@ segments:
       - [0x1F080, c, func_800F09F0_ovl02]  # carve was: - [0x1F080, asm, ovl02_800F09F0]  # carve
       - [0x1F0D8, c, func_800F0A48_ovl02]  # carve
       - [0x1F178, c, func_800F0AE8_ovl02]  # carve
-      - [0x1F1A8, c, func_800F0B18_ovl02]  # carve was: - [0x1F1A8, asm, ovl02_800F0B18]  # carve
+      - [0x1F1A8, c, bomb_bat_drop_bomb_ovl02]  # carve was: - [0x1F1A8, asm, ovl02_800F0B18]  # carve
       - [0x1F250, c, func_800F0BC0_ovl02]  # carve
       - [0x1F28C, c, 800F0BFC]
       - [0x20CD8, c, 800F2648]
@@ -464,7 +464,7 @@ segments:
       - [0x24270, c, func_800EFBE0_ovl03]  # carve
       - [0x242C8, c, func_800EFC38_ovl03]  # carve
       - [0x24368, c, func_800EFCD8_ovl03]  # carve
-      - [0x24398, c, func_800EFD08_ovl03]  # carve was: - [0x24398, asm, ovl03_800EFD08]  # carve
+      - [0x24398, c, bomb_bat_drop_bomb_ovl03]  # carve was: - [0x24398, asm, ovl03_800EFD08]  # carve
       - [0x24440, c, func_800EFDB0_ovl03]  # carve
       - [0x2447C, c, 800EFDEC]
       - [0x2462C, c, 800EFF9C]
@@ -798,10 +798,10 @@ segments:
       - [0x4EDB8, c, func_800F2F28_ovl06]  # carve was: - [0x4EDB8, asm, ovl06_800F2F28]  # carve
       - [0x4EEBC, c, 800F302C]
       - [0x4F238, c, func_800F33A8_ovl06]  # carve
-      - [0x4F274, c, func_800F33E4_ovl06]  # carve was: - [0x4F274, asm, ovl06_800F33E4]  # carve
-      - [0x4F2AC, c, func_800F341C_ovl06]  # carve
+      - [0x4F274, c, ride_armor_missile_despawn_ovl06]  # carve was: - [0x4F274, asm, ovl06_800F33E4]  # carve
+      - [0x4F2AC, c, ride_armor_punch_main_ovl06]  # carve
       - [0x4F3B0, c, func_800F3520_ovl06]  # carve was: - [0x4F3B0, asm, ovl06_800F3520]  # carve
-      - [0x4F3EC, c, func_800F355C_ovl06]  # carve
+      - [0x4F3EC, c, ride_armor_punch_init_ovl06]  # carve
       - [0x4F43C, c, func_800F35AC_ovl06]  # carve
       - [0x4F45C, c, func_800F35CC_ovl06]  # carve was: - [0x4F45C, asm, ovl06_800F35CC]  # carve
       - [0x4F498, c, 800F3608]
@@ -851,13 +851,13 @@ segments:
       - [0x53324, c, 800F7494]
       - [0x533BC, c, func_800F752C_ovl06]  # carve was: - [0x533BC, asm, ovl06_800F752C]  # carve
       - [0x533F8, c, 800F7568]
-      - [0x53520, c, func_800F7690_ovl06]  # carve was: - [0x53520, asm, ovl06_800F7690]  # carve
+      - [0x53520, c, bomb_bat_dive_fall_ovl06]  # carve was: - [0x53520, asm, ovl06_800F7690]  # carve
       - [0x53558, c, func_800F76C8_ovl06]  # carve was: - [0x53558, asm, ovl06_800F76C8]  # carve
       - [0x53590, c, 800F7700]
       - [0x53700, c, func_800F7870_ovl06]  # carve was: - [0x53700, asm, ovl06_800F7870]  # carve
       - [0x53758, c, func_800F78C8_ovl06]  # carve
       - [0x537F8, c, func_800F7968_ovl06]  # carve
-      - [0x53828, c, func_800F7998_ovl06]  # carve was: - [0x53828, asm, ovl06_800F7998]  # carve
+      - [0x53828, c, bomb_bat_drop_bomb_ovl06]  # carve was: - [0x53828, asm, ovl06_800F7998]  # carve
       - [0x538D0, c, 800F7A40]
       - [0x5424C, c, 800F83BC]
       - [0x54460, c, 800F85D0]
@@ -895,7 +895,7 @@ segments:
       - [0x5953C, c, func_800FD6AC_ovl06]  # carve was: - [0x5953C, asm, ovl06_800FD6AC]  # carve
       - [0x59588, c, 800FD6F8]
       - [0x595BC, c, func_800FD72C_ovl06]  # carve was: - [0x595BC, asm, ovl06_800FD72C]  # carve
-      - [0x595F8, c, func_800FD768_ovl06]  # carve
+      - [0x595F8, c, ride_dust_init_ovl06]  # carve
       - [0x5964C, c, func_800FD7BC_ovl06]  # carve
       - [0x596E4, c, func_800FD854_ovl06]  # carve
       - [0x59704, data]  # gen:rockx5_splits  # T4: was textbin; exe pointer words -> .word <exe name>
@@ -949,7 +949,7 @@ segments:
       - [0x5DC1C, c, 800F0D8C]
       - [0x5E054, c, func_800F11C4_ovl07]  # carve was: - [0x5E054, asm, ovl07_800F11C4]  # carve
       - [0x5E15C, c, func_800F12CC_ovl07]  # carve
-      - [0x5E198, c, func_800F1308_ovl07]  # carve was: - [0x5E198, asm, ovl07_800F1308]  # carve
+      - [0x5E198, c, ride_chaser_shot_follow_scroll_ovl07]  # carve was: - [0x5E198, asm, ovl07_800F1308]  # carve
       - [0x5E1E8, c, 800F1358]
       - [0x5E2D8, c, func_800F1448_ovl07]  # carve
       - [0x5E314, c, 800F1484]
@@ -1002,7 +1002,7 @@ segments:
       - [0x62E30, c, func_800F5FA0_ovl07]  # carve was: - [0x62E30, asm, ovl07_800F5FA0]  # carve
       - [0x62FCC, c, func_800F613C_ovl07]  # carve
       - [0x632E4, c, func_800F6454_ovl07]  # carve
-      - [0x63320, c, func_800F6490_ovl07]  # carve was: - [0x63320, asm, ovl07_800F6490]  # carve
+      - [0x63320, c, dash_gunner_explode_ovl07]  # carve was: - [0x63320, asm, ovl07_800F6490]  # carve
       - [0x6338C, c, func_800F64FC_ovl07]  # carve was: - [0x6338C, asm, ovl07_800F64FC]  # carve
       - [0x633DC, c, 800F654C]
       - [0x6364C, c, func_800F67BC_ovl07]  # carve
@@ -1072,7 +1072,7 @@ segments:
       - [0x6C7E8, c, func_800FF958_ovl07]  # carve
       - [0x6C834, c, func_800FF9A4_ovl07]  # carve was: - [0x6C834, asm, ovl07_800FF9A4]  # carve
       - [0x6C870, c, func_800FF9E0_ovl07]  # carve
-      - [0x6C8AC, c, func_800FFA1C_ovl07]  # carve was: - [0x6C8AC, asm, ovl07_800FFA1C]  # carve
+      - [0x6C8AC, c, ride_dust_init_ovl07]  # carve was: - [0x6C8AC, asm, ovl07_800FFA1C]  # carve
       - [0x6C900, c, func_800FFA70_ovl07]  # carve was: - [0x6C900, asm, ovl07_800FFA70]  # carve
       - [0x6C998, c, func_800FFB08_ovl07]  # carve
       - [0x6C9B8, data]  # gen:rockx5_splits  # T4: was textbin; exe pointer words -> .word <exe name>
@@ -1099,7 +1099,7 @@ segments:
       - [0x70694, c, func_800F0004_ovl08]  # carve was: - [0x70694, asm, ovl08_800F0004]  # carve
       - [0x70830, c, func_800F01A0_ovl08]  # carve
       - [0x70B48, c, func_800F04B8_ovl08]  # carve
-      - [0x70B84, c, func_800F04F4_ovl08]  # carve
+      - [0x70B84, c, dash_gunner_explode_ovl08]  # carve
       - [0x70BF0, c, func_800F0560_ovl08]  # carve
       - [0x70C40, c, 800F05B0]
       - [0x70D18, c, 800F0688]
@@ -1183,7 +1183,7 @@ segments:
       - [0x76210, c, func_800F0380_ovl09]  # carve
       - [0x7624C, c, 800F03BC]
       - [0x76534, c, 800F06A4]
-      - [0x766D8, c, func_800F0848_ovl09]  # carve was: - [0x766D8, asm, ovl09_800F0848]  # carve
+      - [0x766D8, c, wheel_charger_check_fall_ovl09]  # carve was: - [0x766D8, asm, ovl09_800F0848]  # carve
       - [0x76738, c, func_800F08A8_ovl09]  # carve
       - [0x76768, c, func_800F08D8_ovl09]  # carve
       - [0x76770, asm, ovl09_800F08E0]  # carve
@@ -1234,7 +1234,7 @@ segments:
       - [0x7D1BC, c, func_800F732C_ovl09]  # carve
       - [0x7D1F8, c, func_800F7368_ovl09]  # carve was: - [0x7D1F8, asm, ovl09_800F7368]  # carve
       - [0x7D37C, c, func_800F74EC_ovl09]  # carve
-      - [0x7D3F8, c, func_800F7568_ovl09]  # carve was: - [0x7D3F8, asm, ovl09_800F7568]  # carve
+      - [0x7D3F8, c, teleporter_main_ovl09]  # carve was: - [0x7D3F8, asm, ovl09_800F7568]  # carve
       - [0x7D468, c, 800F75D8]
       - [0x7D4A8, c, 800F7618]
       - [0x7D5C4, c, 800F7734]
@@ -1303,12 +1303,12 @@ segments:
       - [0x81B6C, c, func_800EECDC_ovl10]  # carve was: - [0x81B6C, asm]  # gen:rockx5_splits
       - [0x81D0C, c, func_800EEE7C_ovl10]  # carve was: - [0x81D0C, asm, ovl10_800EEE7C]
       - [0x81E20, c, func_800EEF90_ovl10]  # carve
-      - [0x81E5C, c, func_800EEFCC_ovl10]  # carve
-      - [0x81ED0, c, func_800EF040_ovl10]  # carve was: - [0x81ED0, asm, ovl10_800EF040]  # carve
+      - [0x81E5C, c, spawn_common_effect_ovl10]  # carve
+      - [0x81ED0, c, common_effect_animate_ovl10]  # carve was: - [0x81ED0, asm, ovl10_800EF040]  # carve
       - [0x81F10, c, func_800EF080_ovl10]  # carve
       - [0x81F30, c, func_800EF0A0_ovl10]  # carve was: - [0x81F30, asm, ovl10_800EF0A0]  # carve
       - [0x81F74, c, func_800EF0E4_ovl10]  # carve was: - [0x81F74, asm, ovl10_800EF0E4]  # carve
-      - [0x82064, c, func_800EF1D4_ovl10]  # carve
+      - [0x82064, c, water_wake_main_ovl10]  # carve
       - [0x82160, c, 800EF2D0]
       - [0x822E0, c, 800EF450]
       - [0x82368, c, 800EF4D8]
@@ -1391,18 +1391,18 @@ segments:
       - [0x8AD3C, c, func_800F7EAC_ovl10]  # carve was: - [0x8AD3C, asm, ovl10_800F7EAC]  # carve
       - [0x8ADD4, c, func_800F7F44_ovl10]  # carve
       - [0x8AE10, c, func_800F7F80_ovl10]  # carve was: - [0x8AE10, asm, ovl10_800F7F80]  # carve
-      - [0x8AEE8, c, func_800F8058_ovl10]  # carve
+      - [0x8AEE8, c, sentry_drone_wait_for_player_ovl10]  # carve
       - [0x8AF28, c, func_800F8098_ovl10]  # carve
       - [0x8AF30, c, func_800F80A0_ovl10]  # carve was: - [0x8AF30, asm, ovl10_800F80A0]  # carve
-      - [0x8AF6C, c, func_800F80DC_ovl10]  # carve
-      - [0x8AFD0, c, func_800F8140_ovl10]  # carve
+      - [0x8AF6C, c, sentry_drone_drift_start_ovl10]  # carve
+      - [0x8AFD0, c, sentry_drone_drift_move_ovl10]  # carve
       - [0x8B02C, c, func_800F819C_ovl10]  # carve was: - [0x8B02C, asm, ovl10_800F819C]  # carve
-      - [0x8B068, c, func_800F81D8_ovl10]  # carve was: - [0x8B068, asm, ovl10_800F81D8]  # carve
-      - [0x8B0E4, c, func_800F8254_ovl10]  # carve
+      - [0x8B068, c, sentry_drone_dash_start_ovl10]  # carve was: - [0x8B068, asm, ovl10_800F81D8]  # carve
+      - [0x8B0E4, c, sentry_drone_dash_move_ovl10]  # carve
       - [0x8B148, c, func_800F82B8_ovl10]  # carve was: - [0x8B148, asm, ovl10_800F82B8]  # carve
       - [0x8B194, c, func_800F8304_ovl10]  # carve
-      - [0x8B1E4, c, func_800F8354_ovl10]  # carve was: - [0x8B1E4, asm, ovl10_800F8354]  # carve
-      - [0x8B20C, c, func_800F837C_ovl10]  # carve
+      - [0x8B1E4, c, sentry_drone_burst_wait_ovl10]  # carve was: - [0x8B1E4, asm, ovl10_800F8354]  # carve
+      - [0x8B20C, c, sentry_drone_burst_repeat_ovl10]  # carve
       - [0x8B294, c, func_800F8404_ovl10]  # carve was: - [0x8B294, asm, ovl10_800F8404]  # carve
       - [0x8B304, c, func_800F8474_ovl10]  # carve was: - [0x8B304, asm, ovl10_800F8474]  # carve
       - [0x8B350, c, 800F84C0]
@@ -1471,12 +1471,12 @@ segments:
       - [0x91B4C, c, func_800F0CBC_ovl11]  # carve was: - [0x91B4C, asm, ovl11_800F0CBC]  # carve
       - [0x91B88, c, func_800F0CF8_ovl11]  # carve was: - [0x91B88, asm, ovl11_800F0CF8]  # carve
       - [0x91BE4, c, func_800F0D54_ovl11]  # carve
-      - [0x91C40, c, func_800F0DB0_ovl11]  # carve
+      - [0x91C40, c, fortress_cannon_volley_wait_ovl11]  # carve
       - [0x91C88, c, func_800F0DF8_ovl11]  # carve was: - [0x91C88, asm, ovl11_800F0DF8]  # carve
       - [0x91CC4, c, func_800F0E34_ovl11]  # carve was: - [0x91CC4, asm, ovl11_800F0E34]  # carve
       - [0x91D08, c, func_800F0E78_ovl11]  # carve
       - [0x91D58, c, func_800F0EC8_ovl11]  # carve
-      - [0x91DB8, c, func_800F0F28_ovl11]  # carve was: - [0x91DB8, asm, ovl11_800F0F28]  # carve
+      - [0x91DB8, c, fortress_cannon_check_fall_ovl11]  # carve was: - [0x91DB8, asm, ovl11_800F0F28]  # carve
       - [0x91E08, c, 800F0F78]
       - [0x920A0, c, 800F1210]
       - [0x924E0, c, 800F1650]
@@ -1484,7 +1484,7 @@ segments:
       - [0x929A4, c, 800F1B14]
       - [0x92A74, c, func_800F1BE4_ovl11]  # carve
       - [0x92AB4, c, func_800F1C24_ovl11]  # carve
-      - [0x92B64, c, func_800F1CD4_ovl11]  # carve was: - [0x92B64, asm, ovl11_800F1CD4]  # carve
+      - [0x92B64, c, explosion_puff_animate_ovl11]  # carve was: - [0x92B64, asm, ovl11_800F1CD4]  # carve
       - [0x92C08, c, 800F1D78]
       - [0x92D34, asm, ovl11_800F1EA4]  # carve
       - [0x92FC4, c, func_800F2134_ovl11]  # carve
@@ -1669,7 +1669,7 @@ segments:
       - [0xA9908, c, 800F0A78]
       - [0xA99F4, c, func_800F0B64_ovl18]  # carve
       - [0xA9A30, c, 800F0BA0]
-      - [0xA9AD4, c, func_800F0C44_ovl18]  # carve
+      - [0xA9AD4, c, spike_marl_begin_fall_ovl18]  # carve
       - [0xA9B58, c, func_800F0CC8_ovl18]  # carve
       - [0xA9B60, c, func_800F0CD0_ovl18]  # carve was: - [0xA9B60, asm, ovl18_800F0CD0]  # carve
       - [0xA9B6C, c, func_800F0CDC_ovl18]  # carve was: - [0xA9B6C, asm, ovl18_800F0CDC]  # carve
@@ -1845,7 +1845,7 @@ segments:
       - [0xBABDC, c, func_800EF530_ovl21]  # carve was: - [0xBABC0, asm, ovl21_800EF530]  # carve
       - [0xBAC1C, c, func_800EF570_ovl21]  # carve was: - [0xBAC00, asm, ovl21_800EF570]  # carve
       - [0xBADC4, c, func_800EF718_ovl21]  # carve
-      - [0xBAE04, c, func_800EF758_ovl21]  # carve was: - [0xBADE8, asm, ovl21_800EF758]  # carve
+      - [0xBAE04, c, cutscene_actor_wait_ovl21]  # carve was: - [0xBADE8, asm, ovl21_800EF758]  # carve
       - [0xBAE48, c, func_800EF79C_ovl21]  # carve
       - [0xBAE68, c, func_800EF7BC_ovl21]  # carve was: - [0xBAE4C, asm, ovl21_800EF7BC]  # carve
       - [0xBAE94, data]  # gen:rockx5_splits  # T4: was textbin; exe pointer words -> .word <exe name>
@@ -1937,7 +1937,7 @@ segments:
       - [0xC03DC, c, func_800F0D3C_ovl24]  # carve was: - [0xC03CC, asm, ovl24_800F0D3C]  # carve
       - [0xC071C, c, 800F107C]
       - [0xC0AB4, c, 800F1414]
-      - [0xC1090, asm, ovl24_800F19F0]  # carve
+      - [0xC1090, c, func_800F19F0_ovl24]  # carve was: - [0xC1080, asm, ovl24_800F19F0]  # carve
       - [0xC2010, c, func_800F2970_ovl24]  # carve
       - [0xC22EC, c, memcard_write_save_file_ovl24]  # carve
       - [0xC2570, c, func_800F2E80_ovl24]  # carve was: - [0xC2510, asm, ovl24_800F2E80]  # carve
@@ -2013,8 +2013,8 @@ segments:
       - [0xCB2BC, c, func_800F042C_ovl26]  # carve
       - [0xCB2DC, c, func_800F044C_ovl26]  # carve was: - [0xCB2DC, asm, ovl26_800F044C]  # carve
       - [0xCB2F0, c, 800F0460]
-      - [0xCB788, c, func_800F08F8_ovl26]  # carve was: - [0xCB788, asm, ovl26_800F08F8]  # carve
-      - [0xCB8B0, c, func_800F0A20_ovl26]  # carve
+      - [0xCB788, c, spike_marl_detect_player_ovl26]  # carve was: - [0xCB788, asm, ovl26_800F08F8]  # carve
+      - [0xCB8B0, c, spike_marl_track_player_side_ovl26]  # carve
       - [0xCB9AC, c, func_800F0B1C_ovl26]  # carve was: - [0xCB9AC, asm, ovl26_800F0B1C]  # carve
       - [0xCB9F8, c, 800F0B68]
       - [0xCBA98, c, func_800F0C08_ovl26]  # carve
@@ -2177,25 +2177,25 @@ segments:
       - [0xDA144, c, func_800F32B4_ovl27]  # carve was: - [0xDA144, asm, ovl27_800F32B4]  # carve
       - [0xDA1DC, c, func_800F334C_ovl27]  # carve
       - [0xDA218, c, func_800F3388_ovl27]  # carve was: - [0xDA218, asm, ovl27_800F3388]  # carve
-      - [0xDA2F0, c, func_800F3460_ovl27]  # carve
+      - [0xDA2F0, c, sentry_drone_wait_for_player_ovl27]  # carve
       - [0xDA330, c, func_800F34A0_ovl27]  # carve
       - [0xDA338, c, func_800F34A8_ovl27]  # carve was: - [0xDA338, asm, ovl27_800F34A8]  # carve
-      - [0xDA374, c, func_800F34E4_ovl27]  # carve
-      - [0xDA3D8, c, func_800F3548_ovl27]  # carve
+      - [0xDA374, c, sentry_drone_drift_start_ovl27]  # carve
+      - [0xDA3D8, c, sentry_drone_drift_move_ovl27]  # carve
       - [0xDA434, c, func_800F35A4_ovl27]  # carve was: - [0xDA434, asm, ovl27_800F35A4]  # carve
-      - [0xDA470, c, func_800F35E0_ovl27]  # carve was: - [0xDA470, asm, ovl27_800F35E0]  # carve
-      - [0xDA4EC, c, func_800F365C_ovl27]  # carve
+      - [0xDA470, c, sentry_drone_dash_start_ovl27]  # carve was: - [0xDA470, asm, ovl27_800F35E0]  # carve
+      - [0xDA4EC, c, sentry_drone_dash_move_ovl27]  # carve
       - [0xDA550, c, func_800F36C0_ovl27]  # carve was: - [0xDA550, asm, ovl27_800F36C0]  # carve
       - [0xDA59C, c, func_800F370C_ovl27]  # carve
-      - [0xDA5EC, c, func_800F375C_ovl27]  # carve was: - [0xDA5EC, asm, ovl27_800F375C]  # carve
-      - [0xDA614, c, func_800F3784_ovl27]  # carve
+      - [0xDA5EC, c, sentry_drone_burst_wait_ovl27]  # carve was: - [0xDA5EC, asm, ovl27_800F375C]  # carve
+      - [0xDA614, c, sentry_drone_burst_repeat_ovl27]  # carve
       - [0xDA69C, c, func_800F380C_ovl27]  # carve was: - [0xDA69C, asm, ovl27_800F380C]  # carve
       - [0xDA70C, c, func_800F387C_ovl27]  # carve was: - [0xDA70C, asm, ovl27_800F387C]  # carve
       - [0xDA758, c, 800F38C8]
       - [0xDA978, c, func_800F3AE8_ovl27]  # carve
       - [0xDA98C, c, func_800F3AFC_ovl27]  # carve was: - [0xDA98C, asm, ovl27_800F3AFC]  # carve
       - [0xDA9A4, c, func_800F3B14_ovl27]  # carve was: - [0xDA9A4, asm, ovl27_800F3B14]  # carve
-      - [0xDA9E0, c, func_800F3B50_ovl27]  # carve
+      - [0xDA9E0, c, sentry_drone_drop_start_ovl27]  # carve
       - [0xDAA20, c, func_800F3B90_ovl27]  # carve was: - [0xDAA20, asm, ovl27_800F3B90]  # carve
       - [0xDAA4C, c, func_800F3BBC_ovl27]  # carve was: - [0xDAA4C, asm, ovl27_800F3BBC]  # carve
       - [0xDAAE0, c, func_800F3C50_ovl27]  # carve
@@ -2333,25 +2333,25 @@ segments:
       - [0xE7A00, c, func_800F0B70_ovl28]  # carve was: - [0xE7A00, asm, ovl28_800F0B70]  # carve
       - [0xE7A98, c, func_800F0C08_ovl28]  # carve was: - [0xE7A98, asm, ovl28_800F0C08]  # carve
       - [0xE7AD4, c, func_800F0C44_ovl28]  # carve
-      - [0xE7BAC, c, func_800F0D1C_ovl28]  # carve was: - [0xE7BAC, asm, ovl28_800F0D1C]  # carve
+      - [0xE7BAC, c, sentry_drone_wait_for_player_ovl28]  # carve was: - [0xE7BAC, asm, ovl28_800F0D1C]  # carve
       - [0xE7BEC, c, func_800F0D5C_ovl28]  # carve
       - [0xE7BF4, c, func_800F0D64_ovl28]  # carve was: - [0xE7BF4, asm, ovl28_800F0D64]  # carve
-      - [0xE7C30, c, func_800F0DA0_ovl28]  # carve
-      - [0xE7C94, c, func_800F0E04_ovl28]  # carve
+      - [0xE7C30, c, sentry_drone_drift_start_ovl28]  # carve
+      - [0xE7C94, c, sentry_drone_drift_move_ovl28]  # carve
       - [0xE7CF0, c, func_800F0E60_ovl28]  # carve was: - [0xE7CF0, asm, ovl28_800F0E60]  # carve
-      - [0xE7D2C, c, func_800F0E9C_ovl28]  # carve
-      - [0xE7DA8, c, func_800F0F18_ovl28]  # carve
+      - [0xE7D2C, c, sentry_drone_dash_start_ovl28]  # carve
+      - [0xE7DA8, c, sentry_drone_dash_move_ovl28]  # carve
       - [0xE7E0C, c, func_800F0F7C_ovl28]  # carve was: - [0xE7E0C, asm, ovl28_800F0F7C]  # carve
       - [0xE7E58, c, func_800F0FC8_ovl28]  # carve
-      - [0xE7EA8, c, func_800F1018_ovl28]  # carve was: - [0xE7EA8, asm, ovl28_800F1018]  # carve
-      - [0xE7ED0, c, func_800F1040_ovl28]  # carve
+      - [0xE7EA8, c, sentry_drone_burst_wait_ovl28]  # carve was: - [0xE7EA8, asm, ovl28_800F1018]  # carve
+      - [0xE7ED0, c, sentry_drone_burst_repeat_ovl28]  # carve
       - [0xE7F58, c, func_800F10C8_ovl28]  # carve was: - [0xE7F58, asm, ovl28_800F10C8]  # carve
       - [0xE7FC8, c, func_800F1138_ovl28]  # carve was: - [0xE7FC8, asm, ovl28_800F1138]  # carve
       - [0xE8014, c, 800F1184]
       - [0xE8234, c, func_800F13A4_ovl28]  # carve
       - [0xE8248, c, func_800F13B8_ovl28]  # carve was: - [0xE8248, asm, ovl28_800F13B8]  # carve
       - [0xE8260, c, func_800F13D0_ovl28]  # carve was: - [0xE8260, asm, ovl28_800F13D0]  # carve
-      - [0xE829C, c, func_800F140C_ovl28]  # carve
+      - [0xE829C, c, sentry_drone_drop_start_ovl28]  # carve
       - [0xE82DC, c, func_800F144C_ovl28]  # carve was: - [0xE82DC, asm, ovl28_800F144C]  # carve
       - [0xE8308, c, func_800F1478_ovl28]  # carve
       - [0xE839C, c, func_800F150C_ovl28]  # carve was: - [0xE839C, asm, ovl28_800F150C]  # carve
@@ -2522,25 +2522,25 @@ segments:
       - [0xF8A0C, c, func_800F137C_ovl29]  # carve was: - [0xF8A0C, asm, ovl29_800F137C]  # carve
       - [0xF8AA4, c, func_800F1414_ovl29]  # carve
       - [0xF8AE0, c, func_800F1450_ovl29]  # carve was: - [0xF8AE0, asm, ovl29_800F1450]  # carve
-      - [0xF8BB8, c, func_800F1528_ovl29]  # carve
+      - [0xF8BB8, c, sentry_drone_wait_for_player_ovl29]  # carve
       - [0xF8BF8, c, func_800F1568_ovl29]  # carve
       - [0xF8C00, c, func_800F1570_ovl29]  # carve was: - [0xF8C00, asm, ovl29_800F1570]  # carve
-      - [0xF8C3C, c, func_800F15AC_ovl29]  # carve
-      - [0xF8CA0, c, func_800F1610_ovl29]  # carve
+      - [0xF8C3C, c, sentry_drone_drift_start_ovl29]  # carve
+      - [0xF8CA0, c, sentry_drone_drift_move_ovl29]  # carve
       - [0xF8CFC, c, func_800F166C_ovl29]  # carve was: - [0xF8CFC, asm, ovl29_800F166C]  # carve
-      - [0xF8D38, c, func_800F16A8_ovl29]  # carve was: - [0xF8D38, asm, ovl29_800F16A8]  # carve
-      - [0xF8DB4, c, func_800F1724_ovl29]  # carve
+      - [0xF8D38, c, sentry_drone_dash_start_ovl29]  # carve was: - [0xF8D38, asm, ovl29_800F16A8]  # carve
+      - [0xF8DB4, c, sentry_drone_dash_move_ovl29]  # carve
       - [0xF8E18, c, func_800F1788_ovl29]  # carve was: - [0xF8E18, asm, ovl29_800F1788]  # carve
       - [0xF8E64, c, func_800F17D4_ovl29]  # carve
-      - [0xF8EB4, c, func_800F1824_ovl29]  # carve was: - [0xF8EB4, asm, ovl29_800F1824]  # carve
-      - [0xF8EDC, c, func_800F184C_ovl29]  # carve
+      - [0xF8EB4, c, sentry_drone_burst_wait_ovl29]  # carve was: - [0xF8EB4, asm, ovl29_800F1824]  # carve
+      - [0xF8EDC, c, sentry_drone_burst_repeat_ovl29]  # carve
       - [0xF8F64, c, func_800F18D4_ovl29]  # carve was: - [0xF8F64, asm, ovl29_800F18D4]  # carve
       - [0xF8FD4, c, func_800F1944_ovl29]  # carve was: - [0xF8FD4, asm, ovl29_800F1944]  # carve
       - [0xF9020, c, 800F1990]
       - [0xF9240, c, func_800F1BB0_ovl29]  # carve
       - [0xF9254, c, func_800F1BC4_ovl29]  # carve was: - [0xF9254, asm, ovl29_800F1BC4]  # carve
       - [0xF926C, c, func_800F1BDC_ovl29]  # carve was: - [0xF926C, asm, ovl29_800F1BDC]  # carve
-      - [0xF92A8, c, func_800F1C18_ovl29]  # carve
+      - [0xF92A8, c, sentry_drone_drop_start_ovl29]  # carve
       - [0xF92E8, c, func_800F1C58_ovl29]  # carve was: - [0xF92E8, asm, ovl29_800F1C58]  # carve
       - [0xF9314, c, func_800F1C84_ovl29]  # carve was: - [0xF9314, asm, ovl29_800F1C84]  # carve
       - [0xF93A8, c, func_800F1D18_ovl29]  # carve
@@ -2567,12 +2567,12 @@ segments:
       - [0xFA4EC, c, func_800F2E5C_ovl29]  # carve
       - [0xFA528, c, func_800F2E98_ovl29]  # carve was: - [0xFA528, asm, ovl29_800F2E98]  # carve
       - [0xFA584, c, func_800F2EF4_ovl29]  # carve
-      - [0xFA5E0, c, func_800F2F50_ovl29]  # carve
+      - [0xFA5E0, c, fortress_cannon_volley_wait_ovl29]  # carve
       - [0xFA628, c, func_800F2F98_ovl29]  # carve was: - [0xFA628, asm, ovl29_800F2F98]  # carve
       - [0xFA664, c, func_800F2FD4_ovl29]  # carve was: - [0xFA664, asm, ovl29_800F2FD4]  # carve
       - [0xFA6A8, c, func_800F3018_ovl29]  # carve
       - [0xFA6F8, c, func_800F3068_ovl29]  # carve was: - [0xFA6F8, asm, ovl29_800F3068]  # carve
-      - [0xFA758, c, func_800F30C8_ovl29]  # carve
+      - [0xFA758, c, fortress_cannon_check_fall_ovl29]  # carve
       - [0xFA7A8, c, 800F3118]
       - [0xFAA40, c, func_800F33B0_ovl29]  # carve was: - [0xFAA40, asm, ovl29_800F33B0]  # carve
       - [0xFAAD4, c, func_800F3444_ovl29]  # carve
@@ -2583,7 +2583,7 @@ segments:
       - [0xFB174, c, 800F3AE4]
       - [0xFB448, c, func_800F3DB8_ovl29]  # carve
       - [0xFB548, c, func_800F3EB8_ovl29]  # carve
-      - [0xFB6A0, c, func_800F4010_ovl29]  # carve
+      - [0xFB6A0, c, magma_dragoon_update_ovl29]  # carve
       - [0xFB6FC, c, 800F406C]
       - [0xFBA4C, c, func_800F43BC_ovl29]  # carve
       - [0xFBA88, c, 800F43F8]
@@ -2624,13 +2624,13 @@ segments:
       - [0xFE1A0, c, 800F6B10]
       - [0xFE1C8, c, func_800F6B38_ovl29]  # carve was: - [0xFE1C8, asm, ovl29_800F6B38]  # carve
       - [0xFE270, asm, ovl29_800F6BE0]  # carve
-      - [0xFE55C, c, func_800F6ECC_ovl29]  # carve
+      - [0xFE55C, c, magma_fire_update_ovl29]  # carve
       - [0xFE5D8, c, func_800F6F48_ovl29]  # carve
       - [0xFE674, c, 800F6FE4]
       - [0xFE8DC, c, func_800F724C_ovl29]  # carve
       - [0xFE930, c, 800F72A0]
       - [0xFEC3C, c, 800F75AC]
-      - [0xFEE18, c, func_800F7788_ovl29]  # carve was: - [0xFEE18, asm, ovl29_800F7788]  # carve
+      - [0xFEE18, c, magma_fire_main_ovl29]  # carve was: - [0xFEE18, asm, ovl29_800F7788]  # carve
       - [0xFEE84, c, func_800F77F4_ovl29]  # carve
       - [0xFEEA4, c, 800F7814]
       - [0xFEFD0, c, func_800F7940_ovl29]  # carve was: - [0xFEFD0, asm, ovl29_800F7940]  # carve
@@ -2640,7 +2640,7 @@ segments:
       - [0xFF4B4, c, func_800F7E24_ovl29]  # carve was: - [0xFF4B4, asm, ovl29_800F7E24]  # carve
       - [0xFF514, c, func_800F7E84_ovl29]  # carve
       - [0xFF554, c, func_800F7EC4_ovl29]  # carve was: - [0xFF554, asm, ovl29_800F7EC4]  # carve
-      - [0xFF604, c, func_800F7F74_ovl29]  # carve was: - [0xFF604, asm, ovl29_800F7F74]  # carve
+      - [0xFF604, c, explosion_puff_animate_ovl29]  # carve was: - [0xFF604, asm, ovl29_800F7F74]  # carve
       - [0xFF6A8, c, func_800F8018_ovl29]  # carve was: - [0xFF6A8, asm, ovl29_800F8018]  # carve
       - [0xFF8F4, c, 800F8264]
       - [0xFF9C0, c, func_800F8330_ovl29]  # carve was: - [0xFF9C0, asm, ovl29_800F8330]  # carve

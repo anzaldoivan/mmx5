@@ -6,7 +6,7 @@ extern s32 func_8003240C(u8*);
 void func_800F37CC_ovl05(u8* a0) {
     s32 r;
 
-    func_8002D89C(a0);
+    is_on_screen(a0);
     func_8003240C(a0);
     r = func_80031DD0(a0);
     if (r < 0) {

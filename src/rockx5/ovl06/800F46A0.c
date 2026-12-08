@@ -8,7 +8,7 @@
 extern void func_80024548(s32);
 
 void func_800F46A0_ovl06(u8* a0) {
-    u8* d = D_8009A1F8.u;
+    u8* d = background_objects.u;
     u8* g = g_playthrough_state.u;
 
     a0[0x8B] = 1;

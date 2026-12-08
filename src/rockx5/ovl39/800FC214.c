@@ -13,20 +13,19 @@ void func_800FC214_ovl39(u8* arg0) {
             *(u16*)(arg0 + 0x7C) = 0x78;
             *(u16*)(arg0 + 0x7E) = 0;
             arg0[6]++;
-            D_8009A1F8.u[0x3] = 0;
-            D_8009A1F8.u[0x57] = 0;
-            D_8009A1F8.u[0xAB] = 0;
+            background_objects.u[0x3] = 0;
+            background_objects.u[0x57] = 0;
+            background_objects.u[0xAB] = 0;
         }
     }
 }
 
 extern u8* alloc_class3_slot(void);
-extern signed char g_player_action;
 
 void func_800FC2CC_ovl39(Obj3DD4* a) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;
@@ -38,7 +37,7 @@ void func_800FC2CC_ovl39(Obj3DD4* a) {
 }
 
 void func_800FC338_ovl39(u8* a0) {
-    if (D_8009A0AA >= 0x1211) {
+    if (g_Player.x_pos.i.hi >= 0x1211) {
         start_player_event(0x1D, 0);
     } else {
         start_player_event(0x1D, 0x40);
@@ -47,11 +46,11 @@ void func_800FC338_ovl39(u8* a0) {
 }
 
 void func_800FC394_ovl39(u8* a0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if ((p[0x15] == 0 && *(s16*)(p + 0xA) < 0x1211) ||
         (p[0x15] == 0x40 && *(s16*)(p + 0xA) >= 0x1210)) {
-        ((s32(*)())start_player_event)(0x14, g_Player[0x15]);
+        ((s32(*)())start_player_event)(0x14, g_Player.facing);
         a0[6]++;
     }
 }
@@ -84,14 +83,14 @@ extern u8 D_800FEB60_ovl39[];
 void func_800FC500_ovl39(u8* arg0) {
     if (func_80044DE0() == 0) {
         func_80028B18(0, 0x1170, 0x790, D_800FEB60_ovl39);
-        D_8009A1F8.u[0x3] = 1;
-        D_8009A1F8.u[0x57] = 1;
-        D_8009A1F8.u[0xAB] = 1;
-        D_8009A1F8.u[0x58] = 2;
-        *(s16*)(D_8009A1F8.u + 0x94) = 0;
-        *(s16*)(D_8009A1F8.u + 0x96) = 0;
-        D_8009A1F8.u[0xA0] = 1;
-        D_8009A1F8.u[0x4C] = 1;
+        background_objects.u[0x3] = 1;
+        background_objects.u[0x57] = 1;
+        background_objects.u[0xAB] = 1;
+        background_objects.u[0x58] = 2;
+        *(s16*)(background_objects.u + 0x94) = 0;
+        *(s16*)(background_objects.u + 0x96) = 0;
+        background_objects.u[0xA0] = 1;
+        background_objects.u[0x4C] = 1;
         arg0[6]++;
     }
 }

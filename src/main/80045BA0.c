@@ -14,10 +14,10 @@
 extern u8 D_80076E70[];
 
 void func_80045BDC(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (*(s8*)(p + 5) != 0x25) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
     if (*(s8*)(obj + 4) == 0) {
         obj[4]++;
@@ -36,7 +36,7 @@ void func_80045BDC(u8* obj) {
         return;
     }
     if (*(s8*)(p + 0x45) == 0) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     if (!(D_8009A420_as_s32 & 3)) {
@@ -45,7 +45,7 @@ void func_80045BDC(u8* obj) {
     if (*(s8*)(obj + 0x98) != 0) {
         obj[0x98] = 0;
         if (++*(u32*)(obj + 0x8C) >= 8) {
-            clear_object_slot(obj);
+            ZeroObjectState(obj);
         }
     }
 }

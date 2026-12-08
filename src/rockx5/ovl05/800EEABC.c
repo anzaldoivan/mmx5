@@ -4,7 +4,6 @@
 #include "shared/func_800EEABC_ovl05.c"
 
 extern s32 func_8002D800(u8* a0);
-extern s16 D_8009A0AE;
 extern s8 g_checkpoint;
 extern s32 D_800E92F8;
 
@@ -14,10 +13,10 @@ void func_800EEAF0_ovl05(u8* arg0) {
     s16 y;
 
     if (func_8002D800(arg0) == 0) {
-        d = D_8009A1F8.u;
+        d = background_objects.u;
         p = *(u8**)(arg0 + 0x18);
         y = *(s16*)(p + 0xC);
-        if (*(s16*)(d + 0xE) >= y && D_8009A0AE >= y + 0x24) {
+        if (*(s16*)(d + 0xE) >= y && g_Player.y_pos.i.hi >= y + 0x24) {
             func_80028B18(0, *(s16*)(p + 0), *(s16*)(p + 2), p + 4);
             if (*(s8*)(arg0 + 2) == 0) {
                 *(s16*)(d + 0x2A) = *(s16*)(*(u8**)(arg0 + 0x18) + 0xC);
@@ -29,7 +28,7 @@ void func_800EEAF0_ovl05(u8* arg0) {
             arg0[4]++;
         }
     } else {
-        func_8002D760(arg0);
+        despawn_object(arg0);
     }
 }
 

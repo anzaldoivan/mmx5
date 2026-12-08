@@ -22,7 +22,7 @@ void func_800F5958_ovl11(u8* obj) {
 
     animate_object(obj);
     if (--*(s16*)(obj + 0x7C) == 0) {
-        g = g_Player;
+        g = (u8*)&g_Player;
         if (*(s8*)(g + 2) == 0 && g[0xFA] == 0) {
             obj[0x62] = 8;
         } else {
@@ -36,7 +36,7 @@ void func_800F5958_ovl11(u8* obj) {
             *(s32*)(obj + 0x2C) = -0x200;
         }
         s = &D_1F80004C;
-        g2 = g_Player;
+        g2 = (u8*)&g_Player;
         *(s32*)(obj + 0x24) = 0xFFFC0000;
         *(u16*)(s->bytes + 0x88) = *(u16*)(g2 + 0xA);
         obj[6]++;
@@ -52,7 +52,7 @@ void func_800F5958_ovl11(u8* obj) {
         *(s32*)(obj + 0x2C) = 0;
         *(s32*)(obj + 0x28) = 0;
         ang = ratan2(dy, dx);
-        g3 = g_Player;
+        g3 = (u8*)&g_Player;
         if (((*(s16*)(g3 + 0xA) - *(s16*)(obj + 0xA)) < 0
                  ? (*(s16*)(obj + 0xA) - *(s16*)(g3 + 0xA))
                  : (*(s16*)(g3 + 0xA) - *(s16*)(obj + 0xA))) > 0xA0) {

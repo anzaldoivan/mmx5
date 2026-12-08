@@ -7,7 +7,6 @@
 extern s32 func_8002B5B4(s32);
 extern u8 D_800750C0[];
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_80101F2C_ovl07[];
 extern u8 D_80101F5C_ovl07[];
 extern u8 D_80101F60_ovl07[];
@@ -32,7 +31,7 @@ void func_800FF090_ovl07(u8* obj) {
     obj[0x76] = 0;
     obj[0x67] = 0;
     *(u8**)(obj + 0x30) = D_80101F2C_ovl07;
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     obj[0x16] = 6;
     obj[0x60] = 0x7F;
     *(s32*)(obj + 0x20) = 0;

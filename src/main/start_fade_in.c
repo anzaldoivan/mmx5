@@ -4,7 +4,7 @@
 
 extern u8 g_draw_info_buffers[];
 extern void create_task(s32, void (*)(void));
-extern void func_8001303C(void);
+extern void fade_task(void);
 
 void start_fade_in(s8 arg) {
     u8* p = g_draw_info_buffers;
@@ -18,6 +18,6 @@ void start_fade_in(s8 arg) {
     if (D_8009A420_as_Ctl.busy == 0) {
         D_8009A420_as_Ctl.busy = 1;
         D_8009A420_as_Ctl.arg = arg;
-        create_task(2, func_8001303C);
+        create_task(2, fade_task);
     }
 }

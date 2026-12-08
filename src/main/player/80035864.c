@@ -7,7 +7,7 @@
 
 extern void func_8003CD08(u8* obj);
 extern s32 func_8003F414(u8* arg0);
-extern s32 func_8003952C(u8* arg0);
+extern s32 player_check_dash_jump(u8* arg0);
 extern s32 func_80043C64(u8* arg0);
 extern s32 func_80041A54(u8* arg0);
 extern s32 func_800395E8(u8* arg0);
@@ -35,7 +35,7 @@ void func_80035864(u8* obj) {
     if (func_8003F414(obj) != 0) {
         return;
     }
-    if (func_8003952C(obj) != 0) {
+    if (player_check_dash_jump(obj) != 0) {
         return;
     }
     if (func_80043C64(obj) != 0) {
@@ -243,7 +243,7 @@ void func_80035EDC(u8* obj) {
     animate_object(obj);
     if (((s8*)obj)[6] == 0) {
         if (((s8*)obj)[0x46] == 0) {
-            p = D_8009A1F8.u;
+            p = background_objects.u;
             v = *(u16*)(p + 0xE);
             *(s16*)(p + 0x28) = v;
             *(s16*)(p + 0x2A) = v;
@@ -267,7 +267,7 @@ void func_8003CD08(u8* arg0);
 s32 try_enter_ladder(u8* arg0);
 s32 func_8003EF28(u8* arg0);
 s32 func_800437FC(u8* arg0);
-s32 func_8003952C(u8* arg0);
+s32 player_check_dash_jump(u8* arg0);
 s32 func_8004387C(u8* arg0);
 s32 func_80041A54(u8* arg0);
 s32 check_crouch_input(u8* arg0);
@@ -290,7 +290,7 @@ void player_idle(u8* arg0) {
     if (func_800437FC(arg0) != 0) {
         return;
     }
-    if (func_8003952C(arg0) != 0) {
+    if (player_check_dash_jump(arg0) != 0) {
         return;
     }
     if (func_8004387C(arg0) != 0) {
@@ -312,7 +312,7 @@ void player_idle(u8* arg0) {
 s32 try_enter_ladder(u8* arg0);
 s32 func_8003EF28(u8* arg0);
 s32 func_800437FC(u8* arg0);
-s32 func_8003952C(u8* arg0);
+s32 player_check_dash_jump(u8* arg0);
 s32 func_8004387C(u8* arg0);
 s32 func_80041A54(u8* arg0);
 s32 func_800395E8(u8* arg0);
@@ -333,7 +333,7 @@ void player_walk_start(u8* arg0) {
     if (func_800437FC(arg0) != 0) {
         return;
     }
-    if (func_8003952C(arg0) != 0) {
+    if (player_check_dash_jump(arg0) != 0) {
         return;
     }
     if (func_8004387C(arg0) != 0) {
@@ -358,7 +358,7 @@ void player_walk_start(u8* arg0) {
 s32 try_enter_ladder(u8* arg0);
 s32 func_8003EF28(u8* arg0);
 s32 func_800437FC(u8* arg0);
-s32 func_8003952C(u8* arg0);
+s32 player_check_dash_jump(u8* arg0);
 s32 func_8004387C(u8* arg0);
 s32 func_80041A54(u8* arg0);
 s32 player_check_walk_input(u8* arg0);
@@ -378,7 +378,7 @@ void player_walk(u8* arg0) {
     if (func_800437FC(arg0) != 0) {
         return;
     }
-    if (func_8003952C(arg0) != 0) {
+    if (player_check_dash_jump(arg0) != 0) {
         return;
     }
     if (func_8004387C(arg0) != 0) {
@@ -398,7 +398,7 @@ void player_walk(u8* arg0) {
 
 s32 try_enter_ladder(u8* arg0);
 s32 func_800437FC(u8* arg0);
-s32 func_8003952C(u8* arg0);
+s32 player_check_dash_jump(u8* arg0);
 s32 func_8004387C(u8* arg0);
 s32 func_80041A54(u8* arg0);
 s32 func_800395E8(u8* arg0);
@@ -416,7 +416,7 @@ void player_settle(u8* arg0) {
     if (func_800437FC(arg0) != 0) {
         return;
     }
-    if (func_8003952C(arg0) != 0) {
+    if (player_check_dash_jump(arg0) != 0) {
         return;
     }
     if (func_8004387C(arg0) != 0) {
@@ -435,7 +435,7 @@ void player_settle(u8* arg0) {
     }
 }
 
-extern void land_player(u8* arg0);
+extern void player_enter_land(u8* arg0);
 extern s32 func_8003EFE0(u8* arg0);
 extern s32 func_800439A8(u8* obj);
 extern s32 try_grab_ladder_from_air(u8* obj);
@@ -448,7 +448,7 @@ extern void func_8003D344(void* arg0);
 void player_fall(u8* arg0) {
     func_80043B88(arg0);
     if (arg0[0x89] & 8) {
-        land_player(arg0);
+        player_enter_land(arg0);
         return;
     }
     if (func_8003EFE0(arg0) == 0 && func_800439A8(arg0) == 0 &&
@@ -504,7 +504,7 @@ void player_land(u8* arg0) {
     }
 }
 
-extern void land_player(u8* arg0);
+extern void player_enter_land(u8* arg0);
 extern s32 func_8003EFE0(u8* arg0);
 extern void func_8003A94C(u8* arg0);
 extern s32 try_wall_jump(u8* arg0);
@@ -515,7 +515,7 @@ void func_80036488(u8* arg0) {
 
     func_80043B88(arg0);
     if (arg0[0x89] & 8) {
-        land_player(arg0);
+        player_enter_land(arg0);
         return;
     }
     if (*(s8*)(arg0 + 0xD3) != 0) {

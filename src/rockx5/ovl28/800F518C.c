@@ -10,7 +10,6 @@
 #undef func_800F3E90_ovl26
 
 extern s8 D_800D1C0F;
-extern s8 g_player_action;
 extern u8 D_800FEA5C_ovl28;
 extern u8* alloc_class3_slot(void);
 
@@ -18,8 +17,8 @@ void func_800F51C4_ovl28(u8* a0) {
     u8* b;
     u8* p;
 
-    if (D_800D1C0F == 0 && g_player_action == 20) {
-        b = D_8009A1F8.u;
+    if (D_800D1C0F == 0 && g_Player.action == 20) {
+        b = background_objects.u;
         D_800FEA5C_ovl28 = b[0x48];
         b[0x48] = 1;
         b[0x47] = 2;
@@ -49,7 +48,7 @@ void func_800F5290_ovl28(u8* arg0) {
     if (t == 0) {
         start_player_event(0x14, 0x40);
     } else if (t == 0x30) {
-        u8* b = D_8009A1F8.u;
+        u8* b = background_objects.u;
         *(s16*)(b + 0x26) = 0x1910;
         *(s16*)(b + 0x24) = 0x1910;
     }
@@ -188,10 +187,10 @@ void func_800F56FC_ovl28(Ent8EF0* obj) {
         play_sound(0, 0xE, 0);
         obj->unk7C = 2;
     }
-    D_8009A1F8.t.unk26 = 0x18F0;
-    *(u16*)((u8*)&D_8009A1F8.t + 0x24) = 0x1920;
+    background_objects.t.unk26 = 0x18F0;
+    *(u16*)((u8*)&background_objects.t + 0x24) = 0x1920;
     if (++obj->unk5C == g_boss_bar_size) {
-        D_8009A1F8.t.unk48 = D_800FEA5C_ovl28;
+        background_objects.t.unk48 = D_800FEA5C_ovl28;
         D_1F80004C.scr1090->unk87 = 1;
         ((s32(*)())func_8003D2C4)();
         obj->unk5 = 7;

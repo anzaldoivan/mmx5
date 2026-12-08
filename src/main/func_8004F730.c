@@ -21,7 +21,7 @@ void func_8004F730(u8* p) {
                 *(u16*)(o + 0x40) = *(u16*)(p + 0x40);
                 *(u16*)(o + 0x42) = *(u16*)(p + 0x42);
                 o[0x16] = p[0x16];
-                g_Player[0x98]++;
+                g_Player.shot_count++;
             }
         }
         p[5]++;

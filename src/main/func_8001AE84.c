@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void SsSetSerialAttr(s32, s32, s32);
+extern void SsSetSerialAttr(char s_num, char attr, char mode);
 extern s32 CdMix(u8* vol);
 extern u32 D_80070C50;
 extern u8 D_800D1599;

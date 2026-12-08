@@ -477,8 +477,8 @@ groups:
   - group: df30c9a4d6e84dd6872fe36a56130e5e2a3ecfe0
     body: src/shared/func_800F9D3C_ovl01.c
     members:
-      - {alias: rockx5, module: rockx5/ovl01_800F3EE8, vram: 0x800F9E10, name: func_800F9DB8_ovl01}
-      - {alias: rockx5, module: rockx5/ovl30_800FA310, vram: 0x800FB9F0, name: func_800FB9F0_ovl30}
+      - {alias: rockx5, module: rockx5/ovl01_800F3EE8, vram: 0x800F9E10, name: slash_beast_death_blink_ovl01}
+      - {alias: rockx5, module: rockx5/ovl30_800FA310, vram: 0x800FB9F0, name: slash_beast_death_blink_ovl30}
   - group: f28710eaf4d5f17ed6fe5f32e0d79444cde18ec3
     body: src/shared/func_800F9E58_ovl06.c
     members:
@@ -891,13 +891,13 @@ groups:
       - {alias: rockx5, module: rockx5/ovl33_800FA004, vram: 0x800FCCEC, name: func_800FCCEC_ovl33}
       - {alias: rockx5, module: rockx5/ovl33_800FA004, vram: 0x800FD038, name: func_800FD038_ovl33}
   - group: e5d04cfd99f76afbc234c62ac20b39329ee203a7
-    body: src/shared/func_800F0F18_ovl28.c
+    body: src/shared/sentry_drone_dash_move_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0F70, name: func_800F0F18_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1610, name: func_800F15B8_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F177C, name: func_800F1724_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F36B4, name: func_800F365C_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F82AC, name: func_800F8254_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0F70, name: sentry_drone_dash_move_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1610, name: sentry_drone_dash_move_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F177C, name: sentry_drone_dash_move_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F36B4, name: sentry_drone_dash_move_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F82AC, name: sentry_drone_dash_move_ovl10}
   - group: 54815269370c7c3f9148dfccee10afbfca276ebf
     body: src/shared/func_800F97BC_ovl06.c
     members:
@@ -920,13 +920,13 @@ groups:
       - {alias: rockx5, module: rockx5/ovl07_800F7FE0, vram: 0x800FC360, name: func_800FC308_ovl07}
       - {alias: rockx5, module: rockx5/ovl34_800FA274, vram: 0x800FCC60, name: func_800FCC60_ovl34}
   - group: 94fb4e3b797078d846a5b92a39ba269d1474c048
-    body: src/shared/func_800F0E04_ovl28.c
+    body: src/shared/sentry_drone_drift_move_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0E5C, name: func_800F0E04_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F14FC, name: func_800F14A4_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1668, name: func_800F1610_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F35A0, name: func_800F3548_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F8198, name: func_800F8140_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0E5C, name: sentry_drone_drift_move_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F14FC, name: sentry_drone_drift_move_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1668, name: sentry_drone_drift_move_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F35A0, name: sentry_drone_drift_move_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F8198, name: sentry_drone_drift_move_ovl10}
   - group: fea754172cefa9ceb8f0627bb649d5bb232f0432
     body: src/shared/func_800F12BC_ovl04.c
     members:
@@ -1135,10 +1135,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl07_800F7FE0, vram: 0x800F9520, name: func_800F94C8_ovl07}
       - {alias: main, module: main/game_800545BC, vram: 0x80054630, name: func_800545DC}
   - group: 838e32cf39338dd1f46285032805b4a2d4e987ea
-    body: src/shared/func_800F0F28_ovl11.c
+    body: src/shared/fortress_cannon_check_fall_ovl11.c
     members:
-      - {alias: rockx5, module: rockx5/ovl11_800EEACC, vram: 0x800F0F80, name: func_800F0F28_ovl11}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F3120, name: func_800F30C8_ovl29}
+      - {alias: rockx5, module: rockx5/ovl11_800EEACC, vram: 0x800F0F80, name: fortress_cannon_check_fall_ovl11}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F3120, name: fortress_cannon_check_fall_ovl29}
   - group: 738e976a973afbc98404a6532c16f5658ff3afb8
     body: src/shared/func_800F0FC0_ovl00.c
     members:
@@ -1204,11 +1204,11 @@ groups:
   - group: 562def787527b511b43b0115fc9271674bfa29d0
     body: src/shared/func_800F1184_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F127C, name: func_800F1224_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F191C, name: func_800F18C4_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1A88, name: func_800F1A30_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F39C0, name: func_800F3968_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F85B8, name: func_800F8560_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F127C, name: sentry_drone_spread_fire_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F191C, name: sentry_drone_spread_fire_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1A88, name: sentry_drone_spread_fire_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F39C0, name: sentry_drone_spread_fire_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F85B8, name: sentry_drone_spread_fire_ovl10}
   - group: bd4eb95fbe3d5a6f6b4588bdb6630b55b791d6de
     body: src/shared/func_800F2B54_ovl02.c
     members:
@@ -1244,13 +1244,13 @@ groups:
       - {alias: rockx5, module: rockx5/ovl07_800F7FE0, vram: 0x800FEC24, name: func_800FEBCC_ovl07}
       - {alias: rockx5, module: rockx5/ovl34_800FA274, vram: 0x800FEF94, name: func_800FEF94_ovl34}
   - group: 088805b698c7e55b413110dea967712c5beb2732
-    body: src/shared/func_800F0DA0_ovl28.c
+    body: src/shared/sentry_drone_drift_start_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0DF8, name: func_800F0DA0_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1498, name: func_800F1440_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1604, name: func_800F15AC_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F353C, name: func_800F34E4_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F8134, name: func_800F80DC_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0DF8, name: sentry_drone_drift_start_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1498, name: sentry_drone_drift_start_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1604, name: sentry_drone_drift_start_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F353C, name: sentry_drone_drift_start_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F8134, name: sentry_drone_drift_start_ovl10}
   - group: 300a469c4845fd40fd179ae68c789ddba83a72b5
     body: src/shared/func_800F0FC8_ovl28.c
     members:
@@ -1260,13 +1260,13 @@ groups:
       - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F3764, name: func_800F370C_ovl27}
       - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F835C, name: func_800F8304_ovl10}
   - group: 766c0f412f02c9838ea58a5951cb5238d555c975
-    body: src/shared/func_800F1040_ovl28.c
+    body: src/shared/sentry_drone_burst_repeat_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F1098, name: func_800F1040_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1738, name: func_800F16E0_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F18A4, name: func_800F184C_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F37DC, name: func_800F3784_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F83D4, name: func_800F837C_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F1098, name: sentry_drone_burst_repeat_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1738, name: sentry_drone_burst_repeat_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F18A4, name: sentry_drone_burst_repeat_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F37DC, name: sentry_drone_burst_repeat_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F83D4, name: sentry_drone_burst_repeat_ovl10}
   - group: b146292b4015987037538599603ba4f3bb4f1fdc
     body: src/shared/func_800F10C8_ovl28.c
     members:
@@ -1318,21 +1318,21 @@ groups:
       - {alias: rockx5, module: rockx5/ovl12_800EEC38, vram: 0x800F0CE4, name: func_800F0C8C_ovl12}
       - {alias: rockx5, module: rockx5/ovl14_800EEC38, vram: 0x800F0CE4, name: func_800F0C8C_ovl14}
   - group: e9c7e1dc557eae2ee9d922f351457cb85cda1314
-    body: src/shared/func_800F0D1C_ovl28.c
+    body: src/shared/sentry_drone_wait_for_player_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0D74, name: func_800F0D1C_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1414, name: func_800F13BC_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1580, name: func_800F1528_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F34B8, name: func_800F3460_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F80B0, name: func_800F8058_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F0D74, name: sentry_drone_wait_for_player_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1414, name: sentry_drone_wait_for_player_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1580, name: sentry_drone_wait_for_player_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F34B8, name: sentry_drone_wait_for_player_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F80B0, name: sentry_drone_wait_for_player_ovl10}
   - group: e789ebcec5791086976395f230e4b870ec93ea2c
-    body: src/shared/func_800F1018_ovl28.c
+    body: src/shared/sentry_drone_burst_wait_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F1070, name: func_800F1018_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1710, name: func_800F16B8_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F187C, name: func_800F1824_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F37B4, name: func_800F375C_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F83AC, name: func_800F8354_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F1070, name: sentry_drone_burst_wait_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1710, name: sentry_drone_burst_wait_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F187C, name: sentry_drone_burst_wait_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F37B4, name: sentry_drone_burst_wait_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F83AC, name: sentry_drone_burst_wait_ovl10}
   - group: 615c4ab6942cc5ee6560dc81fa1b8ffc53687a37
     body: src/shared/func_800F13B8_ovl28.c
     members:
@@ -1342,12 +1342,12 @@ groups:
       - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F3B54, name: func_800F3AFC_ovl27}
       - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F874C, name: func_800F86F4_ovl10}
   - group: 21bfef00673798483f6402710cf696583445a716
-    body: src/shared/func_800F140C_ovl28.c
+    body: src/shared/sentry_drone_drop_start_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F1464, name: func_800F140C_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1B04, name: func_800F1AAC_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1C70, name: func_800F1C18_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F3BA8, name: func_800F3B50_ovl27}
+      - {alias: rockx5, module: rockx5/ovl28_800EF064, vram: 0x800F1464, name: sentry_drone_drop_start_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800EEF28, vram: 0x800F1B04, name: sentry_drone_drop_start_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800EEE6C, vram: 0x800F1C70, name: sentry_drone_drop_start_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800EF140, vram: 0x800F3BA8, name: sentry_drone_drop_start_ovl27}
       - {alias: rockx5, module: rockx5/ovl10_800F72C0, vram: 0x800F87A0, name: func_800F8748_ovl10}
   - group: a4d6666c369205acb01b8f593367f7a90fc6b0bf
     body: src/shared/func_800F1A30_ovl20.c
@@ -1708,9 +1708,9 @@ groups:
   - group: 8e8f2c42da67cad0e9f60a6b8c5b959cc847d9fe
     body: src/shared/func_800EF8D8_ovl03.c
     members:
-      - {alias: rockx5, module: rockx5/ovl03_800EF79C, vram: 0x800EFA2C, name: func_800EF9D4_ovl03}
-      - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F083C, name: func_800F07E4_ovl02}
-      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F76BC, name: func_800F7664_ovl06}
+      - {alias: rockx5, module: rockx5/ovl03_800EF79C, vram: 0x800EFA2C, name: bomb_bat_dive_wait_ovl03}
+      - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F083C, name: bomb_bat_dive_wait_ovl02}
+      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F76BC, name: bomb_bat_dive_wait_ovl06}
   - group: 9678077aedd0ae6f0750e9312c05bc608cb83928
     body: src/shared/func_800EFC38_ovl03.c
     members:
@@ -1769,10 +1769,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl11_800F0994, vram: 0x800F0ED0, name: func_800F0E78_ovl11}
       - {alias: rockx5, module: rockx5/ovl29_800F2B34, vram: 0x800F3070, name: func_800F3018_ovl29}
   - group: 7c2510b0237822ef47751978cb63c983905c19ea
-    body: src/shared/func_800F0DB0_ovl11.c
+    body: src/shared/fortress_cannon_volley_wait_ovl11.c
     members:
-      - {alias: rockx5, module: rockx5/ovl11_800F0994, vram: 0x800F0E08, name: func_800F0DB0_ovl11}
-      - {alias: rockx5, module: rockx5/ovl29_800F2B34, vram: 0x800F2FA8, name: func_800F2F50_ovl29}
+      - {alias: rockx5, module: rockx5/ovl11_800F0994, vram: 0x800F0E08, name: fortress_cannon_volley_wait_ovl11}
+      - {alias: rockx5, module: rockx5/ovl29_800F2B34, vram: 0x800F2FA8, name: fortress_cannon_volley_wait_ovl29}
   - group: 260a65053a4e7bde1d83a8bafe88eca653c775d4
     body: src/shared/func_800F54E0_ovl18.c
     members:
@@ -1822,11 +1822,11 @@ groups:
       - {alias: rockx5, module: rockx5/ovl07_800FDDB4, vram: 0x800FDE0C, name: func_800FDDB4_ovl07}
       - {alias: rockx5, module: rockx5/ovl34_800FDEC8, vram: 0x800FE17C, name: func_800FE17C_ovl34}
   - group: fdba283f2ba13a158a61ca8cdaa0c354ba0d8367
-    body: src/shared/func_800EF2B8_ovl29.c
+    body: src/shared/spike_marl_track_player_side_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF310, name: func_800EF2B8_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F02EC, name: func_800F0294_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0A78, name: func_800F0A20_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF310, name: spike_marl_track_player_side_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F02EC, name: spike_marl_track_player_side_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0A78, name: spike_marl_track_player_side_ovl26}
   - group: c66a174c343bf72e7ed5997b80de3502e0d9e3df
     body: src/shared/func_800F6CD4_ovl11.c
     members:
@@ -2843,11 +2843,11 @@ groups:
       - {alias: rockx5, module: rockx5/ovl28_800FBC30, vram: 0x800FBF40, name: func_800FBEE8_ovl28}
       - {alias: rockx5, module: rockx5/ovl06_800FC698, vram: 0x800FC9A8, name: func_800FC950_ovl06}
   - group: b38e987931e4f0ef5e52202a4ff62c62e42bf361
-    body: src/shared/func_800EF190_ovl29.c
+    body: src/shared/spike_marl_detect_player_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF1E8, name: func_800EF190_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F01C4, name: func_800F016C_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0950, name: func_800F08F8_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF1E8, name: spike_marl_detect_player_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F01C4, name: spike_marl_detect_player_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0950, name: spike_marl_detect_player_ovl26}
   - group: 7e8e0ec90c6eb7b2e9d8397c618a3d6542085fbd
     body: src/shared/func_800EF094_ovl03.c
     members:
@@ -2959,9 +2959,9 @@ groups:
   - group: b8c90aca8278ba81a040d5e540f69d3d3a0234c6
     body: src/shared/func_800EF608_ovl03.c
     members:
-      - {alias: rockx5, module: rockx5/ovl03_800EF658, vram: 0x800EF6B0, name: func_800EF658_ovl03}
-      - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F04C0, name: func_800F0468_ovl02}
-      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F7340, name: func_800F72E8_ovl06}
+      - {alias: rockx5, module: rockx5/ovl03_800EF658, vram: 0x800EF6B0, name: bomb_bat_drop_release_ovl03}
+      - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F04C0, name: bomb_bat_drop_release_ovl02}
+      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F7340, name: bomb_bat_drop_release_ovl06}
   - group: 4dd6a3ab9ddf8eed03133ccfdd887580f3b902ef
     body: src/shared/func_800EF6C8_ovl08.c
     members:
@@ -2986,11 +2986,11 @@ groups:
       - {alias: rockx5, module: rockx5/ovl28_800FBC30, vram: 0x800FC58C, name: func_800FC534_ovl28}
       - {alias: rockx5, module: rockx5/ovl06_800FC698, vram: 0x800FCFF4, name: func_800FCF9C_ovl06}
   - group: 2deb942844bf65601da699b46fa06a448126cfa6
-    body: src/shared/func_800EF740_ovl03.c
+    body: src/shared/bomb_bat_fly_off_start_ovl03.c
     members:
-      - {alias: rockx5, module: rockx5/ovl03_800EF658, vram: 0x800EF798, name: func_800EF740_ovl03}
-      - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F05A8, name: func_800F0550_ovl02}
-      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F7428, name: func_800F73D0_ovl06}
+      - {alias: rockx5, module: rockx5/ovl03_800EF658, vram: 0x800EF798, name: bomb_bat_fly_off_start_ovl03}
+      - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F05A8, name: bomb_bat_fly_off_start_ovl02}
+      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F7428, name: bomb_bat_fly_off_start_ovl06}
   - group: 45fa9bb77d1e370fbcd4deeb09f690d79b684ebf
     body: src/shared/func_800EF750_ovl18.c
     members:
@@ -3024,9 +3024,9 @@ groups:
   - group: cc343436b9faf1e15bcad50a950bed5c2f960ab6
     body: src/shared/func_800EF7C0_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF884, name: func_800EF82C_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0860, name: func_800F0808_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0FEC, name: func_800F0F94_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF884, name: spike_marl_roll_update_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0860, name: spike_marl_roll_update_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0FEC, name: spike_marl_roll_update_ovl26}
   - group: 12813b76aff416f74782c85bd82a2c1825a067f4
     body: src/shared/func_800EF8D8_ovl03.c
     members:
@@ -3232,10 +3232,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl04_800F3754, vram: 0x800F37AC, name: func_800F3754_ovl04}
       - {alias: rockx5, module: rockx5/ovl07_800F95C0, vram: 0x800F9618, name: func_800F95C0_ovl07}
   - group: 7e98e0cffd71ae6f09409e2bee990d8e1b8ff600
-    body: src/shared/func_800F04F4_ovl08.c
+    body: src/shared/dash_gunner_explode_ovl08.c
     members:
-      - {alias: rockx5, module: rockx5/ovl08_800EF878, vram: 0x800F054C, name: func_800F04F4_ovl08}
-      - {alias: rockx5, module: rockx5/ovl07_800F5814, vram: 0x800F64E8, name: func_800F6490_ovl07}
+      - {alias: rockx5, module: rockx5/ovl08_800EF878, vram: 0x800F054C, name: dash_gunner_explode_ovl08}
+      - {alias: rockx5, module: rockx5/ovl07_800F5814, vram: 0x800F64E8, name: dash_gunner_explode_ovl07}
   - group: 4d3339dfdde8c1ef87a0a3ee77c6817bf026c5eb
     body: src/shared/func_800F0560_ovl08.c
     members:
@@ -3293,9 +3293,9 @@ groups:
       - {alias: rockx5, module: rockx5/ovl04_800F07E0, vram: 0x800F0838, name: func_800F07E0_ovl04}
       - {alias: rockx5, module: rockx5/ovl18_800F0CD0, vram: 0x800F1068, name: func_800F1010_ovl18}
   - group: de2c554aaa08db69ad63dd4c0f658cb3e875b542
-    body: src/shared/func_800F08BC_ovl11.c
+    body: src/shared/fortress_cannon_explode_ovl11.c
     members:
-      - {alias: rockx5, module: rockx5/ovl11_800F05E8, vram: 0x800F0914, name: func_800F08BC_ovl11}
+      - {alias: rockx5, module: rockx5/ovl11_800F05E8, vram: 0x800F0914, name: fortress_cannon_explode_ovl11}
       - {alias: rockx5, module: rockx5/ovl29_800F2788, vram: 0x800F2AB4, name: func_800F2A5C_ovl29}
   - group: 1479b2350c59d6f2651e72b01ad8bc3a1e9628b8
     body: src/shared/func_800F0810_ovl29.c
@@ -3371,13 +3371,13 @@ groups:
       - {alias: rockx5, module: rockx5/ovl18_800F0CD0, vram: 0x800F14F8, name: func_800F14A0_ovl18}
       - {alias: rockx5, module: rockx5/ovl18_800F0CD0, vram: 0x800F1538, name: func_800F14E0_ovl18}
   - group: 8a0a7efb8ef9dd63b992b72fe6dce3685572bf13
-    body: src/shared/func_800F0E9C_ovl28.c
+    body: src/shared/sentry_drone_dash_start_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800F0E60, vram: 0x800F0EF4, name: func_800F0E9C_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800F1500, vram: 0x800F1594, name: func_800F153C_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800F166C, vram: 0x800F1700, name: func_800F16A8_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800F35A4, vram: 0x800F3638, name: func_800F35E0_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F819C, vram: 0x800F8230, name: func_800F81D8_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800F0E60, vram: 0x800F0EF4, name: sentry_drone_dash_start_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800F1500, vram: 0x800F1594, name: sentry_drone_dash_start_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800F166C, vram: 0x800F1700, name: sentry_drone_dash_start_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800F35A4, vram: 0x800F3638, name: sentry_drone_dash_start_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F819C, vram: 0x800F8230, name: sentry_drone_dash_start_ovl10}
   - group: c53d55fe8236ab6feb87bc4731b69963cd2fb5aa
     body: src/shared/func_800F0EB8_ovl08.c
     members:
@@ -3421,11 +3421,11 @@ groups:
   - group: 2ebf4db0a5ee6c728e58ad4ef5f39c1044fa05b0
     body: src/shared/func_800F1184_ovl28.c
     members:
-      - {alias: rockx5, module: rockx5/ovl28_800F1344, vram: 0x800F139C, name: func_800F1344_ovl28}
-      - {alias: rockx5, module: rockx5/ovl01_800F19E4, vram: 0x800F1A3C, name: func_800F19E4_ovl01}
-      - {alias: rockx5, module: rockx5/ovl29_800F1B50, vram: 0x800F1BA8, name: func_800F1B50_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800F3A88, vram: 0x800F3AE0, name: func_800F3A88_ovl27}
-      - {alias: rockx5, module: rockx5/ovl10_800F8680, vram: 0x800F86D8, name: func_800F8680_ovl10}
+      - {alias: rockx5, module: rockx5/ovl28_800F1344, vram: 0x800F139C, name: sentry_drone_spread_repeat_ovl28}
+      - {alias: rockx5, module: rockx5/ovl01_800F19E4, vram: 0x800F1A3C, name: sentry_drone_spread_repeat_ovl01}
+      - {alias: rockx5, module: rockx5/ovl29_800F1B50, vram: 0x800F1BA8, name: sentry_drone_spread_repeat_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800F3A88, vram: 0x800F3AE0, name: sentry_drone_spread_repeat_ovl27}
+      - {alias: rockx5, module: rockx5/ovl10_800F8680, vram: 0x800F86D8, name: sentry_drone_spread_repeat_ovl10}
   - group: 270b1442e466a1fe3b79692ce754e4b6b67e08b7
     body: src/shared/func_800F1468_ovl26.c
     members:
@@ -3960,10 +3960,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl00_800F8F8C, vram: 0x800F8FE4, name: func_800F8F8C_ovl00}
       - {alias: rockx5, module: rockx5/ovl00_800F97EC, vram: 0x800F9844, name: func_800F97EC_ovl00}
   - group: 03287483fbe49762084a5d4802bf2339212cd7ba
-    body: src/shared/func_800F8948_ovl01.c
+    body: src/shared/slash_beast_death_finish_ovl01.c
     members:
-      - {alias: rockx5, module: rockx5/ovl01_800F8530, vram: 0x800F89A0, name: func_800F8948_ovl01}
-      - {alias: rockx5, module: rockx5/ovl30_800FA310, vram: 0x800FA580, name: func_800FA580_ovl30}
+      - {alias: rockx5, module: rockx5/ovl01_800F8530, vram: 0x800F89A0, name: slash_beast_death_finish_ovl01}
+      - {alias: rockx5, module: rockx5/ovl30_800FA310, vram: 0x800FA580, name: slash_beast_death_finish_ovl30}
   - group: 037f6af0e81fcfa64785feebe328d32840db7a98
     body: src/shared/func_800F96D0_ovl07.c
     members:
@@ -4054,10 +4054,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl07_800FC350, vram: 0x800FC82C, name: func_800FC7D4_ovl07}
       - {alias: rockx5, module: rockx5/ovl34_800FCCA8, vram: 0x800FD12C, name: func_800FD12C_ovl34}
   - group: 6eac507027d5b41d0db720a611a00549d2c56516
-    body: src/shared/func_800FD768_ovl06.c
+    body: src/shared/ride_dust_init_ovl06.c
     members:
-      - {alias: rockx5, module: rockx5/ovl06_800FD72C, vram: 0x800FD7C0, name: func_800FD768_ovl06}
-      - {alias: rockx5, module: rockx5/ovl07_800FF630, vram: 0x800FFA74, name: func_800FFA1C_ovl07}
+      - {alias: rockx5, module: rockx5/ovl06_800FD72C, vram: 0x800FD7C0, name: ride_dust_init_ovl06}
+      - {alias: rockx5, module: rockx5/ovl07_800FF630, vram: 0x800FFA74, name: ride_dust_init_ovl07}
   - group: 34cd95fb2b2e4bd67d6641a1a36704e9df39296b
     body: src/shared/func_800FD7BC_ovl06.c
     members:
@@ -4237,21 +4237,21 @@ groups:
   - group: 16803b0ad78854a32dff7b882d96d0478f0270aa
     body: src/shared/func_800EFA9C_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFB3C, name: func_800EFAE4_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0B18, name: func_800F0AC0_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F12A4, name: func_800F124C_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFB3C, name: spike_marl_uncurl_update_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0B18, name: spike_marl_uncurl_update_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F12A4, name: spike_marl_uncurl_update_ovl26}
   - group: 783d522373e1d457142b618c20f2810c07c6448d
-    body: src/shared/func_800EFC68_ovl29.c
+    body: src/shared/spike_marl_begin_fall_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFCC0, name: func_800EFC68_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0C9C, name: func_800F0C44_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F1428, name: func_800F13D0_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFCC0, name: spike_marl_begin_fall_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0C9C, name: spike_marl_begin_fall_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F1428, name: spike_marl_begin_fall_ovl26}
   - group: e7dcb7b61f237f4c75250d7a6773e967c3716277
-    body: src/shared/func_800EFD08_ovl03.c
+    body: src/shared/bomb_bat_drop_bomb_ovl03.c
     members:
-      - {alias: rockx5, module: rockx5/ovl03_800EFD08, vram: 0x800EFD60, name: func_800EFD08_ovl03}
-      - {alias: rockx5, module: rockx5/ovl02_800F0B18, vram: 0x800F0B70, name: func_800F0B18_ovl02}
-      - {alias: rockx5, module: rockx5/ovl06_800F7998, vram: 0x800F79F0, name: func_800F7998_ovl06}
+      - {alias: rockx5, module: rockx5/ovl03_800EFD08, vram: 0x800EFD60, name: bomb_bat_drop_bomb_ovl03}
+      - {alias: rockx5, module: rockx5/ovl02_800F0B18, vram: 0x800F0B70, name: bomb_bat_drop_bomb_ovl02}
+      - {alias: rockx5, module: rockx5/ovl06_800F7998, vram: 0x800F79F0, name: bomb_bat_drop_bomb_ovl06}
   - group: f5d1a9a76e51473b79c45b860822d309545043af
     body: src/shared/func_800F17EC_ovl26.c
     members:
@@ -4265,10 +4265,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl28_800F2108, vram: 0x800F23F8, name: func_800F23A0_ovl28}
       - {alias: rockx5, module: rockx5/ovl27_800F4BE8, vram: 0x800F4ED8, name: func_800F4E80_ovl27}
   - group: 048f51512f475d0609c4521b27683524f1847519
-    body: src/shared/func_800F1CD4_ovl11.c
+    body: src/shared/explosion_puff_animate_ovl11.c
     members:
-      - {alias: rockx5, module: rockx5/ovl11_800F1B3C, vram: 0x800F1D2C, name: func_800F1CD4_ovl11}
-      - {alias: rockx5, module: rockx5/ovl29_800F7940, vram: 0x800F7FCC, name: func_800F7F74_ovl29}
+      - {alias: rockx5, module: rockx5/ovl11_800F1B3C, vram: 0x800F1D2C, name: explosion_puff_animate_ovl11}
+      - {alias: rockx5, module: rockx5/ovl29_800F7940, vram: 0x800F7FCC, name: explosion_puff_animate_ovl29}
   - group: c893c20d518c9ab82b636e09af8b5f35ba60d702
     body: src/shared/func_800F27DC_ovl04.c
     members:
@@ -4343,9 +4343,9 @@ groups:
   - group: 244cdcfab2a3f8dd6bb63619f3848e7be7f6bb46
     body: src/shared/func_800EF5C8_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF65C, name: func_800EF604_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0638, name: func_800F05E0_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0DC4, name: func_800F0D6C_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF65C, name: spike_marl_turn_flip_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0638, name: spike_marl_turn_flip_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0DC4, name: spike_marl_turn_flip_ovl26}
   - group: d4865ed5c5c467eab3153edae8495eb0f43c1c45
     body: src/shared/func_800EF7C0_ovl29.c
     members:
@@ -4367,9 +4367,9 @@ groups:
   - group: 5a17bec2fb35c6fc8fc050c7bff93c4b6e722d35
     body: src/shared/func_800EFBC4_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFC50, name: func_800EFBF8_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0C2C, name: func_800F0BD4_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F13B8, name: func_800F1360_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFC50, name: spike_marl_roll_entry_update_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0C2C, name: spike_marl_roll_entry_update_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F13B8, name: spike_marl_roll_entry_update_ovl26}
   - group: fc05ba18cdc6bf4028cf01decfa3f7ce8c02ad78
     body: src/shared/func_800F1544_ovl04.c
     members:
@@ -4455,9 +4455,9 @@ groups:
   - group: f6fdf24c17aeb0b429b295eabe9c6183e7463653
     body: src/shared/func_800EF4DC_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF534, name: func_800EF4DC_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0510, name: func_800F04B8_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0C9C, name: func_800F0C44_ovl26}
+      - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EF534, name: spike_marl_patrol_begin_ovl29}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0510, name: spike_marl_patrol_begin_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F0C9C, name: spike_marl_patrol_begin_ovl26}
   - group: 694713d951a8add5143049addfac464bfd1b13b0
     body: src/shared/func_800EF510_ovl21.c
     members:
@@ -4473,8 +4473,8 @@ groups:
     body: src/shared/func_800EFBC4_ovl29.c
     members:
       - {alias: rockx5, module: rockx5/ovl29_800EEF84, vram: 0x800EFC1C, name: func_800EFBC4_ovl29}
-      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0BF8, name: func_800F0BA0_ovl18}
-      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F1384, name: func_800F132C_ovl26}
+      - {alias: rockx5, module: rockx5/ovl18_800EFCD4, vram: 0x800F0BF8, name: spike_marl_roll_entry_begin_ovl18}
+      - {alias: rockx5, module: rockx5/ovl26_800F0460, vram: 0x800F1384, name: spike_marl_roll_entry_begin_ovl26}
   - group: 63981c068eb7effc3914b3bf3927ea0c86c94398
     body: src/shared/func_800EFCF4_ovl29.c
     members:
@@ -4504,8 +4504,8 @@ groups:
   - group: 7a8d9b821bf25821c98aa904067f7dc7f14113ef
     body: src/shared/func_800F0F78_ovl11.c
     members:
-      - {alias: rockx5, module: rockx5/ovl11_800F0F78, vram: 0x800F11A0, name: func_800F1148_ovl11}
-      - {alias: rockx5, module: rockx5/ovl29_800F3118, vram: 0x800F3340, name: func_800F32E8_ovl29}
+      - {alias: rockx5, module: rockx5/ovl11_800F0F78, vram: 0x800F11A0, name: fortress_cannon_fire_double_shot_ovl11}
+      - {alias: rockx5, module: rockx5/ovl29_800F3118, vram: 0x800F3340, name: fortress_cannon_fire_double_shot_ovl29}
   - group: 78aea20eddc9bac85108888c0072eb79f47d6fc1
     body: src/shared/func_800F1818_ovl10.c
     members:
@@ -4608,8 +4608,8 @@ groups:
   - group: 0a9f0a58baf0a50224e370333c847d303094a7c8
     body: src/shared/func_800F0640_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800F03E8, vram: 0x800F0698, name: func_800F0640_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F25D0, name: func_800F2578_ovl27}
+      - {alias: rockx5, module: rockx5/ovl29_800F03E8, vram: 0x800F0698, name: jump_shooter_jump_launch_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F25D0, name: jump_shooter_jump_launch_ovl27}
   - group: be8b50933ec0539d03cd7c8ebf174cc5a3e6b0f8
     body: src/shared/func_800F085C_ovl08.c
     members:
@@ -4769,12 +4769,12 @@ groups:
     body: src/shared/func_800F0324_ovl01.c
     members:
       - {alias: rockx5, module: rockx5/ovl01_800F0280, vram: 0x800F05C0, name: func_800F0568_ovl01}
-      - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F0658, name: func_800F0600_ovl09}
+      - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F0658, name: wheel_charger_crash_ovl09}
   - group: ae532385167cdd87181be7b2ce34cd106971b092
     body: src/shared/func_800F085C_ovl08.c
     members:
-      - {alias: rockx5, module: rockx5/ovl08_800F05B0, vram: 0x800F090C, name: func_800F08B4_ovl08}
-      - {alias: rockx5, module: rockx5/ovl07_800F5814, vram: 0x800F68A8, name: func_800F6850_ovl07}
+      - {alias: rockx5, module: rockx5/ovl08_800F05B0, vram: 0x800F090C, name: dash_gunner_shoot_aim_ovl08}
+      - {alias: rockx5, module: rockx5/ovl07_800F5814, vram: 0x800F68A8, name: dash_gunner_shoot_aim_ovl07}
   - group: d1347df4798f7a8ede23b077eb1598e1a890da0c
     body: src/shared/func_800F0C98_ovl00.c
     members:
@@ -5340,8 +5340,8 @@ groups:
   - group: 17ed7f15de2b8647a5a67953adb4c35cb4b0c369
     body: src/shared/func_800F0B58_ovl08.c
     members:
-      - {alias: rockx5, module: rockx5/ovl08_800F05B0, vram: 0x800F0CFC, name: func_800F0CA4_ovl08}
-      - {alias: rockx5, module: rockx5/ovl07_800F5814, vram: 0x800F6C98, name: func_800F6C40_ovl07}
+      - {alias: rockx5, module: rockx5/ovl08_800F05B0, vram: 0x800F0CFC, name: dash_gunner_dash_brake_ovl08}
+      - {alias: rockx5, module: rockx5/ovl07_800F5814, vram: 0x800F6C98, name: dash_gunner_dash_brake_ovl07}
   - group: 4a10b6adc96e7e7446548a430e34a1846b6a6ae6
     body: src/shared/func_800F51F4_ovl04.c
     members:
@@ -5473,10 +5473,10 @@ groups:
       - {alias: rockx5, module: rockx5/ovl01_800F0658, vram: 0x800F07A4, name: func_800F074C_ovl01}
       - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F083C, name: func_800F07E4_ovl09}
   - group: 4d08f776ac7f4d65905d5c25a677018c0e49f108
-    body: src/shared/func_800F07B0_ovl01.c
+    body: src/shared/wheel_charger_check_fall_ovl01.c
     members:
-      - {alias: rockx5, module: rockx5/ovl01_800F0658, vram: 0x800F0808, name: func_800F07B0_ovl01}
-      - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F08A0, name: func_800F0848_ovl09}
+      - {alias: rockx5, module: rockx5/ovl01_800F0658, vram: 0x800F0808, name: wheel_charger_check_fall_ovl01}
+      - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F08A0, name: wheel_charger_check_fall_ovl09}
   - group: b98e19f4b058b68a1f16c9482c0dcb6ecbe377ec
     body: src/shared/func_800F0AD0_ovl12.c
     members:
@@ -5715,8 +5715,8 @@ groups:
   - group: 1d9e7484cde5bc3f4d4b7e59dd206bb9475bc717
     body: src/shared/func_800F0424_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800F03E8, vram: 0x800F04E0, name: func_800F0488_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F2418, name: func_800F23C0_ovl27}
+      - {alias: rockx5, module: rockx5/ovl29_800F03E8, vram: 0x800F04E0, name: jump_shooter_fire_ready_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F2418, name: jump_shooter_fire_ready_ovl27}
   - group: a732140c3e126c80bb8b98123b5662ca5296f38d
     body: src/shared/func_800F0658_ovl01.c
     members:
@@ -5875,8 +5875,8 @@ groups:
   - group: fec04adeac25a0839b78c13fb5a5f09e212d7c3d
     body: src/shared/func_800F0280_ovl01.c
     members:
-      - {alias: rockx5, module: rockx5/ovl01_800F0280, vram: 0x800F030C, name: func_800F02B4_ovl01}
-      - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F03A4, name: func_800F034C_ovl09}
+      - {alias: rockx5, module: rockx5/ovl01_800F0280, vram: 0x800F030C, name: wheel_charger_wait_for_player_ovl01}
+      - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F03A4, name: wheel_charger_wait_for_player_ovl09}
   - group: 820a4e633c37df01bbcd9aec46b51fe2e6468ea6
     body: src/shared/func_800F08F8_ovl05.c
     members:
@@ -6237,8 +6237,8 @@ groups:
   - group: a8d3b694db3f38d16e8ce52db0b0ff02c9305cd0
     body: src/shared/func_800F0640_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800F03E8, vram: 0x800F07D4, name: func_800F077C_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F270C, name: func_800F26B4_ovl27}
+      - {alias: rockx5, module: rockx5/ovl29_800F03E8, vram: 0x800F07D4, name: jump_shooter_jump_land_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F270C, name: jump_shooter_jump_land_ovl27}
   - group: 1785df92488e2e91903c7342a02d0d835b583bbb
     body: src/shared/func_800F2760_ovl02.c
     members:
@@ -6251,9 +6251,9 @@ groups:
       - {alias: rockx5, module: rockx5/ovl00_800F2AEC, vram: 0x800F2BB4, name: func_800F2B5C_ovl00}
       - {alias: rockx5, module: rockx5/ovl01_800F4550, vram: 0x800F4618, name: func_800F45C0_ovl01}
   - group: 672ba68289486cb3904a777e773ecb782aff91db
-    body: src/shared/func_800F3A80_ovl05.c
+    body: src/shared/debris_fall_ovl05.c
     members:
-      - {alias: rockx5, module: rockx5/ovl05_800F2378, vram: 0x800F3AD8, name: func_800F3A80_ovl05}
+      - {alias: rockx5, module: rockx5/ovl05_800F2378, vram: 0x800F3AD8, name: debris_fall_ovl05}
       - {alias: main, module: main/game_8004CFCC, vram: 0x8004D968, name: func_8004D914}
   - group: 81cf982f0af6525180a9d469b76b4c97dd255968
     body: src/shared/func_800F5DC0_ovl09.c
@@ -6352,7 +6352,7 @@ groups:
     members:
       - {alias: rockx5, module: rockx5/ovl03_800EF79C, vram: 0x800EFA58, name: func_800EFA00_ovl03}
       - {alias: rockx5, module: rockx5/ovl02_800F0288, vram: 0x800F0868, name: func_800F0810_ovl02}
-      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F76E8, name: func_800F7690_ovl06}
+      - {alias: rockx5, module: rockx5/ovl06_800F7108, vram: 0x800F76E8, name: bomb_bat_dive_fall_ovl06}
   - group: 2c3c088533a1936e9590eaa170220aad0f7982fb
     body: src/shared/func_800EFA38_ovl03.c
     members:
@@ -6458,7 +6458,7 @@ groups:
   - group: 1fd57d15cefa3d9bea383658fc308248ea987905
     body: src/shared/func_800F0280_ovl01.c
     members:
-      - {alias: rockx5, module: rockx5/ovl01_800F0280, vram: 0x800F02D8, name: func_800F0280_ovl01}
+      - {alias: rockx5, module: rockx5/ovl01_800F0280, vram: 0x800F02D8, name: wheel_charger_drop_ovl01}
       - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F0370, name: func_800F0318_ovl09}
   - group: f4a4a3dff824b87301e887271ebb51e386ee4887
     body: src/shared/func_800F2B28_ovl00.c
@@ -6938,8 +6938,8 @@ groups:
   - group: 266bc03fe8d510979a4474f28310e8f1cf52d304
     body: src/shared/func_800EFD00_ovl29.c
     members:
-      - {alias: rockx5, module: rockx5/ovl29_800EFCF4, vram: 0x800EFE90, name: func_800EFE38_ovl29}
-      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F1DC8, name: func_800F1D70_ovl27}
+      - {alias: rockx5, module: rockx5/ovl29_800EFCF4, vram: 0x800EFE90, name: jump_shooter_fire_shots_ovl29}
+      - {alias: rockx5, module: rockx5/ovl27_800F17DC, vram: 0x800F1DC8, name: jump_shooter_fire_shots_ovl27}
   - group: 2a7fd89d624ae57dd7f99575c9f383cfa064120f
     body: src/shared/func_800F0004_ovl08.c
     members:
@@ -7478,8 +7478,8 @@ groups:
   - group: 5f36c1e640b71dafabb5ff6a9c17a1aa8f1a6967
     body: src/shared/func_800F0F78_ovl11.c
     members:
-      - {alias: rockx5, module: rockx5/ovl11_800F0F78, vram: 0x800F10CC, name: func_800F1074_ovl11}
-      - {alias: rockx5, module: rockx5/ovl29_800F3118, vram: 0x800F326C, name: func_800F3214_ovl29}
+      - {alias: rockx5, module: rockx5/ovl11_800F0F78, vram: 0x800F10CC, name: fortress_cannon_fire_volley_ovl11}
+      - {alias: rockx5, module: rockx5/ovl29_800F3118, vram: 0x800F326C, name: fortress_cannon_fire_volley_ovl29}
   - group: b8cade3ebeabfc3aacc845480d6183c9b1b9ad8c
     body: src/shared/func_800F1080_ovl04.c
     members:
@@ -7656,8 +7656,8 @@ groups:
     members:
       - {alias: rockx5, module: rockx5/ovl01_800EFC40, vram: 0x800F0298, name: func_800F0240_ovl01}
       - {alias: rockx5, module: rockx5/ovl09_800EFBB4, vram: 0x800F0330, name: func_800F02D8_ovl09}
-      - {alias: rockx5, module: rockx5/ovl11_800F0948, vram: 0x800F09A0, name: func_800F0948_ovl11, renames: [func_8002D760 func_8002D7A0, func_8002D7A0 func_8002D760, func_800F0240_ovl01 func_800F0948_ovl11]}
-      - {alias: rockx5, module: rockx5/ovl29_800F2788, vram: 0x800F2B40, name: func_800F2AE8_ovl29, renames: [func_8002D760 func_8002D7A0, func_8002D7A0 func_8002D760, func_800F0240_ovl01 func_800F2AE8_ovl29]}
+      - {alias: rockx5, module: rockx5/ovl11_800F0948, vram: 0x800F09A0, name: func_800F0948_ovl11, renames: [despawn_object func_8002D7A0, func_8002D7A0 despawn_object, func_800F0240_ovl01 func_800F0948_ovl11]}
+      - {alias: rockx5, module: rockx5/ovl29_800F2788, vram: 0x800F2B40, name: func_800F2AE8_ovl29, renames: [despawn_object func_8002D7A0, func_8002D7A0 despawn_object, func_800F0240_ovl01 func_800F2AE8_ovl29]}
   - group: 4679c5a1eb74d0e2d884eb312c40ba79bdd90995
     body: src/shared/func_800F0C80_ovl20.c
     members:

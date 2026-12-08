@@ -14,7 +14,7 @@ void func_800F04D8_ovl11(u8* a0) {
     *(s32*)(a0 + 8) = *(s32*)(p + 8);
     *(s16*)(a0 + 0xE) = *(s16*)(p + 0xE) - 0x20;
     if (p[0x47] == 10) {
-        clear_object_slot(a0);
+        ZeroObjectState(a0);
         return;
     }
     animate_object(a0);
@@ -23,5 +23,5 @@ void func_800F04D8_ovl11(u8* a0) {
         a0[3] = 0;
         return;
     }
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }

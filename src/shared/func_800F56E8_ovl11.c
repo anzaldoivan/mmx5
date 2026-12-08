@@ -18,18 +18,18 @@ void func_800F56E8_ovl11(u8* obj) {
         *(s16*)(obj + 0x7C) = 2;
     }
     if (g_playthrough_state.s[0xC] != 0xC) {
-        u8* a = D_8009A1F8.u;
+        u8* a = background_objects.u;
 
         *(s16*)(a + 0x26) = 0x1040;
     } else {
-        u8* b = D_8009A1F8.u;
+        u8* b = background_objects.u;
 
         *(s16*)(b + 0x26) = 0xE40;
     }
     obj[0x5C]++;
     scr = D_1F80004C.bytes;
     if (((s8*)obj)[0x5C] == scr[0x8C]) {
-        u8* q = D_8009A1F8.u;
+        u8* q = background_objects.u;
 
         q[0x48] = D_800FA064_ovl11[2];
         scr[0x8B] = 1;

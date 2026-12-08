@@ -86,5 +86,5 @@ void func_800F40B0_ovl20(u8* p) {
             set_animation(p, (s8)g_playthrough_state.u[0x2A]);
         }
     }
-    func_8002D89C(p);
+    is_on_screen(p);
 }

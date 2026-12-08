@@ -1,7 +1,7 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FA048_ovl11[])(u8* obj, u8* parent);
 
 void func_800F690C_ovl11(u8* obj) {
@@ -13,7 +13,7 @@ void func_800F690C_ovl11(u8* obj) {
     *(s32*)(obj + 0x3C) = *(s32*)(parent + 0x3C);
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         if (*(signed char*)(obj + 4) == 0) {
             if (*(signed char*)(parent + 0x9A) != 0) {
                 if (*(signed char*)(parent + 0x9A) > 0) {
@@ -37,6 +37,6 @@ void func_800F690C_ovl11(u8* obj) {
         }
     }
     if (*(signed char*)(parent + 4) == 2) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

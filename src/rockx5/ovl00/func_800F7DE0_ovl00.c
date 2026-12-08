@@ -35,5 +35,5 @@ void func_800F7DE0_ovl00(u8* a0) {
     a0[4]++;
     a0[5] = 0;
     *(s32*)(a0 + 0x3C) = sum;
-    func_8002D89C(a0, one, sum, b);
+    is_on_screen(a0, one, sum, b);
 }

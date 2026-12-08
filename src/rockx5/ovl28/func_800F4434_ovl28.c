@@ -6,14 +6,12 @@
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern u8 D_8009A0B4;
-
 void func_800F4434_ovl28(void* self) {
     u8* p;
 
     M2C_FIELD(self, u8*, 4) = 1;
     M2C_FIELD(self, u8*, 5) = 2;
-    M2C_FIELD(self, u8*, 0x14) = D_8009A0B4;
+    M2C_FIELD(self, u8*, 0x14) = g_Player.bg_offset;
     M2C_FIELD(self, u8*, 3) = 1;
     switch (M2C_FIELD(self, s8*, 2)) {
     case 0:

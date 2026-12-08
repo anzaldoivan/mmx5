@@ -4,7 +4,6 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_8010145C_ovl07[];
 extern s32 D_80102004_ovl07;
 extern s32 D_80102008_ovl07;
@@ -26,7 +25,7 @@ void func_800F5814_ovl07(u8* obj) {
 
     obj[0x5C] = 6;
     obj[0x61] = 0;
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     obj[0x16] = 6;
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);

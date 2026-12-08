@@ -6,7 +6,7 @@ extern void (*D_80100860_ovl07[])(u8*);
 void func_800F0350_ovl07(u8* obj) {
     u8* g;
 
-    if (*(s16*)(obj + 0xA) >= 0x1D51 || !((g = g_Player)[0x5C] & 0x7F)) {
+    if (*(s16*)(obj + 0xA) >= 0x1D51 || !((g = (u8*)&g_Player)[0x5C] & 0x7F)) {
         *(u16*)(obj + 0x8A) = 2;
         *(u16*)(obj + 0x8C) = 0;
     } else {

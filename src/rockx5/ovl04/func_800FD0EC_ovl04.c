@@ -20,7 +20,7 @@ void func_800FD0EC_ovl04(u8* obj) {
     save8 = *(s32*)(obj + 0x8);
     saveC = *(s32*)(obj + 0xC);
     for (; i < 11; i++) {
-        base = D_8009A1F8.u;
+        base = background_objects.u;
         if (*(s16*)(base + 0xE) <= D_80102D74_ovl04[i]) {
             *(s16*)(obj + 0xA) = D_80102D8C_ovl04[i][0];
             *(s16*)(obj + 0xE) = D_80102D8C_ovl04[i][1];

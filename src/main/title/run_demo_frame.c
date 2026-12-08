@@ -26,7 +26,7 @@ extern void func_8002F338(u16 v, u8* p, s32 n);
 extern void apply_slow_motion(void);
 
 void run_demo_frame(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u16 v = 0xE10;
     s32 n;
 
@@ -62,7 +62,7 @@ void run_demo_frame(void) {
     func_8002272C();
     func_8002AE50();
     func_800223E4();
-    func_8002FB58(g_Player);
+    func_8002FB58((u8*)&g_Player);
     func_8002A440();
     func_8002A4E4();
     func_8002A554();
@@ -71,5 +71,5 @@ void run_demo_frame(void) {
     func_80022EDC();
     func_80022F3C();
     func_80022F90();
-    func_80017348(g_Player, 0x140, 0);
+    func_80017348((u8*)&g_Player, 0x140, 0);
 }

@@ -4,7 +4,7 @@
 #include "mmx5/graphics.h"
 
 void func_8004CD74(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 hit;
 
     hit = ((s8*)g)[0x5C] == 0;
@@ -26,7 +26,7 @@ void func_8004CD74(u8* obj) {
             goto tail; // !FAKE: goto kept for the matching branch layout
         }
     fail: // !FAKE: label kept for the matching branch layout
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     obj[3] = 1;

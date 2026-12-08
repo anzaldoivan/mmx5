@@ -8,7 +8,7 @@ void func_800F05DC_ovl12(Obj05DC* obj) {
 
     if (obj->unk45 == 1) {
         play_sound(2, 0x35, obj);
-        d = D_8009A0AA - obj->unkA;
+        d = g_Player.x_pos.i.hi - obj->unkA;
         if (d < 0) {
             obj->unk15 = 0;
             obj->unk20 = (d << 16) / 40;

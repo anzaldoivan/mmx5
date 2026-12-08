@@ -6,7 +6,7 @@
 
 extern void func_80027288(void);
 extern void func_80017D88(void);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002D004(void);
 extern void setup_file_load(s32, s32, s32);
 extern void pump_file_loads(void);
@@ -35,7 +35,7 @@ void func_8001E104(u8* a0) {
     a0[0xD] = 1;
     func_80027288();
     func_80017D88();
-    silence_sound(0xFF, 0);
+    stop_sound(0xFF, 0);
     func_8002C50C();
     func_8002D004();
     setup_file_load(FILE_LOAD_ID, 0, 0);

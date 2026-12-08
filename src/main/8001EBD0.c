@@ -3,7 +3,7 @@
 
 extern void func_80027288(void);
 extern void func_80017D88(void);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002D004(void);
 extern void func_80013BD4(void);
 extern void func_800176B0(void);
@@ -15,7 +15,7 @@ void func_8001EBD0(u8* arg0) {
     arg0[0xD] = 1;
     func_80027288();
     func_80017D88();
-    silence_sound(0xFF, 0);
+    stop_sound(0xFF, 0);
     func_8002C50C();
     func_8002D004();
     func_80013BD4();
@@ -76,14 +76,14 @@ void func_8001ED08(struct X4_GameInfo* arg0) {
 /* Adapted from sozud/mmx4 @29b62af src/main/game_info.c:func_8001D6DC, AGPL-3.0; proven shared with X6 by exact signature 07619b425e9d (see THIRD_PARTY.md). */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 void func_80022618(void);
-extern s8 D_8009A424;
-#define D_8009A424 (*(s8(*)[]) & D_8009A424)
+extern s8 g_fade_dir;
+#define g_fade_dir (*(s8(*)[]) & g_fade_dir)
 void func_800272B4();
 
 #define M2C_UNK s32
 void func_80024698(void);
 void func_8001ED4C(struct X4_GameInfo* arg0) {
-    if (D_8009A424[0] == 0) {
+    if (g_fade_dir[0] == 0) {
         if (M2C_FIELD(arg0, s8*, 0xE) == 1) {
             M2C_FIELD(arg0, s8*, 0x0) = 6;
         } else {
@@ -108,4 +108,4 @@ void func_8001ED4C(struct X4_GameInfo* arg0) {
         break;
     }
 }
-#undef D_8009A424
+#undef g_fade_dir

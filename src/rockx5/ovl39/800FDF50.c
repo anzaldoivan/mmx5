@@ -30,7 +30,7 @@ void func_800FE004_ovl39(EntFE004* obj) {
         obj->timer = 0x78;
         obj->state++;
     } else {
-        func_8002D89C(obj);
+        is_on_screen(obj);
     }
 }
 

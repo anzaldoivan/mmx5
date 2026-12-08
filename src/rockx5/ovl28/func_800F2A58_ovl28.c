@@ -27,7 +27,7 @@ void func_800F2A58_ovl28(u8* obj) {
             *(u16*)(p + 0x40) = *(u16*)(obj + 0x40);
             *(s32*)(p + 0x30) = *(s32*)(obj + 0x30);
             *(s32*)(p + 0x3C) = *(s32*)(obj + 0x3C);
-            g = g_Player;
+            g = (u8*)&g_Player;
             if (*(s16*)(g + 0xA) > *(s16*)(obj + 0xA)) {
                 p[0x15] = 0x40;
             } else {
@@ -35,7 +35,7 @@ void func_800F2A58_ovl28(u8* obj) {
             }
             *(u16*)(p + 0xA) = *(u16*)(obj + 0xA);
             *(u16*)(p + 0xE) = *(u16*)(obj + 0xE);
-            g2 = g_Player;
+            g2 = (u8*)&g_Player;
             ang = ratan2(*(s16*)(g2 + 0xE) - *(s16*)(obj + 0xE),
                          *(s16*)(g2 + 0xA) - *(s16*)(obj + 0xA));
             *(s32*)(p + 0x20) = rcos(ang);

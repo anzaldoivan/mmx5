@@ -9,7 +9,6 @@
 #undef D_800F4828_ovl05
 
 extern s32 func_8002D800(u8* a0);
-extern s16 D_8009A0AE;
 extern s32 D_800E92F8;
 extern s8 g_checkpoint;
 
@@ -23,7 +22,7 @@ void func_800EF308_ovl26(u8* obj) {
         if (g_camera_y.s < y) {
             return;
         }
-        if (D_8009A0AE < y + 0x30) {
+        if (g_Player.y_pos.i.hi < y + 0x30) {
             return;
         }
         func_80028B18(0, *(s16*)(p + 0), *(s16*)(p + 2), p + 4);
@@ -33,7 +32,7 @@ void func_800EF308_ovl26(u8* obj) {
             g_checkpoint = 1;
         }
     } else {
-        func_8002D760(obj);
+        despawn_object(obj);
     }
 }
 

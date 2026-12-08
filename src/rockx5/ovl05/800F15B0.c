@@ -2,7 +2,6 @@
 #include "mmx5/title.h"
 #include "mmx5/globals.h"
 
-extern u8 g_player_dark_hold_state;
 extern void* D_800F55E4_ovl05[];
 
 void func_800F15B0_ovl05(u8* p) {
@@ -14,7 +13,7 @@ void func_800F15B0_ovl05(u8* p) {
         *(s16*)(p + 0x88) = 5;
     } else {
         func_8002D9EC(p, 0x60, 0x60);
-        if (g_player_dark_hold_state == 0) {
+        if (g_Player.dark_hold_state == 0) {
             *(s32*)(p + 0x18) = *(s32*)(p + 8);
             *(s32*)(p + 0x1C) = *(s32*)(p + 0xC);
             animate_object(p);
@@ -35,7 +34,7 @@ void func_800F15B0_ovl05(u8* p) {
 }
 
 #define D_800EEBA0_ovl00 func_800F16A4_ovl05
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

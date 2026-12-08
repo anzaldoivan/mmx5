@@ -19,7 +19,7 @@ void func_800EFC78_ovl11(u8* a0) {
     s32 v;
     u8 t;
 
-    t = g_Player[0x14];
+    t = g_Player.bg_offset;
     B(a0, 0x0) = 0x41;
     B(a0, 0x4) = 1;
     B(a0, 0x5) = 0;
@@ -62,7 +62,7 @@ void func_800EFC78_ovl11(u8* a0) {
         W(p, 0x8) = W(a0, 0x8);
         H(p, 0xE) = H(a0, 0xE) - 0x20;
         H(p, 0x42) = H(a0, 0x42);
-        B(p, 0x14) = g_Player[0x14];
+        B(p, 0x14) = g_Player.bg_offset;
         W(p, 0x50) = (s32)a0;
     }
 }

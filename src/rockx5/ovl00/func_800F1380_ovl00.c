@@ -47,7 +47,7 @@ void func_800F1380_ovl00(u8* p) {
                     s[1] = 3;
                     s[2] = 6;
                 }
-                clear_object_slot(p);
+                ZeroObjectState(p);
             } else {
                 *(u16*)(p + 0x54) = random_byte() % 80 + 30;
             }
@@ -63,7 +63,7 @@ void func_800F1380_ovl00(u8* p) {
                 s[1] = state;
                 s[2] = 6;
             }
-            clear_object_slot(p);
+            ZeroObjectState(p);
         }
     }
 }

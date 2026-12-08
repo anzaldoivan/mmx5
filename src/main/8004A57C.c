@@ -23,7 +23,7 @@ extern s32 rcos(s32);
 extern s32 rsin(s32);
 
 void func_8004A610(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s32 dx;
     s32 dz;
     s32 a;
@@ -55,7 +55,7 @@ void func_8004A610(u8* obj) {
 }
 
 void func_8004A70C(u8* e) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     *(s16*)(e + 0xA) = *(s16*)(p + 0xA);
     *(s16*)(e + 0xE) = *(s16*)(p + 0xE);

@@ -5,7 +5,6 @@
 #include "mmx5/object.h"
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern s8 g_player_action;
 extern u8 D_800D1C26;
 extern u8 D_80102ED8_ovl04[];
 extern u8 D_80102EE0_ovl04[];
@@ -23,7 +22,7 @@ void func_800FF8B8_ovl04(u8* obj) {
         *(s16*)(obj + 0xA) = t;
         y = g_camera_y.u + *(u16*)(obj + 0x24);
         *(s16*)(obj + 0xE) = y;
-        base = g_Player;
+        base = (u8*)&g_Player;
         if (*(s16*)(base + 0xA) >= (s16)t) {
             obj[0x15] = 0;
             *(u8**)(obj + 0x50) = D_80102ED8_ovl04;
@@ -47,7 +46,7 @@ void func_800FF8B8_ovl04(u8* obj) {
     err:
         func_8004FD24(obj);
         func_8004D4F4(3, D_80102EE4_ovl04, obj);
-    } else if ((D_800D1C26 & 2) && g_player_action == 0x14) {
+    } else if ((D_800D1C26 & 2) && g_Player.action == 0x14) {
         goto err; // !FAKE: goto kept for the matching branch layout
     } else if (is_off_screen(obj, 0x40, 0x40) == 0) {
         func_8002D9EC(obj, 0x10, 0x10);

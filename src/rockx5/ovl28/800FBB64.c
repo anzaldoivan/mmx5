@@ -22,7 +22,7 @@
 #undef func_800EF93C_ovl05
 
 #define D_800EEBA0_ovl00 func_800FBC10_ovl28
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
@@ -79,7 +79,7 @@ void func_800FC850_ovl28(Obj800EFA30* o) {
     s32 idx;
 
     if (g_camera_x + 0x1A0 < o->xA) {
-        idx = (D_8009A0AA - 0xD67) / 320;
+        idx = (g_Player.x_pos.i.hi - 0xD67) / 320;
         switch (idx) {
         case 0:
         case 1:
@@ -102,7 +102,7 @@ void func_800FC850_ovl28(Obj800EFA30* o) {
         }
     }
     if (o->x80 == 0) {
-        if (o->x85 == 0 && o->x72 == 0 && D_8009A0AA < o->xA + 0x40) {
+        if (o->x85 == 0 && o->x72 == 0 && g_Player.x_pos.i.hi < o->xA + 0x40) {
             o->x20 = 0;
             o->x24 = 0;
             return;

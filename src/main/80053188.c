@@ -3,7 +3,6 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_8007BD38[])(u8* obj);
 
 void func_80053188(u8* obj) {
@@ -13,7 +12,7 @@ void func_80053188(u8* obj) {
         obj[4] = 3;
         return;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_8007BD38[(signed char)obj[5]](obj);
@@ -37,7 +36,7 @@ void func_80053280(u8* obj) {
     animate_object(obj);
     *(u16*)(obj + 0x42) &= 0x7FFF;
     if (*(s8*)(obj + 0x45) != 0) {
-        func_8002D760(obj);
+        despawn_object(obj);
     }
 }
 

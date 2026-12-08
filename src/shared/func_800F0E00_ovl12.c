@@ -11,14 +11,14 @@ void func_800F0E00_ovl12(u8* obj) {
     u16 e;
 
     if (((s8*)*(u8**)(obj + 0x80))[7] != 0) {
-        d = g_Player;
+        d = (u8*)&g_Player;
         if (*(s16*)(d + 0xA) < *(s16*)(obj + 0xA)) {
             d[0x15] = 0x40;
         } else {
             d[0x15] = 0;
         }
         *(u16*)(obj + 0x42) &= 0x7FFF;
-        d2 = g_Player;
+        d2 = (u8*)&g_Player;
         if (*(s16*)(d2 + 0xA) > *(s16*)(obj + 0xA)) {
             obj[0x15] = 0x40;
         } else {

@@ -43,7 +43,7 @@ extern u8 D_80093E66;
 extern s32 D_80093DD0[];
 
 void func_800FA2F8_ovl58(u8* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     p[0xA0] = 1;
     *(s32*)(p + 0x60) += 0xFFFDDDDE;

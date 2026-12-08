@@ -12,7 +12,7 @@ void func_800F0670_ovl07(u8* obj) {
             set_animation(obj, 2);
             {
                 u8 v = 0x45;
-                u8* g = g_Player;
+                u8* g = (u8*)&g_Player;
                 g[0xD8] = v;
                 g[6] = 0;
             }

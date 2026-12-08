@@ -12,8 +12,9 @@ extern u8 D_80074EE0[];
 void func_800F899C_ovl06(u8* obj) {
     s32 d;
 
-    d = *(s16*)(obj + 0xA) - D_8009A0AA;
-    if ((d >= 0) ? (d > 0x80) : (D_8009A0AA - *(s16*)(obj + 0xA) > 0x80)) {
+    d = *(s16*)(obj + 0xA) - g_Player.x_pos.i.hi;
+    if ((d >= 0) ? (d > 0x80)
+                 : (g_Player.x_pos.i.hi - *(s16*)(obj + 0xA) > 0x80)) {
         obj[5] = 8;
         obj[6] = 0;
         return;

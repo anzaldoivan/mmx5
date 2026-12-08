@@ -1,9 +1,9 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "mmx5/object.h"
 
 extern u8 D_800750C0[];
-extern u8 D_8009A0B4;
 extern u8 D_800FA614_ovl09[];
 extern u8 D_800FA618_ovl09[];
 extern u8 D_800FA61C_ovl09[];
@@ -16,7 +16,7 @@ void func_800EF044_ovl09(u8* obj) {
 
     obj[4] = one;
     obj[6] = 0;
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     v = 6;
     obj[0x16] = v;
     v = 3;
@@ -64,7 +64,7 @@ void func_800EF140_ovl09(Ovl09Obj800EF140* obj) {
         if (obj->unk95 != 0) {
             p[obj->unk2 + 0xF] = 0;
         }
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     } else {
         obj->unk93--;
     }

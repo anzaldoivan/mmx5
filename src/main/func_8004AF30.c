@@ -9,7 +9,7 @@ void func_8004AF30(u8* obj) {
     u8* p;
     u8* q;
     s32 o;
-    u8* d = g_Player;
+    u8* d = (u8*)&g_Player;
 
     if (((s8*)obj)[2] == 0) {
         if (((s8*)d)[5] != 0x29) {

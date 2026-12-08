@@ -4,7 +4,7 @@
 #include "mmx5/sound.h"
 
 void func_800F4658_ovl29(Ent* e) {
-    if (D_8009A0AA > e->y) {
+    if (g_Player.x_pos.i.hi > e->y) {
         e->flag15 = 0x40;
     } else {
         e->flag15 = 0;

@@ -2,14 +2,13 @@
 #include "mmx5/graphics.h"
 #include "mmx5/globals.h"
 
-extern u8 D_8009A0B4;
 extern u8 D_80101534_ovl04[];
 extern u8 D_80101538_ovl04[];
 extern u8 D_8010153C_ovl04[];
 extern u8 D_80074EE0[];
 
 void func_800F1828_ovl04(u8* obj) {
-    u8 t = D_8009A0B4;
+    u8 t = g_Player.bg_offset;
 
     obj[4] = 1;
     obj[5] = 2;
@@ -37,7 +36,6 @@ void func_800F1828_ovl04(u8* obj) {
 }
 
 extern s32 func_8002D800(u8* a0);
-extern u8 g_player_dark_hold_state;
 extern void* D_8010155C_ovl04[];
 
 void func_800F18DC_ovl04(u8* obj) {
@@ -46,7 +44,7 @@ void func_800F18DC_ovl04(u8* obj) {
     if (func_80031DD0(obj) != 0 && obj[0x80] == 0) {
         obj[0x80] = 0x3C;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         t = obj[0x80];
         if (t == 0) {
             ((void (*)(u8*))D_8010155C_ovl04[((s8*)obj)[5]])(obj);

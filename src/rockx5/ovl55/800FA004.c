@@ -70,15 +70,15 @@ void func_800FA478_ovl55(u8* arg0) {
     t = *(u16*)(arg0 + 4) + 1;
     *(u16*)(arg0 + 4) = t;
     if (t & 1) {
-        u8* p = D_8009A1F8.u;
+        u8* p = background_objects.u;
         *(s16*)(p + 0xA) = random_byte() % 9;
         *(s16*)(p + 0xE) = random_byte() % 5;
     } else {
-        u8* q = D_8009A1F8.u;
+        u8* q = background_objects.u;
         *(s16*)(q + 0xA) = 0;
         *(s16*)(q + 0xE) = 0;
     }
-    r = D_8009A1F8.u;
+    r = background_objects.u;
     r[0x4C] = 1;
     func_8002C3CC(D_800FC0B8_ovl55, D_800FBEB8_ovl55, 0x100, *(s16*)(arg0 + 4),
                   0x1E);
@@ -116,7 +116,7 @@ void func_800FA660_ovl55(u8* arg0) {
     if (v != 0) {
         v = s << 8;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0xB4) = 0x02000000 - v;
     p[0xF4] = 1;
     func_8002C3CC(D_800FCCB8_ovl55, D_800FCAB8_ovl55, 0x100,
@@ -146,7 +146,7 @@ void func_800FA788_ovl55(u8* arg0) {
     if (v != 0) {
         v = s << 8;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(s32*)(p + 0xB4) = 0x02000000 - v;
     p[0xF4] = 1;
     if (D_80091C44 == 0) {
@@ -173,7 +173,7 @@ extern void (*D_800FBA10_ovl55[])(u8*);
 extern void func_800223E4(void);
 extern void func_80022618(void);
 extern void func_8002272C(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
@@ -183,7 +183,7 @@ void func_800FA934_ovl55(u8* arg0) {
     func_800223E4();
     func_80022618();
     func_8002272C();
-    run_text_box();
+    update_dialogue();
     func_8002C2C0();
     func_8002BD8C();
     func_800272B4();

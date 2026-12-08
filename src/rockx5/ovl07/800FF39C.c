@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 #define D_800EEBA0_ovl00 func_800FF39C_ovl07
-#define func_8002D720 func_8002D760
+#define func_8002D720 despawn_object
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

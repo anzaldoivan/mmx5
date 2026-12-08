@@ -78,7 +78,7 @@ void func_800F905C_ovl01(u8* obj) {
             func_8002A600(0x1E, 4, 2);
             obj[6]++;
         }
-        if (*(s16*)(obj + 0xA) > D_8009A0AA) {
+        if (*(s16*)(obj + 0xA) > g_Player.x_pos.i.hi) {
             obj[0x15] = 0;
         } else {
             obj[0x15] = 0x40;

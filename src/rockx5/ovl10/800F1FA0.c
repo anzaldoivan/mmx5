@@ -110,12 +110,12 @@ void func_800F21D4_ovl10(u8* o) {
     }
     if (func_80031DD0(o) < 0) {
         if (*(s8*)(o + 5) == 3) {
-            g_Player[0xCA] = 0;
+            g_Player.unkCA = 0;
         }
         o[4] = 4;
         *(u16*)(o + 0x42) &= 0x7FFF;
     }
-    if (g_Player[0xF7] == 0) {
+    if (g_Player.dark_hold_state == 0) {
         o[0x62] = 3;
         *(s32*)(o + 0x18) = *(s32*)(o + 8);
         *(s32*)(o + 0x1C) = *(s32*)(o + 0xC);
@@ -127,7 +127,7 @@ void func_800F21D4_ovl10(u8* o) {
     p = *(u8**)(o + 0x7C);
     if (*(s8*)(p + 4) != 1) {
         if (*(s8*)(o + 5) == 3) {
-            g_Player[0xCA] = 0;
+            g_Player.unkCA = 0;
         }
         o[4] = 3;
         return;

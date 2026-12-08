@@ -4,7 +4,7 @@
 extern s16 g_camera_x;
 
 void func_800F0260_ovl04(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s16 d = *(s16*)(p + 0xA) - g_camera_x;
     u8 x;
     u8* q;

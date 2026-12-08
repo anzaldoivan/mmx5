@@ -26,7 +26,7 @@ void func_800F24E8_ovl11(u8* arg0) {
     }
     x = *(u16*)(arg0 + 0xA);
     {
-        u8* g1 = g_Player;
+        u8* g1 = (u8*)&g_Player;
         d = (*(s16*)(arg0 + 0xA) - *(s16*)(g1 + 0xA) >= 0)
                 ? x - *(u16*)(g1 + 0xA)
                 : *(u16*)(g1 + 0xA) - x;
@@ -35,7 +35,7 @@ void func_800F24E8_ovl11(u8* arg0) {
         return;
     }
     {
-        u8* g2 = g_Player;
+        u8* g2 = (u8*)&g_Player;
         if ((s16)x > *(s16*)(g2 + 0xA)) {
             arg0[0x15] = 0;
         } else {
@@ -47,7 +47,7 @@ void func_800F24E8_ovl11(u8* arg0) {
     if (n == 1 || (n == 2 && *(s8*)(arg0 + 2) != 0)) {
         scr[0x82] = 0x40;
     } else {
-        u8* g3 = g_Player;
+        u8* g3 = (u8*)&g_Player;
         dy = *(s16*)(arg0 + 0xE) - *(s16*)(g3 + 0xE);
         if (dy >= 0x21) {
             D_1F80004C.bytes[0x82] = 0x80;

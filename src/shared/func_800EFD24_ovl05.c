@@ -1,10 +1,10 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
 
 extern void func_800F0990_ovl05(u8* obj);
 extern u8 D_80075480[];
-extern u8 D_8009A0B4;
 extern s32 D_800F524C_ovl05;
 extern u8 D_800F52C4_ovl05[];
 extern u8 D_800F52BC_ovl05[];
@@ -15,7 +15,7 @@ void func_800EFD24_ovl05(u8* obj) {
     *(u8*)(obj + 0x60) = 4;
     *(u8**)(obj + 0x58) = D_80075480;
     *(u8*)(obj + 0x61) = 0;
-    *(u8*)(obj + 0x14) = D_8009A0B4;
+    *(u8*)(obj + 0x14) = g_Player.bg_offset;
     *(s32**)(obj + 0x30) = &D_800F524C_ovl05;
     *(u8*)(obj + 0x16) = 6;
     *(u8**)(obj + 0x54) = D_800F52C4_ovl05;

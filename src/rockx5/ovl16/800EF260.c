@@ -21,5 +21,5 @@ void func_800EF288_ovl16(void* arg0) {
     if (M2C_FIELD(arg0, s8*, 2) == 0) {
         M2C_FIELD(M2C_FIELD(arg0, void**, 0x38), s8*, 4) = 2;
     }
-    clear_object_slot();
+    ZeroObjectState();
 }

@@ -8,7 +8,7 @@ void func_800FBADC_ovl27(u8* arg0) {
     u8* p;
 
     if (((s8*)arg0)[2] == 0) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         if ((u32)(p[0xFA] - 2) < 2) {
             if (((s8*)p)[0xF3] == 0) {
                 play_sound(2, 0x68, 0);
@@ -28,11 +28,11 @@ void func_800FBADC_ovl27(u8* arg0) {
     arg0[6]++;
 }
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 void func_800FBBA0_ovl27(u8* arg0) {
     if (((s8*)arg0)[2] == 0) {
-        silence_sound(2, 0x68);
+        stop_sound(2, 0x68);
     }
     arg0[5] = 1;
     arg0[6] = 0;

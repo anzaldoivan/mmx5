@@ -5,7 +5,6 @@
 
 extern s32 D_80077268[];
 extern s32 D_80077380[];
-s8 g_player_action_step;
 
 void func_8004B8E4(u8* obj, u8* src) {
     u8* p;
@@ -60,7 +59,7 @@ void func_8004B8E4(u8* obj, u8* src) {
         if (*(u32*)(obj + 0x8C) >= 4) {
             *(s32*)(obj + 0x50) = 0;
         }
-        if (g_player_action_step == 2 && obj[0x17] != 0x79) {
+        if (g_Player.action_step == 2 && obj[0x17] != 0x79) {
             set_animation(obj, 0x79);
         }
     }

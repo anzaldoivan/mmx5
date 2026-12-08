@@ -45,10 +45,10 @@ void func_80056144(void* arg0) {
     for (p = (u8*)g_class3_slots.x4; p < (u8*)g_class3_slots.x4 + 0x1200;
          p += 0x30) {
         if (M2C_FIELD(p, s8*, 2) == 2 && p != arg0) {
-            func_8002D760(p);
+            despawn_object(p);
         }
     }
-    func_8002D760(arg0);
+    despawn_object(arg0);
 }
 #undef M2C_FIELD
 
@@ -72,7 +72,7 @@ void func_800562FC(u8* arg0) {
         if (*(u16*)(o + 4) == 0x8000) {
             s = q[3];
             if (s == 1) {
-                ((s32(*)())func_8002D760)(arg0, q);
+                ((s32(*)())despawn_object)(arg0, q);
                 D_800C9310.b = s;
                 return;
             }

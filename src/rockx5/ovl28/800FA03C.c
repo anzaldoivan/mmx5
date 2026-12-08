@@ -3,10 +3,8 @@
 #include "mmx5/graphics.h"
 #include "mmx5/movement.h"
 
-extern s32 D_8009A0A8;
-
 void func_800FA03C_ovl28(u8* obj) {
-    s32 d = D_8009A0A8;
+    s32 d = g_Player.x_pos.val;
 
     start_player_event(0x14, (*(s32*)(obj + 8) >= d) << 6);
     obj[5] = 1;
@@ -96,13 +94,11 @@ void func_800FA1F0_ovl28(u8* a0) {
     }
 }
 
-extern u8 g_player_facing;
-
 void func_800FA294_ovl28(u8* obj) {
     animate_object(obj);
     func_8002D9EC(obj, 0x48, 0x48);
     if (D_800D50DE == 0x1F) {
-        start_player_event(0x48, g_player_facing);
+        start_player_event(0x48, g_Player.facing);
         set_animation(obj, 9);
         obj[5] = 4;
     }
@@ -131,7 +127,7 @@ void func_800FA38C_ovl28(u8* obj) {
     func_8002D9EC(obj, 0x30, 0x30);
     if (D_80091C44 == 0) {
         p = g_playthrough_state.u;
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         p[0xF] = 0x10;
         p[0x24] = 0;
         *(s32*)(p + 0x20) = 0;

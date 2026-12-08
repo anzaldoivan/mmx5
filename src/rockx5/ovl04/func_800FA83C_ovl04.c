@@ -16,7 +16,7 @@ void func_800FA83C_ovl04(u8* o) {
     u8* h2;
 
     if (func_800F033C_ovl04() != 0) {
-        g = D_8009A1F8.u;
+        g = background_objects.u;
         m = *(s16*)(g + 0xA);
         if (m == 0x280 || m == 0x3EE || m == 0x620) {
             *(s8*)(o + 0x8C) = 1;
@@ -50,7 +50,7 @@ void func_800FA83C_ovl04(u8* o) {
             *(s8*)(o + 0x8C) = 0;
         }
         t = o[0x97];
-        g2 = D_8009A1F8.u;
+        g2 = background_objects.u;
         if (t != 0 && (m = *(u16*)(g2 + 0x34)) == 0) {
             if (t == 1) {
                 func_8002A600(0x1E, 2, 2);

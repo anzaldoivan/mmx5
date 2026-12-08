@@ -27,7 +27,7 @@ void func_8004607C(u8* a0) {
 void func_80046124(u8* arg0) {
     *(s32*)(arg0 + 0x50) = 0;
     if (((s8*)arg0)[1] != 0x15) {
-        g_Player[0x98]--;
+        g_Player.shot_count--;
     }
-    clear_object_slot();
+    ZeroObjectState();
 }

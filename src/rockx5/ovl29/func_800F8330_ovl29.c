@@ -43,5 +43,5 @@ void func_800F8330_ovl29(u8* obj) {
         obj[4] = 3;
         break;
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }

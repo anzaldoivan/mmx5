@@ -32,7 +32,7 @@ s32 key_on_sfx_voices(u8 arg0, u8 arg1, X4_Obj* arg2) {
             bg = arg2->bg_offset;
             x = arg2->x_pos.i.hi;
             if (bg >= 0) {
-                x -= D_8009A1F8.bg[bg].x_pos.i.hi;
+                x -= background_objects.bg[bg].x_pos.i.hi;
             }
             fp = x / 10;
             if (fp < 5) {

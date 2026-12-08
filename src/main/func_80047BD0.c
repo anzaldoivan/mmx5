@@ -26,7 +26,7 @@ void func_80047BD0(u8* obj) {
     *(s16*)(obj + 0x42) = 0x7801;
     obj[0x16] = 1;
     *(u8**)(obj + 0x3C) = q;
-    g = g_Player;
+    g = (u8*)&g_Player;
     obj[0x15] = g[0x15];
     if (kind == 0) {
         func_80045D44(obj, g, (s8)obj[1]);

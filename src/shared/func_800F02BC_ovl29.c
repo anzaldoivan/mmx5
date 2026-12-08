@@ -2,7 +2,6 @@
 #include "mmx5/title.h"
 #include "mmx5/globals.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F9388_ovl29[])(u8*);
 extern u8 D_800F9374_ovl29[];
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
@@ -11,7 +10,7 @@ extern void func_80054440(u8* a0, s32 a1);
 void func_800F02BC_ovl29(u8* obj) {
     u8 state;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         D_800F9388_ovl29[*(signed char*)(obj + 5)](obj);
@@ -42,7 +41,7 @@ void func_800F0394_ovl29(signed char* arg0) {
     ((int*)arg0)[36] = 0;
     ((int*)arg0)[37] = 0;
     if (arg0[4] == 2) {
-        func_8002D760(arg0);
+        despawn_object(arg0);
     } else {
         func_8002D7A0(arg0);
     }

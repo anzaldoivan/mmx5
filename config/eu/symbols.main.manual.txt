@@ -19,15 +19,7 @@ D_80093DE4	0x80093DE4	0x80093E3C	# EU +0x58 at 1 ported ref sites, 0 disagree, e
 D_80093DE8	0x80093DE8	0x80093E40	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. ovl50 pair 800FB140
 g_projectiles	0x80096D98	0x80096DF0	# EU +0x58 at 11 ported ref sites, 0 disagree, e.g. ovl05 pair 800F3114, ovl05 pair 800F3400
 g_Player	0x8009A0A0	0x8009A0F8	# EU +0x58 at 616 ported ref sites, 0 disagree, e.g. ovl00 pair 800EECD0, ovl00 pair 800EFFA4
-g_player_facing	0x8009A0B5	0x8009A10D	# EU +0x58 at 20 ported ref sites, 0 disagree, e.g. ovl00 pair 800F98BC, ovl04 pair 800F5BFC
-g_player_stages_cleared	0x8009A169	0x8009A1C1	# EU +0x58 at 6 ported ref sites, 0 disagree, e.g. ovl24 pair 800EEC98, ovl24 pair 800EF1CC
-D_8009A16A	0x8009A16A	0x8009A1C2	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl10 pair 800F7094, ovl36 pair 800FE260
-D_8009A170	0x8009A170	0x8009A1C8	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. ovl09 pair 800F76A4, ovl09 pair 800F7998
-D_8009A175	0x8009A175	0x8009A1CD	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. ovl07 pair 800F0D9C
-D_8009A198	0x8009A198	0x8009A1F0	# EU +0x58 at 11 ported ref sites, 0 disagree, e.g. ovl00 pair 800F5C90, ovl00 pair 800F6C8C
-g_player_dash_speed	0x8009A1B8	0x8009A210	# EU +0x58 at 6 ported ref sites, 0 disagree, e.g. ovl26 pair 800F1E0C, ovl27 pair 800F4FF4
-D_8009A1F6	0x8009A1F6	0x8009A24E	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. ovl18 pair 800F665C, ovl26 pair 800F8200
-D_8009A1F8	0x8009A1F8	0x8009A250	# EU +0x58 at 632 ported ref sites, 0 disagree, e.g. ovl00 pair 800EEBF4, ovl00 pair 800EF4A8
+background_objects	0x8009A1F8	0x8009A250	# EU +0x58 at 632 ported ref sites, 0 disagree, e.g. ovl00 pair 800EEBF4, ovl00 pair 800EF4A8
 D_8009A21C	0x8009A21C	0x8009A274	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl06 pair 800F64BC, ovl06 pair 800F67F8
 D_8009A21E	0x8009A21E	0x8009A276	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. ovl01 pair 800EF704, ovl01 pair 800EFAEC
 D_8009A226	0x8009A226	0x8009A27E	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl05 pair 800F4138, ovl26 pair 800F2030
@@ -50,6 +42,7 @@ g_class4_slots	0x800C6A10	0x800C6A68	# EU +0x58 at 17 ported ref sites, 0 disagr
 g_pad1_buttons	0x800C931C	0x800C9374	# EU +0x58 at 33 ported ref sites, 0 disagree, e.g. ovl20 pair 800EFF5C, ovl20 pair 800F021C
 g_draw_info_buffers	0x800C9328	0x800C9380	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 8001328C, slus pair 8001A118
 g_class7_slots	0x800C94A8	0x800C9500	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 80022848, slus pair 8002C7E0
+D_800C9568	0x800C9568	0x800C95C0	# EU +0x58 at the ref sites of func_8001303C (EU 80013060), as D_800CD588/g_class7_slots
 g_decompression_buffer	0x800CD598	0x800CD5F0	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 800173A8
 g_playthrough_state	0x800D1C00	0x800D1C58	# EU +0x58 at 487 ported ref sites, 0 disagree, e.g. ovl00 pair 800F506C, ovl00 pair 800F744C
 D_800D1C04	0x800D1C04	0x800D1C5C	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl16 pair 800EEED0, ovl16 pair 800EF250
@@ -73,6 +66,7 @@ D_800D1DB4	0x800D1DB4	0x800D1E0C	# EU +0x58 at 1 ported ref sites, 0 disagree, e
 D_800D51FA	0x800D51FA	0x800D5252	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 80014E58, slus pair 80014F10
 g_rock_bin_toc	0x800E6188	0x800E61E0	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 80014398, slus pair 80015E68
 D_800E8332	0x800E8332	0x800E838A	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. ovl24 pair 800F13C0
+D_800E8380	0x800E8380	0x800E83D8	# EU +0x58 at 2 ref sites, slus pair 80024174/800241C4, 80024310/80024360
 g_cur_task_slot	0x801F8300	0x801F8300	# EU +0x0 at 10 ported ref sites, 0 disagree, e.g. slus pair 80012C4C, slus pair 80012C60
 D_800100A0	0x800100A0	0x800100A0	# EU +0: file 0x8A0 (main.row:0x8A0 row), the bu00:BESLES-03557 string, same lengths as US; next run starts 800100B4 +0
 D_80092090	0x80092090	0x800920E8	# EU +0x58 at 12 ported ref sites, 0 disagree, e.g. ovl05 pair 800F30C8, ovl05 pair 800F33B4
@@ -93,26 +87,6 @@ D_8009811C	0x8009811C	0x80098174	# EU +0x58 at 33 ported ref sites, 0 disagree, 
 D_80098120	0x80098120	0x80098178	# EU +0x58 at 13 ported ref sites, 0 disagree, e.g. ovl08 pair 800EECF4, ovl28 pair 800EF810
 D_80099404	0x80099404	0x8009945C	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 8002CC90
 D_800994A0	0x800994A0	0x800994F8	# EU +0x58 at 8 ported ref sites, 0 disagree, e.g. slus pair 800231B8, slus pair 80024A88
-g_player_character	0x8009A0A2	0x8009A0FA	# EU +0x58 at 32 ported ref sites, 0 disagree, e.g. ovl00 pair 800F15F0, ovl04 pair 800F7FEC
-D_8009A0A4	0x8009A0A4	0x8009A0FC	# no direct ref site; bracketed by 8009A0A3 and 8009A0A5, both EU +0x58
-g_player_action	0x8009A0A5	0x8009A0FD	# EU +0x58 at 42 ported ref sites, 0 disagree, e.g. ovl00 pair 800F8100, ovl01 pair 800EFADC
-D_8009A0A8	0x8009A0A8	0x8009A100	# EU +0x58 at 39 ported ref sites, 0 disagree, e.g. ovl00 pair 800F028C, ovl01 pair 800F0814
-D_8009A0AA	0x8009A0AA	0x8009A102	# EU +0x58 at 236 ported ref sites, 0 disagree, e.g. ovl00 pair 800F003C, ovl00 pair 800F4800
-D_8009A0AE	0x8009A0AE	0x8009A106	# EU +0x58 at 33 ported ref sites, 0 disagree, e.g. ovl00 pair 800F366C, ovl00 pair 800F36C8
-D_8009A0B4	0x8009A0B4	0x8009A10C	# EU +0x58 at 118 ported ref sites, 0 disagree, e.g. ovl00 pair 800F5700, ovl00 pair 800F635C
-g_player_hp	0x8009A0FC	0x8009A154	# EU +0x58 at 11 ported ref sites, 0 disagree, e.g. ovl04 pair 800F2B0C, ovl06 pair 800EF510
-g_player_no_damage	0x8009A11A	0x8009A172	# EU +0x58 at 26 ported ref sites, 0 disagree, e.g. ovl00 pair 800F7000, ovl01 pair 800F8810
-g_player_pad_held	0x8009A11C	0x8009A174	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80023824
-g_player_pad_pressed	0x8009A120	0x8009A178	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 8002E198
-D_8009A16C	0x8009A16C	0x8009A1C4	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 8002A460, slus pair 8002A500
-D_8009A16D	0x8009A16D	0x8009A1C5	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80032014
-D_8009A195	0x8009A195	0x8009A1ED	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 80055428, slus pair 800555AC
-g_player_dark_hold_state	0x8009A197	0x8009A1EF	# EU +0x58 at 117 ported ref sites, 0 disagree, e.g. ovl00 pair 800EF294, ovl00 pair 800EFC00
-D_8009A199	0x8009A199	0x8009A1F1	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 8002EF50, slus pair 800328A0
-g_player_armor	0x8009A19A	0x8009A1F2	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 8003140C, slus pair 80031554
-g_player_parts	0x8009A19C	0x8009A1F4	# EU +0x58 at 5 ported ref sites, 0 disagree, e.g. slus pair 80032088, slus pair 80045138
-D_8009A1AC	0x8009A1AC	0x8009A204	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 8002DF2C
-D_8009A1F0	0x8009A1F0	0x8009A248	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80034FD0
 g_camera_x	0x8009A202	0x8009A25A	# EU +0x58 at 40 ported ref sites, 0 disagree, e.g. ovl00 pair 800F1204, ovl00 pair 800F47D0
 g_camera_y	0x8009A206	0x8009A25E	# EU +0x58 at 18 ported ref sites, 0 disagree, e.g. ovl00 pair 800F1154, ovl04 pair 800FBF10
 D_8009A220	0x8009A220	0x8009A278	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80054F0C
@@ -122,7 +96,8 @@ D_8009A2F8	0x8009A2F8	0x8009A350	# EU +0x58 at 2 ported ref sites, 0 disagree, e
 D_8009A418	0x8009A418	0x8009A470	# EU +0x58 at 4 ported ref sites, 0 disagree, e.g. slus pair 80017920, slus pair 80017ADC
 D_8009A41A	0x8009A41A	0x8009A472	# EU +0x58 at 5 ported ref sites, 0 disagree, e.g. slus pair 80012528, slus pair 80012AC4
 D_8009A420	0x8009A420	0x8009A478	# EU +0x58 at 151 ported ref sites, 0 disagree, e.g. ovl00 pair 800F5CEC, ovl01 pair 800EFCF4
-D_8009A424	0x8009A424	0x8009A47C	# EU +0x58 at 80 ported ref sites, 0 disagree, e.g. ovl18 pair 800EFC14, ovl20 pair 800EEF14
+g_fade_dir	0x8009A424	0x8009A47C	# EU +0x58 at 80 ported ref sites, 0 disagree, e.g. ovl18 pair 800EFC14, ovl20 pair 800EEF14
+g_fade_step	0x8009A425	0x8009A47D	# EU +0x58: D_8009A420 + 5, base 8009A478 at the ref sites of fade_task (EU 80013060); no direct ref site
 D_8009A426	0x8009A426	0x8009A47E	# EU +0x58 at 4 ported ref sites, 0 disagree, e.g. slus pair 80012970, slus pair 80012BF4
 D_8009A427	0x8009A427	0x8009A47F	# EU +0x58 at 95 ported ref sites, 0 disagree, e.g. ovl24 pair 800EEF34, ovl24 pair 800EF0C4
 D_8009A428	0x8009A428	0x8009A480	# EU +0x58 at 5 ported ref sites, 0 disagree, e.g. ovl20 pair 800EEA9C, slus pair 80020B54
@@ -163,6 +138,7 @@ D_800C9320	0x800C9320	0x800C9378	# EU +0x58 at 42 ported ref sites, 0 disagree, 
 D_800C9488	0x800C9488	0x800C94E0	# EU +0x58 at 5 ported ref sites, 0 disagree, e.g. slus pair 80012730, slus pair 8001274C
 D_800C9588	0x800C9588	0x800C95E0	# EU +0x58 at 5 ported ref sites, 0 disagree, e.g. slus pair 80013DCC, slus pair 80013E50
 D_800CD588	0x800CD588	0x800CD5E0	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 8002BE04, slus pair 8002C050
+D_800CD58C	0x800CD58C	0x800CD5E4	# EU +0x58 at the ref sites of func_8001303C (EU 80013060), as D_800CD588
 D_800D1598	0x800D1598	0x800D15F0	# EU +0x58 at 7 ported ref sites, 0 disagree, e.g. ovl20 pair 800EEDB4, slus pair 80013664
 D_800D1599	0x800D1599	0x800D15F1	# EU +0x58 at 17 ported ref sites, 0 disagree, e.g. ovl24 pair 800F29B0, slus pair 800179AC
 D_800D15A0	0x800D15A0	0x800D15F8	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 800276F4, slus pair 80027E10
@@ -211,6 +187,7 @@ D_800D5188	0x800D5188	0x800D51E0	# EU +0x58 at 3 ported ref sites, 0 disagree, e
 D_800D51A0	0x800D51A0	0x800D51F8	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 80012560, slus pair 80020DF8
 D_800D51C8	0x800D51C8	0x800D5220	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 80011E08, slus pair 800120B4
 D_800D51E0	0x800D51E0	0x800D5238	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80012F64
+D_800D51E8	0x800D51E8	0x800D5240	# EU +0x58 at the ref sites of func_8001303C (EU 80013060), as D_800D51E0
 D_800D51F8	0x800D51F8	0x800D5250	# EU +0x58 at 1 ported ref sites, 0 disagree, e.g. slus pair 80014E50
 D_800D51FC	0x800D51FC	0x800D5254	# EU +0x58 at 5 ported ref sites, 0 disagree, e.g. slus pair 80014E60, slus pair 80014F90
 D_800D5208	0x800D5208	0x800D5260	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 80014E78, slus pair 800151CC
@@ -368,7 +345,6 @@ D_800EA95C	0x800EA95C	0x800EA9B4	# EU +0x58 at 4 ported ref sites, 0 disagree, e
 D_800C933C	0x800C933C	0x800C9394	# EU +0x58 at init_system lui/addiu (asm/eu D_800C9394), as D_800C9320/D_800D5188 (T10.c2)
 g_ovl_a_vram	0x800EE970	0x800EE9C8	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 80058954, slus pair 8005899C
 g_ovl_b_vram	0x800FA000	0x800FA000	# EU +0x0 at 2 ported ref sites, 0 disagree, e.g. slus pair 8001369C, slus pair 80014310
-g_player_action_step	0x8009A0A6	0x8009A0FE	# EU +0x58: bss in no run, 2 C hi/lo refs in the sha-green EU build resolve to it, e.g. main 8004BB1C, 8004BB24
 D_8009A3B8	0x8009A3B8	0x8009A410	# EU +0x58: bss in no run, 4 C hi/lo refs in the sha-green EU build resolve to it, e.g. main 800248DC, 800248E8
 D_8009E798	0x8009E798	0x8009E7F0	# EU +0x58: bss in no run, 2 C hi/lo refs in the sha-green EU build resolve to it, e.g. main 80016B04, 80016B08
 D_8009E79C	0x8009E79C	0x8009E7F4	# EU +0x58: bss in no run, 3 C hi/lo refs in the sha-green EU build resolve to it, e.g. main 80016A34, 80016A48

@@ -11,7 +11,7 @@ void func_800F8AA8_ovl06(Obj8AA8* o) {
     set_animation(o, 0x13);
     o->unk50 = D_800FF1DC_ovl06.w;
     o->unk54 = D_800FF1E0_ovl06.w;
-    if (D_8009A0AA > D_800FF94C_ovl06 + 0x1260) {
+    if (g_Player.x_pos.i.hi > D_800FF94C_ovl06 + 0x1260) {
         o->unk15 = 0x40;
         o->unk20 = -0x60000;
         d = D_800FF4FC_ovl06[0] + D_800FF94C_ovl06 - o->unkA;

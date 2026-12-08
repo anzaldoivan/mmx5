@@ -30,5 +30,5 @@ extern s16 D_8009A41A;
 void func_80056A6C(u8* obj) {
     D_80091D54 = 1;
     D_8009A41A = FRAME_RATE;
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

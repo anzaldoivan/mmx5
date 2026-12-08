@@ -18,7 +18,7 @@ void func_800EEE84_ovl05(ObjEEE84* s) {
         ((s8*)G)[0x84]--;
         return;
     }
-    G[0x86] = func_8002E024(s, g_Player);
+    G[0x86] = func_8002E024(s, (u8*)&g_Player);
     set_animation(s, D_800F4EC0_ovl05[s->unk2][(s8)G[0x86]]);
     G[0x86] = D_800F4F40_ovl05[s->unk2][(s8)G[0x86]];
     p = func_8002D1A4();

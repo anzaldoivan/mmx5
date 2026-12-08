@@ -30,7 +30,7 @@ void func_8001F108(u8* a0) {
     init_checkpoint_positions();
     func_8002906C();
     func_80027238();
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     q[3] = 1;
     q[0x57] = 0;
     q[0xAB] = 0;

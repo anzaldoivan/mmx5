@@ -408,12 +408,11 @@ void func_800F228C_ovl02(Ent14C8* e) {
     move_object(e);
 }
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F4770_ovl02[])(ObjEECF8*);
 extern s32 func_8004FC64(ObjEECF8*);
 
 void func_800F24D4_ovl02(ObjEECF8* e) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         e->unk18 = e->x.val;
         e->unk1C = e->y.val;
         D_800F4770_ovl02[e->unk5](e);

@@ -1,11 +1,11 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
 
 extern s32 func_8002B5B4(s32);
 extern u8 D_800750C0[];
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800F3FBC_ovl08;
 extern u8 D_800F3FC4_ovl08;
 extern u8 D_800F3FC8_ovl08;
@@ -26,7 +26,7 @@ void func_800F2B1C_ovl08(u8* p) {
     b = func_8002B5B4(0x91);
     *(u16*)(p + 0x42) = ((a * 4 + 0x18) % 16) | (((b + 6) / 4 + 0x1E0) << 6);
     *(u8**)(p + 0x30) = &D_800F3FBC_ovl08;
-    p[0x14] = D_8009A0B4;
+    p[0x14] = g_Player.bg_offset;
     set_animation(p, 0);
     p[0x16] = 6;
     p[0x60] = 0;

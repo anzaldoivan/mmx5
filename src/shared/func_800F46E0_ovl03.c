@@ -33,7 +33,7 @@ void func_800F46E0_ovl03(Obj3DD4* obj) {
         set_animation(obj, 3);
         ((u8*)obj)[0x62] = 3;
         if (obj->unk15 == 0) {
-            d = D_8009A0AA - D_800FA242_ovl03;
+            d = g_Player.x_pos.i.hi - D_800FA242_ovl03;
             if (d < 0x10 - (D_800FA242_ovl03 - D_800FA240_ovl03)) {
                 d = 0x10 - (D_800FA242_ovl03 - D_800FA240_ovl03);
             }
@@ -41,7 +41,7 @@ void func_800F46E0_ovl03(Obj3DD4* obj) {
                 d = -0x10;
             }
         } else {
-            d = D_8009A0AA - D_800FA240_ovl03;
+            d = g_Player.x_pos.i.hi - D_800FA240_ovl03;
             if (D_800FA242_ovl03 - D_800FA240_ovl03 - 0x10 < d) {
                 d = D_800FA242_ovl03 - D_800FA240_ovl03 - 0x10;
             }
@@ -88,7 +88,7 @@ void func_800F48D4_ovl03(u8* obj) {
         obj[6]++;
     }
     if (obj[0x8D] == 0xFF) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         if (((s8*)p)[2] == 0) {
             set_animation(obj, 6);
         } else {
@@ -96,7 +96,7 @@ void func_800F48D4_ovl03(u8* obj) {
         }
         obj[0x16] = 0;
         obj[0x62] = 0;
-        q = g_Player;
+        q = (u8*)&g_Player;
         if (((s8*)q)[2] == 0) {
             q[0x15] = obj[0x15];
         } else if (obj[0x15] == 0) {
@@ -104,14 +104,14 @@ void func_800F48D4_ovl03(u8* obj) {
         } else {
             q[0x15] = 0;
         }
-        r = g_Player;
+        r = (u8*)&g_Player;
         if (*(s16*)(r + 0xA) < D_800FA240_ovl03 ||
             D_800FA242_ovl03 < *(s16*)(r + 0xA)) {
             *(s16*)(r + 0xA) = *(s16*)(obj + 0xA);
         } else {
             *(s16*)(obj + 0xA) = *(s16*)(r + 0xA);
         }
-        t = g_Player;
+        t = (u8*)&g_Player;
         if (*(s16*)(t + 0xE) < D_800FA244_ovl03) {
             *(s16*)(t + 0xE) = *(s16*)(obj + 0xE);
         } else {
@@ -174,7 +174,7 @@ void func_800F4C10_ovl03(u8* obj) {
     s16 a;
     s32 y;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (((s8*)p)[2] == 0) {
         p[0x15] = obj[0x15];
     } else if (obj[0x15] == 0) {
@@ -206,7 +206,7 @@ void func_800F4C10_ovl03(u8* obj) {
         }
         func_8003D010(1);
         start_pad_vibration(8);
-        if (g_Player[0x5C] == 0x80) {
+        if (g_Player.hp.u == 0x80) {
             set_animation(obj, 1);
         }
         {
@@ -238,13 +238,13 @@ extern s16 D_800FA244_ovl03;
 void func_800F4E2C_ovl03(u8* obj) {
     u8* p;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s16*)(p + 0xA) > *(s16*)(obj + 0xA)) {
         obj[0x15] = 0x40;
     } else {
         obj[0x15] = 0;
     }
-    g_Player[0xCA] = 0;
+    g_Player.unkCA = 0;
     if ((s16)((s16)(*(u16*)(obj + 0x7C))++ % 40) == 0) {
         play_sound(2, 0x11, obj);
     }

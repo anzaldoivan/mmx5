@@ -3,6 +3,7 @@
 # symport: Fill a JP value only from evidence. Then run symport.py port again.
 rom:0xC2E4	0xC2E4	0xC2E4	# JP rom of ovl00 800FA454: JP word is func_800EECA4_ovl00 JP 800F016C + 0x3FC (T8.c1 by hand: unbracketed, run above +14C8, JP word 800F0568)
 rom:0xC4BC	0xC4BC	0xC4BC	# JP rom of ovl00 800FA62C: JP word is func_800EF204_ovl00 JP 800F06CC + 0x1E4 (fill: gap +14C8, JP word 800F08B0)
+rom:0x1B10C.addend	0x78	0x78	# symbol sentry_drone_burst_repeat_ovl01: no US address in the name (5.5 T4: was func_800F16E0_ovl01 addend 0x78); JP retail word 0x800F2C20
 rom:0x22760	0x22760	0x22760	# JP rom of ovl02 800F40D0: JP word is func_800EF0C8_ovl02 JP 800F0590 + 0x1D0 (fill: gap +14C8, JP word 800F0760)
 rom:0x22880	0x22880	0x22880	# JP rom of ovl02 800F41F0: JP word is func_800EF0C8_ovl02 JP 800F0590 + 0x320 (fill: gap +14C8, JP word 800F08B0)
 rom:0x22920	0x22920	0x22920	# JP rom of ovl02 800F4290: JP word is func_800EF0C8_ovl02 JP 800F0590 + 0x1A4 (fill: gap +14C8, JP word 800F0734)
@@ -11,6 +12,7 @@ rom:0x22960	0x22960	0x22960	# JP rom of ovl02 800F42D0: JP word is func_800EF5D8
 rom:0x22984	0x22984	0x22984	# JP rom of ovl02 800F42F4: JP word is func_800EEE10_ovl02 JP 800F02D8 + 0x128 (fill: gap +14C8, JP word 800F0400)
 rom:0x22988	0x22988	0x22988	# JP rom of ovl02 800F42F8: JP word is func_800EEE10_ovl02 JP 800F02D8 + 0x164 (fill: gap +14C8, JP word 800F043C)
 rom:0x2DA34	0x2DA34	0x2DA34	# JP rom of ovl03 800F93A4: JP word is func_800EF3DC_ovl03 JP 800F08A4 + 0xC (fill: gap +14C8, JP word 800F08B0)
+rom:0x2DB14.addend	0x10	0x10	# symbol bomb_bat_drop_release_ovl03: no US address in the name (5.5 T4: was func_800EF658_ovl03 addend 0x10); JP retail word 0x800F0B30
 rom:0x41720	0x41720	0x41720	# JP rom of ovl04 80101090: JP word is func_800EF00C_ovl04 JP 800F04D4 + 0x94 (T8.c1 by hand: unbracketed, run above +14C8, JP word 800F0568)
 rom:0x499D0	0x499D0	0x499D0	# JP rom of ovl05 800F4B40: JP word is func_800EF244_ovl05 JP 800F070C + 0x54 (fill: gap +14C8, JP word 800F0760)
 rom:0x49AD4	0x49AD4	0x49AD4	# JP rom of ovl05 800F4C44: JP word is func_800EEE84_ovl05 JP 800F034C + 0x10C (fill: gap +14C8, JP word 800F0458)
@@ -21,6 +23,7 @@ rom:0x49BD0	0x49BD0	0x49BD0	# JP rom of ovl05 800F4D40: JP word is func_800EF658
 rom:0x49BF4	0x49BF4	0x49BF4	# JP rom of ovl05 800F4D64: JP word is func_800EEE84_ovl05 JP 800F034C + 0xB4 (fill: gap +14C8, JP word 800F0400)
 rom:0x49BF8	0x49BF8	0x49BF8	# JP rom of ovl05 800F4D68: JP word is func_800EEE84_ovl05 JP 800F034C + 0xF0 (fill: gap +14C8, JP word 800F043C)
 rom:0x5ADA4	0x5ADA4	0x5ADA4	# JP rom of ovl06 800FEF14: JP word is func_800EF2FC_ovl06 JP 800F07C4 + 0xEC (fill: gap +14C8, JP word 800F08B0)
+rom:0x5ADD4.addend	0xEC	0xEC	# symbol missile_smoke_main_ovl06: no US address in the name (5.5 T4: was func_800F3658_ovl06 addend 0xEC); JP retail word 0x800F4C0C
 rom:0x6DA14	0x6DA14	0x6DA14	# JP rom of ovl07 80100B84: JP word is func_800EEF88_ovl07 JP 800F0450 + 0x118 (fill: gap +14C8, JP word 800F0568)
 rom:0x6DA50	0x6DA50	0x6DA50	# JP rom of ovl07 80100BC0: JP word is func_800F3594_ovl07 JP 800F4A5C + 0x38 (fill: gap +14C8, JP word 800F4A94)
 rom:0x6DA5C	0x6DA5C	0x6DA5C	# JP rom of ovl07 80100BCC: JP word is US word 800EF39C as ovl21 JP 800F0880 (fill: gap +14C8, JP word 800F0880)
@@ -35,7 +38,9 @@ rom:0x74040	0x74040	0x74040	# JP rom of ovl08 800F39B0: JP word is func_800EEE84
 rom:0x74044	0x74044	0x74044	# JP rom of ovl08 800F39B4: JP word is func_800EEE84_ovl08 JP 800F034C + 0xF0 (fill: gap +14C8, JP word 800F043C)
 rom:0x801A0	0x801A0	0x801A0	# JP rom of ovl09 800FA310: JP word is func_800EF044_ovl09 JP 800F050C + 0x5C (T8.c1 by hand: unbracketed, run above +14C8, JP word 800F0568)
 rom:0x80378	0x80378	0x80378	# JP rom of ovl09 800FA4E8: JP word is func_800EF3C4_ovl09 JP 800F088C + 0x24 (fill: gap +14C8, JP word 800F08B0)
+rom:0x8DDFC.addend	0xC4	0xC4	# symbol water_wake_main_ovl10: no US address in the name (5.5 T4: was func_800EF1D4_ovl10 addend 0xC4); JP retail word 0x800F0760
 rom:0x8DF1C	0x8DF1C	0x8DF1C	# JP rom of ovl10 800FB08C: JP word is func_800EF3D0_ovl10 JP 800F0898 + 0x18 (fill: gap +14C8, JP word 800F08B0)
+rom:0x8DFBC.addend	0x98	0x98	# symbol water_wake_main_ovl10: no US address in the name (5.5 T4: was func_800EF1D4_ovl10 addend 0x98); JP retail word 0x800F0734
 rom:0x9A068	0x9A068	0x9A068	# JP rom of ovl11 800F91D8: JP word is func_800EED38_ovl11 JP 800F0200 + 0x368 (T8.c1 by hand: unbracketed, run above +14C8, JP word 800F0568)
 rom:0x9A240	0x9A240	0x9A240	# JP rom of ovl11 800F93B0: JP word is func_800EF308_ovl11 JP 800F07D0 + 0xE0 (fill: gap +14C8, JP word 800F08B0)
 rom:0x9DF4C	0x9DF4C	0x9DF60	# JP rom of ovl12 800F18BC: JP word is func_800EEFE0_ovl12 JP 800F04A8 + 0xC0 (T8.c1 by hand: unbracketed, run above +14DC, JP word 800F0568)
@@ -138,7 +143,15 @@ rom:0xC7B28	0xC7B28	0xC7B28	# JP rom of ovl25 800F0C98: JP word is func_800EF5E0
 rom:0xC7B4C	0xC7B4C	0xC7B4C	# JP rom of ovl25 800F0CBC: JP word is func_800EEE48_ovl25 JP 800F0310 + 0xF0 (fill: gap +14C8, JP word 800F0400)
 rom:0xC7B50	0xC7B50	0xC7B50	# JP rom of ovl25 800F0CC0: JP word is func_800EEE48_ovl25 JP 800F0310 + 0x12C (fill: gap +14C8, JP word 800F043C)
 rom:0xD3F14	0xD3F14	0xD3F14	# JP rom of ovl26 800F9084: JP word is func_800EF3CC_ovl26 JP 800F0894 + 0x1C (fill: gap +14C8, JP word 800F08B0)
+rom:0xE3788.addend	0x24	0x24	# symbol sentry_drone_burst_wait_ovl27: no US address in the name (5.5 T4: was func_800F375C_ovl27 addend 0x24); JP retail word 0x800F4C48
 rom:0xE37F8	0xE37F8	0xE37F8	# JP rom of ovl27 800FC968: JP word is func_800EF360_ovl27 JP 800F0828 + 0x88 (fill: gap +14C8, JP word 800F08B0)
 rom:0xF450C	0xF450C	0xF450C	# JP rom of ovl28 800FD67C: JP word is func_800EF398_ovl28 JP 800F0860 + 0x50 (fill: gap +14C8, JP word 800F08B0)
+rom:0x100358.addend	0x34	0x34	# symbol sentry_drone_dash_move_ovl29: no US address in the name (5.5 T4: was func_800F1724_ovl29 addend 0x34); JP retail word 0x800F2C20
+rom:0x100360.addend	0x6C	0x6C	# symbol sentry_drone_burst_repeat_ovl29: no US address in the name (5.5 T4: was func_800F184C_ovl29 addend 0x6C); JP retail word 0x800F2D80
+rom:0x100388.addend	0xE4	0x100	# symbol spike_marl_track_player_side_ovl29: no US address in the name (5.5 T4: was func_800EF2B8_ovl29 addend 0x100); JP retail word 0x800F0880
+rom:0x1003E4.addend	0x7C	0x7C	# symbol spike_marl_uncurl_update_ovl29: no US address in the name (5.5 T4: was func_800EFAE4_ovl29 addend 0x7C); JP retail word 0x800F1028
+rom:0x1003F8.addend	0x108	0x108	# symbol spike_marl_detect_player_ovl29: no US address in the name (5.5 T4: was func_800EF190_ovl29 addend 0x108); JP retail word 0x800F0760
 rom:0x100518	0x100518	0x100518	# JP rom of ovl29 800F8E88: JP word is func_800EF3B4_ovl29 JP 800F087C + 0x34 (fill: gap +14C8, JP word 800F08B0)
+rom:0x1005B8.addend	0xDC	0xDC	# symbol spike_marl_detect_player_ovl29: no US address in the name (5.5 T4: was func_800EF190_ovl29 addend 0xDC); JP retail word 0x800F0734
+rom:0x1005D8.addend	0xB8	0xB8	# symbol jump_shooter_jump_launch_ovl29: no US address in the name (5.5 T4: was func_800F0640_ovl29 addend 0xB8); JP retail word 0x800F1BC0
 rom:0xAFF70	0xAFF70	0xAFF70	# JP rom of ovl18 800F70E0: JP word is func_800FCE88_ovl39 JP 800FCE88 + 0x0 (fill: gap +14C8, JP word 800FCE88)

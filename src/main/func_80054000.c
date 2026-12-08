@@ -10,7 +10,7 @@ extern void func_80053B68(s32 arg0, u8 arg1);
 void func_80054000(u8* obj) {
     u8* p;
     u8 hi;
-    u8* b = g_Player;
+    u8* b = (u8*)&g_Player;
 
     if (*(s8*)(b + 0xD5) != 0) {
         p = D_800D1DC0.u;
@@ -38,7 +38,7 @@ void func_80054000(u8* obj) {
             break;
         }
         *(s32*)(c + 0x80) |= m;
-        q = g_Player;
+        q = (u8*)&g_Player;
         ((Gm1C00*)c)->lim[*(s8*)(q + 2)] += 2;
         ((void (*)())play_sound)(0, 0x15, 0);
         break;
@@ -53,13 +53,13 @@ void func_80054000(u8* obj) {
             break;
         }
         *(s32*)(c + 0x80) |= m;
-        q = g_Player;
+        q = (u8*)&g_Player;
         ((Gm1C00*)(c + 0xC))->lim[*(s8*)(q + 2)] += 2;
         play_sound(0, 0x15, 0);
         break;
     }
     case 2: {
-        u8* q = g_Player;
+        u8* q = (u8*)&g_Player;
 
         if (*(s32*)(q + 0xFC) & 0x40) {
             func_80053E3C(obj, 5, 2);
@@ -69,7 +69,7 @@ void func_80054000(u8* obj) {
         return;
     }
     case 3: {
-        u8* q = g_Player;
+        u8* q = (u8*)&g_Player;
 
         if (*(s32*)(q + 0xFC) & 0x40) {
             func_80053E3C(obj, 0x14, 3);
@@ -80,7 +80,7 @@ void func_80054000(u8* obj) {
     }
     case 4: {
         Gm1C00* c = &D_800D1C00_as_Gm1C00;
-        u8* q = g_Player;
+        u8* q = (u8*)&g_Player;
 
         func_80053E3C(obj, c->lim[*(s8*)(q + 2)], 4);
         return;
@@ -149,7 +149,7 @@ void func_80054000(u8* obj) {
         u32 n = 4;
         u8 t;
 
-        p = g_Player;
+        p = (u8*)&g_Player;
         hi = p[0xFB];
         t = hi & 0x7F;
         hi &= 0x80;
@@ -167,7 +167,7 @@ void func_80054000(u8* obj) {
         u32 n = 0x10;
         u8 t;
 
-        p = g_Player;
+        p = (u8*)&g_Player;
         hi = p[0xFB];
         t = hi & 0x7F;
         hi &= 0x80;

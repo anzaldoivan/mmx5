@@ -6,7 +6,7 @@ extern void (*D_800FA658_ovl40[])(u8*);
 extern void func_800223E4(void);
 extern void func_80022618(void);
 extern void func_8002272C(void);
-extern void run_text_box(void);
+extern void update_dialogue(void);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
@@ -16,7 +16,7 @@ void func_800FA004_ovl40(u8* arg0) {
     func_800223E4();
     func_80022618();
     func_8002272C();
-    run_text_box();
+    update_dialogue();
     func_8002C2C0();
     func_8002BD8C();
     func_800272B4();
@@ -29,10 +29,10 @@ void func_800FA004_ovl40(u8* arg0) {
 #include "shared/func_800FA128_ovl40.c"
 
 void func_800FA154_ovl40(Ovl45State* s) {
-    D_8009A1F8.tB0.unkB0 += 0x10000;
+    background_objects.tB0.unkB0 += 0x10000;
     if (++s->unk4 >= 0xC0) {
         open_message_box(0, 0xFF, 0);
-        ((s16*)&D_8009A1F8.tB0.unkB0)[1] = 0xC0;
+        ((s16*)&background_objects.tB0.unkB0)[1] = 0xC0;
         s->unk4 = 0;
         s->unk1++;
     }
@@ -67,7 +67,7 @@ void func_800FA244_ovl40(u8* arg0) {
     D_8009A42E += 0x20;
     D_80093E68 += 0x400;
     if (D_800D50DE == 0x1F) {
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s16*)(p + 0xB2) = 0;
         *(s16*)(p + 0xB6) = 0x100;
         p[0xF4] = 1;
@@ -94,7 +94,7 @@ void func_800FA310_ovl40(Ovl45State* a0) {
     if (a0->unk4 == 0) {
         open_message_box(1, 0xFF, 0);
         a0->unk1++;
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         D_800FA688_ovl40 = 0x700000;
         a0->unk4 = 0x3C;
         p[0x3] = 0;

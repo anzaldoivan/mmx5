@@ -61,7 +61,7 @@ void func_80041EF8(u8* obj) {
 extern s32 get_weapon_energy_cost(void*, s8);
 extern void func_800443A8(u8*, s8);
 extern s32 func_80042494(u8*);
-extern s32 func_8003952C(u8* arg0);
+extern s32 player_check_dash_jump(u8* arg0);
 extern s32 check_crouch_input(u8* arg0);
 extern s32 func_80041C80(u8* p);
 extern s32 func_80044228(u8* p);
@@ -134,7 +134,7 @@ void func_80042090(u8* p) {
     if (*(s8*)(p + 0xD3) == 0) {
         p[0x8E] = 0;
         if (!(p[0x45] & 1)) {
-            if (func_8003952C(p) != 0) {
+            if (player_check_dash_jump(p) != 0) {
                 return;
             }
             if (*(s8*)(p + 0xCB) < 2) {
@@ -159,7 +159,7 @@ void func_80042090(u8* p) {
     func_800444B4(p);
 }
 
-extern s32 func_8003952C(u8* arg0);
+extern s32 player_check_dash_jump(u8* arg0);
 extern void player_set_animation_frame(u8* obj, s32 arg1, s32 arg2);
 extern void func_8003CD08(u8* obj);
 extern void func_8003CD60(u8* obj);
@@ -195,7 +195,7 @@ void func_80042304(u8* obj) {
     }
     if (*(s8*)(obj + 0xD3) == 0) {
         obj[0x8E] = 0;
-        if (func_8003952C(obj) == 0) {
+        if (player_check_dash_jump(obj) == 0) {
             obj[0x8E] = 1;
             goto block_18; // !FAKE: goto kept for the matching branch layout
         }

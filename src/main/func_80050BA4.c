@@ -7,7 +7,6 @@
 #define FX(p, type, off) (*(type*)((u8*)(p) + (off)))
 
 extern s32 D_8007B804;
-extern u8 D_8009A0B4;
 
 void func_80050BA4(u8* arg0) {
     u8* s;
@@ -17,7 +16,7 @@ void func_80050BA4(u8* arg0) {
     s = D_1F80001C.bytes;
     FX(arg0, u8*, 0x3C) = s + FX(s, s32, 0x8);
     FX(arg0, void*, 0x30) = &D_8007B804;
-    FX(arg0, u8, 0x14) = D_8009A0B4;
+    FX(arg0, u8, 0x14) = g_Player.bg_offset;
     FX(arg0, s16, 0x40) = 0;
     if (FX(arg0, signed char, 0x5C) != 2) {
         FX(arg0, s16, 0x42) = 0x7805;
@@ -30,5 +29,5 @@ void func_80050BA4(u8* arg0) {
     set_animation(arg0, FX(arg0, signed char, 0x5C));
     FX(arg0, u8, 0x4)++;
     FX(arg0, signed char, 0x7) = random_byte() & 1;
-    func_8002D89C(arg0);
+    is_on_screen(arg0);
 }

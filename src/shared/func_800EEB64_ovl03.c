@@ -5,7 +5,6 @@
 extern void func_800EF04C_ovl03(u8* a0);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
-extern u8 g_player_dark_hold_state;
 extern void* D_800F9580_ovl03[];
 extern u8 D_800F956C_ovl03[];
 
@@ -13,7 +12,7 @@ void func_800EEB64_ovl03(u8* p) {
     s32 three;
     u8 f;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(p + 0x18) = *(s32*)(p + 0x8);
         *(s32*)(p + 0x1C) = *(s32*)(p + 0xC);
         func_800EF04C_ovl03(p);

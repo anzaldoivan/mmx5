@@ -3,13 +3,11 @@
 #include "mmx5/object.h"
 #include "mmx5/sound.h"
 
-extern u8 D_8009A175;
-
 void func_800F0D8C_ovl07(u8* arg0) {
     *(s32*)(arg0 + 0x20) = 0xA0000;
     *(s32*)(arg0 + 0x24) = 0;
     arg0[5]++;
-    D_8009A175 = 0;
+    g_Player.unkD5 = 0;
     start_player_event(0x17, 0x40);
 }
 

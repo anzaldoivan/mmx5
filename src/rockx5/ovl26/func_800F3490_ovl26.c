@@ -7,7 +7,7 @@ void func_800F3490_ovl26(u8* obj) {
 
     animate_object(obj);
     if (*(s8*)(obj + 0x45) == 1) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         if (*(s16*)(obj + 0xA) < *(s16*)(p + 0xA)) {
             obj[0x15] = 0x40;
             *(s32*)(obj + 0x20) =

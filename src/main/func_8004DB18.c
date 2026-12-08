@@ -4,7 +4,6 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
-#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)
 
 void set_velocity_from_angle(void*, s32);
 extern s8 D_8007B4E8[];
@@ -22,7 +21,7 @@ void func_8004DB18(u8* arg0) {
     s8* tbl;
     u8* sp;
     s32 off;
-    X4_Obj* pl = &g_Player_as_X4_Obj;
+    PlayerObj* pl = &g_Player;
 
     F8(arg0, 3) = 1;
     U8(arg0, 0x14) = U8(pl, 0x14);

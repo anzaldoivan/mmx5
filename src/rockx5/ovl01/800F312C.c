@@ -20,7 +20,7 @@ extern u8 D_80075200[];
 extern u8 D_800FCC1C_ovl01[][5][5];
 
 void func_800F312C_ovl01(u8* obj) {
-    u8* d = g_Player;
+    u8* d = (u8*)&g_Player;
 
     obj[0x5C] = 0x1F;
     obj[0x60] = 5;
@@ -42,7 +42,7 @@ void func_800F312C_ovl01(u8* obj) {
         *(u8**)(obj + 0x54) = D_800FC9A8_ovl01;
         *(u8**)(obj + 0x50) = D_800FC9AC_ovl01;
         {
-            u8* e = g_Player;
+            u8* e = (u8*)&g_Player;
             s32 v = *(s32*)(e + 8);
             obj[0x16] = 7;
             *(u8**)(obj + 0x58) = D_80075200;
@@ -69,7 +69,7 @@ void func_800F312C_ovl01(u8* obj) {
         *(u8**)(obj + 0x54) = D_800FC9A8_ovl01;
         *(u8**)(obj + 0x50) = D_800FC9AC_ovl01;
         {
-            u8* e = g_Player;
+            u8* e = (u8*)&g_Player;
             s32 v = *(s32*)(e + 8);
             obj[0x16] = 7;
             *(u8**)(obj + 0x58) = D_80075200;
@@ -96,7 +96,7 @@ void func_800F312C_ovl01(u8* obj) {
         *(u8**)(obj + 0x54) = D_800FC9A8_ovl01;
         *(u8**)(obj + 0x50) = D_800FC9AC_ovl01;
         {
-            u8* e = g_Player;
+            u8* e = (u8*)&g_Player;
             s32 v = *(s32*)(e + 8);
             obj[0x16] = 7;
             *(u8**)(obj + 0x58) = D_80075200;
@@ -124,7 +124,7 @@ void func_800F312C_ovl01(u8* obj) {
         *(u8**)(obj + 0x54) = D_800FC9A8_ovl01;
         *(u8**)(obj + 0x50) = D_800FC9AC_ovl01;
         {
-            u8* e = g_Player;
+            u8* e = (u8*)&g_Player;
             s32 v = *(s32*)(e + 8);
             obj[0x16] = 7;
             *(u8**)(obj + 0x58) = D_80075200;
@@ -214,7 +214,7 @@ void func_800F312C_ovl01(u8* obj) {
 #undef func_8002D720
 
 #define D_800EEBA0_ovl00 func_800F3C9C_ovl01
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

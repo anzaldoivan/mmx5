@@ -13,7 +13,7 @@ void func_800EF4D8_ovl10(u8* obj) {
     u8* q;
     s32 lim;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s16*)(p + 0xA) < *(s16*)(obj + 0xA)) {
         side = 0;
         obj[0x15] = 0;
@@ -22,7 +22,7 @@ void func_800EF4D8_ovl10(u8* obj) {
         obj[0x15] = 0x40;
     }
     lim = D_800FB378_ovl10[side];
-    q = g_Player;
+    q = (u8*)&g_Player;
     if ((*(s16*)(q + 0xA) - *(s16*)(obj + 0xA)) >= 0
             ? (*(s16*)(q + 0xA) - *(s16*)(obj + 0xA)) < lim
             : (*(s16*)(obj + 0xA) - *(s16*)(q + 0xA)) < lim) {

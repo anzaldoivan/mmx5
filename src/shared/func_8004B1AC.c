@@ -4,8 +4,8 @@
 
 void func_8004B1AC(s8* e) {
     if (e[2] == 0) {
-        g_Player[0x98]--;
-        g_Player[0x99]--;
+        g_Player.shot_count--;
+        g_Player.special_shot_count--;
     }
-    clear_object_slot(e);
+    ZeroObjectState(e);
 }

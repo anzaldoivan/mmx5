@@ -6,10 +6,10 @@
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void func_8004E25C(void* arg0) {
+void ready_text_blink(void* arg0) {
     M2C_FIELD(arg0, s8*, 3) = 0;
     if (D_8009A420_as_s32 & 0x10) {
-        ((s32(*)())func_8002D89C)();
+        ((s32(*)())is_on_screen)();
     }
 }
 #undef D_8009A420_as_s32
@@ -19,7 +19,7 @@ void func_8004E25C(void* arg0) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void func_8004E298(void* arg0) {
+void ready_text_show(void* arg0) {
     M2C_FIELD(arg0, s8*, 3) = 1;
-    ((s32(*)())func_8002D89C)();
+    ((s32(*)())is_on_screen)();
 }

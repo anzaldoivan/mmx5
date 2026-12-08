@@ -16,11 +16,11 @@ void func_800F3EA0_ovl04(u8* arg0) {
     if (D_800D1C00_as_Glb800F3EA0.unkF == 0) {
         if (*(s16*)(arg0 + 0x7C) == 0x15E) {
             if (D_800D1C00_as_Glb800F3EA0.unkC != 0xC) {
-                D_8009A1F8.bg3EA0.unk26 = 0x1590;
-                D_8009A1F8.bg3EA0.unk24 = 0x1590;
+                background_objects.bg3EA0.unk26 = 0x1590;
+                background_objects.bg3EA0.unk24 = 0x1590;
             } else {
-                D_8009A1F8.bg3EA0.unk26 = 0x480;
-                D_8009A1F8.bg3EA0.unk24 = 0x480;
+                background_objects.bg3EA0.unk26 = 0x480;
+                background_objects.bg3EA0.unk24 = 0x480;
             }
         }
         if (D_800D1C00_as_Glb800F3EA0.unkC != 0xC &&
@@ -29,12 +29,12 @@ void func_800F3EA0_ovl04(u8* arg0) {
         }
         if (--*(s16*)(arg0 + 0x7C) == 0 && **(s8**)(arg0 + 0x80) == 0) {
             if (D_800D1C00_as_Glb800F3EA0.unkC != 0xC) {
-                D_8009A1F8.bg3EA0.unk57 = 0;
-                D_8009A1F8.bg3EA0.unkAB = 0;
+                background_objects.bg3EA0.unk57 = 0;
+                background_objects.bg3EA0.unkAB = 0;
             }
             func_8002A5C4(0x20, 6, 2);
             start_pad_vibration(2);
-            b = g_Player;
+            b = (u8*)&g_Player;
             i = 0x1F;
             do {
                 p = func_8002D27C();

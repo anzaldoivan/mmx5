@@ -4,7 +4,7 @@
 u16 map_buttons(u16 mask);
 
 void read_player_input(void) {
-    u8* dst = g_Player;
+    u8* dst = (u8*)&g_Player;
     u16* src = g_pad1_buttons;
 
     *(u16*)(dst + 0x7C) = map_buttons(src[0]);

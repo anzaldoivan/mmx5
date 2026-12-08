@@ -1,0 +1,5 @@
+#include "types.h"
+
+#define sentry_drone_drift_start_ovl28 sentry_drone_drift_start_ovl10
+#include "shared/sentry_drone_drift_start_ovl28.c"
+#undef sentry_drone_drift_start_ovl28

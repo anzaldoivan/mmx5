@@ -35,12 +35,12 @@ void func_800F06E4_ovl24(u8* a0) {
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s8 D_8009A424[];
-#define D_8009A424 (*(s8*)&D_8009A424)
+extern s8 g_fade_dir[];
+#define g_fade_dir (*(s8*)&g_fade_dir)
 
 void func_800F07C4_ovl24(void* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         M2C_FIELD(arg0, s8*, 2) = 1;
     }
 }
-#undef D_8009A424
+#undef g_fade_dir

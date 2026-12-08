@@ -82,7 +82,7 @@ void func_800457DC(u8* arg0) {
                 if ((d >= 0)
                         ? (lim < d)
                         : (lim < *(s16*)(arg0 + 0xA) - *(s16*)(arg0 + 0x8C))) {
-                    g = g_Player;
+                    g = (u8*)&g_Player;
                     arg0[3] = 0;
                     arg0[4] = 3;
                     *(s32*)(arg0 + 0x50) = 0;

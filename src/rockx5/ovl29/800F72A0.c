@@ -18,7 +18,7 @@ void func_800F72A0_ovl29(u8* obj) {
     }
 }
 
-void func_800F7310_ovl29(u8* obj) {
+void magma_fire_breath_drop_ovl29(u8* obj) {
     damage_player(obj);
     apply_object_motion(obj);
     animate_object(obj);

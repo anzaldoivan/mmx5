@@ -9,5 +9,5 @@ void func_8002D720(u8* arg0) {
     if (p != 0) {
         *p |= 0x80;
     }
-    clear_object_slot(arg0);
+    ZeroObjectState(arg0);
 }

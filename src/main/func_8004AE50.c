@@ -4,7 +4,7 @@
 extern void* D_8007722C[];
 
 void func_8004AE50(u8* obj) {
-    s8* g = (s8*)g_Player;
+    s8* g = (s8*)&g_Player;
     s32 flag;
     u8* p;
     s8 t;

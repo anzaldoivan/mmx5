@@ -28,12 +28,12 @@ extern void func_800392E4();
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
 
-extern void land_player(void);
+extern void player_enter_land(void);
 extern void player_set_animation_shooting(u8* arg0, s32 arg1);
 
 void func_80040F84(u8* obj) {
     if (obj[0x89] & 8) {
-        land_player();
+        player_enter_land();
         return;
     }
     apply_object_motion(obj);

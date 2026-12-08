@@ -12,14 +12,14 @@ extern void* D_800F3E74_ovl08[];
 void func_800F1B78_ovl08(u8* obj) {
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    if (g_Player[0xF7] == 0) {
+    if (g_Player.dark_hold_state == 0) {
         animate_object(obj);
         ((void (*)(u8*))D_800F3E74_ovl08[*(s8*)(obj + 5)])(obj);
     } else if (g_report_kind != 0) {
         play_sound(5, 0x14, 0);
     }
-    if (g_Player[0xF8] == 0) {
-        s16 g = *(s16*)(g_Player + 0xA);
+    if (g_Player.unkF8 == 0) {
+        s16 g = g_Player.x_pos.i.hi;
         s16 o = *(s16*)(obj + 0xA);
         if (((g - o) < 0 ? (o - g) : (g - o)) < 0x31) {
             func_8003240C(obj);

@@ -11,7 +11,7 @@ extern M2C_UNK D_800E8184;
 extern s8 D_800D1599;
 #define D_800D1599 (*(u8*)&D_800D1599)
 
-M2C_UNK SsSetSerialAttr(M2C_UNK, M2C_UNK, M2C_UNK);
+void SsSetSerialAttr(char s_num, char attr, char mode);
 void func_8001AF60(void) {
     s32 temp_v0;
     s32 var_s0;

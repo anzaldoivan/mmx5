@@ -27,8 +27,8 @@ void func_8004753C(u8* obj) {
     *(s16*)(obj + 0x42) = 0x7801;
     obj[0x16] = 0;
     *(u8**)(obj + 0x3C) = s + t;
-    obj[0x15] = g_Player[0x15];
-    func_80045D44(obj, g_Player, *(s8*)(obj + 1), t);
+    obj[0x15] = g_Player.facing;
+    func_80045D44(obj, (u8*)&g_Player, *(s8*)(obj + 1), t);
     one = 1;
     if (obj[0x15] == 0) {
         *(s32*)(obj + 0x20) = 0xFFFB0000;

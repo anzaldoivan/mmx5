@@ -45,13 +45,12 @@ void func_800EF6C8_ovl08(void* arg0) {
     set_animation(arg0, 8);
 }
 
-extern u8 g_player_dark_hold_state;
 s32 func_8004FC64(u8* a0);
 
 void func_800EF780_ovl08(u8* a0) {
     s32 state;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         animate_object();
         move_object(a0);
     }

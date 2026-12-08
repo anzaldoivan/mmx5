@@ -13,6 +13,6 @@ void func_800F4F54_ovl11(u8* obj) {
             obj[3] = 0;
         }
     } else {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

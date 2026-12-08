@@ -22,7 +22,7 @@ void func_800F85D0_ovl06(u8* obj) {
     set_animation(obj, 0x13);
     *(s32**)(obj + 0x50) = D_800FF1DC_ovl06.w;
     ((s32**)obj)[0x54 / 4] = D_800FF1E0_ovl06.w;
-    if (D_8009A0AA > D_800FF94C_ovl06 + 0x1260) {
+    if (g_Player.x_pos.i.hi > D_800FF94C_ovl06 + 0x1260) {
         i = 0;
         obj[0x15] = 0x40;
     } else {

@@ -18,7 +18,7 @@ void func_800FA458_ovl50(u8* arg0) {
             D_800FBC88_ovl50[0x36] = 0x22;
             D_800FBC88_ovl50[2] = 0;
         }
-        q = D_8009A1F8.u;
+        q = background_objects.u;
         *(s32*)(q + 0x5C) = 0;
         *(s32*)(q + 0x60) = 0x800000;
         q[0xA0] = 1;

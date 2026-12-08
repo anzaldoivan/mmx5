@@ -25,7 +25,7 @@ void func_800F3920_ovl06(u8* obj) {
             *(s32*)(child + 0x30) = *(s32*)(obj + 0x30);
             *(u8**)(child + 0x7C) = obj;
             child[2] = 0;
-            pl = g_Player;
+            pl = (u8*)&g_Player;
             ang = ratan2(*(s16*)(pl + 0xE) - *(s16*)(child + 0xE),
                          *(s16*)(pl + 0xA) - *(s16*)(child + 0xA));
             *(s32*)(child + 0x20) = rcos(ang);

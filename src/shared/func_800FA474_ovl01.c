@@ -63,7 +63,8 @@ void func_800FA564_ovl01(u8* obj) {
         obj[0x62] = 0;
         *(u8**)(obj + 0x54) = D_800FD5B4_ovl01;
         *(u8**)(obj + 0x50) = D_800FD5B0_ovl01;
-        v = D_800FDA98_ovl01[D_800FDA5C_ovl01.h[(D_8009A0AA - base) / 16]];
+        v = D_800FDA98_ovl01[D_800FDA5C_ovl01
+                                 .h[(g_Player.x_pos.i.hi - base) / 16]];
         obj[6] = 3;
         *(u16*)(obj + 0xA) = v;
     }

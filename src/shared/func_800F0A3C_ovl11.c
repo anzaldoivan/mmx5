@@ -12,7 +12,7 @@ void func_800F0A3C_ovl11(void* arg0) {
     s32 d;
 
     ((void (*)())animate_object)();
-    a = D_8009A0AA;
+    a = g_Player.x_pos.i.hi;
     b = M2C_FIELD(arg0, s16*, 0xA);
     d = a - b;
     if (d >= 0) {

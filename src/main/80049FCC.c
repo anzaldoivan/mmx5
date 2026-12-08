@@ -10,7 +10,7 @@ extern u8 D_8007B488[];
 extern s32 D_80077144[];
 
 void func_80049FCC(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* t;
     s32 off;
 
@@ -41,7 +41,7 @@ extern int func_80045D44();
 extern s32 D_80077144[];
 
 void func_8004A0D4(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
 
     if (*(s8*)(p + 0x8E) == 0) {
         set_animation(obj, 1);
@@ -67,14 +67,14 @@ void func_8004A184(u8* obj) {
     }
 }
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 void func_8004A1C0(u8* obj) {
     u8* p;
 
-    silence_sound(1, 0x18);
-    p = g_Player;
+    stop_sound(1, 0x18);
+    p = (u8*)&g_Player;
     p[0x98]--;
     p[0x99]--;
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

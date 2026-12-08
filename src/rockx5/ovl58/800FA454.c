@@ -6,11 +6,11 @@
 
 #include "shared/func_800FA454_ovl58.c"
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern void start_xa_bgm(s32, s32);
 
 void func_800FA4C8_ovl58(Actor50* a) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         start_xa_bgm(0x1B, 0x7F);
         a->step++;
     }
@@ -20,10 +20,10 @@ extern u8 D_800D1F3C;
 
 void func_800FA510_ovl58(UnkObj* arg0) {
     if (D_800D1F3C == 2) {
-        D_8009A1F8.t.unk57 = 1;
-        D_8009A1F8.t.unk5E = 0;
-        D_8009A1F8.t.unk62 = 0;
-        D_8009A1F8.t.unkA0 = 1;
+        background_objects.t.unk57 = 1;
+        background_objects.t.unk5E = 0;
+        background_objects.t.unk62 = 0;
+        background_objects.t.unkA0 = 1;
         arg0->unk4 = 0;
         arg0->unk1++;
     }
@@ -34,7 +34,7 @@ extern u8 D_800FBC00_ovl58[];
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800FA558_ovl58(UnkObj* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     p[0xA0] = 1;
     *(s32*)(p + 0x60) += 0x22222;
@@ -73,17 +73,17 @@ extern u8 D_80091C44;
 
 void func_800FA75C_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.t.pad0[3] = 0;
-        D_8009A1F8.t.unk5E = 0;
-        D_8009A1F8.t.unk62 = 0x100;
-        D_8009A1F8.t.unkA0 = 1;
+        background_objects.t.pad0[3] = 0;
+        background_objects.t.unk5E = 0;
+        background_objects.t.unk62 = 0x100;
+        background_objects.t.unkA0 = 1;
         arg0->unk4 = 0;
         arg0->unk1++;
     }
 }
 
 void func_800FA7A8_ovl58(UnkObj* arg0) {
-    D_8009A1F8_t* p = &D_8009A1F8.t;
+    D_8009A1F8_t* p = &background_objects.t;
 
     *(s32*)&p->pad60[0] += 0x40000;
     p->unkA0 = 1;
@@ -106,11 +106,11 @@ extern u8 D_800FB554_ovl58[];
 
 void func_800FA928_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.t.padA1[0xA] = 0;
-        D_8009A1F8.t.unk5E = 0;
-        D_8009A1F8.t.unk62 = 0x200;
+        background_objects.t.padA1[0xA] = 0;
+        background_objects.t.unk5E = 0;
+        background_objects.t.unk62 = 0x200;
         func_80028B18(1, 0x70, 0x230, D_800FB554_ovl58);
-        D_8009A1F8.t.unkA0 = 1;
+        background_objects.t.unkA0 = 1;
         arg0->unk4 = 0;
         open_message_box(0x62, 0xFF, 0);
         arg0->unk1++;
@@ -196,17 +196,17 @@ extern u8 D_80091C44;
 
 void func_800FAF74_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.t.unk57 = 1;
-        D_8009A1F8.t.unk5E = 0x140;
-        D_8009A1F8.t.unk62 = 0x400;
-        D_8009A1F8.t.unkA0 = 1;
+        background_objects.t.unk57 = 1;
+        background_objects.t.unk5E = 0x140;
+        background_objects.t.unk62 = 0x400;
+        background_objects.t.unkA0 = 1;
         arg0->unk4 = 0;
         arg0->unk1++;
     }
 }
 
 void func_800FAFC4_ovl58(UnkObj* arg0) {
-    D_8009A1F8_t* p = &D_8009A1F8.t;
+    D_8009A1F8_t* p = &background_objects.t;
 
     *(s32*)&p->pad58[4] -= 0x55555;
     p->unkA0 = 1;
@@ -224,17 +224,17 @@ extern u8 D_80091C44;
 
 void func_800FB050_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.t.pad0[3] = 1;
-        D_8009A1F8.t.unkA = 0;
-        D_8009A1F8.t.unkE = 0xE0;
-        D_8009A1F8.t.pad49[0x4C - 0x49] = 1;
-        D_8009A1F8.t.padA1[0xAB - 0xA1] = 0;
+        background_objects.t.pad0[3] = 1;
+        background_objects.t.unkA = 0;
+        background_objects.t.unkE = 0xE0;
+        background_objects.t.pad49[0x4C - 0x49] = 1;
+        background_objects.t.padA1[0xAB - 0xA1] = 0;
         arg0->unk1++;
     }
 }
 
 void func_800FB0A0_ovl58(UnkObj* arg0) {
-    D_8009A1F8_t* p = &D_8009A1F8.t;
+    D_8009A1F8_t* p = &background_objects.t;
 
     *(s32*)p->padC += 0x22222;
     p->pad49[0x4C - 0x49] = 1;
@@ -252,17 +252,17 @@ extern u8 D_80091C44;
 
 void func_800FB130_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.t.unk57 = 0;
-        D_8009A1F8.t.padA1[0xAB - 0xA1] = 1;
-        *(s16*)&D_8009A1F8.t.padA1[0xB2 - 0xA1] = 0;
-        D_8009A1F8.t.unkB6 = 0x500;
-        D_8009A1F8.t.unkF4 = 1;
+        background_objects.t.unk57 = 0;
+        background_objects.t.padA1[0xAB - 0xA1] = 1;
+        *(s16*)&background_objects.t.padA1[0xB2 - 0xA1] = 0;
+        background_objects.t.unkB6 = 0x500;
+        background_objects.t.unkF4 = 1;
         arg0->unk1++;
     }
 }
 
 void func_800FB180_ovl58(UnkObj* arg0) {
-    D_8009A1F8_t* p = &D_8009A1F8.t;
+    D_8009A1F8_t* p = &background_objects.t;
 
     *(s32*)&p->padA1[0xB0 - 0xA1] += 0x33333;
     p->unkF4 = 1;
@@ -280,11 +280,11 @@ extern u8 D_80091C44;
 
 void func_800FB210_ovl58(UnkObj* arg0) {
     if (D_80091C44 == 0) {
-        D_8009A1F8.t.pad0[3] = 0;
-        D_8009A1F8.t.unk57 = 1;
-        D_8009A1F8.t.unk5E = 0;
-        D_8009A1F8.t.unk62 = 0x560;
-        D_8009A1F8.t.unkA0 = 1;
+        background_objects.t.pad0[3] = 0;
+        background_objects.t.unk57 = 1;
+        background_objects.t.unk5E = 0;
+        background_objects.t.unk62 = 0x560;
+        background_objects.t.unkA0 = 1;
         arg0->unk1++;
     }
 }
@@ -301,11 +301,11 @@ void func_800FB260_ovl58(UnkObj* arg0) {
             D_8009A42E += 0x20;
         }
         if (D_80093E68 == 0x7C00) {
-            D_8009A1F8.t.pad0[3] = 0;
-            D_8009A1F8.t.unk57 = 1;
-            D_8009A1F8.t.unk5E = 0x200;
-            D_8009A1F8.t.unk62 = 0x100;
-            D_8009A1F8.t.unkA0 = 1;
+            background_objects.t.pad0[3] = 0;
+            background_objects.t.unk57 = 1;
+            background_objects.t.unk5E = 0x200;
+            background_objects.t.unk62 = 0x100;
+            background_objects.t.unkA0 = 1;
             arg0->unk1++;
             arg0->unk4 = 0;
         }
@@ -317,7 +317,7 @@ extern void func_8002C3CC(void*, void*, s32, s32, s32);
 extern u8 D_800FC040_ovl58[];
 
 void func_800FB304_ovl58(UnkObj* arg0) {
-    u8* p = D_8009A1F8.u;
+    u8* p = background_objects.u;
 
     p[0xAB] = 1;
     *(s16*)(p + 0xB2) = 0;

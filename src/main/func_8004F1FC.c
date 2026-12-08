@@ -36,12 +36,12 @@ void func_8004F1FC(u8* obj) {
     *(u8**)(obj + 0x3C) = v;
     if (i == 3) {
         *(s16*)(obj + 0x42) = func_80045E2C();
-        g = g_Player;
+        g = (u8*)&g_Player;
         if (*(s32*)(g + 0xFC) & 0x800) {
             *(s16*)(obj + 0x42) = 0x7844;
         }
     }
-    h = g_Player;
+    h = (u8*)&g_Player;
     obj[0x16] = 0;
     b = h[0x15];
     obj[0x5C] = 0;

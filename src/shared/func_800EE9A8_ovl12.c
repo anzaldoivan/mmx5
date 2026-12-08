@@ -9,7 +9,6 @@
 
 extern u8 D_80074EE0[];
 extern u8 D_80076100[];
-extern u8 g_player_no_damage;
 extern u8 D_800F1BC4_ovl12[];
 extern u8 D_800F1BC8_ovl12[];
 extern u8 D_800F1BCC_ovl12[];
@@ -79,7 +78,7 @@ void func_800EE9A8_ovl12(u8* o) {
         o[5] = 0;
         o[6] = 0;
         *(u16*)(o + 0x42) &= 0x7FFF;
-        g_player_no_damage = 1;
+        g_Player.no_damage = 1;
         func_8002D9EC(o, 100, 100);
         return;
     }
@@ -138,7 +137,6 @@ void func_800EEC38_ovl12(u8* arg0) {
     func_8002D9EC(arg0, 0x40, 0x40);
 }
 
-extern s8 g_player_character;
 extern u8 D_800F1F94_ovl12[][6];
 
 void func_800EED30_ovl12(u8* obj) {
@@ -147,7 +145,7 @@ void func_800EED30_ovl12(u8* obj) {
     r = random_byte() & 0xF;
     obj[0x87] = 0;
     if (((s8*)obj)[2] == 0) {
-        if (g_player_character == 0) {
+        if (g_Player.character == 0) {
             if (r < 6) {
                 obj[0x86] = 0;
             } else if (r < 12) {
@@ -165,7 +163,7 @@ void func_800EED30_ovl12(u8* obj) {
             }
         }
     } else {
-        if (g_player_character == 0) {
+        if (g_Player.character == 0) {
             if (r < 6) {
                 obj[0x86] = 5;
             } else if (r < 10) {
@@ -220,7 +218,7 @@ void func_800EEE5C_ovl12(ObjEE5C* obj) {
         if ((random_byte() & 3) == 0) {
             play_sound(2, 0x3D, obj);
             set_animation(obj, 8);
-            if (D_8009A0AA > obj->unkA) {
+            if (g_Player.x_pos.i.hi > obj->unkA) {
                 obj->unk15 = 0x40;
             } else {
                 obj->unk15 = 0;
@@ -247,7 +245,7 @@ void func_800EEFE0_ovl12(u8* obj) {
     s16 d;
 
     set_animation(obj, 6);
-    if (D_8009A0AA < 0xB8) {
+    if (g_Player.x_pos.i.hi < 0xB8) {
         d = 0x130 - *(u16*)(obj + 0xA);
         obj[0x15] = 0;
         if ((d < 0 ? -d : d) < 0x20) {

@@ -41,7 +41,7 @@ void func_800F6080_ovl06(u8* obj) {
     }
     damage_player(obj);
     if (is_off_screen(obj, 0x80, 0x80) == 0) {
-        func_8002D89C(obj, 0x10, 0x10);
+        is_on_screen(obj, 0x10, 0x10);
     } else {
         obj[4] = 2;
     }

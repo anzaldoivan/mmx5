@@ -12,6 +12,6 @@ void func_800F02C4_ovl11(u8* obj) {
     if (func_8002D800(obj) == 0) {
         func_8002D9EC(obj, 0x20, 0x20);
     } else {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

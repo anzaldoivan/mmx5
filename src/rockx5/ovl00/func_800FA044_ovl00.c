@@ -18,17 +18,17 @@ void func_800FA044_ovl00(u8* obj) {
                 obj[0x16] = 3;
                 start_pad_vibration(4);
             }
-            func_8002D89C(obj);
+            is_on_screen(obj);
             break;
         case 1:
             apply_object_motion(obj);
             obj[6]++;
             if ((s8)obj[6] < 0x1F || (obj[6] & 1)) {
-                func_8002D89C(obj);
+                is_on_screen(obj);
             }
             break;
         }
     } else {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

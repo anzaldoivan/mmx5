@@ -17,7 +17,7 @@ s32 func_800F9C5C_ovl00(u8* obj) {
         r = func_8004FC64(obj);
         goto inc;
     }
-    if (func_8002E274(obj, g_Player) == 0) {
+    if (func_8002E274(obj, (u8*)&g_Player) == 0) {
         if (obj[0x70] != 0) {
             r = ((s32(*)())func_8004FD24)(obj);
         inc:
@@ -33,7 +33,7 @@ s32 func_800F9C5C_ovl00(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F9D28_ovl00
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

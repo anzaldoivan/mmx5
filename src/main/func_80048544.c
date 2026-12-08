@@ -31,7 +31,7 @@ void func_80048544(u8* arg0) {
     t = *(s32*)(q + 0x38);
     *(u8**)(arg0 + 0x30) = D_8007B430;
     *(s16*)(arg0 + 0x40) = 0x520;
-    base = g_Player;
+    base = (u8*)&g_Player;
     *(s16*)(arg0 + 0x42) = 0x7801;
     arg0[0x16] = 0;
     *(u8**)(arg0 + 0x3C) = q + t;

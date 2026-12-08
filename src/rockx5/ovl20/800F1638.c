@@ -53,11 +53,11 @@ void func_800F16BC_ovl20(u8* a0) {
 #include "shared/func_800F0820_ovl24.c"
 #undef func_800F0820_ovl24
 
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern void func_800EE974_ovl20(void);
 
 void func_800F17B8_ovl20(u8* a0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         a0[0] = 0x13;
         a0[1] = 0;
         a0[2] = 0;

@@ -27,7 +27,7 @@ void func_80100068_ovl04(u8* p) {
 }
 
 #define animate_object func_8002C1C8
-#define move_object clear_object_slot
+#define move_object ZeroObjectState
 
 #define func_800EF574_ovl09 func_801000D8_ovl04
 #include "shared/func_800EF574_ovl09.c"

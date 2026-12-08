@@ -86,7 +86,7 @@ void func_800EEC98_ovl08(u8* o) {
             continue;
         }
         if (o[0x15] != 0) {
-            if (g_Player[0x15] == 0 && *(s32*)(o + 8) < *(s32*)(g_Player + 8) &&
+            if (g_Player.facing == 0 && *(s32*)(o + 8) < g_Player.x_pos.val &&
                 ((*(s16*)((u8*)p + 0xE) - *(s16*)(o + 0xE)) < 0
                      ? (*(s16*)(o + 0xE) - *(s16*)((u8*)p + 0xE))
                      : (*(s16*)((u8*)p + 0xE) - *(s16*)(o + 0xE))) < 0x18 &&
@@ -94,7 +94,7 @@ void func_800EEC98_ovl08(u8* o) {
                 o[0x80] |= 1;
             }
         } else {
-            if (g_Player[0x15] != 0 && *(s32*)(o + 8) > *(s32*)(g_Player + 8) &&
+            if (g_Player.facing != 0 && *(s32*)(o + 8) > g_Player.x_pos.val &&
                 ((*(s16*)((u8*)p + 0xE) - *(s16*)(o + 0xE)) < 0
                      ? (*(s16*)(o + 0xE) - *(s16*)((u8*)p + 0xE))
                      : (*(s16*)((u8*)p + 0xE) - *(s16*)(o + 0xE))) < 0x18 &&
@@ -220,7 +220,6 @@ extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
 extern void func_800EE9BC_ovl08(u8* a0);
 extern void func_800EEC98_ovl08(u8* a0);
-extern u8 g_player_dark_hold_state;
 extern u8 D_800F3B14_ovl08[];
 extern void* D_800F3B18_ovl08[];
 
@@ -228,7 +227,7 @@ void func_800EF100_ovl08(u8* a0) {
     s32 r;
     u8 f;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(a0 + 0x18) = *(s32*)(a0 + 0x8);
         *(s32*)(a0 + 0x1C) = *(s32*)(a0 + 0xC);
         /* the definition takes a pointer, this call passes none */

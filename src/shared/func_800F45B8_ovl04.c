@@ -4,8 +4,6 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern u8 D_8009A0B4;
-
 void func_800F45B8_ovl04(u8* obj) {
     u8* p;
     u8* q;
@@ -37,7 +35,7 @@ void func_800F45B8_ovl04(u8* obj) {
             *(s16*)(p + 0x42) = *(s16*)(obj + 0x42) & 0x7FFF;
             *(s16*)(p + 0xA) = *(s16*)(obj + 0xA) - 0x1E;
             *(s16*)(p + 0xE) = *(s16*)(obj + 0xE) - 0x18;
-            p[0x14] = D_8009A0B4;
+            p[0x14] = g_Player.bg_offset;
             *(u8**)(p + 0x50) = obj;
         }
     }

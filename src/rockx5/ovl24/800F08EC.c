@@ -4,10 +4,10 @@
 #include "shared/func_800F0820_ovl24.c"
 #undef func_800F0820_ovl24
 
-extern s8 D_8009A424;
+extern s8 g_fade_dir;
 
 void func_800F0920_ovl24(u8* arg0) {
-    if (D_8009A424 == 0) {
+    if (g_fade_dir == 0) {
         arg0[1] = 10;
         arg0[2] = 0;
     }

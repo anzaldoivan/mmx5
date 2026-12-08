@@ -5,12 +5,12 @@
 #include "mmx5/movement.h"
 
 #define func_800EF7C0_ovl29 func_800F0F28_ovl26
-#define func_800EF82C_ovl29 func_800F0F94_ovl26
+#define spike_marl_roll_update_ovl29 spike_marl_roll_update_ovl26
 #define func_800EF920_ovl29 func_800F1088_ovl26
 #define func_800EF9C8_ovl29 func_800F1130_ovl26
 #include "shared/func_800EF7C0_ovl29.c"
 #undef func_800EF7C0_ovl29
-#undef func_800EF82C_ovl29
+#undef spike_marl_roll_update_ovl29
 #undef func_800EF920_ovl29
 #undef func_800EF9C8_ovl29
 

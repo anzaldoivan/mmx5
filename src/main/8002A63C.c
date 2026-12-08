@@ -1,8 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern s8 g_player_character;
-
 void func_8002A63C(u8* p) {
     *(s32*)(p + 0x14) = *(s32*)(p + 0x8);
     *(s32*)(p + 0x18) = *(s32*)(p + 0xC);
@@ -13,7 +11,7 @@ void func_8002A63C(u8* p) {
     p[0x47] = 4;
     p[0x48] = 8;
     *(s16*)(p + 0x2C) = 0x60;
-    if (g_player_character == 0) {
+    if (g_Player.character == 0) {
         *(s16*)(p + 0x2E) = 0xAB;
     } else {
         *(s16*)(p + 0x2E) = 0xAA;
@@ -51,12 +49,12 @@ void func_8002A6C0(X4_BackgroundObj* arg0) {
 void func_8002A720(u8* arg0) {
     s16 delta;
 
-    delta = (D_8009A0AA - *(s16*)(arg0 + 0xA)) - *(s16*)(arg0 + 0x30);
+    delta = (g_Player.x_pos.i.hi - *(s16*)(arg0 + 0xA)) - *(s16*)(arg0 + 0x30);
     if (delta < 0) {
         *(s16*)(arg0 + 0xA) = delta + *(s16*)(arg0 + 0xA);
         return;
     }
-    delta = (D_8009A0AA - *(s16*)(arg0 + 0xA)) - *(s16*)(arg0 + 0x32);
+    delta = (g_Player.x_pos.i.hi - *(s16*)(arg0 + 0xA)) - *(s16*)(arg0 + 0x32);
     if (delta > 0) {
         *(s16*)(arg0 + 0xA) = delta + *(s16*)(arg0 + 0xA);
     }
@@ -86,17 +84,15 @@ void func_8002A770(X4_BackgroundObj* arg0) {
 
 /* Adapted from mmx6 @a8f96d1 src/SLUS_013.95/80026028.c, AGPL-3.0 (THIRD_PARTY.md). */
 
-extern s16 D_8009A0AE;
-
 void func_8002A7E0(X4_BackgroundObj* arg0) {
     s16 delta;
 
-    delta = (D_8009A0AE - arg0->y_pos.i.hi) - arg0->unk2C;
+    delta = (g_Player.y_pos.i.hi - arg0->y_pos.i.hi) - arg0->unk2C;
     if (delta < 0) {
         arg0->y_pos.i.hi = delta + arg0->y_pos.i.hi;
         return;
     }
-    delta = (D_8009A0AE - arg0->y_pos.i.hi) - arg0->unk2E;
+    delta = (g_Player.y_pos.i.hi - arg0->y_pos.i.hi) - arg0->unk2E;
     if (delta > 0) {
         arg0->y_pos.i.hi = delta + arg0->y_pos.i.hi;
     }

@@ -17,9 +17,9 @@ void func_800F0C44_ovl28(u8* arg0) {
     G[0x87] = 0;
     G[0x88] = 0;
     if (*(signed char*)(arg0 + 2) & 0x80) {
-        clear_object_slot();
+        ZeroObjectState();
     } else if (*(signed char*)(arg0 + 4) == 2) {
-        func_8002D760();
+        despawn_object();
     } else {
         func_8002D7A0();
     }

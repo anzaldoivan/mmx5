@@ -8,14 +8,14 @@ extern int func_8002DAA0();
 void func_800221B0(void) {
     s8* obj;
 
-    if ((s8)g_Player[0xCC] != 0) {
+    if (g_Player.unkCC != 0) {
         return;
     }
     for (D_1F800050 = g_projectiles.u; D_1F800050 < g_projectiles.u + 0x1380;
          D_1F800050 += 0x9C) {
         obj = (s8*)D_1F800050;
         if (obj[0] != 0) {
-            if ((s8)g_Player[0xCC] != 0 ||
+            if (g_Player.unkCC != 0 ||
                 ((s8)g_playthrough_state.u[0x13] != 0 && !(*(u8*)obj & 8))) {
                 if (obj[3] != 0) {
                     func_8002DAA0(obj);

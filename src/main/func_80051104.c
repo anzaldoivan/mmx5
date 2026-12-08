@@ -10,9 +10,9 @@ void func_80051104(u8* obj) {
     u8 st;
     s32 off;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (((s8*)g)[5] != 0x23) {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
         return;
     }
     st = obj[4];

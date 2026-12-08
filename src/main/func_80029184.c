@@ -12,34 +12,34 @@ void func_80029184(u8* o) {
 
     if (*(s16*)(o + 0x1C) < *(s16*)(o + 0xA)) {
         *(s16*)(o + 0xA) = *(u16*)(o + 0x1C);
-        if (g_stage.s == 5 && (s8)g_Player[0xD5] != 0) {
+        if (g_stage.s == 5 && (s8)g_Player.unkD5 != 0) {
             goto skip; // !FAKE: goto kept for the matching branch layout
         }
         lim = *(u16*)(o + 0x1C) + 0x140;
-        p1 = g_Player;
+        p1 = (u8*)&g_Player;
         if (*(s16*)(p1 + 0xA) + 8 >= lim) {
             *(s16*)(p1 + 0xA) = *(u16*)(o + 0x1C) + 0x138;
         }
     }
     if (*(s16*)(o + 0x1E) >= *(s16*)(o + 0xA)) {
         *(s16*)(o + 0xA) = *(u16*)(o + 0x1E);
-        if (g_stage.s == 5 && (s8)g_Player[0xD5] != 0) {
+        if (g_stage.s == 5 && (s8)g_Player.unkD5 != 0) {
             goto skip; // !FAKE: goto kept for the matching branch layout
         }
-        p2 = g_Player;
+        p2 = (u8*)&g_Player;
         if (*(s16*)(p2 + 0xA) - 8 < *(s16*)(o + 0x1E)) {
             *(s16*)(p2 + 0xA) = *(u16*)(o + 0x1E) + 8;
         }
     }
 skip:
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (*(s16*)(p + 0xE) < 0 && D_800D1C0F == 0) {
         *(s16*)(p + 0xE) = 0;
     }
     if (*(s16*)(o + 0x20) < *(s16*)(o + 0xE)) {
         *(s16*)(o + 0xE) = *(u16*)(o + 0x20);
         lim = *(u16*)(o + 0x20) + 0x100;
-        p4 = g_Player;
+        p4 = (u8*)&g_Player;
         if (*(s16*)(p4 + 0xE) - 8 >= lim) {
             u8 t = p4[0x5C];
             u8* q = g_playthrough_state.u;

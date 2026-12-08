@@ -17,11 +17,11 @@ extern u8 D_800F3B84_ovl08[];
 extern u8 D_800F3B88_ovl08[];
 extern u8 D_800F3D18_ovl08[];
 extern void func_80054440(u8* a0, s32 a1);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 
 void func_800EFC54_ovl08(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 st;
     s32 r;
     u8* q;
@@ -69,7 +69,7 @@ void func_800EFC54_ovl08(u8* obj) {
         }
         if (((s8*)obj)[4] != 2) {
             if (is_off_screen(obj, 0x60, 0x60) != 0) {
-                silence_sound(2, 0x51);
+                stop_sound(2, 0x51);
                 obj[4] = 4;
                 return;
             }
@@ -84,14 +84,14 @@ void func_800EFC54_ovl08(u8* obj) {
         *(s16*)(obj + 0x7C) = 0x20;
         *(s16*)(obj + 0x7E) = 6;
         obj[3] = 0;
-        silence_sound(2, 0x51);
+        stop_sound(2, 0x51);
         obj[4] = 2;
         return;
     }
     func_8002FB58(obj);
 }
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 
 void func_800EFE9C_ovl08(u8* obj) {
     u8 mode;
@@ -103,7 +103,7 @@ void func_800EFE9C_ovl08(u8* obj) {
     if (--*(s32*)(obj + 0x8C) == 0) {
         set_animation(obj, 3);
         *(s32*)(obj + 0x20) = 0;
-        silence_sound(2, 0x51);
+        stop_sound(2, 0x51);
         obj[5] = 5;
         obj[6] = 0;
         return;
@@ -117,7 +117,7 @@ void func_800EFE9C_ovl08(u8* obj) {
                     obj[0x92] = mode;
                     set_animation(obj, 3);
                     *(s32*)(obj + 0x20) = 0;
-                    silence_sound(2, 0x51);
+                    stop_sound(2, 0x51);
                     obj[5] = 5;
                     obj[6] = 0;
                     return;

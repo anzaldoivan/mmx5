@@ -10,12 +10,11 @@
 #undef func_800F3E90_ovl26
 
 extern u8* alloc_class3_slot(void);
-extern signed char g_player_action;
 
 void func_800FB9EC_ovl38(Obj3DD4* a) {
     u8* p;
 
-    if (g_player_action == 0x14) {
+    if (g_Player.action == 0x14) {
         p = alloc_class3_slot();
         if (p != 0) {
             p[0] = 1;

@@ -22,7 +22,7 @@ void func_800F88E0_ovl00(Obj88E0* obj) {
 }
 
 void func_800F8934_ovl00(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s32 y;
 
     if (*(s16*)(obj + 0xA) - *(s16*)(p + 0xA) < 0x50) {
@@ -46,7 +46,7 @@ void func_800F8934_ovl00(u8* obj) {
 
 void func_800F89EC_ovl00(u8* obj) {
     if (--*(s16*)(obj + 0x7C) == 0) {
-        if (*(s16*)(obj + 0xA) - D_8009A0AA < 0) {
+        if (*(s16*)(obj + 0xA) - g_Player.x_pos.i.hi < 0) {
             set_animation(obj, 3);
             obj[6] += 3;
         } else {

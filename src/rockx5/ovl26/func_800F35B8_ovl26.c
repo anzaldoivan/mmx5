@@ -1,10 +1,10 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/system.h"
 #include "mmx5/sound.h"
 #include "mmx5/graphics.h"
 
 extern u8 D_80076D80[];
-extern u8 D_8009A0B4;
 extern u8 D_800F9628_ovl26[];
 extern u8 D_800F9658_ovl26[];
 extern u8 D_800F965C_ovl26[];
@@ -16,7 +16,7 @@ void func_800F35B8_ovl26(u8* obj) {
     kind = *(s8*)(obj + 2);
     obj[4] = 1;
     obj[6] = 0;
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     if (kind < 16) {
         obj[0x16] = 5;
         obj[0x60] = 6;

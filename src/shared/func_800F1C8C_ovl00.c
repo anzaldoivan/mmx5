@@ -6,7 +6,6 @@
 
 extern void func_80054440(u8* a0, s32 a1);
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
-extern u8 g_player_dark_hold_state;
 extern void* D_800FAD10_ovl00[];
 extern u8 D_80074EE0[];
 extern u8 D_800FAA1C_ovl00[];
@@ -20,7 +19,7 @@ void func_800F1C8C_ovl00(u8* arg0) {
     u8 m;
     u8* t;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x8);
         *(s32*)(arg0 + 0x1C) = *(s32*)(arg0 + 0xC);
         animate_object(arg0);
@@ -71,14 +70,13 @@ test:
 }
 
 extern void func_800F2F40_ovl00(u8* a0);
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FAD34_ovl00[])(u8*);
 
 void func_800F1E5C_ovl00(u8* arg0) {
     s32 r;
     u8* p;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(arg0 + 0x18) = *(s32*)(arg0 + 0x8);
         *(s32*)(arg0 + 0x1C) = *(s32*)(arg0 + 0xC);
         D_800FAD34_ovl00[*(s8*)(arg0 + 5)](arg0);

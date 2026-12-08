@@ -3,7 +3,6 @@
 
 extern void func_8004D4F4(s32 a0, void* a1, u8* a2);
 extern void func_80054440(u8* a0, s32 a1);
-extern u8 g_player_dark_hold_state;
 extern u8 D_800FA83C_ovl09[];
 extern void* D_800FA854_ovl09[];
 
@@ -19,7 +18,7 @@ void func_800EF6B0_ovl09(u8* o) {
         func_80054440(o, 0x12);
         return;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         u8* c;
 
         ((void (*)(u8*))D_800FA854_ovl09[*(s8*)(o + 5)])(o);

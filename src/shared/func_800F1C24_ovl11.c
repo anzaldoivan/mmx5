@@ -34,5 +34,5 @@ void func_800F1C24_ovl11(void* arg0) {
         FX(arg0, u8, 0x4) = r;
     }
     FX(arg0, s8, 0x7) = random_byte() & 1;
-    func_8002D89C(arg0);
+    is_on_screen(arg0);
 }

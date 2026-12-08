@@ -2,12 +2,11 @@
 #include "mmx5/object.h"
 #include "mmx5/globals.h"
 
-extern signed char g_player_action;
 extern void (*D_800774E4[])(signed char*);
 
 void func_8004C73C(signed char* arg0) {
-    if (g_player_action != 0x3B && g_player_action != 0x11) {
-        clear_object_slot();
+    if (g_Player.action != 0x3B && g_Player.action != 0x11) {
+        ZeroObjectState();
     } else {
         D_800774E4[arg0[4]](arg0);
     }
@@ -19,7 +18,7 @@ extern void func_8004B49C(u8* obj, u8* g);
 extern void func_8004B8E4(u8* obj, u8* g);
 
 void func_8004C7A4(u8* obj) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
     s32 f;
 
     f = FX(g, s8, 0x5C) == 0;
@@ -47,7 +46,7 @@ void func_8004C7A4(u8* obj) {
         animate_object(obj);
         if (FX(obj, s8, 0x46) == 0) {
         kill: // !FAKE: label kept for the matching branch layout
-            clear_object_slot(obj);
+            ZeroObjectState(obj);
             return;
         }
     }

@@ -2,7 +2,6 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800FA4D8_ovl26[])(u8* obj);
 
 void func_800F7444_ovl26(u8* obj) {
@@ -11,7 +10,7 @@ void func_800F7444_ovl26(u8* obj) {
         obj[4] = 2;
         return;
     }
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         animate_object(obj);
         D_800FA4D8_ovl26[(signed char)obj[5]](obj);
     }
@@ -20,7 +19,7 @@ void func_800F7444_ovl26(u8* obj) {
 }
 
 #define D_800EEBA0_ovl00 func_800F74D8_ovl26
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

@@ -3,8 +3,7 @@
 
 #include "types.h"
 
-extern u8 g_Player[];
-extern s16 D_8009A0AA;
+extern PlayerObj g_Player;
 extern union {
     u8 u[0xFC];
     s16 h[0x7E];
@@ -24,13 +23,10 @@ extern union {
     D_8009A1F8_AD10_t tAD10;
     D_8009A1F8_B0_t tB0;
     Bg800F3EA0 bg3EA0;
-} D_8009A1F8;
+} background_objects;
 extern u8 D_8009A420[];
 extern u16 g_pad1_buttons[];
-extern union {
-    u8 u[0x1BC];
-    s8 s[0x1BC];
-} g_playthrough_state;
+extern PlaythroughState g_playthrough_state;
 extern s8 D_800D1C28[];
 extern s8 g_boss_bar_size;
 extern u8 D_800E81D8[];
@@ -45,10 +41,6 @@ extern union {
     s8 s[9][3];
 } D_800770E8;
 extern u16 D_80093E68;
-extern union {
-    u8 u;
-    s8 s;
-} g_player_hp;
 extern union {
     u16 u;
     s16 s;
@@ -167,7 +159,7 @@ void start_player_event();
 void func_8002FB58();
 s32 damage_player();
 struct Obj8002CC08* func_8002D1A4();
-void func_8002D89C();
+void is_on_screen();
 void func_8002F8FC();
 s32 func_80031DD0();
 void func_8002C50C();
@@ -186,7 +178,7 @@ void func_8002BBF8();
 void func_8002C218();
 void load_palette();
 void func_8002D720();
-void func_8002D760();
+void despawn_object();
 s32 func_8003049C();
 s32 func_80033024();
 s32 player_check_script();
@@ -196,7 +188,7 @@ void player_update_animation_shooting();
 s32 func_80040B6C();
 s32 func_80043B88();
 void func_8004F5CC();
-void func_80052BA0();
+void ready_line_move();
 void player_hover_set_direction();
 
 #endif

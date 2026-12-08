@@ -9,20 +9,19 @@ void func_800F26EC_ovl11(u8* arg0) {
         if (((s8*)arg0)[4] == 4) {
             func_8002D7A0(arg0);
         } else {
-            func_8002D760(arg0);
+            despawn_object(arg0);
         }
     } else if (((s8*)arg0)[2] == 9) {
         if (((s8*)arg0)[4] == 4) {
             func_8002D7A0(arg0);
         } else {
-            func_8002D760(arg0);
+            despawn_object(arg0);
         }
     } else {
         func_8002D720(arg0);
     }
 }
 
-extern s32 D_8009A0A8;
 extern s16 D_800F9974_ovl11[];
 
 void func_800F2780_ovl11(u8* arg0) {
@@ -33,7 +32,7 @@ void func_800F2780_ovl11(u8* arg0) {
     u8 n;
 
     if (((s8*)arg0)[6] == 0) {
-        d = D_8009A0AA;
+        d = g_Player.x_pos.i.hi;
         tbl = D_800F9974_ovl11;
         idx = ((s8*)arg0)[2] - 6;
         if (d - *(s16*)(arg0 + 0xA) >= tbl[idx]) {
@@ -48,7 +47,7 @@ void func_800F2780_ovl11(u8* arg0) {
             arg0[5] = 2;
             arg0[6] = 0;
             arg0[0x7A] = 0;
-            if (D_8009A0A8 < *(s32*)(arg0 + 8)) {
+            if (g_Player.x_pos.val < *(s32*)(arg0 + 8)) {
                 arg0[0x15] = 0;
                 return;
             }

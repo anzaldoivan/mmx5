@@ -14,7 +14,7 @@ void func_8004E848(u8* a0) {
             *(s16*)(a0 + 0x42) = 0x7800;
         }
     }
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }
 
 extern u8 D_800D1599;
@@ -25,7 +25,7 @@ void func_8004E8C0(u8* obj) {
         obj[0x47] = v ? 10 : 11;
         obj[0x54] = D_800D1599;
     }
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 extern u8 D_8006FADD;
@@ -33,14 +33,14 @@ extern u8 D_8006FADD;
 void func_8004E914(u8* obj) {
     u8 v = D_8006FADD;
     obj[0x47] = v ? 9 : 7;
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 extern u8 D_8006FADC;
 
 void func_8004E948(u8* obj) {
     obj[0x47] = D_8006FADC + 6;
-    func_8002D89C(obj);
+    is_on_screen(obj);
 }
 
 extern u8 D_800D1F2B;
@@ -51,5 +51,5 @@ void func_8004E974(u8* a0) {
     } else {
         a0[0x47] = (s8)D_800D1F2B % 10 + 12;
     }
-    func_8002D89C(a0);
+    is_on_screen(a0);
 }

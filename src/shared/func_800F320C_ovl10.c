@@ -3,7 +3,6 @@
 #include "mmx5/globals.h"
 
 extern void (*D_800FBE2C_ovl10[])(u8*);
-extern u8 g_player_no_damage;
 extern u8 D_80074EE0[];
 extern u8 D_80076060[];
 
@@ -44,7 +43,7 @@ void func_800F320C_ovl10(u8* a0) {
                 a0[5] = 6;
                 a0[6] = 0;
             } else {
-                g_player_no_damage = 1;
+                g_Player.no_damage = 1;
                 a0[4] = 2;
                 a0[5] = 0;
                 return;
@@ -97,7 +96,7 @@ void func_800F320C_ovl10(u8* a0) {
         }
         if (a0[0x86] != 0 && ((s8*)a0)[5] == 6) {
             *(s32*)(*(u8**)(a0 + 0x80) + 0x94) = 0;
-            clear_object_slot(a0);
+            ZeroObjectState(a0);
         }
     } else if (a0[0x8F] != 0) {
         if (!(a0[0x8F] & 1)) {

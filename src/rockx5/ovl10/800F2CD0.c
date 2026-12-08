@@ -46,13 +46,13 @@ void func_800F2D3C_ovl10(u8* obj) {
         *(u8**)(obj + 0x50) = 0;
         *(u8**)(obj + 0x54) = 0;
         obj[6] = 0;
-        p = g_Player;
+        p = (u8*)&g_Player;
         if (*(s8*)(p + 2) == 0) {
             set_animation(obj, 6);
         } else {
             set_animation(obj, 7);
         }
-        q = g_Player;
+        q = (u8*)&g_Player;
         *(u16*)(obj + 0xA) = *(u16*)(q + 0xA);
     }
 }

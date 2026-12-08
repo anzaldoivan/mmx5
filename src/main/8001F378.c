@@ -89,9 +89,9 @@ void enter_title_options(u8* arg0) {
         }
     }
     *(u16*)(arg0 + 8) = p[1];
-    D_8009A1F8.u[3] = 0;
-    D_8009A1F8.u[0x57] = 0;
-    D_8009A1F8.u[0xAB] = 0;
+    background_objects.u[3] = 0;
+    background_objects.u[0x57] = 0;
+    background_objects.u[0xAB] = 0;
     LoadImage(&D_80071040, D_801F3000 + D_801F3004);
     start_fade_in(8);
     arg0[1] = arg0[1] + 1;

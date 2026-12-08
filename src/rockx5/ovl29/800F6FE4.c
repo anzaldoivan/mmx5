@@ -26,7 +26,7 @@ void func_800F6FE4_ovl29(u8* obj) {
         set_animation(obj, 0x1E);
         *(u8**)(obj + 0x54) = D_800FA4DC_ovl29;
         r = random_byte() & 0x1F;
-        g = D_8009A1F8.u;
+        g = background_objects.u;
         idx = obj[7];
         *(s16*)(obj + 0xA) = *(u16*)(g + 0xA) + D_800FA504_ovl29[idx] + r;
         *(s16*)(obj + 0xE) = *(u16*)(g + 0xE) - 0x20;
@@ -71,7 +71,7 @@ void func_800F70E0_ovl29(u8* arg0) {
     }
 }
 
-void func_800F71C0_ovl29(u8* obj) {
+void magma_fire_pillar_repeat_ovl29(u8* obj) {
     animate_object(obj);
     if (*(s8*)(obj + 0x46) == 0) {
         func_8002D9EC(obj, 0x30, 0x30);

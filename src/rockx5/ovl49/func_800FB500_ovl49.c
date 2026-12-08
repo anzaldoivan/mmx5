@@ -18,7 +18,7 @@ void func_800FB500_ovl49(u8* arg) {
         D_8009A42C = 0;
         D_800D50DC = 0;
         func_8002C1C8();
-        b = &D_8009A1F8.t5C;
+        b = &background_objects.t5C;
         do { // !FAKE: fence spaces the constant 1 from the next hi
             one = 1;
         } while (0);

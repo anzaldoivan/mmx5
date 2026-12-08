@@ -3,7 +3,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern void func_800F1148_ovl11(u8* obj);
+extern void fortress_cannon_fire_double_shot_ovl11(u8* obj);
 extern void func_800F0F78_ovl11(u8* obj);
 
 void func_800F0AE0_ovl11(u8* obj) {
@@ -16,7 +16,7 @@ void func_800F0AE0_ovl11(u8* obj) {
     if (*(s8*)(obj + 2) == 0) {
         if (*(s32*)(obj + 0x84) == 2 && g_playthrough_state.s[0x44] == 0) {
             play_sound(2, 0x2F, obj);
-            func_800F1148_ovl11(obj);
+            fortress_cannon_fire_double_shot_ovl11(obj);
         } else {
             play_sound(2, 0x2F, obj);
             func_800F0F78_ovl11(obj);

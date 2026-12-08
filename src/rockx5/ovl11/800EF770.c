@@ -102,7 +102,7 @@ void func_800EF9F8_ovl11(u8* o) {
             o[0x1F] = 1;
         }
     }
-    b = D_8009A1F8.u;
+    b = background_objects.u;
     *(s16*)(o + 0xA) = *(u16*)(b + 0xA) + 0xA0;
     *(s16*)(o + 0xE) = *(u16*)(b + 0xE) + 0x80;
     p[6] = o[0x1A] - 1;
@@ -121,7 +121,7 @@ void func_800EF9F8_ovl11(u8* o) {
 }
 
 #define D_800EEBA0_ovl00 func_800EFB14_ovl11
-#define func_8002D720 clear_object_slot
+#define func_8002D720 ZeroObjectState
 #include "shared/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern void func_800FA004_ovl44(u8* arg0);
-extern signed char D_8009A424;
+extern signed char g_fade_dir;
 extern u8 D_800D1F3C;
 
 void func_800FA180_ovl44(u8* arg0) {
@@ -13,11 +13,11 @@ void func_800FA180_ovl44(u8* arg0) {
     s32 c;
     s32 d;
 
-    if (D_800D1F3C == 0 && D_8009A424 == 0) {
+    if (D_800D1F3C == 0 && g_fade_dir == 0) {
         func_8001E668();
-        D_8009A1F8.u[3] = 0;
-        D_8009A1F8.u[0x57] = 0;
-        D_8009A1F8.u[0xAB] = 0;
+        background_objects.u[3] = 0;
+        background_objects.u[0x57] = 0;
+        background_objects.u[0xAB] = 0;
         func_8002C50C();
         i = 15;
         p = arg0 + 0x35;

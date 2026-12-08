@@ -10,7 +10,7 @@ void func_800F01E8_ovl07(u8* obj) {
     u8* g;
     u8* h;
 
-    e = D_8009A1F8.u;
+    e = background_objects.u;
     d = *(u16*)(obj + 0xA) - *(u16*)(e + *(s8*)(obj + 0x14) * 0x54 + 0xA);
     flags = obj[0x70] | obj[0x71];
     if (obj[0x15] == 0) {
@@ -22,7 +22,7 @@ void func_800F01E8_ovl07(u8* obj) {
     if (x <= 0 && !(flags & 1)) {
         *(u16*)(obj + 0xA) = *(u16*)(obj + 0xA) + (x < 0 ? -x : x);
     } else if (x < -8) {
-        g = g_Player;
+        g = (u8*)&g_Player;
         h = g_playthrough_state.u;
         t = g[0x5C];
         *(s8*)(g + 0x5C) = -0x80;

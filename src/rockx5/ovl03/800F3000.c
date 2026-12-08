@@ -7,7 +7,6 @@ extern void func_800326BC(u8* a0);
 extern s32 func_80032F70(u8* a0);
 extern u8 D_800767E0[];
 extern u8 D_80076BA0[];
-extern u8 D_8009A198;
 
 void func_800F3000_ovl03(u8* obj) {
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
@@ -28,7 +27,7 @@ void func_800F3000_ovl03(u8* obj) {
         }
     }
     ((void (*)())func_80033024)(obj);
-    if (D_8009A198 == 0) {
+    if (g_Player.unkF8 == 0) {
         func_8003240C(obj);
     }
     func_800326BC(obj);

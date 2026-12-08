@@ -11,7 +11,7 @@ void func_800F244C_ovl03(u8* p) {
     s32 d;
 
     n = (random_byte() & 7) << 4;
-    y = D_8009A0AA;
+    y = g_Player.x_pos.i.hi;
     x = *(s16*)(p + 0xA);
     d = y - x;
     if ((d >= 0) ? (d <= n) : (x - y <= n)) {

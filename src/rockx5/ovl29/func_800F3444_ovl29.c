@@ -7,7 +7,6 @@ extern s16 D_800FA64A_ovl29;
 extern s16 D_800FA64C_ovl29;
 extern s16 D_800FA64E_ovl29;
 extern s16 D_800FA650_ovl29;
-extern u8 D_8009A0B4;
 extern u8 D_800FA244_ovl29[];
 extern u8 D_800F9894_ovl29[];
 extern u8 D_80075A20[];
@@ -25,7 +24,7 @@ void func_800F3444_ovl29(ObjF3444* obj) {
     D_800FA64C_ovl29 = 0xC90;
     D_800FA64E_ovl29 = 0x280;
     D_800FA650_ovl29 = 0x260;
-    b = D_8009A0B4;
+    b = g_Player.bg_offset;
     obj->unk30 = D_800FA244_ovl29;
     obj->unk16 = 5;
     obj->unk50 = D_800F9894_ovl29;

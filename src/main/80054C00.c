@@ -6,7 +6,7 @@
 extern s32 func_8003240C(u8* a0);
 extern void func_80054F90(u8* a0);
 extern s32 func_800549E8(u8* a0);
-extern void func_8002CF70(void);
+extern void reset_main_and_shots(void);
 extern s8 D_800D1C1C;
 extern s8 g_checkpoint;
 extern s8 D_800D1C26;
@@ -28,7 +28,7 @@ void func_80054C00(u8* a0, s32 a1, u8* a2) {
         return;
     }
     if (*(s32*)(a0 + 0x7C) == 0) {
-        func_8002CF70();
+        reset_main_and_shots();
         D_800D1C1C = 1;
     }
     if (((s8*)a0)[2] == 1) {
@@ -39,11 +39,11 @@ void func_80054C00(u8* a0, s32 a1, u8* a2) {
         D_800D1C26 = 1;
     }
     if (((s8*)a0)[2] == 6) {
-        u8* q = D_8009A1F8.u;
+        u8* q = background_objects.u;
         g_checkpoint = 2;
         *(s16*)(q + 0x2A) = 0x4B0;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     *(u16*)(p + 0x34) &= 0xF;
     a0[5] = 1;
 }
@@ -55,7 +55,7 @@ void func_80054D24(u8* a0, u8* a1, u8* a2) {
         a1[0x10] = 1;
         a1[0x12] = 1;
         play_sound(0, 0x10, a0);
-        p = D_8009A1F8.u;
+        p = background_objects.u;
         *(s32*)(a2 + 0x68) = 0;
         a0[5] = 2;
         *(s32*)(a0 + 0x80) = *(s8*)(p + 0x47);
@@ -74,10 +74,10 @@ void func_80054D9C(u8* obj, s32 arg1, u8* other) {
 
     *(s32*)(other + 8) += *(s32*)(obj + 0x84);
     if (*(s8*)(obj + 2) == 1) {
-        u8* q = D_8009A1F8.u;
+        u8* q = background_objects.u;
         *(u16*)(q + 0x94) -= 4;
     }
-    p = D_8009A1F8.u;
+    p = background_objects.u;
     if (*(s16*)(p + 0xA) == *(s16*)(p + 0x26)) {
         other[0xD4] = 0;
         func_8003CD08(other);
@@ -91,7 +91,7 @@ void func_80054D9C(u8* obj, s32 arg1, u8* other) {
             D_800D1C28_as_u8 = 1;
         }
         {
-            u8* r = D_8009A1F8.u;
+            u8* r = background_objects.u;
             r[0x47] = obj[0x80];
         }
     }
@@ -126,7 +126,7 @@ void func_80054E84(u8* obj) {
         } else if (kind == 8) {
             g_report_kind = 1;
         }
-        p = g_Player;
+        p = (u8*)&g_Player;
         if (((s8*)p)[0xD0] == 0 && ((s8*)p)[0xD4] == 0) {
             D_800D1C1C = 0;
         }

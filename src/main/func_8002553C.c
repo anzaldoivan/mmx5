@@ -25,8 +25,8 @@ void func_8002553C(u8* a0) {
             x = *(s16*)(a0 + 0xA);
             y = *(s16*)(a0 + 0xE);
         } else {
-            x = *(s16*)(a0 + 0xA) - D_8009A1F8.bg[idx].x_pos.i.hi;
-            y = *(s16*)(a0 + 0xE) - D_8009A1F8.bg[idx].y_pos.i.hi;
+            x = *(s16*)(a0 + 0xA) - background_objects.bg[idx].x_pos.i.hi;
+            y = *(s16*)(a0 + 0xE) - background_objects.bg[idx].y_pos.i.hi;
         }
         tpage = D_1F800104;
         poly = D_1F800100;

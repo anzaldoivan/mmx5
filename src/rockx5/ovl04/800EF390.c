@@ -10,7 +10,7 @@ extern u8 D_80100DBC_ovl04[];
 extern s16 D_80102FD4_ovl04;
 
 void func_800EF390_ovl04(u8* obj) {
-    u8* g = D_8009A1F8.u;
+    u8* g = background_objects.u;
     u8* p;
     s32 t;
 
@@ -26,7 +26,7 @@ void func_800EF390_ovl04(u8* obj) {
             p[2] = 0x10;
         }
         D_800D1C26 = 0;
-        func_8003B65C(g_Player);
+        func_8003B65C((u8*)&g_Player);
         obj[6]++;
     }
     if (++obj[0x1C] >= 0x18) {
@@ -50,16 +50,16 @@ void func_800EF4B8_ovl04(u8* arg0) {
     u8* o;
 
     func_800F02CC_ovl04();
-    p = g_Player;
+    p = (u8*)&g_Player;
     flag = 0;
     if (*(s8*)(p + 0xF3) == 0 || (u32)(p[0xFA] - 2) >= 2) {
         flag = 1;
     }
     if (flag != 0) {
-        o = D_8009A1F8.u;
+        o = background_objects.u;
         *(s32*)(o + 0xC) -= 0x4000;
     }
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     v = *(s16*)(q + 0xE);
     if (v <= 0) {
         *(s16*)(q + 0x2A) = v;

@@ -24,7 +24,7 @@ void func_800F237C_ovl29(u8* obj) {
             p[0x14] = obj[0x14];
             *(s32*)(p + 0x8) = *(s32*)(obj + 0x8);
             *(s32*)(p + 0xC) = *(s32*)(obj + 0xC);
-            set_velocity_from_angle(obj, func_8002E024(obj, g_Player));
+            set_velocity_from_angle(obj, func_8002E024(obj, (u8*)&g_Player));
             if ((obj[0x15] == 0 && *(s32*)(obj + 0x20) < 0) ||
                 (obj[0x15] != 0 && *(s32*)(obj + 0x20) > 0)) {
                 *(s32*)(p + 0x20) = *(s32*)(obj + 0x20);

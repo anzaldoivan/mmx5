@@ -8,9 +8,9 @@ void func_800F17EC_ovl26(Obj17EC* arg0) {
     s32 d;
 
     move_object(arg0);
-    if ((((d = D_8009A0AA - arg0->unkA) >= 0)
+    if ((((d = g_Player.x_pos.i.hi - arg0->unkA) >= 0)
              ? (d < 5)
-             : ((arg0->unkA - D_8009A0AA) < 5)) ||
+             : ((arg0->unkA - g_Player.x_pos.i.hi) < 5)) ||
         !((((d = *(s16*)(D_1F80004C.bytes + 0x82) - arg0->unkA) >= 0)
                ? (d < 0xA0)
                : ((arg0->unkA - *(s16*)(D_1F80004C.bytes + 0x82)) < 0xA0)))) {

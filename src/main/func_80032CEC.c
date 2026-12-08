@@ -20,9 +20,9 @@ void func_80032CEC() {
         dy = o->unk18.i.hi + o->y_pos.i.hi;
     } else {
         dx = o->unk14.i.hi + o->x_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].x_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].x_pos.i.hi;
         dy = o->unk18.i.hi + o->y_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].y_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].y_pos.i.hi;
     }
     if ((u16)dx < 320 && (u16)dy < 240) {
         BG_S8(o, 0x03) = 1;
@@ -33,9 +33,9 @@ void func_80032CEC() {
         dy = BG_S16(o, 0x22) + o->y_pos.i.hi;
     } else {
         dx = BG_S16(o, 0x1E) + o->x_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].x_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].x_pos.i.hi;
         dy = BG_S16(o, 0x22) + o->y_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].y_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].y_pos.i.hi;
     }
     if ((u16)dx < 320 && (u16)dy < 240) {
         BG_S8(o, 0x03) = 1;
@@ -46,9 +46,9 @@ void func_80032CEC() {
         dy = BG_S16(o, 0x2A) + o->y_pos.i.hi;
     } else {
         dx = BG_S16(o, 0x26) + o->x_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].x_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].x_pos.i.hi;
         dy = BG_S16(o, 0x2A) + o->y_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].y_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].y_pos.i.hi;
     }
     if ((u16)dx < 320 && (u16)dy < 240) {
         BG_S8(o, 0x03) = 1;
@@ -59,9 +59,9 @@ void func_80032CEC() {
         dy = BG_S16(o, 0x32) + o->y_pos.i.hi;
     } else {
         dx = BG_S16(o, 0x2E) + o->x_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].x_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].x_pos.i.hi;
         dy = BG_S16(o, 0x32) + o->y_pos.i.hi -
-             D_8009A1F8.bg[BG_S8(o, 0x37)].y_pos.i.hi;
+             background_objects.bg[BG_S8(o, 0x37)].y_pos.i.hi;
     }
     if ((u16)dx < 320 && (u16)dy < 240) {
         BG_S8(o, 0x03) = 1;

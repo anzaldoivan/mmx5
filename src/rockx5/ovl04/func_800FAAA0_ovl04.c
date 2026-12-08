@@ -22,7 +22,7 @@ void func_800FAAA0_ovl04(u8* o) {
         func_800FA83C_ovl04();
         func_800FA350_ovl04(o);
         if (*(u16*)(g_playthrough_state.u + 0x28) == 0) {
-            g = D_8009A1F8.u;
+            g = background_objects.u;
             y = *(s16*)(g + 0xA);
             if (y < 0x620) {
                 if (o[0x8D] == 0 || --o[0x8D] == 0) {
@@ -43,7 +43,7 @@ void func_800FAAA0_ovl04(u8* o) {
         ((s32(*)())start_player_event)(0x14, 0);
         o[5]++;
     }
-    h = D_8009A1F8.u;
+    h = background_objects.u;
     t = *(s16*)(o + 0x86);
     *(s16*)(o + 0xA) = *(u16*)(h + 0xA) + t;
     if (((s8*)g_playthrough_state.u)[0x2B] == 2) {
@@ -56,7 +56,7 @@ void func_800FAAA0_ovl04(u8* o) {
         v = *(u16*)(h + 0xE) + 0x78;
     }
     *(s16*)(o + 0xE) = v;
-    k = D_8009A1F8.u;
+    k = background_objects.u;
     if (*(u16*)(k + 0x34) & 0x10) {
         update_screen_shake_x(k);
     }

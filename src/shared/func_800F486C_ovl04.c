@@ -6,7 +6,6 @@
 #include "mmx5/graphics.h"
 
 extern s32 func_8002DFB0(void);
-extern s16 D_8009A0AE;
 
 void func_800F486C_ovl04(u8* obj) {
     u8* p;
@@ -36,7 +35,7 @@ void func_800F486C_ovl04(u8* obj) {
         }
         if ((*(u16*)(obj + 0x7E) & 0x1F) == 0 && *(s16*)(obj + 0x7E) < 0x230) {
             set_animation(obj, 0x17);
-            base = g_Player;
+            base = (u8*)&g_Player;
             for (i = 0; i < 6; i++) {
                 p = func_8002D27C();
                 if (p != 0) {
@@ -78,7 +77,7 @@ void func_800F486C_ovl04(u8* obj) {
             q[0x15] = obj[0x15];
             *(u8**)(q + 0x7C) = obj;
         }
-        base = g_Player;
+        base = (u8*)&g_Player;
         for (i = 0; i < 3; i++) {
             p = func_8002D27C();
             if (p != 0) {
@@ -108,9 +107,9 @@ void func_800F486C_ovl04(u8* obj) {
     }
     t = *(s16*)(obj + 0x94);
     if (t == *(s16*)(obj + 0xE)) {
-        if (D_8009A0AE < t) {
+        if (g_Player.y_pos.i.hi < t) {
             *(s16*)(obj + 0x94) = *(s16*)(obj + 0xE) - 0x20;
-        } else if (t < D_8009A0AE) {
+        } else if (t < g_Player.y_pos.i.hi) {
             *(s16*)(obj + 0x94) = *(s16*)(obj + 0xE) + 0x20;
         }
         g = (s32)g_playthrough_state

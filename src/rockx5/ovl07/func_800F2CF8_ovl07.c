@@ -14,7 +14,7 @@ void func_800F2CF8_ovl07(u8* a0) {
     D_8010108C_ovl07[((s8*)a0)[6]](a0);
     func_80033024(a0);
     func_800326BC(a0);
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (g[0xF8] == 0) {
         gx = *(s16*)(g + 0xA);
         x = *(s16*)(a0 + 0xA);

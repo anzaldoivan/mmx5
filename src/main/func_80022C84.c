@@ -8,7 +8,7 @@ void func_80022C84(u8* arg0) {
     u8* p;
 
     if (D_800D1D0D == 0) {
-        p = g_Player;
+        p = (u8*)&g_Player;
         arg0[0x47] = p[0x47];
         arg0[0x15] = p[0x15];
         *(s32*)(arg0 + 0x38) = *(s32*)(p + 0x38);

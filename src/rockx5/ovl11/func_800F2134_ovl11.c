@@ -3,7 +3,6 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern u8 g_player_dark_hold_state;
 extern void (*D_800F9B34_ovl11[])(u8*);
 extern u8 D_800F996C_ovl11[];
 extern void func_800F2FF0_ovl11(u8* obj);
@@ -18,7 +17,7 @@ void func_800F2134_ovl11(u8* obj) {
     u8 t;
     s32 r;
 
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);
         *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
         v = D_1F80004C.bytes[0x85];
@@ -53,7 +52,7 @@ void func_800F2134_ovl11(u8* obj) {
     } else {
         if (is_off_screen(obj, 0x70, 0) == 0) {
         hit:
-            func_8002D89C(obj);
+            is_on_screen(obj);
             return;
         }
         r = 4;

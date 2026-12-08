@@ -20,7 +20,7 @@ void func_800F6A34_ovl04(u8* obj) {
     s32 target;
 
     animate_object(obj);
-    plr = g_Player;
+    plr = (u8*)&g_Player;
     if (*(s16*)(plr + 0xA) < *(s16*)(obj + 0xA)) {
         target = *(s16*)(plr + 0xE) - 8;
         if (*(s16*)(obj + 0xE) < target) {

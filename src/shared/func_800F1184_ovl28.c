@@ -28,7 +28,7 @@ void func_800F1184_ovl28(Obj4FE0* s) {
 extern void set_velocity_from_angle();
 
 #define G D_1F80004C.bytes
-void func_800F1224_ovl28(u8* arg0) {
+void sentry_drone_spread_fire_ovl28(u8* arg0) {
     u8* p;
 
     if (*(s8*)(arg0 + 0x45) != 0) {
@@ -60,7 +60,7 @@ void func_800F1224_ovl28(u8* arg0) {
 
 void func_800F0B70_ovl28();
 
-void func_800F1344_ovl28(Obj* arg0) {
+void sentry_drone_spread_repeat_ovl28(Obj* arg0) {
     if (D_1F80004C.scr1344->unk82 < 9) {
         func_800F0B70_ovl28();
         arg0->step -= 2;

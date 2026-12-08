@@ -12,6 +12,6 @@ void func_800EF2C8_ovl05(Ent2* e) {
         SCR->unk85--;
         return;
     }
-    SCR->unk86 = func_8002E024(e, g_Player);
+    SCR->unk86 = func_8002E024(e, (u8*)&g_Player);
     set_animation(e, D_800F4EC0_ovl05[e->unk2][SCR->unk86]);
 }

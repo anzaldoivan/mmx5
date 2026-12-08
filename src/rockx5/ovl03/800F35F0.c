@@ -28,7 +28,7 @@ extern s16 D_800FA250_ovl03;
 extern s16 D_800FA252_ovl03;
 
 void func_800F5814_ovl03(u8* obj) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8* q;
     s16 a;
 
@@ -37,7 +37,7 @@ void func_800F5814_ovl03(u8* obj) {
     } else {
         D_800FA250_ovl03 = *(s16*)(p + 0xA) - 0x40;
     }
-    q = g_Player;
+    q = (u8*)&g_Player;
     D_800FA252_ovl03 = *(s16*)(q + 0xE);
     if (D_800FA252_ovl03 < D_800FA244_ovl03) {
         D_800FA252_ovl03 = D_800FA244_ovl03;

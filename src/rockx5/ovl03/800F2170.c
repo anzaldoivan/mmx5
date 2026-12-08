@@ -5,7 +5,6 @@
 extern s32 func_8002B5B4(s32);
 extern u8 D_80075020;
 extern u32* D_80098118;
-extern u8 D_8009A0B4;
 extern u8 D_800F9CEC_ovl03;
 extern u8 D_800F9CF0_ovl03;
 
@@ -18,7 +17,7 @@ void func_800F2170_ovl03(u8* p) {
     p[6] = 0;
     p[0] = 0x41;
     p[0x15] = 0;
-    p[0x14] = D_8009A0B4;
+    p[0x14] = g_Player.bg_offset;
     *(u16*)(p + 0x40) = D_80098118[func_8002B5B4(0x8E)] >> 7;
     *(s32*)(p + 0x3C) =
         (s32)D_1F800020.s32s + D_1F800020.s32s[func_8002B5B4(0x8E)];
@@ -58,11 +57,11 @@ void func_800F22C4_ovl03(u8* a0) {
     func_800326BC(a0);
     D_800F9D00_ovl03[((s8*)a0)[6]](a0);
     if (func_8002D800(a0) == 0) {
-        func_8002D89C(a0);
+        is_on_screen(a0);
     } else {
-        func_8002D760(a0);
+        despawn_object(a0);
     }
-    g = g_Player;
+    g = (u8*)&g_Player;
     if (g[0xF8] == 0) {
         gx = *(s16*)(g + 0xA);
         x = *(s16*)(a0 + 0xA);

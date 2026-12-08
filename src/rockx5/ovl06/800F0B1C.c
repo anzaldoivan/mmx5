@@ -11,7 +11,7 @@ static inline s32 func_800F0B1C_ovl06_test(u8* obj) {
         if (*(u16*)(obj + 0x8A) & 0x80) {
             return 1;
         }
-    } else if (g_player_hp.s == -0x80) {
+    } else if (g_Player.hp.s == -0x80) {
         return 1;
     }
     return 0;
@@ -44,8 +44,8 @@ void func_800F0B1C_ovl06(u8* obj) {
                 obj[6] = 3;
                 set_animation(obj, 0x10);
                 if (obj[0x8D] == 0) {
-                    g_Player[0xD8] = 0x29;
-                    g_Player[6] = 0;
+                    g_Player.unkD8 = 0x29;
+                    g_Player.action_step = 0;
                 }
             }
         }
@@ -72,7 +72,7 @@ void func_800F0C8C_ovl06(u8* obj) {
         }
     } else {
         flag = 1;
-        if (g_player_hp.s != -0x80) {
+        if (g_Player.hp.s != -0x80) {
         clear:
             flag = 0;
         }
@@ -119,8 +119,8 @@ void func_800F0C8C_ovl06(u8* obj) {
                 }
                 set_animation(p, 0xF);
                 if (p[0x8D] == 0) {
-                    g_Player[0xD8] = 0x36;
-                    g_Player[6] = 0;
+                    g_Player.unkD8 = 0x36;
+                    g_Player.action_step = 0;
                 }
                 if (*(s8*)(p + 2) == 0) {
                     play_sound(5, 0x10, 0);
@@ -154,7 +154,7 @@ void func_800F0EB4_ovl06(u8* arg0) {
         }
     } else {
         flag = 1;
-        if (g_player_hp.s != -0x80) {
+        if (g_Player.hp.s != -0x80) {
         clear:
             flag = 0;
         }

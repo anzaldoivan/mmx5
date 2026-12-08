@@ -3,7 +3,6 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern u8 g_player_dark_hold_state;
 extern u16 D_801016A0_ovl04[][2];
 extern u16 D_801016B8_ovl04[][2];
 
@@ -21,7 +20,7 @@ void func_800F2C7C_ovl04(u8* o) {
         return;
     }
     {
-        if (g_player_dark_hold_state == 0) {
+        if (g_Player.dark_hold_state == 0) {
             *(s32*)(o + 0x18) = *(s32*)(o + 0x8);
             *(s32*)(o + 0x1C) = *(s32*)(o + 0xC);
             f.b = p[0x15];
@@ -54,6 +53,6 @@ void func_800F2C7C_ovl04(u8* o) {
             }
             animate_object(o);
         }
-        func_8002D89C(o);
+        is_on_screen(o);
     }
 }

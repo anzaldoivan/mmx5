@@ -9,7 +9,7 @@ extern s32 func_8002E804(u8*, u8*);
 void func_800F323C_ovl07(u8* arg0) {
     u8* p;
 
-    p = g_Player;
+    p = (u8*)&g_Player;
     if (((s8*)p)[0xD5] != 0) {
         p = D_800D1DC0.u;
         if (((s8*)p)[5] == 0) {

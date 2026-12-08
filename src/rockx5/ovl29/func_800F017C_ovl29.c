@@ -5,7 +5,7 @@ extern s32 func_8002E024(void*, void*);
 
 void func_800F017C_ovl29(u8* arg0) {
     *(s16*)(arg0 + 0xE) -= 0x10;
-    arg0[0x84] = func_8002E024(arg0, g_Player);
+    arg0[0x84] = func_8002E024(arg0, (u8*)&g_Player);
     *(s16*)(arg0 + 0xE) += 0x10;
     if (arg0[0x15] == 0) {
         switch (arg0[0x84]) {

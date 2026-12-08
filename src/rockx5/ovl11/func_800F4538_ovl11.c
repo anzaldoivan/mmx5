@@ -4,7 +4,6 @@
 
 extern u8* find_free_visual_obj(void);
 extern s32 func_8002DFB0(void);
-extern u8 D_8009A0B4;
 
 void func_800F4538_ovl11(u8* arg0) {
     u8* p;
@@ -38,7 +37,7 @@ void func_800F4538_ovl11(u8* arg0) {
                 *(s16*)(p + 0x40) = *(s16*)(arg0 + 0x40);
                 *(s32*)(p + 0x3C) = *(s32*)(arg0 + 0x3C);
                 *(s16*)(p + 0x42) = *(s16*)(arg0 + 0x42);
-                p[0x14] = D_8009A0B4;
+                p[0x14] = g_Player.bg_offset;
             }
             p = find_free_visual_obj();
             if (p != 0) {

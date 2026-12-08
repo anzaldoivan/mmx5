@@ -5,7 +5,7 @@
 extern void func_8002C088(s32, s32);
 
 void func_8002C2C0(void) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     u8 s = p[0xF7];
 
     if (s != 0) {

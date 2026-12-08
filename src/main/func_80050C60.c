@@ -5,8 +5,8 @@
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 #define M2C_UNK s32
 
-#define clear_object_slot ((M2C_UNK(*)(u8*))clear_object_slot)
-#define func_8002D89C func_8002D89C
+#define ZeroObjectState ((M2C_UNK(*)(u8*))ZeroObjectState)
+#define is_on_screen is_on_screen
 
 void func_80050C60() {
     // !FAKE: pins a0 to $4; gcc 2.7.2 allocates another register without it (byte mismatch)
@@ -20,19 +20,19 @@ void func_80050C60() {
         *(s32*)(arg0 + 0x20) = 0;
         *(s32*)(arg0 + 0x24) = 0;
         arg0[0x5C] = 0;
-        clear_object_slot(arg0);
+        ZeroObjectState(arg0);
         return;
     }
     temp_v1 = arg0[0x5C];
     arg0[3] = 0;
     if (!(temp_v1 & 3) || (temp_v1 & 1)) {
         if ((D_8009A420_as_s32 & 1) == *(s8*)(arg0 + 7)) {
-            func_8002D89C(arg0);
+            is_on_screen(arg0);
         }
     } else {
-        func_8002D89C(arg0);
+        is_on_screen(arg0);
     }
 }
 
-#undef clear_object_slot
-#undef func_8002D89C
+#undef ZeroObjectState
+#undef is_on_screen

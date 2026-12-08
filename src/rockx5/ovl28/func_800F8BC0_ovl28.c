@@ -4,7 +4,6 @@
 
 extern u8* func_8002C938();
 extern s32 func_8002B5B4(s32);
-extern s8 g_player_character;
 extern u8 g_route_flags;
 
 void func_800F8BC0_ovl28(u8* arg0) {
@@ -12,7 +11,7 @@ void func_800F8BC0_ovl28(u8* arg0) {
     s32 x;
     s32 y;
 
-    if (g_player_character == 0) {
+    if (g_Player.character == 0) {
         p = func_8002C938();
         if (p != 0) {
             p[0] = 0x41;

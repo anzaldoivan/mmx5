@@ -20,7 +20,7 @@ void func_800FAC04_ovl58(UnkObj* arg0) {
             s[2] = 3;
             *(s32*)(s + 0x38) = 0x1E;
         }
-        p = &D_8009A1F8.t;
+        p = &background_objects.t;
         *(s16*)&p->padA1[0xB2 - 0xA1] = 0;
         p->unkB6 = 0x200;
         p->unkF4 = 1;

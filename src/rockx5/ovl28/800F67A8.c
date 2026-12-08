@@ -14,8 +14,6 @@
 
 #include "shared/func_800F67E4_ovl28.c"
 
-extern s32 D_8009A0A8;
-
 void func_800F6820_ovl28(u8* obj) {
     animate_object(obj);
     if (*(s8*)(obj + 7) == 2) {
@@ -23,7 +21,7 @@ void func_800F6820_ovl28(u8* obj) {
         D_1F80004C.bytes[0x8C] = 0;
         animate_object(obj);
         obj[0x67] = 1;
-        if (D_8009A0A8 > *(s32*)(obj + 8)) {
+        if (g_Player.x_pos.val > *(s32*)(obj + 8)) {
             *(s32*)(obj + 0x20) = -0x20000;
             obj[0x15] = 0;
         } else {

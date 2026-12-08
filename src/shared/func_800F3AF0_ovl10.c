@@ -2,8 +2,6 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 
-extern s32 D_8009A0A8;
-
 void func_800F3AF0_ovl10(u8* obj) {
     s32 hi;
     s32 lo;
@@ -17,7 +15,7 @@ void func_800F3AF0_ovl10(u8* obj) {
         hi = 0x0B000000;
         lo = 0x0A800000;
     }
-    if (D_8009A0A8 < hi) {
+    if (g_Player.x_pos.val < hi) {
         d = *(s32*)(obj + 8) + 0xFF800000;
         if (hi - d >= 0) {
             v = (hi - d + 0x10000) / 60;

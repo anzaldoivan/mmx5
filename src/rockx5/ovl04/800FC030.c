@@ -32,7 +32,7 @@ void func_800FC030_ovl04(u8* o) {
         o[0x90] = 0x40;
         o[0x91] = 0x40;
     }
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     t = *(s16*)(o + 0x86) - 0x120;
     *(s16*)(o + 0xA) = *(u16*)(q + 0xA) - t;
     *(s16*)(o + 0xE) = *(u16*)(q + 0xE) + 0x58;
@@ -45,7 +45,6 @@ extern u8 D_80074EE0[];
 extern u8 D_80102A9C_ovl04[];
 extern u8 D_80102AA0_ovl04[];
 extern u8 D_800755C0[];
-extern u8 g_player_facing;
 extern s8 D_8009A23C[];
 extern u8* D_8010308C_ovl04;
 extern u8 D_80102B50_ovl04[][2];
@@ -168,7 +167,7 @@ void func_800FC144_ovl04(u8* o) {
     if ((g_playthrough_state.u[0x2A] & 3) == 3) {
         start_pad_vibration(10);
         g_playthrough_state.u[0x2A] |= 4;
-        start_player_event(0x14, g_player_facing);
+        start_player_event(0x14, g_Player.facing);
         h = *(u16*)(o + 0x42);
         o[5] += 1;
         h &= 0x7FFF;
@@ -203,7 +202,7 @@ void func_800FC144_ovl04(u8* o) {
             o[0x8D] = 0x3C;
         }
     }
-    q = D_8009A1F8.u;
+    q = background_objects.u;
     w = *(s16*)(o + 0x86) - 0x120;
     *(s16*)(o + 0xA) = *(u16*)(q + 0xA) - w;
     *(s16*)(o + 0xE) = *(u16*)(q + 0xE) + 0x58;

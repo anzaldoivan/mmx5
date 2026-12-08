@@ -29,14 +29,14 @@ void func_800F8B48_ovl09(u8* a0) {
     }
 }
 
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_800F8ED0_ovl09(u8*, s32);
 extern void func_800F8FE4_ovl09(u8*, s16, s16, u8);
 
 void func_800F8BCC_ovl09(u8* p) {
     if (--*(s16*)(p + 0x7C) == 0) {
         if (D_1F80004C.bytes[0x84] == 2) {
-            silence_sound(2, 0x26);
+            stop_sound(2, 0x26);
         }
         play_sound(2, 0x25, 0);
         func_800F8ED0_ovl09(p, 0);

@@ -16,4 +16,4 @@ void func_800F3A10_ovl05(u8* obj) {
     obj[4]++;
 }
 
-#include "shared/func_800F3A80_ovl05.c"
+#include "shared/debris_fall_ovl05.c"

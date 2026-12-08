@@ -105,7 +105,6 @@ void func_800F9D38_ovl07(u8* obj) {
 
 extern void func_800FCB98_ovl07(u8* obj, s32 x, s32 y, s32 mode);
 extern s8 g_character;
-extern s16 D_8009A0AE;
 
 void func_800F9F08_ovl07(u8* obj) {
     set_animation(obj, 2);
@@ -118,7 +117,7 @@ void func_800F9F08_ovl07(u8* obj) {
     *(s32*)(obj + 0x24) = 0;
     *(s32*)(obj + 0x2C) = 0;
     if (g_character == 0) {
-        if (D_8009A0AE < *(s16*)(obj + 0xE)) {
+        if (g_Player.y_pos.i.hi < *(s16*)(obj + 0xE)) {
             *(u16*)(D_1F80004C.bytes + 0x84) = *(u16*)(obj + 0xE);
             D_1F80004C.bytes[0x8F] = 0;
             *(s32*)(obj + 0x24) = 0x2000;
@@ -148,8 +147,6 @@ void func_800F9F08_ovl07(u8* obj) {
     obj[6] = 2;
 }
 
-extern s16 D_8009A0AE;
-
 void func_800FA094_ovl07(u8* obj) {
     u8* p;
     s32 v;
@@ -160,7 +157,7 @@ void func_800FA094_ovl07(u8* obj) {
         if (((*(s16*)(obj + 0xE) - *(s16*)(p + 0x84)) < 0
                  ? (*(s16*)(p + 0x84) - *(s16*)(obj + 0xE))
                  : (*(s16*)(obj + 0xE) - *(s16*)(p + 0x84))) >= 0x50 &&
-            D_8009A0AE > *(s16*)(obj + 0xE)) {
+            g_Player.y_pos.i.hi > *(s16*)(obj + 0xE)) {
             goto store; // !FAKE: goto kept for the matching branch layout
         }
         p = D_1F80004C.bytes;
@@ -169,7 +166,7 @@ void func_800FA094_ovl07(u8* obj) {
         if (((*(s16*)(obj + 0xE) - *(s16*)(p + 0x84)) < 0
                  ? (*(s16*)(p + 0x84) - *(s16*)(obj + 0xE))
                  : (*(s16*)(obj + 0xE) - *(s16*)(p + 0x84))) >= 0x50 &&
-            D_8009A0AE < *(s16*)(obj + 0xE)) {
+            g_Player.y_pos.i.hi < *(s16*)(obj + 0xE)) {
             goto store; // !FAKE: goto kept for the matching branch layout
         }
         p = D_1F80004C.bytes;
@@ -196,7 +193,7 @@ void func_800FA1C4_ovl07(u8* obj) {
         b = *(s16*)(p + 0x84);
         d = a - b;
         if (((d >= 0) ? (d >= 0x30) : (b - a >= 0x30)) &&
-            D_8009A0AA + 0x10 > (s16) * (u16*)(obj + 0xA)) {
+            g_Player.x_pos.i.hi + 0x10 > (s16) * (u16*)(obj + 0xA)) {
             obj[6] = 3;
             return;
         }
@@ -208,7 +205,7 @@ void func_800FA1C4_ovl07(u8* obj) {
         b = *(s16*)(p + 0x84);
         d = a - b;
         if (((d >= 0) ? (d >= 0x30) : (b - a >= 0x30)) &&
-            D_8009A0AA - 0x10 < (s16) * (u16*)(obj + 0xA)) {
+            g_Player.x_pos.i.hi - 0x10 < (s16) * (u16*)(obj + 0xA)) {
             obj[6] = 3;
             return;
         }

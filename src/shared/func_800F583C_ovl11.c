@@ -25,13 +25,13 @@ void func_800F583C_ovl11(u8* obj) {
     }
     if (*(s32*)(obj + 0x20) < 0) {
         if (*(s16*)(obj + 0xA) < D_800FA056_ovl11 - 0x18 ||
-            *(s16*)(obj + 0xA) + 0x28 < D_8009A0AA) {
+            *(s16*)(obj + 0xA) + 0x28 < g_Player.x_pos.i.hi) {
             set_animation(obj, 6);
             obj[6]++;
         }
     } else {
         if (D_800FA058_ovl11 + 0x18 < *(s16*)(obj + 0xA) ||
-            D_8009A0AA < *(s16*)(obj + 0xA) - 0x28) {
+            g_Player.x_pos.i.hi < *(s16*)(obj + 0xA) - 0x28) {
             set_animation(obj, 6);
             obj[6]++;
         }

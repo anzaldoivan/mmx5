@@ -5,7 +5,7 @@
 
 extern void start_pad_vibration(s32);
 extern void func_80012BF4(s32);
-extern void silence_sound(s32, s32);
+extern void stop_sound(s32, s32);
 extern void func_8002A600(s32, s32, s32);
 extern void func_800FAFE0_ovl27(u8*, s32);
 extern void func_800FB104_ovl27(u8*, s32, s32);
@@ -34,20 +34,20 @@ static inline void func_800F98D0_ovl27_step(u8* obj) {
 }
 
 void func_800F98D0_ovl27(u8* obj) {
-    if ((u32)(g_Player[0xFA] - 2) < 2) {
+    if ((u32)(g_Player.armor - 2) < 2) {
         if (((s8*)obj)[2] == 0) {
-            if (((s8*)obj)[0x82] != ((s8*)g_Player)[0xF3]) {
-                if (((s8*)g_Player)[0xF3] == 0) {
+            if (((s8*)obj)[0x82] != ((s8*)&g_Player)[0xF3]) {
+                if (((s8*)&g_Player)[0xF3] == 0) {
                     play_sound(2, 0x68, 0);
                 } else {
-                    silence_sound(2, 0x68);
+                    stop_sound(2, 0x68);
                 }
             }
-            obj[0x82] = g_Player[0xF3];
+            obj[0x82] = g_Player.unkF3;
         }
     }
     {
-        u8* d = g_Player;
+        u8* d = (u8*)&g_Player;
 
         if (((s8*)d)[0xF3] == 0) {
             func_800F98D0_ovl27_step(obj);

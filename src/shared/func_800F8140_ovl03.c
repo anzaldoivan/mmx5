@@ -18,7 +18,7 @@ extern u8 D_800F9E68_ovl03[];
 extern u8 D_800F9E6C_ovl03[];
 
 void func_800F81AC_ovl03(u8* p) {
-    u8* g = g_Player;
+    u8* g = (u8*)&g_Player;
 
     if (((signed char*)g)[0xCA] != 0) {
         g[0xCA] = 0;

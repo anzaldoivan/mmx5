@@ -54,5 +54,5 @@ void func_80050D04(u8* obj) {
         obj[0x49] = 1;
         func_80017348(obj, 0x140, 0x40);
     }
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

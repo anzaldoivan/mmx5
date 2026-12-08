@@ -32,7 +32,7 @@ void func_800F7B40_ovl04(u8* obj) {
     switch (*(s8*)(obj + 2)) {
     case 0:
         t = random_byte() * 2;
-        p0 = D_8009A1F8.u;
+        p0 = background_objects.u;
         *(s16*)(obj + 0xA) = *(u16*)(p0 + 0xA) + t % 320;
         *(s16*)(obj + 0xE) = *(u16*)(p0 + 0xE) + 0xF0;
         *(s32*)(obj + 0x20) = 0;
@@ -118,7 +118,7 @@ void func_800F7B40_ovl04(u8* obj) {
     case 10:
         break;
     case 11:
-        p11 = g_Player;
+        p11 = (u8*)&g_Player;
         *(s16*)(obj + 0xE) = *(u16*)(p11 + 0xE) - 0x12;
         if (p11[0x15] == 0) {
             *(s16*)(obj + 0xA) = *(u16*)(p11 + 0xA) - 0xC;

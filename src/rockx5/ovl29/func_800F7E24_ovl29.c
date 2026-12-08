@@ -10,9 +10,9 @@ void func_800F7E24_ovl29(u8* obj) {
         ((s32(*)())apply_object_motion)(obj);
         obj[3] ^= 1;
         if (obj[3] != 0) {
-            func_8002D89C(obj);
+            is_on_screen(obj);
         }
     } else {
-        clear_object_slot(obj);
+        ZeroObjectState(obj);
     }
 }

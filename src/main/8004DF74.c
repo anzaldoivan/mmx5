@@ -110,7 +110,7 @@ void func_8004E08C(void* arg0) {
 #undef F16
 #undef F32
 
-void func_8004E1A4(u8* obj) {
+void ready_text_leave(u8* obj) {
     u8* p;
 
     if (((s8*)obj)[3] != 0) {

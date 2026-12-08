@@ -29,5 +29,5 @@ void func_800EFD44_ovl09(u8* obj) {
     if (p[7] > 0) {
         p[7]--;
     }
-    clear_object_slot(obj);
+    ZeroObjectState(obj);
 }

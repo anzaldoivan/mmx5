@@ -4,7 +4,7 @@
 extern void (*D_800FADFC_ovl09[])(Ent59B0*);
 
 void func_800F59B0_ovl09(Ent59B0* obj) {
-    if (D_8009A0AA > obj->unkA) {
+    if (g_Player.x_pos.i.hi > obj->unkA) {
         obj->unk15 = 0x40;
     } else {
         obj->unk15 = 0;

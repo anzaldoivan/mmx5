@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 void func_800F05EC_ovl08(u8* obj) {
-    if (D_8009A0AA - *(s16*)(obj + 0xA) >= 0xBD) {
+    if (g_Player.x_pos.i.hi - *(s16*)(obj + 0xA) >= 0xBD) {
         obj[0x7A] = 0;
         if (obj[0x80] == 0) {
             obj[0x5] = 2;

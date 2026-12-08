@@ -23,7 +23,7 @@ void func_800F664C_ovl04(u8* obj) {
     *(s32*)(obj + 0x2C) = 0;
     *(s32*)(obj + 0x18) = x;
     *(s32*)(obj + 0x1C) = *(s32*)(obj + 0xC);
-    obj[0x14] = g_Player[0x14];
+    obj[0x14] = g_Player.bg_offset;
     obj[0x93] = 0;
     obj[0x71] = 0;
     switch (*(s8*)(obj + 2)) {
@@ -35,7 +35,7 @@ void func_800F664C_ovl04(u8* obj) {
         *(u8**)(obj + 0x54) = 0;
         *(u8**)(obj + 0x50) = D_80101CE8_ovl04;
         *(u8**)(obj + 0x68) = D_80101CEC_ovl04;
-        obj[0x15] = (x >= *(s32*)(g_Player + 8)) << 6;
+        obj[0x15] = (x >= g_Player.x_pos.val) << 6;
         obj[0x91] = 7;
         *(s16*)(obj + 0x88) = 0;
         set_animation(obj, 10);
@@ -104,7 +104,7 @@ void func_800F67F0_ovl04(u8* obj) {
     D_80101D24_ovl04[*(s8*)(obj + 5)](obj);
     if (*(s8*)(obj + 2) != 2) {
         if (is_off_screen(obj, 0x20, 0x20) == 0) {
-            func_8002D89C(obj);
+            is_on_screen(obj);
         } else {
             obj[4] = 2;
         }
@@ -113,7 +113,7 @@ void func_800F67F0_ovl04(u8* obj) {
         }
     } else {
         if (is_off_screen(obj, 0x80, 0x20) != 0) {
-            clear_object_slot(obj);
+            ZeroObjectState(obj);
         }
     }
 }

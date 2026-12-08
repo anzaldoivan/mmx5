@@ -5,7 +5,7 @@
 
 extern s32 func_8002B5B4(s32);
 extern u8* func_8002D210();
-extern void func_800556B0(u8* obj, s32 a, s32 b);
+extern void light_capsule_spawn_visual(u8* obj, s32 a, s32 b);
 extern u8 g_unlock_flags;
 extern u8 D_8007C370[];
 extern u8 D_800767E0[];
@@ -30,7 +30,7 @@ void func_80054FE4(u8* obj) {
     s8 t2;
 
     hit = 0;
-    g = g_Player;
+    g = (u8*)&g_Player;
     t = ((s8*)obj)[2];
     if (t == 8) {
         if (((s8*)g)[2] == 0) {
@@ -59,13 +59,13 @@ void func_80054FE4(u8* obj) {
         }
     }
     if (hit) {
-        func_8002D760(obj);
+        despawn_object(obj);
         return;
     }
     obj[0xA2] = 1;
     obj[3] = 1;
     *(u8**)(obj + 0x58) = D_800767E0;
-    g2 = g_Player;
+    g2 = (u8*)&g_Player;
     obj[0x14] = g2[0x14];
     *(u8**)(obj + 0x68) = D_8007C360;
     *(u8**)(obj + 0x54) = D_8007C368;
@@ -98,14 +98,14 @@ void func_80054FE4(u8* obj) {
     }
     t2 = ((s8*)obj)[2];
     if (t2 == 8) {
-        g3 = g_Player;
+        g3 = (u8*)&g_Player;
         if (((s8*)g3)[2] == 0) {
-            func_800556B0(obj, 0x23, 0x10);
+            light_capsule_spawn_visual(obj, 0x23, 0x10);
         } else {
-            func_800556B0(obj, 0x23, 0x11);
+            light_capsule_spawn_visual(obj, 0x23, 0x11);
         }
     } else {
-        func_800556B0(obj, 0x23, D_8007C378[t2]);
+        light_capsule_spawn_visual(obj, 0x23, D_8007C378[t2]);
     }
     obj[5] = 0;
     obj[4]++;

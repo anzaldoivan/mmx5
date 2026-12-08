@@ -37,7 +37,7 @@ void func_800FD54C_ovl04(u8* arg0) {
                 D_8010309C_ovl04[i] = 0x3C;
             }
         }
-        D_8009A1F8.u[0x44] = 1;
+        background_objects.u[0x44] = 1;
         *(s16*)(arg0 + 0x7C) = 0;
         D_8010308C_ovl04 = alloc_class3_slot();
         if (D_8010308C_ovl04 != 0) {

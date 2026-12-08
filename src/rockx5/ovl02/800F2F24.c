@@ -6,12 +6,11 @@
 
 /* func_800F2F24_ovl02: hub match, decompdecomp workspace 6902d1c91 */
 
-extern u8 D_8009A0B4;
 extern u8 D_80074EE0[];
 extern u8 D_800F4874_ovl02[];
 void func_800F2F24_ovl02(u8* obj) {
     obj[0x60] = 4;
-    obj[0x14] = D_8009A0B4;
+    obj[0x14] = g_Player.bg_offset;
     *(u8**)(obj + 0x58) = D_80074EE0;
     *(s32*)(obj + 0x68) = 0;
     *(s32*)(obj + 0x54) = 0;
@@ -32,7 +31,7 @@ void func_800F2F24_ovl02(u8* obj) {
 extern void* D_800F4894_ovl02[];
 
 void func_800F2FC4_ovl02(u8* a0) {
-    u8* p = g_Player;
+    u8* p = (u8*)&g_Player;
     s8 s;
 
     if (p[0xF7] == 0) {

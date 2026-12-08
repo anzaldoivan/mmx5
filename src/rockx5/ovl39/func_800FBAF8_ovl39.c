@@ -10,10 +10,10 @@ void func_800FBAF8_ovl39(u8* arg0) {
     u8* q;
     u8* r;
 
-    g = g_Player;
+    g = (u8*)&g_Player;
     if ((*(s16*)(g + 0xE) >= 0x7E0 && *(s16*)(arg0 + 0xE) >= 0x7E0) ||
         (*(s16*)(g + 0xE) < 0x7E0 && *(s16*)(arg0 + 0xE) < 0x7E0)) {
-        h = g_Player;
+        h = (u8*)&g_Player;
         if (*(s16*)(h + 0xA) > *(s16*)(arg0 + 0xA)) {
             *(s32*)(arg0 + 0x28) = -0x2800;
             *(s32*)(arg0 + 0x2C) = 0;
@@ -29,7 +29,7 @@ void func_800FBAF8_ovl39(u8* arg0) {
                 *(s32*)(arg0 + 0x2C) = -0x2800;
             } else if (e == 0x7B8) {
                 *(s32*)(arg0 + 0x2C) = 0x2800;
-            } else if (q = g_Player, e < *(s16*)(q + 0xE)) {
+            } else if (q = (u8*)&g_Player, e < *(s16*)(q + 0xE)) {
                 *(s32*)(arg0 + 0x2C) = 0x2800;
             } else {
                 *(s32*)(arg0 + 0x2C) = -0x2800;
@@ -49,7 +49,7 @@ void func_800FBAF8_ovl39(u8* arg0) {
             *(s32*)(arg0 + 0x2C) = -0x2800;
         } else if (e == 0x7B8) {
             *(s32*)(arg0 + 0x2C) = 0x2800;
-        } else if (r = g_Player, e < *(s16*)(r + 0xE)) {
+        } else if (r = (u8*)&g_Player, e < *(s16*)(r + 0xE)) {
             *(s32*)(arg0 + 0x2C) = 0x2800;
         } else {
             *(s32*)(arg0 + 0x2C) = -0x2800;

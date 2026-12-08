@@ -38,10 +38,8 @@ void func_800EFDEC_ovl03(void* arg0) {
     set_animation(arg0, 2);
 }
 
-extern u8 g_player_dark_hold_state;
-
 void func_800EFE78_ovl03(u8* a0) {
-    if (g_player_dark_hold_state == 0) {
+    if (g_Player.dark_hold_state == 0) {
         animate_object();
         apply_object_motion(a0);
     }

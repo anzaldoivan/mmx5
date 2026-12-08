@@ -21,7 +21,7 @@ s32 func_8002AB64(s32);
 #undef move_object
 
 void func_8002AAE0(X4_BackgroundObj* arg0) {
-    X4_BackgroundObj* bg = D_8009A1F8.bg;
+    X4_BackgroundObj* bg = background_objects.bg;
     s32 x = (bg->x_pos.i.hi >> 1) + arg0->unk40;
 
     arg0->x_pos.i.hi = x;
@@ -38,8 +38,8 @@ void func_8002AB20(X4_BackgroundObj* arg0) {
     s32 t;
     u16 y;
 
-    arg0->x_pos.u.hi = D_8009A1F8.bg[0].x_pos.u.hi;
-    y = D_8009A1F8.bg[0].y_pos.u.hi;
+    arg0->x_pos.u.hi = background_objects.bg[0].x_pos.u.hi;
+    y = background_objects.bg[0].y_pos.u.hi;
     t = (s16)y / 2 + y;
     arg0->y_pos.u.hi = arg0->unk42 + t;
 }

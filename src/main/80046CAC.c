@@ -3,7 +3,6 @@
 #include "mmx5/globals.h"
 
 extern u32* D_800730AC[];
-extern u8 g_player_dark_hold_state;
 extern s32 D_800E9550;
 
 void start_dark_hold(u8* arg0) {
@@ -37,7 +36,7 @@ void start_dark_hold(u8* arg0) {
         if (p != 0) {
             *p &= ~0x19FFFF;
         }
-        g_player_dark_hold_state = 1;
+        g_Player.dark_hold_state = 1;
         arg0[4]++;
     }
     v = *(s8*)(obj + 2);
@@ -111,9 +110,9 @@ void func_80046ED8(u8* obj) {
             D_80093E68 = 0;
             D_800C9310.b = 1;
             if ((s8)((s8)obj[5] / 3) == 5) {
-                g_Player[0x98]--;
-                g_Player[0x99]--;
-                clear_object_slot(obj);
+                g_Player.shot_count--;
+                g_Player.special_shot_count--;
+                ZeroObjectState(obj);
                 return;
             }
             goto inc; // !FAKE: goto kept for the matching branch layout

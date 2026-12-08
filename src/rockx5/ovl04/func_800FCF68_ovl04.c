@@ -33,11 +33,11 @@ void func_800FCF68_ovl04(s32 arg0, s32 arg1) {
         if (kind == 7) {
             u8* base;
             u32 r = random_byte();
-            base = D_8009A1F8.u;
+            base = background_objects.u;
             *(u16*)(obj + 0xA) = *(u16*)(base + 0xA) + (u8)(r % 161) * 2;
             *(u16*)(obj + 0xE) = *(u16*)(base + 0xE) + 0xF0;
         } else {
-            u8* base = D_8009A1F8.u;
+            u8* base = background_objects.u;
             *(u16*)(obj + 0xA) =
                 *(u16*)(base + 0xA) + D_80102D64_ovl04[arg1 * 2];
             if (arg1 == 1) {

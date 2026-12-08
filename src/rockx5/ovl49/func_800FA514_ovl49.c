@@ -26,8 +26,8 @@ void func_800FA514_ovl49(u8* arg0) {
     D_800D50DC = 0;
     func_8002C1C8();
     s = (Blk200*)(D_1F800028 + 0x1400);
-    D_8009A1F8.u[0x3] = 0;
-    D_8009A1F8.u[0x57] = 0;
+    background_objects.u[0x3] = 0;
+    background_objects.u[0x57] = 0;
     D_800FB9C4_ovl49.blk = *s;
     s = (Blk200*)(D_1F800028 + 0x1C00);
     D_800FBDC4_ovl49.blk = *s;
