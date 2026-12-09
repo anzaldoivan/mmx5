@@ -1,16 +1,14 @@
 #include "types.h"
+#include "mmx5/globals.h"
+#include "mmx5/sound.h"
 #include "mmx5/version.h"
 
-extern PlaythroughState g_playthrough_state;
 extern s16 D_800E8538;
 extern Struct800E8380 D_800E8380;
 extern Obj80024C60* D_800E8518;
 extern u8 D_800E8530;
 extern Obj80024C60* D_800E851C;
 extern u8 D_8007174C[];
-extern u8 D_800C9320;
-extern Obj80024C60* func_8002D27C(void);
-extern void play_sound(s32, s32, void*);
 
 /* the text cursor: JP glyphs are 16 wide and its lines start further left */
 #if VERSION < VER_US
@@ -37,7 +35,7 @@ void func_8002414C(Arg8002414C* o) {
         o->unk4.h = *o->unk0;
         if ((o->unk4.h & 0x1FF) != 0x1FF) {
             if (D_800E8538 == 0 && D_800E8518 == 0) {
-                p = func_8002D27C();
+                p = (Obj80024C60*)func_8002D27C();
                 if (p != 0) {
                     D_800E8518 = p;
                     p->unk0 = 9;
@@ -113,7 +111,7 @@ void func_8002414C(Arg8002414C* o) {
 #endif
     f = o->unk4.h;
     if ((f & 0xB000) == 0x1000) {
-        if (D_800C9320 != 0) {
+        if (D_800C9320.u != 0) {
             if (o->unkF != 0) {
                 o->unkF--;
             }
@@ -123,7 +121,7 @@ void func_8002414C(Arg8002414C* o) {
     } else {
         o->unkF = 2;
         if (f & 0x2000) {
-            p = func_8002D27C();
+            p = (Obj80024C60*)func_8002D27C();
             if (p != 0) {
                 D_800E851C = p;
                 p->unk0 = 9;

@@ -9,7 +9,8 @@
 #           `make shift-scan` (mk/shift.mk, retail pair; a finding or a missed plant fails check). This public
 #           target runs no tools-health. The dev tier is `make dev-check` (mk/tools-dev.mk: check, then mk/tools-health.mk).
 # check-all: `make check VERSION=<v>` once per data row of config/versions.tsv (skip # lines and the header), in row
-#           order; then `check-all: <k> of <n> versions green (<v>, ...)`; exit 0 iff every version is green.
+#           order, with `PROGRESS: versions <i>/<n>` before the first and after each; then
+#           `check-all: <k> of <n> versions green (<v>, ...)`; exit 0 iff every version is green.
 # expected: copy $(B)/<a>/<name> ($(CONFIG_V)/splat.<a>.yaml name:) to $(EXPECTED)/<a>/ (ignored).
 # compile-only: every COMPILE_SRC .c -> cpp, cc1, maspsx, as with mk/main.mk's C vars -> .run/compile-only/<path>.o
 #           (one path printed per object; every unit gets $(VERSION_CPPFLAGS), an ovlNN one -DOVL_ID=NN, as mk/rockx5.mk).
@@ -79,8 +80,8 @@ check:
 
 # One `check` per registry row; the foreach expands the sub-make at make time, so `make -n check-all` names every version.
 check-all:
-	@n=$(words $(VERSIONS)); k=0; g=; \
-	$(foreach v,$(VERSIONS),if $(MAKE) --no-print-directory check VERSION=$(v) PY="$(PY)"; then k=$$((k+1)); g="$$g, $(v)"; else echo "check-all: $(v) FAIL"; fi; ) \
+	@n=$(words $(VERSIONS)); k=0; i=0; g=; echo "PROGRESS: versions 0/$$n"; \
+	$(foreach v,$(VERSIONS),if $(MAKE) --no-print-directory check VERSION=$(v) PY="$(PY)"; then k=$$((k+1)); g="$$g, $(v)"; else echo "check-all: $(v) FAIL"; fi; i=$$((i+1)); echo "PROGRESS: versions $$i/$$n"; ) \
 	echo "check-all: $$k of $$n versions green ($${g#, })"; [ $$k -eq $$n ]
 
 # check-<a>: always succeeds so siblings run to the end; the result is $(B)/<a>.check.rc. No hash list

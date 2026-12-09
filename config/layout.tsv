@@ -2097,6 +2097,8 @@ wheel_charger_wait_for_player_ovl01	rockx5	ovl01	-	src/rockx5/ovl01/800F0240.c	8
 bomb_bat_dive_wait_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800F06E8.c	800F06E8_ovl02	-
 bomb_bat_drop_bomb_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/bomb_bat_drop_bomb_ovl02.c	800F0B18_ovl02	-
 bomb_bat_drop_release_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800F0418.c	800F0418_ovl02	-
+bomb_bat_flee_start_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800F0614.c	800F0614_ovl02	-
+bomb_bat_fly_off_start_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800F0550.c	800F0550_ovl02	-
 func_800EE988_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/func_800EE988_ovl02.c	800EE988_ovl02	-
 func_800EEB14_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800EEB14.c	800EEB14_ovl02	-
 func_800EEBBC_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800EEB14.c	800EEB14_ovl02	-
@@ -2206,6 +2208,8 @@ set_stage_trigger_ovl02	rockx5	ovl02	-	src/rockx5/ovl02/800EEB14.c	800EEB14_ovl0
 bomb_bat_dive_wait_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/800EF8D8.c	800EF8D8_ovl03	-
 bomb_bat_drop_bomb_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/bomb_bat_drop_bomb_ovl03.c	800EFD08_ovl03	-
 bomb_bat_drop_release_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/800EF608.c	800EF608_ovl03	-
+bomb_bat_flee_start_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/800EF804.c	800EF804_ovl03	-
+bomb_bat_fly_off_start_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/800EF740.c	800EF740_ovl03	-
 func_800EEB64_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/800EEB64.c	800EEB64_ovl03	d1000
 func_800EECC0_ovl03	rockx5	ovl03	d1000	src/rockx5/ovl03/800EEB64.c	800EEB64_ovl03	d1000
 func_800EED0C_ovl03	rockx5	ovl03	-	src/rockx5/ovl03/800EEB64.c	800EEB64_ovl03	d1000
@@ -2915,6 +2919,8 @@ bomb_bat_dive_fall_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/bomb_bat_dive_fall_ovl0
 bomb_bat_dive_wait_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/800F7568.c	800F7568_ovl06	-
 bomb_bat_drop_bomb_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/bomb_bat_drop_bomb_ovl06.c	800F7998_ovl06	-
 bomb_bat_drop_release_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/800F7298.c	800F7298_ovl06	-
+bomb_bat_flee_start_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/800F7494.c	800F7494_ovl06	-
+bomb_bat_fly_off_start_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/800F73D0.c	800F73D0_ovl06	-
 func_800EE988_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/func_800EE988_ovl06.c	800EE988_ovl06	-
 func_800EEB90_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/func_800EEB90_ovl06.c	800EEB90_ovl06	-
 func_800EEF0C_ovl06	rockx5	ovl06	-	src/rockx5/ovl06/func_800EEF0C_ovl06.c	800EEF0C_ovl06	-

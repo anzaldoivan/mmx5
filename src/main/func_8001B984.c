@@ -1,11 +1,8 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/version.h"
 #include "mmx5/object.h"
 
-extern PlaythroughState g_playthrough_state;
-extern View8001B984Obj* func_8002D27C(void);
-extern View8001B984Blk D_800E81D8;
-extern u8 D_8009A420[];
 extern u8 D_80070DAC[];
 extern u16 D_80070DBC[];
 extern u8 D_80070DD4[];
@@ -36,7 +33,7 @@ static inline void func_8001B984_fill(u8* p, s32 v, s32 n) {
 }
 
 static inline void func_8001B984_spawn(s8 type, s8 b2, s8 z, s16 x, s16 y) {
-    View8001B984Obj* p = func_8002D27C();
+    View8001B984Obj* p = (View8001B984Obj*)func_8002D27C();
 
     if (p != 0) {
         p->active = 1;
@@ -73,13 +70,13 @@ void func_8001B984(void) {
             func_8001B984_fill((u8*)t, z, 0x60);
         }
     }
-    g = &D_800E81D8;
+    g = (View8001B984Blk*)D_800E81D8;
     if (g->unkC->pad0 == 0xFF) {
         func_8001B984_spawn(0x17, 2, 2, 0xC0, 0x78);
         return;
     }
     for (i = 0; i < 8; i++) {
-        View8001B984Blk* b = &D_800E81D8;
+        View8001B984Blk* b = (View8001B984Blk*)D_800E81D8;
 
         if (b->unkC->beaten_stages & D_80070DAC[i * 2]) {
             func_8001B984_spawn(D_80070DAC[i * 2 + 1], 0, 8, i * 16 + 0x78,
@@ -113,7 +110,7 @@ void func_8001B984(void) {
     }
     func_8001B984_spawn(n % 10 + 2, 1, 0, 0xE8, 0x40);
     for (i = 0; i < 4; i++) {
-        View8001B984Blk* b = &D_800E81D8;
+        View8001B984Blk* b = (View8001B984Blk*)D_800E81D8;
 
         if (b->unkC->sub_tanks_owned & D_80070DBC[i * 3]) {
             func_8001B984_spawn(D_80070DBC[i * 3 + 1], 0, D_80070DBC[i * 3 + 2],
@@ -121,7 +118,7 @@ void func_8001B984(void) {
         }
     }
     for (i = 0; i < 8; i++) {
-        View8001B984Blk* b = &D_800E81D8;
+        View8001B984Blk* b = (View8001B984Blk*)D_800E81D8;
 
         if (b->unkC->beaten_stages & D_80070DD4[i * 3]) {
             func_8001B984_spawn(D_80070DD4[i * 3 + 1], 0, D_80070DD4[i * 3 + 2],
@@ -129,7 +126,7 @@ void func_8001B984(void) {
         }
     }
     for (i = 0; i < 8; i++) {
-        View8001B984Blk* b = &D_800E81D8;
+        View8001B984Blk* b = (View8001B984Blk*)D_800E81D8;
 
         if (b->unkC->armor_parts_owned & D_80070DEC[i * 2]) {
             func_8001B984_spawn(D_80070DEC[i * 2 + 1], 0, 6, i * 16 + 0x79,
@@ -138,7 +135,7 @@ void func_8001B984(void) {
     }
     n = 0;
     for (i = 0; i < 0x10; i++) {
-        View8001B984Blk* b = &D_800E81D8;
+        View8001B984Blk* b = (View8001B984Blk*)D_800E81D8;
 
         if (b->unkC->parts_owned & D_80070DFC[i].mask) {
             e = &D_80070DFC[i];
@@ -148,7 +145,7 @@ void func_8001B984(void) {
             n++;
         }
     }
-    b = &D_800E81D8;
+    b = (View8001B984Blk*)D_800E81D8;
     o = b->unkC;
     if (o->stage_select_status < 5) {
         v = o->time_left;
@@ -170,7 +167,7 @@ void func_8001B984(void) {
     }
     func_8001B984_spawn(7, 2, 0, 0xA8, 0x9F);
     func_8001B984_spawn(0x18, 2, 3, 0xC8, 0x9F);
-    r = &D_800E81D8;
+    r = (View8001B984Blk*)D_800E81D8;
     func_8001B984_spawn(r->unkC->hunter_rank_x + 0x33, 0, 3, 0xE0, 0xA1);
     {
         D_800E81E4_t8001C904* o5;
@@ -192,7 +189,7 @@ void func_8001B984(void) {
                 u8 k8;
                 s32 v8; /* one local for the type and x values: both take v0, 0x2A keeps v1 */
 
-                q8 = func_8002D27C();
+                q8 = (View8001B984Obj*)func_8002D27C();
                 if (q8 != 0) {
                     q8->active = 1;
                     k8 = 0x2A;
@@ -220,7 +217,7 @@ void func_8001B984(void) {
                 }
             }
             t5 = r->unkC->hunter_rank_zero + 0x33;
-            q5 = func_8002D27C();
+            q5 = (View8001B984Obj*)func_8002D27C();
             if (q5 != 0) {
                 q5->active = 1;
                 k5 = 0x2A;

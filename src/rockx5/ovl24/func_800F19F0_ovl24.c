@@ -1,11 +1,8 @@
 #include "types.h"
+#include "mmx5/globals.h"
 #include "mmx5/version.h"
 
-extern PlaythroughState g_playthrough_state;
-extern HudObjOvl24* func_8002D27C(void);
 extern HudSlot D_800D1F40[];
-extern HudCtx D_800E81D8;
-extern u8 D_8009A420[];
 extern u8 D_800F50C4_ovl24[];
 extern u16 D_800F50D4_ovl24[];
 extern u8 D_800F50EC_ovl24[];
@@ -36,7 +33,7 @@ static inline void func_800F19F0_ovl24_fill(u8* p, u8 val, s32 n) {
 
 static inline void func_800F19F0_ovl24_spawn(s8 id, u8 mode, s8 pal, s16 x,
                                              s16 y) {
-    HudObjOvl24* p = func_8002D27C();
+    HudObjOvl24* p = (HudObjOvl24*)func_8002D27C();
     if (p != 0) {
         p->unk0 = 1;
         p->unk1 = 0x2A;
@@ -67,13 +64,13 @@ void func_800F19F0_ovl24(void) {
         }
     }
 
-    if (D_800E81D8.unkC->unk0 == 0xFF) {
+    if (((HudCtx*)D_800E81D8)->unkC->unk0 == 0xFF) {
         func_800F19F0_ovl24_spawn(0x17, 2, 2, 0xC0, 0x78);
         return;
     }
 
     for (j = 0; j < 8; j++) {
-        if (D_800E81D8.unkC->unk4A & D_800F50C4_ovl24[j * 2]) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk4A & D_800F50C4_ovl24[j * 2]) {
             func_800F19F0_ovl24_spawn(D_800F50C4_ovl24[j * 2 + 1], 0, 8,
                                       j * 16 + 0x78, 0x30);
         }
@@ -83,7 +80,7 @@ void func_800F19F0_ovl24(void) {
 
     cnt = 0;
     for (j = 0; j < 16; j++) {
-        if (D_800E81D8.unkC->unk20 & (1 << j)) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk20 & (1 << j)) {
             cnt++;
         }
     }
@@ -96,7 +93,7 @@ void func_800F19F0_ovl24(void) {
 
     cnt = 0;
     for (; j < 32; j++) {
-        if (D_800E81D8.unkC->unk20 & (1 << j)) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk20 & (1 << j)) {
             cnt++;
         }
     }
@@ -106,28 +103,28 @@ void func_800F19F0_ovl24(void) {
     func_800F19F0_ovl24_spawn(cnt % 10 + 2, 1, 0, 0xE8, 0x40);
 
     for (j = 0; j < 4; j++) {
-        if (D_800E81D8.unkC->unk24 & D_800F50D4_ovl24[j * 3]) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk24 & D_800F50D4_ovl24[j * 3]) {
             func_800F19F0_ovl24_spawn(D_800F50D4_ovl24[j * 3 + 1], 0,
                                       D_800F50D4_ovl24[j * 3 + 2],
                                       j * 32 + 0x80, 0x4F);
         }
     }
     for (j = 0; j < 8; j++) {
-        if (D_800E81D8.unkC->unk4A & D_800F50EC_ovl24[j * 3]) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk4A & D_800F50EC_ovl24[j * 3]) {
             func_800F19F0_ovl24_spawn(D_800F50EC_ovl24[j * 3 + 1], 0,
                                       D_800F50EC_ovl24[j * 3 + 2],
                                       j * 16 + 0x79, 0x60);
         }
     }
     for (j = 0; j < 8; j++) {
-        if (D_800E81D8.unkC->unk59 & D_800F5104_ovl24[j * 2]) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk59 & D_800F5104_ovl24[j * 2]) {
             func_800F19F0_ovl24_spawn(D_800F5104_ovl24[j * 2 + 1], 0, 6,
                                       j * 16 + 0x79, 0x70);
         }
     }
     cnt = 0;
     for (j = 0; j < 16; j++) {
-        if (D_800E81D8.unkC->unk4 & D_800F5114_ovl24[j].mask) {
+        if (((HudCtx*)D_800E81D8)->unkC->unk4 & D_800F5114_ovl24[j].mask) {
             if (cnt < 8) {
                 func_800F19F0_ovl24_spawn(D_800F5114_ovl24[j].a, 0,
                                           D_800F5114_ovl24[j].b,
@@ -137,8 +134,8 @@ void func_800F19F0_ovl24(void) {
         }
     }
 
-    if (D_800E81D8.unkC->unk1 < 5) {
-        v = D_800E81D8.unkC->unkE0;
+    if (((HudCtx*)D_800E81D8)->unkC->unk1 < 5) {
+        v = ((HudCtx*)D_800E81D8)->unkC->unkE0;
         if (v <= 0) {
             n = 0;
         } else {
@@ -159,10 +156,12 @@ void func_800F19F0_ovl24(void) {
 
     func_800F19F0_ovl24_spawn(7, 2, 0, 0xA8, 0x9F);
     func_800F19F0_ovl24_spawn(0x18, 2, 3, 0xC8, 0x9F);
-    func_800F19F0_ovl24_spawn(D_800E81D8.unkC->unk5B + 0x33, 0, 3, 0xE0, 0xA1);
-    if (D_800E81D8.unkC->unk1 < 5 || (D_800E81D8.unkC->unkF1 & 0x80)) {
+    func_800F19F0_ovl24_spawn(((HudCtx*)D_800E81D8)->unkC->unk5B + 0x33, 0, 3,
+                              0xE0, 0xA1);
+    if (((HudCtx*)D_800E81D8)->unkC->unk1 < 5 ||
+        (((HudCtx*)D_800E81D8)->unkC->unkF1 & 0x80)) {
         {
-            HudObjOvl24* p = func_8002D27C();
+            HudObjOvl24* p = (HudObjOvl24*)func_8002D27C();
             if (p != 0) {
                 do {
                     do {
@@ -182,8 +181,8 @@ void func_800F19F0_ovl24(void) {
             }
         }
         {
-            s8 id = D_800E81D8.unkC->unk5C + 0x33;
-            HudObjOvl24* p = func_8002D27C();
+            s8 id = ((HudCtx*)D_800E81D8)->unkC->unk5C + 0x33;
+            HudObjOvl24* p = (HudObjOvl24*)func_8002D27C();
             if (p != 0) {
                 do {
                     p->unk0 = 1;

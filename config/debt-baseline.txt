@@ -55,6 +55,6 @@ raise pin-unmarked 4 2026-12-08 5.5 T8: register-asm locals in _hack8 twin
 10838 field
 12 asm
 4215 placeholder
-24674 placeholder-use
-9270 extern
+24665 placeholder-use
+9257 extern
 3998 filename

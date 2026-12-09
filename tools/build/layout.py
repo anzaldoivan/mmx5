@@ -343,17 +343,24 @@ def _parse_unit_rows(lines):
     return out
 
 
+def _parse_syms(lines):
+    """{name: vram} of a config/us/symbols.<alias>.txt."""
+    return {m.group(1): int(m.group(2), 16) for ln in lines if (m := re.match(r"\s*(\w+)\s*=\s*(0x[0-9A-Fa-f]+)", ln))}
+
+
 def _merged_at(alias, root=ROOT):
     """{member: (unit stem, segment)} for each multi-function unit of `alias` (config/units.tsv) whose stem, the unit id
     without `_<seg>` (its first vram), is a yaml `c` row in the unit's segment: those members live in that one file.
     A stem may repeat across overlays, so the segment, not the stem alone, names the file.
     unitmap gen cuts units from evidence only, never from the files: an overlay unit member with no c row of its own
     lives in the c row before it by address; when that row is a stem (`<first vram>.c`), the member maps to it, over
-    the unit stem (a unit cut inside an earlier merge's file, or spanning several files)."""
+    the unit stem (a unit cut inside an earlier merge's file, or spanning several files). A member's vram: the 8-digit
+    hex of its name, else its config/us/symbols.<alias>.txt row (a renamed member, as _vram_of)."""
     y, cu = _yaml(alias, root), _cached(Path(root) / UNITS, _parse_unit_rows) or {}
+    syms = _cached(Path(root) / config_path(f"symbols.{alias}.txt", "us"), _parse_syms) or {}  # units.tsv: us names
     key = ("merged", alias, str(root))
     hit = _cache.get(key)
-    if hit and hit[0] is y and hit[1] is cu:
+    if hit and hit[0] is y and hit[1] is cu and hit[3] is syms:
         return hit[2]
     out, rest = {}, []
     for (b, u), members in cu.items():
@@ -374,12 +381,12 @@ def _merged_at(alias, root=ROOT):
     for r in rows.values():
         r.sort()
     for m, seg in rest:
-        if seg in y.segs_of.get(m, []) or (v := vram(m)) is None:
+        if seg in y.segs_of.get(m, []) or (v := next((x for x in (vram(m), syms.get(m)) if x is not None), None)) is None:
             continue
         k = bisect.bisect_right(rows.get(seg, []), (v, "~")) - 1
         if k >= 0 and len(n := rows[seg][k][1]) == 8 and HEX.match(n):
             out[m] = (n, seg)
-    _cache[key] = (y, cu, out)
+    _cache[key] = (y, cu, out, syms)
     return out
 
 
@@ -2114,6 +2121,14 @@ def selftest():
                          "func_80003010_ovl02,func_80003018_ovl02\n")
             got = locate("fx", "func_80003018_ovl02", root)
             expect(got == Path(want), f"merged-at {row}: want {want}, got {got}")
+        # a renamed one-member unit (no vram in its name) maps by its config/us/symbols row
+        _fixture(root, "  - name: ovl02\n    type: code\n    start: 0x200\n    dir: ovl02\n    subsegments:\n"
+                       "      - [0x200, c, 80003000]\n")
+        with open(root / UNITS, "a") as fh:
+            fh.write("unit\t80003010_ovl02\tfx\tovl02\t-\t-\t1\t-\t-\t-\t-\t-\t-\tfx_renamed_ovl02\n")
+        (root / config_path("symbols.fx.txt", "us")).write_text("fx_renamed_ovl02 = 0x80003010; // type:func\n")
+        got = locate("fx", "fx_renamed_ovl02", root)
+        expect(got == Path("src/fx/ovl02/80003000.c"), f"merged-at renamed: got {got}")
         run("stray", {"file": "src/fx/ovl00/stray_func.c"}, 0, 1, "src/fx/ovl00/stray_func.c:1 stray")
         run("stale", {"tsv": (4, "src/fx/wrong.c")}, 0, 1, f"{TSV}:4 stale")
         run("stale-cu", {"tsv": (5, "80009999_ovl00")}, 0, 1, f"{TSV}:4 stale")

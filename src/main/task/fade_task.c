@@ -1,10 +1,10 @@
 #include "types.h"
 #include "addr.h"
+#include "mmx5/globals.h"
 
 extern void task_yield(s32);
 extern void SetDispMask(s32);
 extern void func_80012EAC(void);
-extern Ctl D_8009A420;
 extern s8 g_fade_dir;
 
 extern Draw8001303C* D_8009E794;
@@ -42,7 +42,7 @@ void fade_task(void) {
         t->r0 = D_800CD58C[2];
         t->g0 = D_800CD58C[2];
         t->b0 = D_800CD58C[2];
-        c = &D_8009A420;
+        c = (Ctl*)D_8009A420;
         m->tag.b[3] = 1;
         ot = D_8009E794;
         m->code = 0xE1000045;
