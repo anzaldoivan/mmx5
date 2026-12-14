@@ -25,29 +25,29 @@ void func_80034140(u8* obj) {
         p = q + idx;
         v = *p & 0x7F;
         if (v != 0) {
-            u8* x = (u8*)&g_Player;
-            s32 t = x[0x5C];
+            PlayerObj* x = &g_Player;
+            s32 t = x->hp.u;
             s32 lim;
             idx = v - 1;
             *p = idx | 0x80;
             idx = (s8)((t & 0x7F) + 1);
-            lim = ((D1C00*)base)->unk47[((s8*)x)[2]];
+            lim = ((PlaythroughStateData*)base)->unk47[x->character];
             if (lim < idx) {
                 idx = lim;
             }
-            x[0x5C] = idx;
+            x->hp.u = idx;
             if (!(frame & 3)) {
                 play_sound(0, 0x17, 0);
             }
         } else {
-            u8* x = (u8*)&g_Player;
-            s32 lim = ((D1C00*)base)->unk47[((s8*)x)[2]];
-            if (((s8*)x)[0x5C] != lim) {
-                idx = (s8)((x[0x5C] & 0x7F) + 1);
+            PlayerObj* x = &g_Player;
+            s32 lim = ((PlaythroughStateData*)base)->unk47[x->character];
+            if (x->hp.s != lim) {
+                idx = (s8)((x->hp.u & 0x7F) + 1);
                 if (lim < idx) {
                     idx = lim;
                 }
-                x[0x5C] = idx;
+                x->hp.u = idx;
                 if (!(frame & 3)) {
                     play_sound(0, 0x17, 0);
                 }
@@ -71,19 +71,19 @@ void func_80034140(u8* obj) {
         p2 = q2 + idx;
         v2 = *p2 & 0x7F;
         if (v2 != 0) {
-            u8* x2 = (u8*)&g_Player;
-            s32 t2 = x2[0x5C];
+            PlayerObj* x2 = &g_Player;
+            s32 t2 = x2->hp.u;
             s32 lim2;
             s32 hi;
             idx = v2 - 1;
             *p2 = idx | m;
             idx = (s8)((t2 & 0x7F) + 1);
             hi = (s8)(t2 & m);
-            lim2 = ((D1C00*)base2)->unk47[((s8*)x2)[2]];
+            lim2 = ((PlaythroughStateData*)base2)->unk47[x2->character];
             if (lim2 < idx) {
                 idx = lim2;
             }
-            x2[0x5C] = idx | hi;
+            x2->hp.u = idx | hi;
             if (!(frame & 3)) {
                 play_sound(0, 0x17, 0);
             }
@@ -103,7 +103,7 @@ void func_80034140(u8* obj) {
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
 
 void func_8003432C(u8* obj) {
-    u8* b;
+    PlayerObj* b;
     s16* p;
     u32 i;
     s32 flag;
@@ -114,14 +114,14 @@ void func_8003432C(u8* obj) {
         flag = 0;
         if (*(s32*)(obj + 0x34) != 0) {
             for (i = 0; i < 9; i++) {
-                b = (u8*)&g_Player;
-                p = (s16*)(b + 0xA8) + i;
-                if (*p >= *(s16*)(b + 0x148)) {
-                    *p = *(s16*)(b + 0x148);
+                b = &g_Player;
+                p = &b->unkA8 + i;
+                if (*p >= b->unk148) {
+                    *p = b->unk148;
                 } else {
                     *p += 6;
-                    if (*(s16*)(b + 0x148) < *p) {
-                        *p = *(s16*)(b + 0x148);
+                    if (b->unk148 < *p) {
+                        *p = b->unk148;
                     } else {
                         flag = 1;
                     }
@@ -142,14 +142,14 @@ void func_8003432C(u8* obj) {
         }
         i = 0;
         if (g_playthrough_state.u[0x78] & 0x7F) {
-            b = (u8*)&g_Player;
-            for (p = (s16*)(b + 0xA8); i < 9; i++, p++) {
-                if (!(*p < *(s16*)(b + 0x148))) {
-                    *p = *(s16*)(b + 0x148);
+            b = &g_Player;
+            for (p = &b->unkA8; i < 9; i++, p++) {
+                if (!(*p < b->unk148)) {
+                    *p = b->unk148;
                 } else {
                     *p += 6;
-                    if (!(*p < *(s16*)(b + 0x148))) {
-                        *p = *(s16*)(b + 0x148);
+                    if (!(*p < b->unk148)) {
+                        *p = b->unk148;
                     } else {
                         flag = 1;
                     }
@@ -188,9 +188,6 @@ extern void func_80011FD4(s8 arg0, s8 arg1);
 extern void func_8002C2C0(void);
 extern void func_8002BD8C(void);
 extern void func_800272B4(void);
-extern s8 g_fade_dir;
-extern u16 D_800733C4[][6];
-extern u8* D_800E9538[];
 
 #if VERSION < VER_US
 #define CONFIRM_MASK 0x20
@@ -346,4 +343,11 @@ void func_80034508(u8* obj) {
         func_800272B4();
         return;
     }
+}
+#undef CONFIRM_MASK
+
+void pause_menu_update(void) {
+    u8* slot = D_800D4F40.u;
+
+    D_8007338C[(s8)slot[4]](slot);
 }

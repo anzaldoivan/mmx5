@@ -1,3 +1,3 @@
 #include "types.h"
 
-#include "shared/func_800EFCD8_ovl03.c"
+#include "shared/ovl03/func_800EFCD8_ovl03.c"

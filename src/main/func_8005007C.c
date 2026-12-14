@@ -6,24 +6,22 @@
 
 #define FX(p, type, off) (*(type*)((u8*)(p) + (off)))
 
-extern s32 D_8007B724;
-
-void func_8005007C(u8* arg0) {
+void func_8005007C(VisualObj* arg0) {
     u8* s;
     s32 x;
 
-    FX(arg0, u8, 0x3) = 1;
-    x = FX(arg0, signed char, 0x2) + 4;
-    FX(arg0, s32, 0x38) = 0;
+    arg0->base.on_screen = 1;
+    x = arg0->base.unk2 + 4;
+    arg0->ext.visual_01.unk38 = 0;
     s = D_1F80001C.bytes;
-    FX(arg0, u8*, 0x3C) = s + FX(s, s32, 0x8);
-    FX(arg0, void*, 0x30) = &D_8007B724;
-    FX(arg0, s16, 0x40) = 0;
-    FX(arg0, s16, 0x42) = (x % 16) | ((x / 16 + 0x1E0) << 6);
+    arg0->ext.visual_01.unk3C = s + FX(s, s32, 0x8);
+    arg0->ext.visual_01.unk30 = (u8*)&D_8007B724;
+    arg0->ext.visual_01.unk40 = 0;
+    arg0->ext.visual_01.unk42 = (x % 16) | ((x / 16 + 0x1E0) << 6);
     set_animation(arg0, 0);
-    if (FX(arg0, u8, 0x5C) != 0xFF) {
-        play_sound(0, FX(arg0, u8, 0x5C), arg0);
+    if (arg0->ext.visual_01.unk5C != 0xFF) {
+        play_sound(0, arg0->ext.visual_01.unk5C, arg0);
     }
-    FX(arg0, u8, 0x4)++;
+    arg0->base.unk4++;
     is_on_screen(arg0);
 }

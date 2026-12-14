@@ -4,6 +4,6 @@
 
 #define func_800EF5C8_ovl29 func_800F0D30_ovl26
 #define spike_marl_turn_flip_ovl29 spike_marl_turn_flip_ovl26
-#include "shared/func_800EF5C8_ovl29.c"
+#include "shared/ovl29/func_800EF5C8_ovl29.c"
 #undef func_800EF5C8_ovl29
 #undef spike_marl_turn_flip_ovl29

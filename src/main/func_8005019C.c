@@ -1,10 +1,10 @@
 #include "types.h"
 #include "mmx5/system.h"
 
-extern Obj80050880* find_free_visual_obj(void);
+extern X5Obj2* find_free_visual_obj(void);
 
 void func_8005019C(u8 flags, u8 mode, u8* ent, s16 off, s16 count) {
-    Obj80050880* obj;
+    X5Obj2* obj;
     u8* box;
     s16 x0;
     s16 x1;

@@ -23,7 +23,7 @@ void wall_slide_dust_init(X4_Obj* arg0, X4_Obj* arg1) {
 }
 #undef SP
 
-void update_slide_dust(u8* obj, u8* other) {
+void update_slide_dust(VisualObj* obj, u8* other) {
     s32 hit;
 
     animate_object(obj);
@@ -38,7 +38,7 @@ void update_slide_dust(u8* obj, u8* other) {
         func_8004F5CC(obj, other);
     } else {
         set_animation(obj, 4);
-        obj[4]++;
+        obj->base.unk4++;
     }
     func_8002D9EC(obj, 0x20, 0x20);
 }
@@ -46,7 +46,7 @@ void update_slide_dust(u8* obj, u8* other) {
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80049670.c, AGPL-3.0 (THIRD_PARTY.md). */
 /* Adapted from sozud/mmx4 @29b62af src/main/visuals/visual_00_wall_slide_dust.c:wall_slide_dust_fade, AGPL-3.0; proven shared with X6 by exact signature 246e79a6823b (see THIRD_PARTY.md). */
 
-void wall_slide_dust_fade(ObjEE5C* arg0, X4_Obj* arg1) {
+void wall_slide_dust_fade(MainObj* arg0, X4_Obj* arg1) {
     ((void (*)())animate_object)(arg0);
     if (arg0->unk46 < 0) {
         ((void (*)())ZeroObjectState)(arg0);
@@ -55,10 +55,10 @@ void wall_slide_dust_fade(ObjEE5C* arg0, X4_Obj* arg1) {
     ((void (*)())func_8002D9EC)(arg0, 0x20, 0x20);
 }
 
-#include "shared/func_8004F5CC.c"
+#include "shared/main/func_8004F5CC.c"
 
 #define D_8007B5CC D_8007B5D4
 
 #define func_8004F5CC func_8004F654
-#include "shared/func_8004F5CC.c"
+#include "shared/main/func_8004F5CC.c"
 #undef func_8004F5CC

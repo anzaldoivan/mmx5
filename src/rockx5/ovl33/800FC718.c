@@ -8,7 +8,7 @@
 
 #define func_800F02E4_ovl05 func_800FC718_ovl33
 #define apply_object_motion animate_object
-#include "shared/func_800F02E4_ovl05.c"
+#include "shared/class4/func_800F02E4_ovl05.c"
 #undef func_800F02E4_ovl05
 #undef apply_object_motion
 
@@ -20,7 +20,7 @@
 #define func_800FA284_ovl06 func_800FC848_ovl33
 #define func_800F9180_ovl06 func_800FB744_ovl33
 #define func_800FA324_ovl06 func_800FC8E8_ovl33
-#include "shared/func_800FA198_ovl06.c"
+#include "shared/ovl06/func_800FA198_ovl06.c"
 #undef func_800FA198_ovl06
 #undef D_800FF1EC_ovl06
 #undef D_800FF1F0_ovl06
@@ -33,5 +33,5 @@
 #define D_8007BD4C D_800FEF08_ovl33
 
 #define func_800532E0 func_800FC938_ovl33
-#include "shared/func_800532E0.c"
+#include "shared/main/func_800532E0.c"
 #undef func_800532E0

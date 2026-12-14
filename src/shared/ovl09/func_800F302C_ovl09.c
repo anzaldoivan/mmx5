@@ -1,0 +1,42 @@
+#include "types.h"
+#include "mmx5/system.h"
+#include "mmx5/movement.h"
+#include "mmx5/globals.h"
+#include "mmx5/graphics.h"
+#include "mmx5/ovl09.h"
+
+void func_800F302C_ovl09(u8* obj) {
+    s32 v;
+    s32 r;
+
+    if (++*(s16*)(obj + 0x7C) == 40) {
+        *(u8**)(obj + 0x50) = D_800FABA0_ovl09;
+        set_animation(obj, 4);
+        if (g_boss_bar_size / 2 < *(s8*)(obj + 0x5C)) {
+            v = obj[0x15];
+            if (v == 0) {
+                v = -0x20000;
+            } else {
+                v = 0x20000;
+            }
+        } else {
+            v = obj[0x15];
+            if (v == 0) {
+                v = -0x40000;
+            } else {
+                v = 0x40000;
+            }
+        }
+        *(s32*)(obj + 0x20) = v;
+        r = random_byte();
+        obj[0x91] = 99;
+        *(s16*)(obj + 0x7E) = 0;
+        obj[6]++;
+        *(s16*)(obj + 0x7C) = (r % 5 + 3) * 10;
+    }
+    if (*(u16*)(obj + 0x7C) & 1) {
+        func_8002D9EC(obj, 0x40, 0x40);
+    }
+    animate_object(obj);
+    apply_object_motion(obj);
+}

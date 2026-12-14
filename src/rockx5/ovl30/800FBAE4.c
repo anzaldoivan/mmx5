@@ -7,7 +7,7 @@
 #define D_8007BD4C D_800FDCE4_ovl30
 
 #define func_800532E0 func_800FBAE4_ovl30
-#include "shared/func_800532E0.c"
+#include "shared/main/func_800532E0.c"
 #undef func_800532E0
 #undef D_8007BD4C
 
@@ -19,7 +19,7 @@
 #define D_800FD594_ovl01 D_800FD77C_ovl30
 
 #define func_800F9EE8_ovl01 func_800FBB20_ovl30
-#include "shared/func_800F9EE8_ovl01.c"
+#include "shared/ovl01/func_800F9EE8_ovl01.c"
 #undef func_800F9EE8_ovl01
 #undef D_800FD580_ovl01
 #undef D_800FD584_ovl01
@@ -33,7 +33,7 @@
 #define func_800F9F8C_ovl01 func_800FBBC4_ovl30
 #define func_800FB308_ovl01 func_800FCF40_ovl30
 #define func_800F9FCC_ovl01 func_800FBC04_ovl30
-#include "shared/func_800F9F8C_ovl01.c"
+#include "shared/ovl01/func_800F9F8C_ovl01.c"
 #undef func_800F9F8C_ovl01
 #undef D_800FD578_ovl01
 #undef D_800FD57C_ovl01

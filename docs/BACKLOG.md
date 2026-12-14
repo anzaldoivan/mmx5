@@ -17,6 +17,10 @@ before the contract script runs.
 Phase 5.4 removed one item, because its check passes. Phase 5.4 met B10: the recipe of `S_CRWA` pads its
 object, and its C file holds no inline assembly.
 
+Phase 5.6 removed one item, because its check passes. Phase 5.6 met B12: the EU and JP twin checks report 0
+unregistered members. The cause was a stale version census, which still held names from before a rename. The
+tools-health check now rebuilds the EU and JP census, then checks both versions.
+
 Each item has these fields:
 
 - Kind: `defect` or `work`.
@@ -38,6 +42,22 @@ Each item has these fields:
 - Cause: The statement is a decision of the developer.
 - Approaches: The developer writes the statement. No other approach applies.
 - Done when: `CONTRIBUTING.md` holds the statement, and the placeholder line is gone.
+
+## P3: Matching
+
+### B13: 82 PsyQ default-class functions with dcb C stay in assembly
+
+- Kind: work
+- Status: planned
+- Planned in: a later PsyQ phase, after the native build
+- Problem: Phase 5.6 parked 82 default-class functions with a dcb_decomp body. 71 are in LIBETC, LIBAPI, LIBPRESS,
+  LIBC, LIBCARD, LIBGTE and LIBPAD. 11 are in LIBGPU `SYS.OBJ`. The nocse class, the gcc2.8 class and the psyz-only
+  bodies also wait. The 5.6 misses of LIBSPU, LIBSND, LIBGPU and LIBCD wait for a retry.
+- Cause: On 2026-12-11, the developer stopped phase 5.6 early. Game code and readability come first.
+- Approaches: One approach runs a matching wave per class, as 5.6 did. The other approach takes the SDK from a shared
+  source per library version, as mmx4 does. The later phase weighs the shared source first.
+- Done when: Each parked function is in C or has a try result with its reason. Then `make check-all PY=PY` prints
+  `check-all: 3 of 3 versions green (us, eu, jp)`.
 
 ## P4: Tools and modding
 

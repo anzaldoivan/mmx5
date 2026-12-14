@@ -2,6 +2,7 @@
  * Only config/jp/splat.main.yaml lists this unit (main.only row), so US and EU never compile it. */
 #include "include_asm.h"
 #include "types.h"
+#include "mmx5/globals.h"
 
 /* D_jp_80093114 is the word at D_80091C30[0x14]: JP's D_80091C30 spans 0x18 bytes (func_800203F0.c
  * HEAD_BYTES 24). That .data range is emitted by func_800203F0.o, so the split cannot label it and
@@ -14,21 +15,6 @@ __asm__(".set D_8009310C, D_80091C30 + 0xC\n");
 __asm__(".set D_80093110, D_80091C30 + 0x10\n");
 /* SPU register, named so the store is no raw integer-to-pointer cast. */
 __asm__(".set D_1F801DAA, 0x1F801DAA\n");
-
-extern u8 D_jp_BFC7FF52;
-extern s32 D_jp_80070EF8;
-extern s32 D_jp_80093114;
-extern u8 D_jp_80070EA0[];
-extern u8 D_jp_80070EA1[];
-extern u8* D_jp_80070ED8;
-extern u8* D_jp_80070EDC;
-extern u8* D_jp_80070EE0;
-extern u8* D_jp_80070EE4;
-extern u8 D_jp_80070EE8[];
-extern u8 D_jp_80070F00[];
-extern D80101480_t D_jp_800100E0;
-extern u8 D_jp_80070F18[][2];
-extern s16 D_1F801DAA;
 
 extern void ResetGraph(s32);
 extern void StopCallback(void);
@@ -284,7 +270,7 @@ void func_jp_80013048(void) {
     for (i = 0; i < 16; i++) {
         for (j = 0; j < 4; j++) {
             // struct copy: the 8 bytes load as lwl/lwr pairs
-            *(D80101480_t*)sign = D_jp_800100E0;
+            *(X5Data2*)sign = D_jp_800100E0;
             for (k = 0; k < 4; k++) {
                 h = (k + 2) >> 2;
                 n = i + (k & 1);

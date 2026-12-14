@@ -14,52 +14,53 @@ typedef union {
     Scr82* scr82;
     Scr85* scr85;
     Scr84* scr84;
-    Scr01A8* scr01a8;
-    Scr0418* scr0418;
-    Scr092C* scr092c;
-    Scr0B1C* scr0b1c;
-    Scr780* scr780;
-    Scr1090* scr1090;
-    Scr10C8* scr10c8;
-    Scr1344* scr1344;
-    Scr3594* scr3594;
-    Scr36AC* scr36ac;
-    Ctx0F18* ctx0f18;
-    Ctx1040* ctx1040;
-    Obj0470* obj0470;
-    Scr5308* scr5308;
-    Scr1334* scr1334;
-    Scr24D4* scr24d4;
-    Scr2074* scr2074;
+    ScratchpadScr2* scr01a8;
+    MainsScr3* scr0418;
+    Ovl28Scr* scr092c;
+    ScratchpadScr7* scr0b1c;
+    ScratchpadScr6* scr780;
+    ScratchpadScr* scr1090;
+    Ovl28Scr2* scr10c8;
+    Ovl28Scr3* scr1344;
+    ScratchpadScr3* scr3594;
+    Main14Scr* scr36ac;
+    Ovl28_Ctx* ctx0f18;
+    SentryDroneBurstRepeatCtx* ctx1040;
+    ScratchpadObj* obj0470;
+    MainsScr4* scr5308;
+    ScratchpadScr4* scr1334;
+    MainsScr2* scr24d4;
+    ScratchpadScr5* scr2074;
     Scr* scr;
-    Scr09F4* scr09f4;
-    Ctx800EFCD8* ctx800efcd8;
-} D_1F80004C_t;
-
-typedef union {
-    u32* u32s;
-    s32* s32s;
-} D_1F800020_t;
+    MainsScr* scr09f4;
+    Ovl00_Ctx* ctx800efcd8;
+} ScratchpadData;
 
 typedef union {
     u8* bytes;
     s32* s32s;
-} D_1F80001C_t;
+} ScratchpadData2;
+
+typedef union {
+    u32* u32s;
+    s32* s32s;
+} ScratchpadData3;
 
 #define D_1F800000 (*(s32*)0x1F800000)
 #define D_1F800004 (*(u8**)0x1F800004)
 #define D_1F800008 (*(u8**)0x1F800008)
 #define D_1F80000C (*(u8**)0x1F80000C)
 #define D_1F800014 (*(u8**)0x1F800014)
-#define D_1F80001C (*(D_1F80001C_t*)0x1F80001C)
-#define D_1F800020 (*(D_1F800020_t*)0x1F800020)
+#define D_1F80001C (*(ScratchpadData2*)0x1F80001C)
+#define D_1F800020 (*(ScratchpadData3*)0x1F800020)
 #define D_1F800024 (*(u8**)0x1F800024)
 #define D_1F800028 (*(u8**)0x1F800028)
 #define D_1F800030 (*(u8**)0x1F800030)
 #define D_1F800038 (*(void**)0x1F800038)
+#define D_1F80003C (*(u8**)0x1F80003C)
 #define D_1F800044 (*(void**)0x1F800044)
 #define D_1F800048 (*(u8**)0x1F800048)
-#define D_1F80004C (*(D_1F80004C_t*)0x1F80004C)
+#define D_1F80004C (*(ScratchpadData*)0x1F80004C)
 #define D_1F800050 (*(u8**)0x1F800050)
 #define D_1F800054 (*(s8**)0x1F800054)
 #define D_1F80005C (*(s8**)0x1F80005C)
@@ -87,5 +88,6 @@ typedef union {
 #define D_801F3018 (*(s32*)0x801F3018)
 #define D_801F8100 ((u8*)0x801F8100)
 #define g_cur_task_slot (*(u8**)0x801F8300)
+#define D_1F801D80 ((u16*)0x1F801D80) /* SPU main volume registers (libsnd _SsInit) */
 
 #endif

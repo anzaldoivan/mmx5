@@ -4,10 +4,9 @@
 #include "mmx5/graphics.h"
 #include "mmx5/movement.h"
 #include "mmx5/sound.h"
+#include "mmx5/ovl35.h"
 
 extern u8* func_8002C938();
-extern u8 D_800FF860_ovl35[][6];
-extern s16 D_800FFCB8_ovl35;
 void func_800FBBB4_ovl35(u8* obj) {
     u8* p;
     s32 n;

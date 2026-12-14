@@ -1,8 +1,10 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/movement.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
+#include "mmx5/ovl11.h"
 
 void func_800F2BEC_ovl11(Ob5* o) {
     animate_object(o);
@@ -30,3 +32,18 @@ void func_800F2C30_ovl11(u8* obj) {
         obj[0x67] = v;
     }
 }
+
+void func_800F2CA8_ovl11(MainObj* obj) {
+    animate_object(obj);
+    if (++D_1F80004C.bytes[0x81] == 60) {
+        set_animation(obj, 1);
+        obj->base.unk5 = 2;
+        obj->base.unk6 = 0;
+    }
+}
+
+#define D_8007BD4C D_800F9B74_ovl11
+
+#define func_800532E0 func_800F2D0C_ovl11
+#include "shared/main/func_800532E0.c"
+#undef func_800532E0

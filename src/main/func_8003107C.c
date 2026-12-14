@@ -1,7 +1,5 @@
 #include "types.h"
-
-extern u8 D_800E9309;
-extern u16 D_800E931C;
+#include "mmx5/globals.h"
 
 s32 func_8003107C(u8* arg0, u8 arg1) {
     switch (arg1) {

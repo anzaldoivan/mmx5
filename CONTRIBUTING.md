@@ -27,47 +27,102 @@ Write one definition for each structure. A duplicate type is a defect.
 Run `make format` before committing (`.clang-format` is the community's style). Mark anything that exists only to force
 a match with `// !FAKE:` and its reason. Mark an original bug with `//! @bug`.
 
-Define a struct or union once, in `include/types.h`, never in `src/`. Name an absolute address (e.g. scratchpad
-`0x1F80xxxx`) once in `include/addr.h` as `D_<ADDR>`. Several pointee views of one address are one union. Never cast an
-absolute address in `src/`.
+Define a struct or union once, in a header, never in `src/`.
+Put an object struct in `include/mmx5/object.h`. Put any other struct in `include/types.h`.
+Do not name a struct after a function address. Extend the class struct or a named sub-struct.
+
+Name an absolute address (e.g. scratchpad `0x1F80xxxx`) once in `include/addr.h` as `D_<ADDR>`. Several pointee views
+of one address are one union. Never cast an absolute address in `src/`.
+
+The game updates its objects in pools. Each pool is one object class, with a dispatch table of object types.
+A class struct starts with the member `ObjBase base`, which holds the fields that every class shares.
+The fields of the class follow it. Then the union `ext` holds one member for each object type of the class.
+`PlayerObj` is a struct of its own and is not in a class.
+
+Access an object through its class struct.
+Do not write `*(T*)(p + off)` on an object pointer. Add the field `unk<off>` to the class struct. Then write `p->unk<off>`.
+Do not add a view type for an object. If the class struct cannot give the bytes, add the view with `// !FAKE: <reason>`.
 
 Declare a function or data symbol that several files use once, in `include/mmx5/<system>.h`. Use the system where
 mmx6 declares the symbol. Otherwise use its system in `config/layout.tsv`. A `main` symbol without a system goes in
 `include/mmx5/globals.h`.
 
-A header holds only prototypes, externs and enum constants. Its guard is `MMX5_<NAME>_H`.
+A header holds only prototypes, externs and enum constants. `include/types.h` and `include/mmx5/object.h` also hold
+the struct definitions. The guard of a header is `MMX5_<NAME>_H`.
+
 Include only the headers of the symbols the file uses. Never declare a header symbol again in `src/`.
+Do not add a local `extern` in `src/`. Declare the symbol in its header.
 The declaration check of the unit map tool reports each local declaration of a header symbol.
 
-Write a header prototype with empty parameters, for example `void set_animation();`. Empty parameters accept every
-argument count. If a caller needs a different return type for its bytes, cast the function at the call:
-`((s32 (*)())set_animation)(obj, 2)`. The call stays a direct `jal`.
+Give a header prototype its parameter types when two matched callers agree on them.
+Keep empty parameters, for example `void set_animation();`, only with a reason in a comment above the prototype.
+Empty parameters accept every argument count. If one caller needs another type for its bytes, cast the function at
+that call: `((s32 (*)())set_animation)(obj, 2)`. The call stays a direct `jal`. Mark the cast `// !FAKE: <reason>`.
 
-If files index the bytes of a data symbol, declare it in the header as an unsized array, for example
-`extern u8 g_Player[];`. If a file reads it as a struct or scalar, define a view after the includes:
-`#define g_Player_as_X4_Obj (*(X4_Obj*)&g_Player)`. Then use the view in that file.
+Declare a global with one type, in its header. Use the type that most of its readers use.
+If every reader indexes the bytes of a global, its type is an unsized array, for example `extern u8 D_<ADDR>[];`.
+If a site needs another signedness, cast at that site. Mark the cast `// !FAKE: <reason>`.
 
-If files index one symbol with different element types, declare it as a union with one array per type.
-Each file then indexes its own member, for example `g_playthrough_state.s[k]`.
+Do not add a view macro of another type. If the bytes need one, put `// !FAKE: <reason>` above the macro.
+If files index one global with different element types, declare it as a union with one array per type.
+That union is the one type of the global. Each file then indexes its own member, for example `g_playthrough_state.s[k]`.
 
-A symbol renamed in `config/symbols.*.txt` needs one accepted row in `config/names.tsv`.
+Before you bank a function, find every declaration of each global that it touches.
+If two declarations disagree, do not bank the function. Resolve them, or record the global and the reason in the commit message.
+
+A matching round adds no new view type, no new local `extern` and no raw offset on an object pointer.
+
+A symbol renamed in `config/symbols.*.txt` needs one row in `config/names.tsv` that is not `rejected`.
 The row has the columns kind, image, scope, old_name, new_name, decision, evidence and reason.
-`make readability-check` gates these rules and the type rules above, inside `make no-rom` and in the public CI
-(no-rom.yml).
+
+The evidence column publishes the evidence class of the name, as `<class>:<path>:<line>`.
+The decision `provisional` marks a name that one source supports. The decision `accepted` needs a person or a second source that agrees.
+Put `// name: provisional` on the line above the definition of a provisional name.
+
+`make readability-check` checks the name rows, the struct homes, duplicate structs and absolute-address casts.
+It runs inside `make no-rom` and in the public CI (no-rom.yml).
 
 ## Source layout
 
-The layout tool decides where a `main` unit goes. If the admitted names of a unit map to one mmx6 system, the unit
-goes in `src/main/<system>/`. Any other `main` unit stays in `src/main/`. A `main` unit of one function is
-`<name>.c` in its folder. A `main` unit of several functions is one file named for its first address, `<first vram>.c`.
-
-A `rockx5` unit goes in the folder of its overlay.
-A unit of one function is `src/rockx5/ovlNN/<name>.c`. A unit of several functions is one file named for its first
-address, `src/rockx5/ovlNN/<first vram>.c`.
-
-A shared body goes in `src/shared/<name>.c`. If you need the
-path of a unit, ask `tools/build/layout.py` `locate()` and do not write the path by hand.
+The layout tool decides the path of each unit. A name is not required for a path.
+If you need the path of a unit, ask `tools/build/layout.py` `locate()`. Do not write the path by hand.
 `python3 tools/build/layout.py check` reports each file that is not at its path.
+
+A file holds one object or one original translation unit, usually with many functions.
+Do not create a file for one function. A file of one function is correct only in these cases:
+
+- The function is a whole object.
+- The boundary evidence of the unit map shows padding or a segment end on both sides.
+- The function is the only function of a vendor SDK object.
+- The merge tool holds the unit and records the cause. The file then waits for the next merge.
+
+An object starts at the function that a dispatch table names. It ends before the next file start.
+A file starts at a segment start, at an object, or at a unit boundary with evidence.
+The pools and their tables are in `docs/memory-map.md`.
+
+The layout tool places a `main` unit by the first rule that applies:
+
+1. A unit of an object goes in the folder of its class, for example `src/main/effects/`.
+2. A unit whose admitted names map to one mmx6 system goes in `src/main/<system>/`.
+3. If the nearest rule 2 units before and after a unit share one system, the unit goes there.
+4. Any other unit stays in `src/main/`.
+
+A class has a folder in `src/main/` only if it holds five or more object files. The object files of a smaller class
+go in `src/main/object/`. The class names follow mmx4: `main`, `weapon`, `shot`, `visual`, `effect` and `layer`.
+A class with no second fact for an mmx4 name is `class<N>`, where N is its pool number, for example `class4`.
+
+Name an object file `<class>_<type>.c`, with the type id in two hex digits, for example `effect_0A.c`.
+When the object function has an accepted name, append the object name: `effect_0A_<name>.c`.
+Any other file of several functions is named for its first address, `<first vram>.c`.
+A file of one function is `<name>.c`. If two files in one folder get one name, the layout tool appends `_<first vram>`.
+
+A `rockx5` unit goes in the folder of its overlay, `src/rockx5/ovlNN/`. Its object files stay in that folder.
+
+A PsyQ SDK unit holds one SDK object. It goes in `src/main/psxsdk/<lib>/<object>.c`, in lower case.
+
+A shared body goes in a folder under `src/shared/`. The layout tool takes the folder of the file that includes it at
+its owner site. That folder is the class of the file, else its system, else the program of the owner (`main` or `ovlNN`).
+The body file keeps its name, `<name>.c`.
 
 A named twin is one shared body that several overlays compile under one name.
 Each overlay copy links as `<name>_ovlNN`, and the `main` copy links as `<name>`.

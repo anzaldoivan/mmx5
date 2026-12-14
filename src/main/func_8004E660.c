@@ -2,11 +2,6 @@
 #include "mmx5/globals.h"
 #include "addr.h"
 
-extern u8 D_80070C54;
-extern u8 D_800D1599;
-extern u8 D_8006FADC;
-extern u8 D_8006FADD;
-
 void func_8004E660(u8* o) {
     *(s16*)(o + 0x40) = 0x1F00;
     *(u8**)(o + 0x3C) = D_801F3000 + *(s32*)D_801F3000;

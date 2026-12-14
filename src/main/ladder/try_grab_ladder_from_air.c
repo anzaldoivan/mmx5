@@ -2,7 +2,7 @@
 #include "mmx5/globals.h"
 
 extern s32 get_tile_attr_origin(u8* obj);
-extern void player_enter_ladder_shoot(u8*);
+extern void player_enter_ladder_shoot(PlayerObj*);
 extern void func_8003B0EC(u8*);
 
 s32 try_grab_ladder_from_air(u8* obj) {

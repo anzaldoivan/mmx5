@@ -1,7 +1,9 @@
 #include "types.h"
+#include "mmx5/globals.h"
+#include "mmx5/ovl00.h"
 
 #define D_8007BD4C D_800FADEC_ovl00
 
 #define func_800532E0 func_800F37D8_ovl00
-#include "shared/func_800532E0.c"
+#include "shared/main/func_800532E0.c"
 #undef func_800532E0

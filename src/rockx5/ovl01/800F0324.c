@@ -3,4 +3,4 @@
 #include "mmx5/graphics.h"
 #include "mmx5/object.h"
 
-#include "shared/func_800F0324_ovl01.c"
+#include "shared/ovl01/func_800F0324_ovl01.c"

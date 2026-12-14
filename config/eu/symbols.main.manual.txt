@@ -20,7 +20,7 @@ D_80093DE8	0x80093DE8	0x80093E40	# EU +0x58 at 1 ported ref sites, 0 disagree, e
 g_projectiles	0x80096D98	0x80096DF0	# EU +0x58 at 11 ported ref sites, 0 disagree, e.g. ovl05 pair 800F3114, ovl05 pair 800F3400
 g_Player	0x8009A0A0	0x8009A0F8	# EU +0x58 at 616 ported ref sites, 0 disagree, e.g. ovl00 pair 800EECD0, ovl00 pair 800EFFA4
 background_objects	0x8009A1F8	0x8009A250	# EU +0x58 at 632 ported ref sites, 0 disagree, e.g. ovl00 pair 800EEBF4, ovl00 pair 800EF4A8
-D_8009A21C	0x8009A21C	0x8009A274	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl06 pair 800F64BC, ovl06 pair 800F67F8
+g_camera_x_max_bound	0x8009A21C	0x8009A274	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl06 pair 800F64BC, ovl06 pair 800F67F8
 D_8009A21E	0x8009A21E	0x8009A276	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. ovl01 pair 800EF704, ovl01 pair 800EFAEC
 D_8009A226	0x8009A226	0x8009A27E	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. ovl05 pair 800F4138, ovl26 pair 800F2030
 D_8009A22C	0x8009A22C	0x8009A284	# EU +0x58 at 13 ported ref sites, 0 disagree, e.g. ovl04 pair 800FA218, ovl04 pair 800FACEC
@@ -70,6 +70,7 @@ D_800E8380	0x800E8380	0x800E83D8	# EU +0x58 at 2 ref sites, slus pair 80024174/8
 g_cur_task_slot	0x801F8300	0x801F8300	# EU +0x0 at 10 ported ref sites, 0 disagree, e.g. slus pair 80012C4C, slus pair 80012C60
 D_800100A0	0x800100A0	0x800100A0	# EU +0: file 0x8A0 (main.row:0x8A0 row), the bu00:BESLES-03557 string, same lengths as US; next run starts 800100B4 +0
 D_80092090	0x80092090	0x800920E8	# EU +0x58 at 12 ported ref sites, 0 disagree, e.g. ovl05 pair 800F30C8, ovl05 pair 800F33B4
+D_80093D34	0x80093D34	0x80093D8C	# EU from 1 reference sites (fill)
 D_80093DD0	0x80093DD0	0x80093E28	# EU +0x58 at 44 ported ref sites, 0 disagree, e.g. ovl02 pair 800EEC8C, ovl07 pair 800F9BF0
 D_80093E10	0x80093E10	0x80093E68	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 80022F9C, slus pair 8002C5B4
 D_80093E60	0x80093E60	0x80093EB8	# EU +0x58 at 10 ported ref sites, 0 disagree, e.g. slus pair 800147A4, slus pair 80014828
@@ -340,8 +341,56 @@ D_800E9598	0x800E9598	0x800E95F0	# EU +0x58 at 4 ported ref sites, 0 disagree, e
 D_800E95A0	0x800E95A0	0x800E95F8	# EU +0x58 at 4 ported ref sites, 0 disagree, e.g. slus pair 800568A0, slus pair 80056964
 D_800E95A4	0x800E95A4	0x800E95FC	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 80056894, slus pair 80056918
 D_800E95A8	0x800E95A8	0x800E9600	# EU +0x58 at 3 ported ref sites, 0 disagree, e.g. slus pair 800570C4, slus pair 80057194
+D_800E9600	0x800E9600	0x800E9658	# EU from 3 reference sites (fill)
 D_800E9618	0x800E9618	0x800E9670	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 8005BC5C, slus pair 8005BDA4
+D_800E9654	0x800E9654	0x800E96AC	# EU from 1 reference sites (fill)
+D_800E9658	0x800E9658	0x800E96B0	# EU from 13 reference sites (fill)
+D_800E96AC	0x800E96AC	0x800E9704	# EU from 12 reference sites (fill)
+D_800E96B0	0x800E96B0	0x800E9708	# EU from 19 reference sites (fill)
+D_800E96B4	0x800E96B4	0x800E970C	# EU from 10 reference sites (fill)
+D_800E96B8	0x800E96B8	0x800E9710	# EU from 20 reference sites (fill)
+D_800E9738	0x800E9738	0x800E9790	# EU from 6 reference sites (fill)
+D_800E9F3A	0x800E9F3A	0x800E9F92	# EU from 247 reference sites (fill)
+D_800E9F40	0x800E9F40	0x800E9F98	# EU from 11 reference sites (fill)
+D_800E9F42	0x800E9F42	0x800E9F9A	# EU from 43 reference sites (fill)
+D_800E9F50	0x800E9F50	0x800E9FA8	# EU from 17 reference sites (fill)
+D_800EA490	0x800EA490	0x800EA4E8	# EU from 2 reference sites (fill)
+D_800EA4B0	0x800EA4B0	0x800EA508	# EU from 13 reference sites (fill)
+D_800EA678	0x800EA678	0x800EA6D0	# EU from 10 reference sites (fill)
+D_800EA67A	0x800EA67A	0x800EA6D2	# EU from 16 reference sites (fill)
+D_800EA718	0x800EA718	0x800EA770	# EU from 3 reference sites (fill)
+D_800EA760	0x800EA760	0x800EA7B8	# EU from 143 reference sites (fill)
+D_800EA764	0x800EA764	0x800EA7BC	# EU from 9 reference sites (fill)
+D_800EA76C	0x800EA76C	0x800EA7C4	# EU from 6 reference sites (fill)
+D_800EA770	0x800EA770	0x800EA7C8	# EU from 55 reference sites (fill)
+D_800EA774	0x800EA774	0x800EA7CC	# EU from 32 reference sites (fill)
+D_800EA780	0x800EA780	0x800EA7D8	# EU from 24 reference sites (fill)
+D_800EA794	0x800EA794	0x800EA7EC	# EU from 8 reference sites (fill)
+D_800EA798	0x800EA798	0x800EA7F0	# EU from 38 reference sites (fill)
+D_800EA7A0	0x800EA7A0	0x800EA7F8	# EU from 2 reference sites (fill)
+D_800EA7F8	0x800EA7F8	0x800EA850	# EU from 8 reference sites (fill)
+D_800EA800	0x800EA800	0x800EA858	# EU from 20 reference sites (fill)
+D_800EA950	0x800EA950	0x800EA9A8	# EU from 7 reference sites (fill)
+D_800EA954	0x800EA954	0x800EA9AC	# EU from 12 reference sites (fill)
+D_800EA958	0x800EA958	0x800EA9B0	# EU from 3 reference sites (fill)
 D_800EA95C	0x800EA95C	0x800EA9B4	# EU +0x58 at 4 ported ref sites, 0 disagree, e.g. slus pair 8001AD9C, slus pair 80064760
+D_800EA960	0x800EA960	0x800EA9B8	# EU from 4 reference sites (fill)
+D_800EA968	0x800EA968	0x800EA9C0	# EU from 3 reference sites (fill)
+D_800EA96C	0x800EA96C	0x800EA9C4	# EU from 27 reference sites (fill)
+D_800EA974	0x800EA974	0x800EA9CC	# EU from 13 reference sites (fill)
+D_800EA978	0x800EA978	0x800EA9D0	# EU from 8 reference sites (fill)
+D_800EA97C	0x800EA97C	0x800EA9D4	# EU from 33 reference sites (fill)
+D_800EA980	0x800EA980	0x800EA9D8	# EU from 27 reference sites (fill)
+D_800EA990	0x800EA990	0x800EA9E8	# EU from 13 reference sites (fill)
+D_800EA994	0x800EA994	0x800EA9EC	# EU from 87 reference sites (fill)
+D_800EA998	0x800EA998	0x800EA9F0	# EU from 2 reference sites (fill)
+D_800EAF98	0x800EAF98	0x800EAFF0	# EU from 2 reference sites (fill)
+D_800EC598	0x800EC598	0x800EC5F0	# EU from 2 reference sites (fill)
+D_800ECD98	0x800ECD98	0x800ECDF0	# EU from 75 reference sites (fill)
+D_800ECD9C	0x800ECD9C	0x800ECDF4	# EU from 2 reference sites (fill)
+D_800ECDA8	0x800ECDA8	0x800ECE00	# EU from 2 reference sites (fill)
+D_800ECDAC	0x800ECDAC	0x800ECE04	# EU from 68 reference sites (fill)
+D_800ECDF0	0x800ECDF0	0x800ECE48	# EU from 69 reference sites (fill)
 D_800C933C	0x800C933C	0x800C9394	# EU +0x58 at init_system lui/addiu (asm/eu D_800C9394), as D_800C9320/D_800D5188 (T10.c2)
 g_ovl_a_vram	0x800EE970	0x800EE9C8	# EU +0x58 at 2 ported ref sites, 0 disagree, e.g. slus pair 80058954, slus pair 8005899C
 g_ovl_b_vram	0x800FA000	0x800FA000	# EU +0x0 at 2 ported ref sites, 0 disagree, e.g. slus pair 8001369C, slus pair 80014310

@@ -1,12 +1,13 @@
 #include "types.h"
 #include "addr.h"
+#include "mmx5/object.h"
 
-extern s32 func_80028FF0(s32 a, s32 x, s32 y);
+extern s32 get_layout_tile(s32 a, s32 x, s32 y);
 
-s32 get_tile_attr_bottom(Obj80030820* obj) {
-    u8* p = obj->unk68;
-    u32 a = obj->unkA << 16;
-    u32 b = (u16)(obj->unkE + (signed char)p[1] + p[3] - 1) << 16;
+s32 get_tile_attr_bottom(MainObj* obj) {
+    u8* p = (u8*)obj->terrain_box;
+    u32 a = obj->base.x_pos.u.hi << 16;
+    u32 b = (u16)(obj->base.y_pos.u.hi + (signed char)p[1] + p[3] - 1) << 16;
     s32 x = (s32)a >> 24;
     s32 y = (s32)b >> 24;
     s32 sx = (a >> 20) & 0xF;
@@ -14,7 +15,7 @@ s32 get_tile_attr_bottom(Obj80030820* obj) {
     s32 ret;
     s32 v;
 
-    ret = func_80028FF0(obj->unk14, x, y);
+    ret = get_layout_tile((s8)obj->unk14, x, y);
     if (ret == 0 || y < 0) {
         v = 0;
     } else if (x < 0) {

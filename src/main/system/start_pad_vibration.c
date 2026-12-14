@@ -1,14 +1,8 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/system.h"
 
 extern s32 PadInfoMode(s32, s32, s32);
-extern s32 D_8006FB14;
-extern s32 D_8006FBF8[];
-extern u8* D_8006FC24;
-extern u8 D_8006FB20[];
-extern s8 D_8009A426;
-extern u8 D_800D1D10;
-extern u8 D_800D5180;
 
 void start_pad_vibration(s32 arg0) {
     s32 mode;

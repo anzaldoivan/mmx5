@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/system.h"
 
@@ -7,11 +8,10 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 #define FIXED(x) ((s32)((x) * 0x10000))
 #define NULL ((void*)0)
-extern u16 D_8007BABC[8];
 
 void ready_line_sweep(struct X4_QuadObj* arg0) {
     u16* verts;
-    Ent3CC* temp_s1;
+    Class5Obj* temp_s1;
     X4_Obj* misc_obj;
     switch (M2C_FIELD(arg0, s8*, 0x5)) {
     case 0:
@@ -36,7 +36,7 @@ void ready_line_sweep(struct X4_QuadObj* arg0) {
         ready_line_move(arg0);
         return;
     case 1:
-        temp_s1 = M2C_FIELD(arg0, Ent3CC**, 0x58);
+        temp_s1 = M2C_FIELD(arg0, Class5Obj**, 0x58);
         // spawn "READY" text and shadow when blue line reaches center of screen
         if ((M2C_FIELD(arg0, s16*, 0xA) >= 0 &&
              M2C_FIELD(arg0, s16*, 0xA) <= 2) &&
@@ -47,8 +47,8 @@ void ready_line_sweep(struct X4_QuadObj* arg0) {
                 misc_obj->id = 0x12;
                 misc_obj->unk2 = 0;
                 temp_s1->unk15 = 0;
-                M2C_FIELD(misc_obj, Ent3CC**, 0x50) =
-                    M2C_FIELD(arg0, Ent3CC**, 0x58);
+                ((Class4Obj*)misc_obj)->ext.class4_main_4.unk50 =
+                    M2C_FIELD(arg0, Class5Obj**, 0x58);
             }
             misc_obj = func_8002D27C();
             if (misc_obj != NULL) {
@@ -56,8 +56,8 @@ void ready_line_sweep(struct X4_QuadObj* arg0) {
                 misc_obj->id = 0x12;
                 misc_obj->unk2 = 1;
                 temp_s1->unk15 = 0;
-                M2C_FIELD(misc_obj, Ent3CC**, 0x50) =
-                    M2C_FIELD(arg0, Ent3CC**, 0x58);
+                ((Class4Obj*)misc_obj)->ext.class4_main_4.unk50 =
+                    M2C_FIELD(arg0, Class5Obj**, 0x58);
             }
         }
         if (M2C_FIELD(arg0, s16*, 0xA) >= 320) {
@@ -67,7 +67,7 @@ void ready_line_sweep(struct X4_QuadObj* arg0) {
         ready_line_move(arg0);
         return;
     case 2:
-        temp_s1 = M2C_FIELD(arg0, Ent3CC**, 0x58);
+        temp_s1 = M2C_FIELD(arg0, Class5Obj**, 0x58);
         temp_s1->unk14 = 0;
         arg0->state = 2;
         M2C_FIELD(arg0, s8*, 0x5) = 0;
@@ -80,10 +80,6 @@ void ready_line_sweep(struct X4_QuadObj* arg0) {
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8004CA08.c, AGPL-3.0 (THIRD_PARTY.md). */
 
-extern u16 D_8007BACC[];
-extern u16 D_8007BAE0[][8];
-extern u16 D_8007BB80[][8];
-extern u16 D_8007BC50;
 void func_80052BDC(u8*, u8, u8, u16*);
 
 #define B(o) (*(s8*)(p + (o)))
@@ -201,9 +197,6 @@ void func_80052534(u8* p) {
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8004CD3C.c, AGPL-3.0 (THIRD_PARTY.md). */
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
-
-extern u16 D_8007BC20[];
-extern u8 D_8007BC6C[];
 
 void ready_line_streak(struct X4_QuadObj* arg0) {
     u16* p;

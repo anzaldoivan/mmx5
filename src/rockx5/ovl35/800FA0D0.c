@@ -3,18 +3,14 @@
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "mmx5/movement.h"
+#include "mmx5/ovl35.h"
 
 /* func_800FA0D0_ovl35: hub match, decompdecomp workspace e3d3ce7d2 */
 
-extern s32 D_800FFCB4_ovl35;
-extern u8 D_800FF6B0_ovl35[];
-extern u8 D_800FF6B4_ovl35[];
-extern u8 D_800FF6B8_ovl35[];
-extern u8 D_800750C0[];
 void func_800FA0D0_ovl35(u8* obj) {
     u8* par;
-    ObjFAF38* p;
-    Ent6B44* e = (Ent6B44*)obj;
+    MainObj* p;
+    MainObj* e = (MainObj*)obj;
     u8 dir;
     s32 speed;
 
@@ -25,17 +21,17 @@ void func_800FA0D0_ovl35(u8* obj) {
     par = *(u8**)(obj + 0x80);
     e->unk40 = *(u16*)(par + 0x40);
     e->unk42 = *(u16*)(par + 0x42) & 0x7FFF;
-    e->unk30 = *(void**)(par + 0x30);
+    e->animation_table = *(void**)(par + 0x30);
     e->unk3C = *(s32*)(par + 0x3C);
     e->unk14 = g_Player.bg_offset;
     e->unk16 = 1;
     dir = par[0x15];
     e->unk67 = 0;
-    e->unk3 = 0;
-    e->unk68 = (s32)D_800FF6B0_ovl35;
-    e->unk50 = (s32)D_800FF6B4_ovl35;
-    e->unk54 = (s32)D_800FF6B8_ovl35;
-    e->unk58 = (s32)D_800750C0;
+    e->base.on_screen = 0;
+    e->terrain_box = (s32)D_800FF6B0_ovl35;
+    e->attack_box = (s32)D_800FF6B4_ovl35;
+    e->hurt_box = (s32)D_800FF6B8_ovl35;
+    e->collision_data = (s32)D_800750C0;
     obj[0x62] = 0;
     obj[0x61] = 0;
     e->unk15 = dir;
@@ -59,19 +55,16 @@ void func_800FA0D0_ovl35(u8* obj) {
     *(s16*)(obj + 0x7C) = 0;
     *(s16*)(obj + 0x7E) = 0;
     set_animation(obj, 9);
-    p = (ObjFAF38*)func_8002D1A4();
+    p = (MainObj*)func_8002D1A4();
     if (p != 0) {
-        p->unk0 = 0x41;
-        p->unk1 = 0x10;
-        p->unk2 = 1;
-        p->unk7C = obj;
+        p->base.active = 0x41;
+        p->base.id = 0x10;
+        p->base.unk2 = 1;
+        p->ext.main_35.unk7C = obj;
     }
-    e->unk5 = 0;
-    e->unk4++;
+    e->base.unk5 = 0;
+    e->base.unk4++;
 }
-
-extern s32 D_800FFCB4_ovl35;
-extern s16 D_800FFCB8_ovl35;
 
 void func_800FA258_ovl35(u8* o) {
     s32 speed;

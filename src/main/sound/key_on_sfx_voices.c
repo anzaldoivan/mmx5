@@ -1,12 +1,11 @@
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80016D34.c, AGPL-3.0 (THIRD_PARTY.md). */
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/sound.h"
 
 s32 SpuGetKeyStatus(s32);
 void SsUtGetVagAtr(s32, s16, s16, u8*);
 s32 SsUtKeyOnV(s32, s32, s16, s16, s32, s32, s32, s32);
-extern u8* D_800E6B84;
-extern s8 D_800E8028[];
 
 s32 key_on_sfx_voices(u8 arg0, u8 arg1, X4_Obj* arg2) {
     u8 buf[0x20];

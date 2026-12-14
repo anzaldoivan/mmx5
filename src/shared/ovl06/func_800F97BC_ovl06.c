@@ -1,0 +1,26 @@
+#include "types.h"
+#include "mmx5/object.h"
+#include "mmx5/globals.h"
+#include "addr.h"
+
+#define G D_1F80004C.bytes
+extern u8* alloc_class3_slot(void);
+
+void func_800F97BC_ovl06(Obj* a) {
+    EffectObj* p;
+
+    if (g_Player.action == 0x14) {
+        D_8009A23F = 2;
+        if (g_stage.s != 0xC) {
+            start_player_event(0x1D, 0x40);
+        }
+        a->timer = 0x3C;
+        p = alloc_class3_slot();
+        if (p != 0) {
+            p->base.active = 1;
+            p->base.id = 0x18;
+            *(u8**)(G + 0x80) = p;
+        }
+        a->step++;
+    }
+}

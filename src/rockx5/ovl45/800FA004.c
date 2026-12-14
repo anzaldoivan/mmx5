@@ -2,10 +2,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/sound.h"
 #include "mmx5/object.h"
-
-extern u8 D_80091C44;
-extern s16 D_800FA6CC_ovl45[][2];
-extern u8 D_800FA6E0_ovl45[][8];
+#include "mmx5/ovl45.h"
 
 void func_800FA004_ovl45(u8* arg0) {
     u16 t;
@@ -28,9 +25,8 @@ void func_800FA004_ovl45(u8* arg0) {
     }
 }
 
-extern void (*D_800FA708_ovl45[])(u8*);
-extern void func_800223E4(void);
-extern void func_80022618(void);
+extern void update_class3_objects(void);
+extern void update_main_objects(void);
 extern void func_8002272C(void);
 extern void update_dialogue(void);
 extern void func_8002C2C0(void);
@@ -39,8 +35,8 @@ extern void func_800272B4(void);
 
 void func_800FA0DC_ovl45(u8* arg0) {
     D_800FA708_ovl45[*(signed char*)(arg0 + 1)](arg0);
-    func_800223E4();
-    func_80022618();
+    update_class3_objects();
+    update_main_objects();
     func_8002272C();
     update_dialogue();
     func_8002C2C0();
@@ -49,18 +45,16 @@ void func_800FA0DC_ovl45(u8* arg0) {
 }
 
 #define func_800FA078_ovl40 func_800FA150_ovl45
-#include "shared/func_800FA078_ovl40.c"
+#include "shared/ovl40/func_800FA078_ovl40.c"
 #undef func_800FA078_ovl40
 
 #define func_800FA0E4_ovl40 func_800FA1BC_ovl45
-#include "shared/func_800FA0E4_ovl40.c"
+#include "shared/ovl40/func_800FA0E4_ovl40.c"
 #undef func_800FA0E4_ovl40
 
 #define func_800FA128_ovl40 func_800FA200_ovl45
-#include "shared/func_800FA128_ovl40.c"
+#include "shared/ovl40/func_800FA128_ovl40.c"
 #undef func_800FA128_ovl40
-
-extern s32 D_80093DD8;
 
 void func_800FA22C_ovl45(u8* arg0) {
     if (++*(s16*)(arg0 + 4) == 30) {
@@ -89,19 +83,18 @@ void func_800FA2A4_ovl45(u8* arg0) {
 }
 
 extern void func_8002C1C8(void);
-extern u8 D_80091C44;
 
 void func_800FA344_ovl45(u8* arg0) {
-    u8* p;
+    Class6Obj* p;
     u8* b;
 
     if (D_80091C44 == 0) {
         p = alloc_class6_slot();
         if (p != 0) {
-            p[0] = 1;
-            p[1] = 10;
-            p[0x36] = 50;
-            p[2] = 0;
+            p->base.active = 1;
+            p->base.id = 10;
+            p->ext.class6_ovl45_1.unk36 = 50;
+            p->base.unk2 = 0;
         }
         b = background_objects.u;
         *(s16*)(b + 0xB2) = 0;
@@ -110,12 +103,12 @@ void func_800FA344_ovl45(u8* arg0) {
         func_8002C1C8();
         p = alloc_class6_slot();
         if (p != 0) {
-            p[0] = 1;
-            p[1] = 9;
-            p[0x36] = 0x11;
-            *(s16*)(p + 0x34) = 0x7FFF;
-            p[2] = 0;
-            *(s32*)(p + 0x38) = 30;
+            p->base.active = 1;
+            p->base.id = 9;
+            p->ext.class6_ovl45_1.unk36 = 0x11;
+            p->ext.class6_ovl45_1.unk34 = 0x7FFF;
+            p->base.unk2 = 0;
+            p->ext.class6_ovl45_1.unk38 = 30;
         }
         *(s16*)(arg0 + 4) = 1;
         arg0[1]++;
@@ -141,11 +134,11 @@ void func_800FA410_ovl45(Ovl45State* arg0) {
 }
 
 #define func_800FA190_ovl42 func_800FA494_ovl45
-#include "shared/func_800FA190_ovl42.c"
+#include "shared/ovl42/func_800FA190_ovl42.c"
 #undef func_800FA190_ovl42
 
 #define func_800FA2B8_ovl47 func_800FA4C4_ovl45
-#include "shared/func_800FA2B8_ovl47.c"
+#include "shared/ovl47/func_800FA2B8_ovl47.c"
 #undef func_800FA2B8_ovl47
 
 void func_800FA4F0_ovl45(Ovl45State* s) {
@@ -179,9 +172,9 @@ void func_800FA5B4_ovl45(Ovl45State* arg0) {
 }
 
 #define func_800FA2C0_ovl43 func_800FA600_ovl45
-#include "shared/func_800FA2C0_ovl43.c"
+#include "shared/ovl43/func_800FA2C0_ovl43.c"
 #undef func_800FA2C0_ovl43
 
 #define func_800FA30C_ovl43 func_800FA64C_ovl45
-#include "shared/func_800FA30C_ovl43.c"
+#include "shared/ovl43/func_800FA30C_ovl43.c"
 #undef func_800FA30C_ovl43

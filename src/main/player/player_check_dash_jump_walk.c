@@ -4,7 +4,7 @@
 #include "mmx5/player.h"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 s32 player_check_walk_input(u8* arg0);
-void func_8003A82C(u8* arg0);
+void func_8003A82C(PlayerObj* arg0);
 #define M2C_UNK s32
 s32 player_check_dash_input(X4_Obj*);
 M2C_UNK func_8003A874(void*);

@@ -1,9 +1,9 @@
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80029B8C.c, AGPL-3.0 (THIRD_PARTY.md). */
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/stage.h"
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern s16** D_80072D10[];
 #define D_800D1C00_as_X4_EngineObj (*(X4_EngineObj*)&g_playthrough_state)
 
 void init_checkpoint_positions(void) {
@@ -22,9 +22,9 @@ void init_checkpoint_positions(void) {
         v0 = src[0] << 16;
         g_Player.x_pos.val = v0;
         v1 = src[1] << 16;
-        g_Player.unk18.val = v0;
+        g_Player.previous_x.val = v0;
         g_Player.y_pos.val = v1;
-        g_Player.unk1C.val = v1;
+        g_Player.previous_y.val = v1;
     }
     g_Player.facing = ((u8*)src)[0x18];
     bg = background_objects.bg;

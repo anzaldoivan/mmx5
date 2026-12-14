@@ -1,8 +1,9 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
 
-void func_800F0E88_ovl01(Obj0E88* arg0) {
+void func_800F0E88_ovl01(MainObj* arg0) {
     if (--D_1F80004C.scr0b1c->unk80 != 0) {
         return;
     }
@@ -44,5 +45,5 @@ void func_800F0E88_ovl01(Obj0E88* arg0) {
         arg0->unk15 = 0;
         break;
     }
-    arg0->unk6++;
+    arg0->base.unk6++;
 }

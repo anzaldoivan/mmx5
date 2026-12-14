@@ -9,7 +9,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
 M2C_UNK func_8004E2BC(void*, u8);
-extern u8 D_8007B50C[];
 
 void func_8004DF74(void* arg0) {
     register s32 t asm("$2"); // !FAKE: depin breaks match (55/70)
@@ -55,9 +54,6 @@ void func_8004DF74(void* arg0) {
 #undef M2C_FIELD
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80048380.c, AGPL-3.0 (THIRD_PARTY.md). */
-
-extern s8 g_spawn_kind;
-extern u16 D_800E9568[];
 
 #define F8(p, o) (*(s8*)((u8*)(p) + (o)))
 #define F16(p, o) (*(u16*)((u8*)(p) + (o)))

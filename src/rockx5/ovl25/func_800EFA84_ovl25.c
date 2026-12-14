@@ -1,20 +1,17 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "addr.h"
 #include "include_asm.h"
 #include "mmx5/version.h"
 
-extern u32* D_80098118;
-extern u8 g_hunter_rank_x;
-extern u8 g_hunter_rank_zero;
-
 static inline void func_800EFA84_ovl25_spawn(u8* obj) {
-    u8* p = func_8002D27C();
+    Class4Obj* p = func_8002D27C();
     if (p != 0) {
-        p[0] = 0x41;
-        p[1] = 0x38;
-        p[2] = obj[2] + 1;
-        *(s32*)(p + 0x54) = *(s32*)(obj + 0x54);
+        p->base.active = 0x41;
+        p->base.id = 0x38;
+        p->base.unk2 = obj[2] + 1;
+        p->ext.class4_ovl25_2.unk54 = *(s32*)(obj + 0x54);
     }
 }
 

@@ -1,11 +1,9 @@
 #include "types.h"
 #include "mmx5/globals.h"
-
-extern u8 D_80091C44;
-extern s32 D_800FA688_ovl40;
+#include "mmx5/ovl40.h"
 
 void func_800FA464_ovl40(Ovl45State* a0) {
-    D_8009A1F8_8_t* p;
+    BackgroundObjectsData2* p;
 
     if (D_80091C44 == 0) {
         D_800FA688_ovl40 = 0x700000;
@@ -20,11 +18,9 @@ void func_800FA464_ovl40(Ovl45State* a0) {
     }
 }
 
-extern s32 D_800FA688_ovl40;
-
 void func_800FA4D0_ovl40(Ovl45State* a0) {
-    D_8009A1F8_8_t* p;
-    D_8009A1F8_8_t* q;
+    BackgroundObjectsData2* p;
+    BackgroundObjectsData2* q;
     s32 v;
 
     a0->unk4--;
@@ -46,9 +42,7 @@ void func_800FA4D0_ovl40(Ovl45State* a0) {
     }
 }
 
-#include "shared/func_800FA594_ovl40.c"
-
-extern signed char g_fade_dir;
+#include "shared/ovl40/func_800FA594_ovl40.c"
 
 void func_800FA5D8_ovl40(u8* a0) {
     s32 i;

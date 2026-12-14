@@ -1,9 +1,9 @@
 #include "types.h"
 #include "mmx5/globals.h"
+#include "mmx5/ovl51.h"
 
-extern void (*D_800FA3E8_ovl51[])(u8*);
-extern void func_800223E4(void);
-extern void func_80022618(void);
+extern void update_class3_objects(void);
+extern void update_main_objects(void);
 extern void func_8002272C(void);
 extern void update_dialogue(void);
 extern void func_8002C2C0(void);
@@ -12,8 +12,8 @@ extern void func_800272B4(void);
 
 void func_800FA004_ovl51(u8* arg0) {
     D_800FA3E8_ovl51[*(signed char*)(arg0 + 1)](arg0);
-    func_800223E4();
-    func_80022618();
+    update_class3_objects();
+    update_main_objects();
     func_8002272C();
     update_dialogue();
     func_8002C2C0();
@@ -39,7 +39,7 @@ void (*D_800FA3E8_ovl51[])(u8*) = {
 };
 
 #define func_800FA078_ovl40 func_800FA078_ovl51
-#include "shared/func_800FA078_ovl40.c"
+#include "shared/ovl40/func_800FA078_ovl40.c"
 #undef func_800FA078_ovl40
 
 extern void start_fade_in(s32);
@@ -55,7 +55,6 @@ void func_800FA0E4_ovl51(UnkObj* obj) {
 }
 
 extern void start_xa_bgm(s32, s32);
-extern signed char g_fade_dir;
 
 void func_800FA12C_ovl51(u8* arg0) {
     if (g_fade_dir == 0) {
@@ -64,8 +63,6 @@ void func_800FA12C_ovl51(u8* arg0) {
         *(s16*)(arg0 + 4) = 0;
     }
 }
-
-extern u8 D_800D1F3C;
 
 void func_800FA174_ovl51(UnkObj* obj) {
     u8 v = D_800D1F3C;
@@ -129,9 +126,9 @@ void func_800FA290_ovl51(UnkObj* arg0) {
 }
 
 #define func_800FA2C0_ovl43 func_800FA31C_ovl51
-#include "shared/func_800FA2C0_ovl43.c"
+#include "shared/ovl43/func_800FA2C0_ovl43.c"
 #undef func_800FA2C0_ovl43
 
 #define func_800FA30C_ovl43 func_800FA368_ovl51
-#include "shared/func_800FA30C_ovl43.c"
+#include "shared/ovl43/func_800FA30C_ovl43.c"
 #undef func_800FA30C_ovl43

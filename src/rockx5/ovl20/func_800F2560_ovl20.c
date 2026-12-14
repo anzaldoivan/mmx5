@@ -1,16 +1,14 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/graphics.h"
 #include "addr.h"
 #include "include_asm.h"
 #include "mmx5/version.h"
+#include "mmx5/ovl20.h"
 
 #if VERSION < VER_US
 extern void set_animation_frame(u8* a0, s32 a1, s32 a2);
-extern u32* D_80098118;
-extern u8 g_sub_tank2_level[];
-extern u8 D_800F54D8_ovl20[];
-extern u16 D_800F54FC_ovl20[][2];
 
 #define B(p, o) (*(u8*)((p) + (o)))
 #define SB(p, o) (*(s8*)((p) + (o)))
@@ -20,7 +18,7 @@ extern u16 D_800F54FC_ovl20[][2];
 void func_800F2560_ovl20(u8* a0) {
     s8 st;
     s32 i;
-    u8* p;
+    Class4Obj* p;
     s32* q;
     u32* d;
     u16 k;
@@ -44,9 +42,9 @@ void func_800F2560_ovl20(u8* a0) {
         for (i = 1; i < 10; i++) {
             p = func_8002D27C();
             if (p != 0) {
-                p[0] = 0x41;
-                p[1] = 0xD;
-                p[2] = i;
+                p->base.active = 0x41;
+                p->base.id = 0xD;
+                p->base.unk2 = i;
             }
         }
     } else if (st == 1) {

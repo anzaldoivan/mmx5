@@ -1,0 +1,13 @@
+#include "types.h"
+#include "mmx5/globals.h"
+
+extern void func_80044DD0(s32 a0);
+
+void func_800EFC34_ovl12(u8* arg0) {
+    if (D_80091C44 == 0) {
+        func_80044DD0(0);
+        arg0[6]++;
+        D_800D1C24 = 1;
+    }
+    func_8002D9EC(arg0, 0x40, 0x40);
+}

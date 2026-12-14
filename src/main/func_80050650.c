@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/system.h"
 
 extern u8* find_free_visual_obj(void);
@@ -26,7 +27,7 @@ void func_80050650(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
     s32 lo;
     u16 rx;
     u16 ry;
-    u8* p;
+    VisualObj* p;
 
     d = arg3 - arg1;
     mid = (s16)(arg1 + d / 2);
@@ -35,54 +36,54 @@ void func_80050650(u8 arg0, s16 arg1, s16 arg2, s16 arg3, s16 arg4, s16 arg5) {
         dy = (arg4 - arg2) << 16;
         p = find_free_visual_obj();
         if (p != 0) {
-            p[0] = 0x21;
-            p[1] = 9;
-            p[2] = 0;
+            p->base.active = 0x21;
+            p->base.id = 9;
+            p->base.unk2 = 0;
             rx = func_80050650_rnd16();
             hi = random_byte();
             lo = random_byte();
             w = dx >> 16;
             ry = (hi << 8) + lo + 1;
             if (w == 0) {
-                *(s16*)(p + 0xA) = arg1;
+                p->base.x_pos.i.hi = arg1;
             } else {
-                *(s16*)(p + 0xA) = arg1 + rx % w;
+                p->base.x_pos.i.hi = arg1 + rx % w;
             }
             if ((dy >> 16) == 0) {
-                *(s16*)(p + 0xE) = arg2;
+                p->base.y_pos.i.hi = arg2;
             } else {
-                *(s16*)(p + 0xE) = arg2 + ry % (dy >> 16);
+                p->base.y_pos.i.hi = arg2 + ry % (dy >> 16);
             }
-            *(s16*)(p + 0x8) = 0;
-            *(s16*)(p + 0xC) = 0;
+            p->base.x_pos.i.lo = 0;
+            p->base.y_pos.i.lo = 0;
             switch (arg0 & 3) {
             case 2:
-                if (*(s16*)(p + 0xA) < mid) {
-                    *(s32*)(p + 0x20) = 0xFFFE8000;
-                    *(s32*)(p + 0x24) = 0;
+                if (p->base.x_pos.i.hi < mid) {
+                    p->ext.visual_main_8.unk20 = 0xFFFE8000;
+                    p->ext.visual_main_8.unk24 = 0;
                 } else {
-                    *(s32*)(p + 0x20) = 0x18000;
-                    *(s32*)(p + 0x24) = 0;
+                    p->ext.visual_main_8.unk20 = 0x18000;
+                    p->ext.visual_main_8.unk24 = 0;
                 }
                 break;
             case 1:
-                *(s32*)(p + 0x20) = 0;
-                *(s32*)(p + 0x24) = 0x10000;
+                p->ext.visual_main_8.unk20 = 0;
+                p->ext.visual_main_8.unk24 = 0x10000;
                 break;
             case 3:
-                *(s32*)(p + 0x20) = 0;
-                *(s32*)(p + 0x24) = 0x4000;
+                p->ext.visual_main_8.unk20 = 0;
+                p->ext.visual_main_8.unk24 = 0x4000;
                 break;
             default:
-                *(s32*)(p + 0x20) = 0;
-                *(s32*)(p + 0x24) = 0;
+                p->ext.visual_main_8.unk20 = 0;
+                p->ext.visual_main_8.unk24 = 0;
                 break;
             }
-            p[0x15] = 0;
-            p[0x5C] = arg0 >> 4;
-            p[4] = 0;
-            p[5] = 0;
-            p[6] = 0;
+            p->ext.visual_main_8.unk15 = 0;
+            p->ext.visual_main_8.unk5C = arg0 >> 4;
+            p->base.unk4 = 0;
+            p->base.unk5 = 0;
+            p->base.unk6 = 0;
         }
     }
 }

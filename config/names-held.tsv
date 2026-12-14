@@ -36,7 +36,6 @@ function	main	0x8003B148	player_enter_ladder_down	x4	tier slot, no corroborator	
 function	main	0x8003B33C	player_set_animation	x4	tier slot, no corroborator	docs/oracle/x4-names.tsv:56
 function	main	0x8003B4CC	player_set_animation_frame	x4	tier slot	docs/oracle/x4-names.tsv:57
 function	main	0x8003D250	spawn_dust	x6-twin	conflict rejected names.tsv:2165	docs/oracle/x6-twins.tsv:1503
-function	main	0x8003DAA4	player_spawn_death_orb	x4	no corroborator	docs/oracle/x4-names.tsv:67
 function	main	0x80040B6C	player_hover_check_end	x4	tier slot, no corroborator	docs/oracle/x4-names.tsv:78
 function	main	0x80040BBC	player_hover_steer	x4	tier slot	docs/oracle/x4-names.tsv:79
 function	main	0x800443A8	player_zero_saber_on_event	x4	no corroborator	docs/oracle/x4-names.tsv:83

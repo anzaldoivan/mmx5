@@ -2,10 +2,10 @@
 #include "mmx5/graphics.h"
 #include "mmx5/globals.h"
 
-void func_800F6E48_ovl26(Ent6E48* o) {
+void func_800F6E48_ovl26(MainObj* o) {
     o->unk16 = 4;
-    o->unk3 = 1;
-    switch (o->unk2) {
+    o->base.on_screen = 1;
+    switch (o->base.unk2) {
     case 0:
     case 2:
         o->unk16 = 5;
@@ -36,38 +36,38 @@ void func_800F6E48_ovl26(Ent6E48* o) {
         o->unk15 = 0;
         set_animation(o, 0x12);
         o->unk16 = 4;
-        o->unk3 = 0;
+        o->base.on_screen = 0;
         break;
     case 17:
         o->unk15 = 0;
         set_animation(o, 0x13);
         o->unk16 = 4;
-        o->unk3 = 0;
+        o->base.on_screen = 0;
         break;
     case 18:
     case 19:
         set_animation(o, 0x14);
         o->unk16 = 4;
-        o->unk3 = 0;
+        o->base.on_screen = 0;
         break;
     }
-    o->unk4 = 1;
-    o->unk5 = 0;
-    o->unk6 = 0;
+    o->base.unk4 = 1;
+    o->base.unk5 = 0;
+    o->base.unk6 = 0;
 }
 
 void func_800F6F98_ovl26(u8* obj) {
-    u8* g;
+    PlayerObj* g;
 
     if (*(s8*)(*(u8**)(obj + 0x50) + 4) == 2 ||
-        (g = (u8*)&g_Player, ((s8*)g)[0xD4] != 0)) {
+        (g = &g_Player, (s8)g->unkD4 != 0)) {
         obj[4] = 2;
         obj[5] = 0;
         obj[6] = 0;
         obj[3] = 0;
         return;
     }
-    if (g[0xF7] == 0) {
+    if (g->dark_hold_state == 0) {
         animate_object(obj);
     }
     if (*(s8*)(obj + 2) >= 0x10) {

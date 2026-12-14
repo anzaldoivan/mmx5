@@ -1,3 +1,3 @@
 #include "types.h"
 
-#include "shared/dash_gunner_explode_ovl08.c"
+#include "shared/ovl08/dash_gunner_explode_ovl08.c"

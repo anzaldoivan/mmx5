@@ -1,7 +1,5 @@
 #include "types.h"
-
-extern X4_P_TAG* D_80091C50[2][4][8];
-extern X4_P_TAG* D_80093E70[2][4][8];
+#include "mmx5/globals.h"
 
 void func_80019BD4(void) {
     u32 i;

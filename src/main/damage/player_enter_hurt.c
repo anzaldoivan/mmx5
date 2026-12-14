@@ -1,16 +1,14 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/system.h"
 #include "mmx5/sound.h"
+#include "mmx5/damage.h"
 
 extern void func_8003CD08(u8* obj);
 extern void start_pad_vibration(s32);
-extern void player_clear_attack(u8*);
-extern void clear_flash_palette(u8* obj);
-extern u8 D_8007476C[];
-extern s32 D_80074778[][4];
-extern u8 D_80074818[];
-extern u8 g_unlock_flags;
+extern void player_clear_attack(PlayerObj*);
+extern void clear_flash_palette(Class5Obj* obj);
 
 void player_enter_hurt(u8* obj) {
     s8 kind;

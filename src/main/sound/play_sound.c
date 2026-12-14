@@ -1,13 +1,9 @@
 #include "types.h"
 #include "mmx5/sound.h"
+#include "mmx5/globals.h"
 
 extern s32 func_80016850(s32, s32, s32);
 extern s32 key_on_sfx_voices(s32, s32, s32);
-extern s8 D_80093E60[];
-extern u8* D_8009A730[];
-extern u8* D_8009A770[];
-extern u8* D_800E6B84;
-extern u8 D_800703C0[];
 
 s32 play_sound(s32 a0, s32 a1, s32 arg2) {
     u8 arg0 = a0;

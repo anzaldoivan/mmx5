@@ -6,9 +6,6 @@ extern void setup_file_load(s32, s32, s32);
 extern void wait_for_file_load(s32, s32);
 extern void func_80013E14(void);
 extern void load_stage_entry_file(void);
-extern s32 D_800D1F38;
-extern s32 D_8009E790;
-extern s32 D_800C9314;
 
 #if VERSION < VER_US
 #define SELECT_FILE_ID_5D 0x62

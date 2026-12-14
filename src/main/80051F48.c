@@ -1,12 +1,10 @@
 #include "types.h"
 #include "mmx5/system.h"
+#include "mmx5/globals.h"
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8004C41C.c, AGPL-3.0 (THIRD_PARTY.md). */
 
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
-
-extern s32 g_angle_x_speeds[];
-extern s32 g_angle_y_speeds[];
 
 void func_80051F48(void* arg0) {
     s32 sy;

@@ -1,9 +1,10 @@
 #include "types.h"
 #include "addr.h"
+#include "mmx5/object.h"
 
-extern s32 func_80028FF0(s32 a, s32 x, s32 y);
+extern s32 get_layout_tile(s32 a, s32 x, s32 y);
 
-s32 func_80030AE4(Obj80030A0C* obj, s32 px, s32 py) {
+s32 func_80030AE4(MainObj* obj, s32 px, s32 py) {
     u32 a = px << 16;
     u32 b = py << 16;
     s32 x = (s32)a >> 24;
@@ -13,7 +14,7 @@ s32 func_80030AE4(Obj80030A0C* obj, s32 px, s32 py) {
     s32 ret;
     s32 v;
 
-    ret = func_80028FF0(obj->unk14, x, y);
+    ret = get_layout_tile((s8)obj->unk14, x, y);
     if (ret == 0 || y < 0) {
         v = 0;
     } else if (x < 0) {

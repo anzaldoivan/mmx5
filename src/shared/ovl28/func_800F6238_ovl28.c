@@ -1,0 +1,16 @@
+#include "types.h"
+#include "mmx5/globals.h"
+#include "addr.h"
+#include "mmx5/ovl28.h"
+
+extern void func_800F6A8C_ovl28();
+
+#define G D_1F80004C.bytes
+void func_800F6238_ovl28(u8* obj) {
+    animate_object(obj);
+    if ((s8)obj[0x45] == 1) {
+        func_800F6A8C_ovl28(obj);
+        obj[5] = D_800FE198_ovl28[0][++G[0x8A] + G[0x89] * 3];
+        obj[6] = 0;
+    }
+}
