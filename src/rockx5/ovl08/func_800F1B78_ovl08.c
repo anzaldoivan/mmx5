@@ -1,13 +1,13 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/sound.h"
 #include "mmx5/globals.h"
+#include "mmx5/ovl08.h"
 
-extern s32 func_8003240C(u8* a0);
-extern void func_8003258C(u8* a0);
-extern s32 func_800326BC(u8* a0);
-extern void func_80032F70(u8* a0);
-extern s8 g_report_kind;
-extern void* D_800F3E74_ovl08[];
+extern s32 func_8003240C(Class5Obj* a0);
+extern void func_8003258C(Class5Obj* a0);
+extern s32 func_800326BC(Class5Obj* a0);
+extern void func_80032F70(Class5Obj* a0);
 
 void func_800F1B78_ovl08(u8* obj) {
     *(s32*)(obj + 0x18) = *(s32*)(obj + 0x8);

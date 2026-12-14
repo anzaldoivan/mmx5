@@ -1,0 +1,53 @@
+#include "types.h"
+#include "mmx5/globals.h"
+#include "addr.h"
+#include "mmx5/ovl26.h"
+
+extern s32 ratan2(s32, s32);
+extern s32 rcos(s32);
+extern s32 rsin(s32);
+
+void func_800F2CBC_ovl26(u8* o) {
+    u8* c;
+    PlayerObj* p;
+    s32 a;
+    s32 v;
+    s32 w;
+    s32 y;
+
+    animate_object(o);
+    if (--*(s16*)(o + 0x7C) != 0) {
+        return;
+    }
+    c = func_8002D1A4();
+    if (c != 0) {
+        c[0] = 0x41;
+        c[1] = 0x17;
+        c[2] = 0x10;
+        c[0x15] = 0;
+        *(u16*)(c + 0x40) = *(u16*)(o + 0x40);
+        *(u16*)(c + 0x42) = *(u16*)(o + 0x42) & 0x7FFF;
+        *(s32*)(c + 0x30) = *(s32*)(o + 0x30);
+        *(s32*)(c + 0x3C) = *(s32*)(o + 0x3C);
+        if (o[0x15] != 0) {
+            v = *(u16*)(o + 0xA) -
+                (D_800FA0A4_ovl26[D_1F80004C.bytes[0x94]][0] - 0x80);
+            *(s16*)(c + 0xA) = v;
+        } else {
+            w = *(u16*)(o + 0xA) - 0x80;
+            *(s16*)(c + 0xA) = D_800FA0A4_ovl26[D_1F80004C.bytes[0x94]][0] + w;
+        }
+        y = *(u16*)(o + 0xE) - 0x76;
+        *(s16*)(c + 0xE) = D_800FA0A4_ovl26[D_1F80004C.bytes[0x94]][1] + y;
+        *(s32*)(c + 0x20) = 0;
+        *(s32*)(c + 0x24) = 0;
+        *(u8**)(c + 0x7C) = o;
+        p = &g_Player;
+        a = ratan2(p->y_pos.i.hi - *(s16*)(c + 0xE),
+                   p->x_pos.i.hi - *(s16*)(c + 0xA));
+        *(s32*)(c + 0x20) = rcos(a) * 96;
+        *(s32*)(c + 0x24) = -rsin(a) * 96;
+    }
+    *(s16*)(o + 0x7C) = 0x28;
+    o[6]++;
+}

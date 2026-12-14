@@ -407,6 +407,60 @@ paths    = ["LICENSE", "DISC.md", "game.toml", "docs/AOT_OVERLAYS.md", "aot/over
 used_by  = "S3 lead 2026-10-03 (research/repo-MegaManX5Recomp.md)"
 checked  = "2026-10-03"
 
+# ---- PsyQ SDK C sources (5.6 T1, 2026-12-09; R5.6-005, docs/leads/psyq-c-leads.tsv) -----------------------------
+
+[[ref]]
+name     = "dcb_decomp"
+url      = "https://github.com/ReGame-Labs/dcb_decomp"
+ref      = "6c9caf124450cafa1b5f402d03d82b90bb02d16e"
+licence  = "MIT (LICENSE, ReGame Labs 2026)"
+class    = "adapt"
+tier     = "optional"
+when     = "a PsyQ 4.7 library function still in asm: its C body in src/main/psyq/<lib>_<obj>.c and the class recipe (default, nocse, gcc2.8)"
+covers   = "PsyQ 4.7 library objects as linked in its own US exe: per-object C, class list config/us/psyq_objects.txt, post-passes tools/aspsx_reorder.py and tools/unfill_epilogue.py"
+topics   = ["psyq", "psyq-4.7", "sdk-c", "gcc-2.7.2", "sn-gcc-2.8.1", "aspsx-reorder", "unfill-epilogue", "class-recipes"]
+used_by  = "5.6 (SDK in C): adapt per object with attribution in THIRD_PARTY.md (S_CRWA pilot 5.3, R606); leads docs/leads/psyq-c-leads.tsv"
+checked  = "2026-12-09"
+
+[[ref]]
+name     = "psyz-src"
+url      = "https://github.com/Xeeynamo/psyz"
+ref      = "00fb42e6f49c146ad760a1f605b15d2a4ec598f0"
+licence  = "decomp/: MIT (decomp/LICENSE, psyqz members + sotn-decomp contributors); psyz/include and psyz/src/psyq: unlicensed (facts only); psyz/src/{platform,psyz}: MPL-2.0"
+class    = "adapt"
+tier     = "optional"
+when     = "a PsyQ function with no dcb body: decomp/src/<lib>/ C (adapt, MIT); its headers are facts only"
+covers   = "PsyQ 4.0 libraries (Makefile PSYQ_VER 400), gcc 2.7.2 -msoft-float -funsigned-char: not X5's 4.7 build; adapt decomp/ only"
+topics   = ["psyq", "psyq-4.0", "sdk-c", "libcd", "libsnd", "libspu"]
+used_by  = "5.6 (SDK in C). Named psyz-src so it never replaces refs/psyz, the curated header subset at 559adc76 that tools/sig/psyqident.py reads (its PIN file)"
+checked  = "2026-12-09"
+
+[[ref]]
+name     = "rage-racer-decomp"
+url      = "https://github.com/khasinski/rage-racer-decomp"
+ref      = "fdc6d1ebc9c6520497702847271738b8331bb256"
+licence  = "none (LICENSE.md: no open-source licence selected, all rights reserved)"
+class    = "facts"
+tier     = "optional"
+when     = "a PsyQ function no MIT source has: study its shape only, never copy text or code"
+covers   = "PsyQ 3.x era libraries, gcc 2.6.3 -funsigned-char, aspsx 2.34: not X5's 4.7 build"
+topics   = ["psyq", "psyq-3.x", "sdk-shape", "gcc-2.6.3"]
+used_by  = "5.6 (SDK in C): facts only (docs/ops/refs.md class facts); leads docs/leads/psyq-c-leads.tsv"
+checked  = "2026-12-09"
+
+[[ref]]
+name     = "psyq_headers"
+url      = "https://github.com/jype0/psyq_headers"
+ref      = "1140be3876054886ef753cc0ca20bb915ae4ae52"
+licence  = "none found (no LICENSE at 1140be38, R5.6-005)"
+class    = "facts"
+tier     = "optional"
+when     = "a PsyQ declaration to check: what a function takes and returns; a unit still declares it itself or in include/mmx5/"
+covers   = "PsyQ SDK headers per release as collected there; facts only, no outside header set enters the tree"
+topics   = ["psyq", "headers", "prototypes", "sdk-versions"]
+used_by  = "5.6 (SDK in C): facts only"
+checked  = "2026-12-09"
+
 [[ref]]
 name     = "almar-mmx5-codes"
 url      = "https://almarsguides.com/retro/walkthroughs/ps1/games/megamanx5/codebreaker/"

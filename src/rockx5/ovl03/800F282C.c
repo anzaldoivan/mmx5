@@ -6,31 +6,29 @@
 extern void func_8002B070(s16, s16, s16, s16, s32);
 extern u8* alloc_class3_slot(void);
 extern void func_8002DC44(void);
-extern void func_8003A670(u8* arg0);
-extern s16 D_800F9D0C_ovl03[][2];
-extern s16 D_800F9E04_ovl03[][2];
+extern void player_enter_idle(u8* arg0);
 
 void func_800F282C_ovl03(u8* arg0) {
-    u8* p;
+    EffectObj* p;
     s32 i;
     s32 v;
 
     {
-        u8* a = (u8*)&g_Player;
-        *(s16*)(a + 0xA) = D_800F9D0C_ovl03[arg0[0x7C]][0];
+        PlayerObj* a = &g_Player;
+        a->x_pos.i.hi = D_800F9D0C_ovl03[arg0[0x7C]][0];
         if (arg0[0x7C] & 1) {
-            *(s16*)(a + 0xE) = 0x18B;
+            a->y_pos.i.hi = 0x18B;
         } else {
-            *(s16*)(a + 0xE) = 0x36B;
+            a->y_pos.i.hi = 0x36B;
         }
     }
     {
-        u8* a = (u8*)&g_Player;
-        if (*(s8*)(a + 2) != 0) {
-            *(s16*)(a + 0xE) += 2;
+        PlayerObj* a = &g_Player;
+        if (a->character != 0) {
+            a->y_pos.i.hi += 2;
         }
-        *(s32*)(a + 0x18) = *(s32*)(a + 0x8);
-        *(s32*)(a + 0x1C) = *(s32*)(a + 0xC);
+        a->previous_x.val = a->x_pos.val;
+        a->previous_y.val = a->y_pos.val;
     }
     {
         u8* b = background_objects.u;
@@ -52,11 +50,11 @@ void func_800F282C_ovl03(u8* arg0) {
                 for (i = 0; i < 4; i++) {
                     p = alloc_class3_slot();
                     if (p != 0) {
-                        p[0] = 1;
-                        p[1] = 0;
-                        p[2] = i;
-                        *(s16*)(p + 0xA) = D_800F9E04_ovl03[i][0];
-                        *(s16*)(p + 0xE) = D_800F9E04_ovl03[i][1];
+                        p->base.active = 1;
+                        p->base.id = 0;
+                        p->base.unk2 = i;
+                        p->base.x_pos.i.hi = D_800F9E04_ovl03[i][0];
+                        p->base.y_pos.i.hi = D_800F9E04_ovl03[i][1];
                     }
                 }
                 g_playthrough_state.u[0x1D] = 1;
@@ -73,28 +71,28 @@ void func_800F282C_ovl03(u8* arg0) {
         }
     }
     {
-        u8* a = (u8*)&g_Player;
+        PlayerObj* a = &g_Player;
         u8* b = background_objects.u;
         b[0x4C] = 1;
         b[0xA0] = 1;
         b[0xF4] = 1;
-        *(s16*)(b + 0xA) = *(s16*)(a + 0xA) - 0xA0;
+        *(s16*)(b + 0xA) = a->x_pos.i.hi - 0xA0;
         *(s16*)(b + 0xE) = *(s16*)(b + 0x2A);
-        func_8003A670(a);
-        a[0x67] = 0;
+        player_enter_idle(a);
+        a->unk67 = 0;
         func_8002DC44();
-        a[0xA4] = 0;
-        a[0x61] = 0;
-        if (*(s8*)(a + 0x14B) != -1 || *(s8*)(a + 2) == 0) {
-            a[0x7A] = 0;
+        a->unkA4 = 0;
+        a->unk61 = 0;
+        if (a->unk14B != -1 || a->character == 0) {
+            a->no_damage = 0;
         }
     }
     {
-        u8* a = (u8*)&g_Player;
+        PlayerObj* a = &g_Player;
         u8* b = background_objects.u;
         g_playthrough_state.u[0x1C] = 0;
-        a[0xF3] = 0;
-        a[0x15] = 0x40;
+        a->unkF3 = 0;
+        a->facing = 0x40;
         func_8002B070(*(s16*)(b + 0xA) - 0x30, *(s16*)(b + 0xA) + 0x170,
                       *(s16*)(b + 0xE) - 0x30, *(s16*)(b + 0xE) + 0x120, 0);
     }
@@ -106,7 +104,7 @@ extern void func_8002C1C8(void);
 extern void func_800F2E3C_ovl03(s32);
 
 void func_800F2AE0_ovl03(u8* a0) {
-    Obj8002CD14* p;
+    Class5Obj* p;
     s32 i;
     s32 mask;
 
@@ -117,10 +115,10 @@ void func_800F2AE0_ovl03(u8* a0) {
         func_800F2E3C_ovl03(0);
         mask = ~8;
         D_800FA238_ovl03.u = 0;
-        p = g_class4_slots.cd14;
+        p = g_class4_slots.class5;
         for (i = 0x3F; i >= 0; i--, p++) {
-            if (p->active != 0 && ((s8*)p)[1] == (s8)a0[1]) {
-                p->active &= mask;
+            if ((s8)p->base.active != 0 && ((s8*)p)[1] == (s8)a0[1]) {
+                p->base.active &= mask;
             }
         }
         a0[6]++;

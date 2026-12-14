@@ -1,5 +1,6 @@
 #ifndef MMX5_PLAYER_H
 #define MMX5_PLAYER_H
+#include "mmx5/object.h"
 
 enum X4_PlayerAction {
     PLAYER_BEAM_IN,
@@ -64,5 +65,19 @@ enum X4_PlayerInput {
     PLAYER_INPUT_NEXT_WEAPON = 0x200,
     PLAYER_INPUT_PREVIOUS_WEAPON = 0x400,
 };
+extern u8 D_80074C78[];
+extern u8 D_80074CA8[];
+extern u8 D_80074CF4[];
+extern u8 g_zbuster_unlocked;
+extern s8 D_800E9548;
+extern void (*D_80074CD8[])(u8*);
+extern void (*D_80074D04[])(u8*);
+extern void (*D_80074D10[])(PlayerObj*);
+extern void (*D_80074D54[])(u8*);
+extern void (*D_80074D64[])(PlayerObj*);
+extern void (*D_80074D88[])(u8*);
+extern void (*D_80074D34[])(X4_Obj*);
+extern void (*D_80074D44[])(X4_Obj*);
+extern void (*D_80074D7C[])(X4_Obj*);
 
 #endif

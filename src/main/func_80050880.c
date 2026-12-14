@@ -1,12 +1,11 @@
 #include "types.h"
 #include "mmx5/system.h"
+#include "mmx5/globals.h"
 
-extern Obj80050880* find_free_visual_obj(void);
-extern s32 D_8007B748[];
-extern s32 D_8007B728[];
+extern X5Obj2* find_free_visual_obj(void);
 
 void func_80050880(u8 flags, s16 x0, s16 y0, s16 x1, s16 y1, s16 count) {
-    Obj80050880* obj;
+    X5Obj2* obj;
     u16 rx;
     u16 ry;
     s16 d;

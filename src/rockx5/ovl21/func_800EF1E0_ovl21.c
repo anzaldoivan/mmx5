@@ -1,9 +1,6 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern u8 D_800D1F3C;
-extern signed char g_fade_dir;
-
 void func_800EF1E0_ovl21(u8* a0) {
     s32 i;
     u8* p;

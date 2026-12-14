@@ -40,7 +40,7 @@ void missile_smoke_main_ovl06(X4_Obj* arg0) {
             arg0->state = 2;
         }
     } else {
-        temp_a0 = M2C_FIELD(arg0, X4_Obj**, 0x50);
+        temp_a0 = ((VisualObj*)arg0)->ext.visual_ovl06_4.unk50;
         if (((u8)M2C_FIELD(temp_a0, s8*, 0x94) == 2) &&
             (temp_a0->active != 0) && (M2C_FIELD(temp_a0, s8*, 0x97) & 0x40)) {
             arg0->unk15 = temp_a0->unk15;

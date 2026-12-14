@@ -1,3 +1,3 @@
 #include "types.h"
 
-#include "shared/D_800EEC60_ovl00.c"
+#include "shared/ovl00/D_800EEC60_ovl00.c"

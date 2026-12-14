@@ -1,8 +1,5 @@
 #include "types.h"
-
-extern u8 D_80077514[];
-extern u8 D_80077518[];
-extern u8 D_8007751C[];
+#include "mmx5/globals.h"
 
 void func_8004CED0(u8* a0) {
     u8* a2;

@@ -10,7 +10,7 @@ mode goto count
 mode goto-unmarked down
 mode barrier count
 mode barrier-unmarked down
-mode offset count
+mode offset down
 mode address count
 mode cast count
 mode field count
@@ -18,9 +18,9 @@ mode asm down
 mode gte count
 mode placeholder count
 mode placeholder-use count
-mode struct count
-mode extern count
-mode filename count
+mode struct down
+mode extern down
+mode filename down
 raise protected 1 2026-10-14 psxdecomp 0.6.0: the guard hook fails closed (upgrade from the first build of the floor)
 raise protected 1 2026-10-14 [own] gate runs make no-rom in the build container: the host has no toolchain
 raise protected 1 2026-11-14 T5 dup-member ledger rows
@@ -45,16 +45,18 @@ raise asm 2 2026-10-26 first public release with the floor: header.s and game_80
 raise asm 1 2026-12-05 5.3 T8: S_CRWA .fill keeps the PsyQ object at 416 bytes (ASPSX 16-byte padding)
 raise asm 10 2026-12-08 5.5 T8: inline asm in private same-size hack twins
 raise pin-unmarked 4 2026-12-08 5.5 T8: register-asm locals in _hack8 twin
+raise filename 3 2026-12-12 T6.c6 _hack7-patched bodies out of run files
+raise filename 1 2026-12-13 T10: func_80038008 own unit (PsyQ 2.7.2 class game), unnamed
 79 pin
 4 pin-unmarked
-249 goto
+250 goto
 21 goto-unmarked
-23835 offset
+16150 offset
 47 address
-11 cast
-10838 field
+13 cast
+20815 field
 12 asm
-4215 placeholder
-24665 placeholder-use
-9257 extern
-3998 filename
+4201 placeholder
+23888 placeholder-use
+4259 extern
+1437 filename

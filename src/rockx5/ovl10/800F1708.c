@@ -3,13 +3,13 @@
 
 #define D_800EEBA0_ovl00 func_800F1708_ovl10
 #define func_8002D720 despawn_object
-#include "shared/D_800EEBA0_ovl00.c"
+#include "shared/ovl00/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720
 
-extern void func_8002D7A0();
+extern void despawn_placement_object();
 #define D_800EEBA0_ovl00 func_800F1728_ovl10
-#define func_8002D720 func_8002D7A0
-#include "shared/D_800EEBA0_ovl00.c"
+#define func_8002D720 despawn_placement_object
+#include "shared/ovl00/D_800EEBA0_ovl00.c"
 #undef D_800EEBA0_ovl00
 #undef func_8002D720

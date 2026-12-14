@@ -1,9 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "addr.h"
-
-extern u8 D_800EEBC0_ovl22[];
-extern u8 D_800EEC68_ovl22[];
+#include "mmx5/ovl22.h"
 
 void func_800EE974_ovl22(u8* obj) {
     s32 n;
@@ -34,12 +32,6 @@ void func_800EE974_ovl22(u8* obj) {
 }
 
 #define D_8009A420_as_s32 (*(s32*)&D_8009A420)
-
-extern u8 D_800D1F28[];
-extern u8 D_800EEBC4_ovl22;
-extern u8 D_800EEBCA_ovl22;
-extern u8 D_800EEBD0_ovl22;
-extern u8 D_800EEBD6_ovl22;
 
 void func_800EEA40_ovl22(u8* obj) {
     u8* p;

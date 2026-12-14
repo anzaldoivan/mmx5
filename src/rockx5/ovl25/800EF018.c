@@ -2,10 +2,6 @@
 #include "mmx5/ovl25.h"
 #include "mmx5/globals.h"
 
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F0EF4_ovl25[];
-
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800EF018_ovl25(Ovl25State* arg0) {
@@ -21,10 +17,6 @@ void func_800EF018_ovl25(Ovl25State* arg0) {
         arg0->unk2++;
     }
 }
-
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F0EF4_ovl25[];
 
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
@@ -44,10 +36,6 @@ void func_800EF140_ovl25(Ovl25State* arg0) {
     }
 }
 
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F12F4_ovl25[];
-
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800EF268_ovl25(Ovl25State* arg0) {
@@ -63,10 +51,6 @@ void func_800EF268_ovl25(Ovl25State* arg0) {
         arg0->unk2++;
     }
 }
-
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F12F4_ovl25[];
 
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
@@ -86,10 +70,6 @@ void func_800EF390_ovl25(Ovl25State* arg0) {
     }
 }
 
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F16F4_ovl25[];
-
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800EF4B8_ovl25(Ovl25State* arg0) {
@@ -105,11 +85,6 @@ void func_800EF4B8_ovl25(Ovl25State* arg0) {
         arg0->unk2++;
     }
 }
-
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F16F4_ovl25[];
-extern s32 D_800E92F8;
 
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
@@ -130,10 +105,6 @@ void func_800EF5E0_ovl25(Ovl25State* arg0) {
     }
 }
 
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F1AF4_ovl25[];
-
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
 void func_800EF70C_ovl25(Ovl25State* arg0) {
@@ -150,10 +121,6 @@ void func_800EF70C_ovl25(Ovl25State* arg0) {
         arg0->unk2++;
     }
 }
-
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F1AF4_ovl25[];
 
 void func_8002C3CC(void*, void*, s32, s32, s32);
 
@@ -172,10 +139,6 @@ void func_800EF834_ovl25(Ovl25State* arg0) {
         arg0->unk2++;
     }
 }
-
-extern s16 D_800F0CE6_ovl25;
-extern s16 D_800F0CE4_ovl25;
-extern u8 D_800F1EF4_ovl25[];
 
 void func_8002C3CC(void*, void*, s32, s32, s32);
 

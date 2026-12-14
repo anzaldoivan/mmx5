@@ -21,8 +21,6 @@ void menu_label_init(u8* a0) {
     is_on_screen(a0);
 }
 
-extern u8 D_8009A427;
-
 void func_8004D464(u8* a0) {
     s16 v;
 

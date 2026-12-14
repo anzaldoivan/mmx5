@@ -1,8 +1,9 @@
 #include "types.h"
+#include "mmx5/object.h"
 
 extern s32 try_wall_jump(u8* arg0);
 extern s32 is_pressing_into_wall(u8* arg0);
-extern void player_enter_wall_cling(u8* arg0);
+extern void player_enter_wall_cling(PlayerObj* arg0);
 
 s32 try_enter_wall_cling(u8* arg0) {
     if (*(s8*)(arg0 + 0xD3) != 0) {

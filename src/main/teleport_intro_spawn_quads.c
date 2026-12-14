@@ -7,17 +7,17 @@
 #define NULL ((void*)0)
 
 void teleport_intro_spawn_quads(ObjEEBEC* self) {
-    struct X4_QuadObj* X4_f32;
+    Class6Obj* obj;
     u32 var_i;
 
     switch (self->unk5) {
     case 0:
-        X4_f32 = alloc_class6_slot();
-        if (X4_f32 != NULL) {
-            M2C_FIELD(X4_f32, s8*, 0x0) = 0x81;
-            M2C_FIELD(X4_f32, s8*, 0x1) = 7;
-            X4_f32->unk2 = 0;
-            M2C_FIELD(X4_f32, ObjEEBEC**, 0x58) = self;
+        obj = alloc_class6_slot();
+        if (obj != NULL) {
+            (*(s8*)&obj->base.active) = 0x81;
+            obj->base.id = 7;
+            obj->base.unk2 = 0;
+            obj->ext.class6_main_2.unk58 = self;
         }
         self->unk5 = 1;
         self->unk14++;
@@ -28,13 +28,13 @@ void teleport_intro_spawn_quads(ObjEEBEC* self) {
         if (self->unk14 == 0) {
             self->unk14 = 0;
             do {
-                X4_f32 = alloc_class6_slot();
-                if (X4_f32 != NULL) {
-                    M2C_FIELD(X4_f32, s8*, 0x0) = 0x81;
-                    M2C_FIELD(X4_f32, s8*, 0x1) = 7;
-                    X4_f32->unk2 = 1;
-                    M2C_FIELD(X4_f32, s8*, 0x7) = var_i;
-                    M2C_FIELD(X4_f32, ObjEEBEC**, 0x58) = self;
+                obj = alloc_class6_slot();
+                if (obj != NULL) {
+                    (*(s8*)&obj->base.active) = 0x81;
+                    obj->base.id = 7;
+                    obj->base.unk2 = 1;
+                    obj->base.unk7 = var_i;
+                    obj->ext.class6_main_2.unk58 = self;
                     self->unk14++;
                 }
                 var_i += 1;
@@ -48,13 +48,13 @@ void teleport_intro_spawn_quads(ObjEEBEC* self) {
         if (self->unk14 == 0) {
             self->unk14 = 0;
             do {
-                X4_f32 = alloc_class6_slot();
-                if (X4_f32 != NULL) {
-                    M2C_FIELD(X4_f32, s8*, 0x0) = 0x81;
-                    M2C_FIELD(X4_f32, s8*, 0x1) = 7;
-                    X4_f32->unk2 = 2;
-                    M2C_FIELD(X4_f32, s8*, 0x7) = random_byte() & 3;
-                    M2C_FIELD(X4_f32, ObjEEBEC**, 0x58) = self;
+                obj = alloc_class6_slot();
+                if (obj != NULL) {
+                    (*(s8*)&obj->base.active) = 0x81;
+                    obj->base.id = 7;
+                    obj->base.unk2 = 2;
+                    obj->base.unk7 = random_byte() & 3;
+                    obj->ext.class6_main_2.unk58 = self;
                     self->unk14++;
                 }
                 var_i += 1;
@@ -66,7 +66,7 @@ void teleport_intro_spawn_quads(ObjEEBEC* self) {
     case 3:
         if (self->unk14 == 0) {
             self->unk14 = 0;
-            M2C_FIELD(self, u8*, 0x16) = 1;
+            ((EffectObj*)self)->ext.effect_main_6.unk16 = 1;
         }
         break;
     }

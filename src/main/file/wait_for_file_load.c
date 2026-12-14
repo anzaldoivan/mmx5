@@ -1,5 +1,8 @@
 /* Adapted from mmx6 @a8f96d1 src/shared/SLUS_013.95/wait_for_file_load.c, AGPL-3.0 (THIRD_PARTY.md). */
 #include "types.h"
+#include "mmx5/cd.h"
+#include "mmx5/file.h"
+#include "mmx5/globals.h"
 
 extern s32 CdControlB(s32, s32, u8*);
 extern s32 CdReset(s32);
@@ -11,23 +14,6 @@ extern void start_cd_read(s32, s32);
 extern void func_80013D94(void);
 extern void setup_file_load(s32, s32, s32);
 extern s32 CdReady(s32, s32);
-extern void* CdReadyCallback(void* func);
-
-extern u8 D_80091D50;
-extern s32 D_80091D54;
-extern u8 D_8009811C;
-extern s8 g_fade_dir;
-extern s32 D_800E5A18;
-extern u8* D_800E5A1C;
-extern s32 D_800E5A20;
-extern s32 D_800E5A24;
-extern s32 D_800E5A30;
-extern u8 D_800E5BE8;
-extern u8 D_800E5BE9;
-extern u8 D_800E5BEA;
-extern s32 D_800E5BEC;
-extern u32 D_800E5BF0;
-extern s32 D_800E5C08[][2];
 
 // Inlined twin of the PC port's file-table lookup: stores the member size, returns its lba.
 static inline s32 func_8001551C_lookup(u8 idx, s32* out) {

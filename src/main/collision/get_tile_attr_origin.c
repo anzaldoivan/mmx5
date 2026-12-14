@@ -1,11 +1,12 @@
 #include "types.h"
 #include "addr.h"
+#include "mmx5/object.h"
 
-extern s32 func_80028FF0(s32 a, s32 x, s32 y);
+extern s32 get_layout_tile(s32 a, s32 x, s32 y);
 
-s32 get_tile_attr_origin(Obj80030A0C* obj) {
-    u32 a = obj->unkA << 16;
-    u32 b = obj->unkE << 16;
+s32 get_tile_attr_origin(MainObj* obj) {
+    u32 a = obj->base.x_pos.u.hi << 16;
+    u32 b = obj->base.y_pos.u.hi << 16;
     s32 x = (s32)a >> 24;
     s32 y = (s32)b >> 24;
     s32 sx = (a >> 20) & 0xF;
@@ -13,7 +14,7 @@ s32 get_tile_attr_origin(Obj80030A0C* obj) {
     s32 ret;
     s32 v;
 
-    ret = func_80028FF0(obj->unk14, x, y);
+    ret = get_layout_tile((s8)obj->unk14, x, y);
     if (ret == 0 || y < 0) {
         v = 0;
     } else if (x < 0) {

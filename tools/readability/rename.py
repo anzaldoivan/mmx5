@@ -33,12 +33,12 @@ Lines: `rename: <alias:vram> <old> -> <new>`, `rename: EDIT <path>`, `rename: MO
   `rename: LEFT <path> raw|generated (regen: <cmd>)|other`; last line
   `rename: <n> renamed, <e> files edited, <m> moved, <l> left (raw <r>, generated <g>, other <o>)`.
 --twin: one config/us/dedup.yaml group into the OVL form (include/mmx5/ovl.h). Each member is renamed as above to
-  `<name>_ovlNN` (rockx5, NN from its module) or `<name>` (main). The body moves to src/shared/<name>.c, gains
+  `<name>_ovlNN` (rockx5, NN from its module) or `<name>` (main). The body becomes <name>.c in its folder, gains
   `#include "mmx5/ovl.h"` after its top includes, and every owner token in it becomes `OVL(<name>)`. Each site drops
   its `#define <owner> <site>` and `#undef <owner>` lines (callee defines stay); registry body:/name: follow.
   Refusals (whole job): unknown group, run-file body, inline member (renames:), two members in one overlay, more
   than one main member, bad name (or one ending _ovlNN), <name> or a member's new name already defined, no site
-  (the member's file lacks the body's #include). Extra line: `rename: TWIN <old body> -> src/shared/<name>.c`.
+  (the member's file lacks the body's #include). Extra line: `rename: TWIN <old body> -> <its folder>/<name>.c`.
 Never reads or touches asm/, build/, expected/, extracted/.
 --selftest: copies fixtures/rename/ (invented names) to .run/<phase>/rename-selftest/, runs the cases, removes it;
 prints `rename: control OK -- <k> cases` or `rename: selftest FAIL <case>` (exit 1).
@@ -480,14 +480,15 @@ def twin_plan(tree, key, name, reason):
             lines.append(f"rename: {alias}:0x{vram:08X} {n} -> {new}")
             left += got[1]
     cur = next(r for r in tree.files if tree.origin.get(r, r) == body)
-    dest = (layout.src_root("shared") / f"{name}.c").as_posix()
+    dest = (Path(cur).parent / f"{name}.c").as_posix()  # the folder stays: the owner site is the same
     if cur != dest:
         tree.move(cur, dest)
-    path = re.compile(r"\bshared/" + re.escape(own) + r"\.c\b")
+    old_inc = layout.include_text(Path(cur).parent / f"{own}.c")
+    path = re.compile(r"\b" + re.escape(old_inc) + r"\b")
     for f in sorted(tree.files):
         t = tree.text(f)
-        if own != name and t and f"shared/{own}.c" in t and kind(tree, f) == "edit":
-            tree.put(f, path.sub(f"shared/{name}.c", t))
+        if own != name and t and old_inc in t and kind(tree, f) == "edit":
+            tree.put(f, path.sub(layout.include_text(dest), t))
     bl = word(own).sub(f"OVL({name})", tree.text(dest)).split("\n")
     if '#include "mmx5/ovl.h"' not in bl:
         at = 0

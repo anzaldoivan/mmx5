@@ -1,5 +1,8 @@
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80016178.c, AGPL-3.0 (THIRD_PARTY.md). */
 #include "types.h"
+#include "mmx5/cd.h"
+#include "mmx5/file.h"
+#include "mmx5/globals.h"
 #define M2C_UNK s32
 
 void task_yield(s32);
@@ -8,21 +11,7 @@ M2C_UNK setup_file_load(M2C_UNK, M2C_UNK, M2C_UNK);
 int VSync(int mode);
 s32 CdReset(s32);
 s32 CdReady(s32, s32);
-void* CdReadyCallback(void* func);
 s32 CdControlB(M2C_UNK, M2C_UNK, u8*);
-extern u8 D_80091D50;
-extern s32 D_80091D54;
-extern u8 D_8009811C;
-extern s32 D_800E5A18;
-extern u8* D_800E5A1C;
-extern s32 D_800E5A20;
-extern s32 D_800E5A24;
-extern s32 D_800E5A30;
-extern u8 D_800E5BE9;
-extern u8 D_800E5BEA;
-extern s32 D_800E5BEC;
-extern u32 D_800E5BF0;
-extern s32 D_800E5C08[][2];
 
 void pump_file_loads(void) {
     u8 res[8];

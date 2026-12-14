@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/globals.h"
 
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8004CFA4.c, AGPL-3.0 (THIRD_PARTY.md). */
 /* Adapted from sozud/mmx4 @29b62af src/main/quads/quad_07_ready_line.c:ready_line_init, AGPL-3.0; proven shared with X6 by exact signature 2100185f1445 (see THIRD_PARTY.md). */
@@ -26,8 +27,6 @@ void ready_line_init(struct X4_QuadObj* arg0) {
     arg0->vertices[3].y.w = 0;
 }
 #undef M2C_FIELD
-
-extern void (*D_8007BC60[])(X4_Obj*);
 
 void func_80052B34(X4_Obj* arg0) {
     D_8007BC60[arg0->unk2](arg0);

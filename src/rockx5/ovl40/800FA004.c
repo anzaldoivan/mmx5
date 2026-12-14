@@ -1,10 +1,10 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
+#include "mmx5/ovl40.h"
 
-extern void (*D_800FA658_ovl40[])(u8*);
-extern void func_800223E4(void);
-extern void func_80022618(void);
+extern void update_class3_objects(void);
+extern void update_main_objects(void);
 extern void func_8002272C(void);
 extern void update_dialogue(void);
 extern void func_8002C2C0(void);
@@ -13,8 +13,8 @@ extern void func_800272B4(void);
 
 void func_800FA004_ovl40(u8* arg0) {
     D_800FA658_ovl40[*(signed char*)(arg0 + 1)](arg0);
-    func_800223E4();
-    func_80022618();
+    update_class3_objects();
+    update_main_objects();
     func_8002272C();
     update_dialogue();
     func_8002C2C0();
@@ -22,11 +22,11 @@ void func_800FA004_ovl40(u8* arg0) {
     func_800272B4();
 }
 
-#include "shared/func_800FA078_ovl40.c"
+#include "shared/ovl40/func_800FA078_ovl40.c"
 
-#include "shared/func_800FA0E4_ovl40.c"
+#include "shared/ovl40/func_800FA0E4_ovl40.c"
 
-#include "shared/func_800FA128_ovl40.c"
+#include "shared/ovl40/func_800FA128_ovl40.c"
 
 void func_800FA154_ovl40(Ovl45State* s) {
     background_objects.tB0.unkB0 += 0x10000;
@@ -39,12 +39,6 @@ void func_800FA154_ovl40(Ovl45State* s) {
 }
 
 extern void func_8002C1C8(void);
-
-extern u8 D_80091C44;
-extern u8 D_80093E66;
-extern u8 D_8009A42C;
-extern u8 D_800D50DC;
-extern s32 D_80093DD8;
 
 void func_800FA1DC_ovl40(u8* arg0) {
     if (D_80091C44 == 0) {
@@ -61,7 +55,7 @@ extern void func_8002C1C8(void);
 
 void func_800FA244_ovl40(u8* arg0) {
     u8* p;
-    u8* o;
+    Class6Obj* o;
 
     D_800D50DE++;
     D_8009A42E += 0x20;
@@ -74,19 +68,17 @@ void func_800FA244_ovl40(u8* arg0) {
         func_8002C1C8();
         o = alloc_class6_slot();
         if (o != 0) {
-            o[0] = 1;
-            o[1] = 9;
-            o[0x36] = 0x11;
-            *(s16*)(o + 0x34) = 0;
-            o[2] = 0;
-            *(s32*)(o + 0x38) = 0x3C;
+            o->base.active = 1;
+            o->base.id = 9;
+            o->ext.class6_ovl40_1.unk36 = 0x11;
+            o->ext.class6_ovl40_1.unk34 = 0;
+            o->base.unk2 = 0;
+            o->ext.class6_ovl40_1.unk38 = 0x3C;
         }
         *(s16*)(arg0 + 4) = 1;
         arg0[1]++;
     }
 }
-
-extern s32 D_800FA688_ovl40;
 
 void func_800FA310_ovl40(Ovl45State* a0) {
     u8* p;

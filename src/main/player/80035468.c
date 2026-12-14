@@ -8,12 +8,11 @@
 #define M2C_UNK s32
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-void func_8003A670(void* arg0);
+void player_enter_idle(void* arg0);
 M2C_UNK func_8003CD08();
 void func_8003D344(void* arg0);
 M2C_UNK func_8003B65C(void*);
 M2C_UNK load_player_armor(void*);
-extern s8 D_800D1C1C;
 
 void update_stage_entry(void* arg0) {
     X4_BackgroundObj* bg;
@@ -52,7 +51,7 @@ void update_stage_entry(void* arg0) {
             load_player_armor(arg0);
             func_8003B65C(arg0);
         }
-        func_8003A670(arg0);
+        player_enter_idle(arg0);
     }
 }
 #undef M2C_UNK
@@ -66,7 +65,7 @@ extern s32 try_enter_wall_cling(void* self);
 extern s32 try_air_dash(u8* self);
 extern void func_8003D120(u8*);
 extern void func_8003D344(void* arg0);
-extern void player_set_animation_shooting(u8* arg0, s32 arg1);
+extern void player_set_animation_shooting(PlayerObj* arg0, s32 arg1);
 
 void func_80035598(u8* arg0) {
     func_80043B88(arg0);

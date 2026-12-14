@@ -22,7 +22,7 @@ This file is the static load map. Every claim below is
   section. `static`
 - The baseline of 2.3 T1 is 37816 unsymbolized (exe 6283, rockx5 31533) (data 9140, hilo 54, gprel 0, jal 45,
   abs 28577). `static`
-- 2.3 T5 pinned tail: 80091C30..80092000 (0x3D0, splat `[0x82430, .data, func_800203F0]`, defined in src/main/func_800203F0.c) never moves under SHIFT=1. `static`
+- 2.3 T5 pinned tail: 80091C30..80092000 (0x3D0, splat `[0x82430, .data, 8001F2A0]  # zero tail`, func_800203F0's data, in src/main/8001F2A0.c since 5.7 T3) never moves under SHIFT=1. `static`
   - Why: the image has 0 bytes of free trailing fill. D_80091C10 is a null-terminated table that ends at 80091C2F.
     From D_80091C30 (= _gp) the labels are zero, bss-like: D_80091D60 is a 2x6x0x44 = 0x330 buffer that runs to
     80092090, inside `.main_bss` (asm/slus/game_80027514.s:583-640). So that range stays with bss.
@@ -207,10 +207,10 @@ directory entry. Also, the RAM word `table[type]` must equal the static word.
 - 80094398 (96 x 0x70), loop func_800222D0, word 1F800088, directory D_8006FF04. `proven`
   - datapoint 280 frames: st1.jsonl 87 (8862-13812), st2.jsonl 6 (10452-13842), st3.jsonl 14 (10722-13242),
     st5.jsonl 173 (8082-13992)
-- 8009E7A0 (96 x 0x30), loop func_800223E4, word 1F80008C, directory D_8006FFBC. `proven`
+- 8009E7A0 (96 x 0x30), loop update_class3_objects, word 1F80008C, directory D_8006FFBC. `proven`
   - datapoint 1063 frames: nopoke.jsonl 98 (8082-10992), st1.jsonl 192 (8082-13902), st11.jsonl 200 (8022-13992),
     st2.jsonl 201 (7992-13992), st3.jsonl 194 (8082-13992), st5.jsonl 178 (8082-13992)
-- 800D1F40 (128 x 0x60), loop func_80022618, word 1F800090, directory D_8007012C. `proven`
+- 800D1F40 (128 x 0x60), loop update_main_objects, word 1F800090, directory D_8007012C. `proven`
   - datapoint 837 frames: nopoke.jsonl 98 (8082-10992), st1.jsonl 198 (8082-13992), st11.jsonl 5 (8082-8202),
     st2.jsonl 201 (7992-13992), st3.jsonl 177 (8142-13992), st5.jsonl 158 (8142-13992)
 - 800C6A10 (64 x 0xA4), loop func_800224F8, word 1F800094, directory D_80070074. `proven`
@@ -237,8 +237,14 @@ Each named field has a static assert on its offset. Other bytes are `unkXX` or p
   Our C reads them as object fields (src/rockx5/ovl00/800F889C.c:49, src/rockx5/ovl00/func_800F6324_ovl00.c:27).
   `provisional`
 - +0x15 facing: the facing byte (config/names.tsv:2342). `proven` (static, two sources)
+- +0x18 previous_x, +0x1C previous_y: the position of the last frame (config/names.tsv:2675, :2676).
+  The background update subtracts them from x_pos and y_pos (src/main/func_8002A080.c:39, :127).
+  `proven` (static, two sources)
 - +0x5C hp: X's health byte. Bit 7 marks a hit this frame. The value 0x80 means X is dead.
   Source: debugger docs/oracle/probes.tsv:4 and config/names.tsv:2323. `proven` on retail
+- +0x68 terrain_box: the terrain box word for foot alignment (config/names.tsv:2677).
+  Our C clears it when X grabs a ladder top (src/main/ladder/player_enter_ladder_climb_on_top.c:11).
+  `proven` (static, two sources)
 - +0x7A no_damage: damage_player returns at once while it is 1 (config/names.tsv:2339).
   mmx4 calls this byte spike_immune. Our C does not show that use. `proven` (static, two sources)
 - +0x7C pad_held: the held pad bits (config/names.tsv:2396). `proven` (static, two sources)
@@ -248,6 +254,8 @@ Each named field has a static assert on its offset. Other bytes are `unkXX` or p
 - +0x98 shot_count, +0x99 special_shot_count: the live shot counts (refs/mmx4/include/obj.h:1278, :1279).
   Our C lowers them when a shot ends (src/shared/func_80046A6C.c:6, src/shared/func_8004B1AC.c:8). `provisional`
 - +0xC9 stages_cleared: one bit per cleared stage (config/names.tsv:2355). `proven` (static, two sources)
+- +0xD5 ride_state: 1 or 2 while X rides a Ride Armor, 0 after the dismount (config/names.tsv:2678).
+  Source: src/rockx5/ovl06/800EF170.c:55, :934. `proven` (static, two sources)
 - +0xF7 dark_hold_state: the Dark Hold state (config/names.tsv:2327). `provisional`
 - +0xFA armor: the armor id copied at spawn. It picks the parts word (config/names.tsv:2368).
   `proven` (static, two sources)

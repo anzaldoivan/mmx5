@@ -1,12 +1,13 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
+#include "mmx5/ovl07.h"
 
 extern void set_stand_animation_by_hp(u8* obj);
-extern s16 D_80100540_ovl07[][2];
 
 void func_800EEA88_ovl07(u8* obj) {
     u8* g;
-    u8* p;
+    Class4Obj* p;
     s32 c;
 
     if (*(s8*)(obj + 6) == 0) {
@@ -27,12 +28,12 @@ void func_800EEA88_ovl07(u8* obj) {
         }
         p = func_8002D27C();
         if (p != 0) {
-            p[0] = 0x41;
-            p[1] = 0x3B;
-            p[2] = 1;
-            *(s16*)(p + 0xA) =
+            p->base.active = 0x41;
+            p->base.id = 0x3B;
+            p->base.unk2 = 1;
+            p->base.x_pos.i.hi =
                 *(s16*)(obj + 0xA) + D_80100540_ovl07[*(s8*)(obj + 2)][0];
-            *(s16*)(p + 0xE) =
+            p->base.y_pos.i.hi =
                 *(s16*)(obj + 0xE) + D_80100540_ovl07[*(s8*)(obj + 2)][1];
             obj[0x45] &= 0x7F;
         }

@@ -1,3 +1,3 @@
 #include "types.h"
 
-#include "shared/sentry_drone_burst_wait_ovl28.c"
+#include "shared/ovl28/sentry_drone_burst_wait_ovl28.c"

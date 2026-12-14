@@ -1,10 +1,11 @@
 #include "types.h"
 #include "mmx5/globals.h"
 #include "mmx5/movement.h"
+#include "mmx5/player.h"
+#include "mmx5/ovl09.h"
 
 extern void func_8003A94C(void);
 extern s32 func_8003EFE0(u8* arg0);
-extern void (*D_80074CD8[])(u8*);
 
 void update_hover(u8* arg0) {
     if (((s8*)arg0)[0xD3] != 0) {
@@ -17,7 +18,6 @@ void update_hover(u8* arg0) {
 
 extern void refresh_player_palette(void);
 extern void func_8003AA4C(u8* arg0);
-extern void (*D_80074D04[])(u8*);
 
 void func_800402DC(u8* arg0) {
     if (((s8*)arg0)[0xD3] != 0) {
@@ -31,31 +31,30 @@ void func_800402DC(u8* arg0) {
 }
 
 extern void func_8003A94C(void);
-extern void (*D_80074D10[])(Obj440A8*);
 
-void update_falcon_dash(Obj440A8* obj) {
-    if (obj->unkD3 != 0) {
+void update_falcon_dash(PlayerObj* obj) {
+    if ((s8)obj->unkD3 != 0) {
         func_8003A94C();
         return;
     }
     animate_object(obj);
-    D_80074D10[obj->state](obj);
-    if (obj->unk5 != 0x23) {
-        obj->unk7A = 0;
+    D_80074D10[obj->action_step](obj);
+    if (obj->action != 0x23) {
+        obj->no_damage = 0;
     }
 }
 
 #define D_800FA778_ovl09 D_80074D34
 
 #define func_800EF37C_ovl09 func_800403D0
-#include "shared/func_800EF37C_ovl09.c"
+#include "shared/mains/func_800EF37C_ovl09.c"
 #undef func_800EF37C_ovl09
 #undef D_800FA778_ovl09
 
 #define D_800FA778_ovl09 D_80074D44
 
 #define func_800EF37C_ovl09 func_80040418
-#include "shared/func_800EF37C_ovl09.c"
+#include "shared/mains/func_800EF37C_ovl09.c"
 #undef func_800EF37C_ovl09
 #undef D_800FA778_ovl09
 
@@ -108,7 +107,6 @@ void func_80040598(u8* p) {
 }
 
 extern void func_8003AA4C(u8* arg0);
-extern void (*D_80074D54[])(u8*);
 
 void func_800405E4(u8* obj) {
     animate_object(obj);
@@ -139,4 +137,8 @@ void func_80040654(u8* obj) {
         *(s8*)(obj + 0x99) == 0 || *(s8*)(obj + 0x98) == 0) {
         func_8003AA4C(obj);
     }
+}
+
+void func_80040738(u8* a0) {
+    func_8003B33C(a0, D_80074C78[((s8*)a0)[0x96]]);
 }

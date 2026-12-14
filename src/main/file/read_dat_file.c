@@ -1,18 +1,10 @@
 #include "types.h"
+#include "mmx5/file.h"
+#include "mmx5/globals.h"
 
 extern s32 CdReady(s32, s32);
 extern s32 CdControlB(s32, s32, u8*);
 extern s32 start_cd_read(s32, s32);
-extern u8 D_8009811C;
-extern u32 D_800E5BF0;
-extern u8 D_800E5BE9;
-extern s32 D_800E5BEC;
-extern s32 D_800E5C08[][2];
-extern s32 D_800E5A30;
-extern u8* D_800E5A1C;
-extern s32 D_800E5A20;
-extern s32 D_800E5A24;
-extern s32 D_800E5A18;
 
 void read_dat_file(s32 arg0, s32 arg1) {
     u8 buf[8];

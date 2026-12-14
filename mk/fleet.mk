@@ -14,7 +14,7 @@
 # expected: copy $(B)/<a>/<name> ($(CONFIG_V)/splat.<a>.yaml name:) to $(EXPECTED)/<a>/ (ignored).
 # compile-only: every COMPILE_SRC .c -> cpp, cc1, maspsx, as with mk/main.mk's C vars -> .run/compile-only/<path>.o
 #           (one path printed per object; every unit gets $(VERSION_CPPFLAGS), an ovlNN one -DOVL_ID=NN, as mk/rockx5.mk).
-#           A RECIPE_UNITS unit (mk/main.mk) gets its build recipe: <u>_CPP, _CPPFLAGS, _CC1, _CFLAGS, _MASPSX, _POST.
+#           A unit in a PSYQ_<cls>_UNITS list (mk/main.mk) gets its class's build recipe: PSYQ_<cls>_CPP ... _POST.
 #           ROM-free: no split, no extracted/, expected/ or asm/ read (CI no-rom.yml).
 #           Stages go through files (dash has no pipefail), so any failing stage fails the target.
 #           A unit whose maspsx output .includes asm/ (INCLUDE_ASM) is not assembled where asm/ is absent (CI): its
@@ -100,17 +100,20 @@ expected:
 
 # A unit is skipped when any asm/ file it includes is missing, whatever its version folder: the JP-only unit
 # includes asm/jp/ while VERSION=us (public CI red from 6e1c4f37f to b24eae04a).
-# CO_RECIPE: the `case` branch of a RECIPE_UNITS name (mk/main.mk): the build's cpp, cc1, flags and maspsx flags; its
-# POST filter (leading `|` dropped) is a stage of its own through a file.
-CO_RECIPE = $(1)) $($(1)_CPP) $(CPPFLAGS) $($(1)_CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; \
-  $($(1)_CC1) $($(1)_CFLAGS) < $$t.i > $$t.cc1.s; \
-  $(if $(strip $($(1)_POST)),$(MASPSX) $($(1)_MASPSX) < $$t.cc1.s > $$t.post.s; \
-  $(wordlist 2,$(words $($(1)_POST)),$($(1)_POST)) < $$t.post.s $(ASM_REROOT) > $$t.maspsx.s;;,$(MASPSX) $($(1)_MASPSX) < $$t.cc1.s $(ASM_REROOT) > $$t.maspsx.s;;)
+# CO_RECIPE: the `case` branch of recipe class $(1) (mk/main.mk RECIPE_CLASSES), its PSYQ_$(1)_UNITS names joined by `|`:
+# the build's cpp, cc1, flags and maspsx flags; its PRE and POST filters (leading `|` dropped) are stages of their own
+# through a file; CO_IN is maspsx's input. A class with no units gets no branch.
+CO_IN = $$t.$(if $(strip $(PSYQ_$(1)_PRE)),pre,cc1).s
+CO_RECIPE = $(subst $() ,|,$(strip $(PSYQ_$(1)_UNITS)))) $(PSYQ_$(1)_CPP) $(CPPFLAGS) $(PSYQ_$(1)_CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; \
+  $(PSYQ_$(1)_CC1) $(PSYQ_$(1)_CFLAGS) < $$t.i > $$t.cc1.s; \
+  $(if $(strip $(PSYQ_$(1)_PRE)),$(wordlist 2,$(words $(PSYQ_$(1)_PRE)),$(PSYQ_$(1)_PRE)) < $$t.cc1.s > $$t.pre.s;) \
+  $(if $(strip $(PSYQ_$(1)_POST)),$(MASPSX) $(PSYQ_$(1)_MASPSX) < $(CO_IN) > $$t.post.s; \
+  $(wordlist 2,$(words $(PSYQ_$(1)_POST)),$(PSYQ_$(1)_POST)) < $$t.post.s $(ASM_REROOT) > $$t.maspsx.s;;,$(MASPSX) $(PSYQ_$(1)_MASPSX) < $(CO_IN) $(ASM_REROOT) > $$t.maspsx.s;;)
 compile-only:
 	$(shell mkdir -p .run)$(file >$(CO_DIR).list,$(COMPILE_SRC))
 	@set -e; for c in $$(cat $(CO_DIR).list); do o=$(CO_DIR)/$${c%.c}.o; t=$${o%.o}; mkdir -p $$(dirname $$o); \
 	  d=$${c%/*}; d=$${d##*/}; case $$d in ovl[0-9]*) d=-DOVL_ID=$${d#ovl};; *) d=;; esac; \
-	  n=$${c##*/}; case $${n%.c} in $(foreach u,$(RECIPE_UNITS),$(call CO_RECIPE,$(u))) \
+	  n=$${c##*/}; case $${n%.c} in $(foreach k,$(RECIPE_CLASSES),$(if $(PSYQ_$(k)_UNITS),$(call CO_RECIPE,$(k)))) \
 	  *) $(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $$d $$c > $$t.i; $(CC1) $(CFLAGS) < $$t.i > $$t.cc1.s; $(MASPSX) < $$t.cc1.s $(ASM_REROOT) > $$t.maspsx.s;; esac; \
 	  m=$$(sed -n 's|^\.include "\($(OUT_ROOT)$(INCLUDE_ASM_ROOT)[^"]*\)"$$|\1|p' $$t.maspsx.s | while read f; do [ -f "$$f" ] || { echo "$$f"; break; }; done); \
 	  if [ -n "$$m" ]; then echo "$$t.maspsx.s (not assembled: it includes $$m, absent here)"; continue; fi; \

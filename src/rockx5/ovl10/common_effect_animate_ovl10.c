@@ -6,10 +6,10 @@
 #define BASE_OBJECT(object) ((X4_Obj*)(object))
 #define animate_object ((void (*)(X4_Obj*))animate_object)
 
-void common_effect_animate_ovl10(Ent448C* self) {
+void common_effect_animate_ovl10(ShotObj* self) {
     animate_object(ANIMATED_OBJECT(self));
     if (self->unk45 != 0) {
-        self->unk4 = 2;
+        self->base.unk4 = 2;
     }
     is_on_screen(BASE_OBJECT(self));
 }

@@ -4,7 +4,7 @@
 #include "mmx5/globals.h"
 #include "mmx5/object.h"
 
-#include "shared/func_800F54E0_ovl18.c"
+#include "shared/ovl18/func_800F54E0_ovl18.c"
 
 extern s32 func_8002E024(void*, void*);
 extern void set_velocity_from_angle(void*, s32);
@@ -15,7 +15,7 @@ void func_800F5500_ovl18(u8* obj) {
 
     if (--*(s16*)(obj + 0x7C) == 0) {
         *(s16*)(obj + 0x7C) = 0x5A;
-        set_velocity_from_angle(obj, func_8002E024(obj, (u8*)&g_Player));
+        set_velocity_from_angle(obj, func_8002E024(obj, &g_Player));
         vx = *(s32*)(obj + 0x20);
         vy = *(s32*)(obj + 0x24);
         *(s32*)(obj + 0x20) = 0;
@@ -32,5 +32,5 @@ void func_800F5500_ovl18(u8* obj) {
 }
 
 #define func_800EF574_ovl09 func_800F55DC_ovl18
-#include "shared/func_800EF574_ovl09.c"
+#include "shared/ovl09/func_800EF574_ovl09.c"
 #undef func_800EF574_ovl09

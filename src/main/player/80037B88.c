@@ -1,4 +1,5 @@
 #include "types.h"
+#include "mmx5/object.h"
 #include "mmx5/globals.h"
 #include "mmx5/movement.h"
 #include "mmx5/sound.h"
@@ -20,7 +21,7 @@ void player_script_vanish(X4_Obj* self) {
 #undef M2C_FIELD
 #undef ANIMATED_OBJECT
 
-extern void func_8003CE64(u8* obj);
+extern void player_clear_dash_and_attack(Class5Obj* obj);
 extern void set_stand_animation_by_hp(u8* obj);
 
 void func_80037BEC(u8* obj) {
@@ -34,7 +35,7 @@ void func_80037BEC(u8* obj) {
             obj[6]++;
         }
     } else if (obj[0x89] & 8) {
-        func_8003CE64(obj);
+        player_clear_dash_and_attack(obj);
         set_stand_animation_by_hp(obj);
         obj[0x67] = 0;
         ((s8*)obj)[0xD0] = -1;
@@ -47,7 +48,7 @@ void func_80037BEC(u8* obj) {
 }
 
 extern void func_8003A190(u8*);
-extern void func_8003A670(u8* arg0);
+extern void player_enter_idle(u8* arg0);
 
 void func_80037CB4(u8* obj) {
     animate_object(obj);
@@ -62,15 +63,14 @@ void func_80037CB4(u8* obj) {
             play_sound(0, 0x21, 0);
         }
         if (*(s8*)(obj + 0x46) == 0) {
-            func_8003A190((u8*)&g_Player);
+            func_8003A190(&g_Player);
             func_8003D2C4();
-            func_8003A670(obj);
+            player_enter_idle(obj);
         }
     }
 }
 
 extern void player_enter_beam_out(u8* obj);
-extern u8 D_800D1F3C;
 
 void func_80037D68(u8* obj) {
     animate_object(obj);

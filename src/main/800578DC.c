@@ -9,8 +9,6 @@
 #define NULL ((void*)0)
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
-extern u16 D_80093F70;
-
 void func_800578DC(void* arg0) {
     void* temp_v0;
     void* temp_v0_2;
@@ -56,7 +54,6 @@ void func_800578DC(void* arg0) {
 
 s32 func_8002DFB0();
 void func_8004FE6C();
-extern u16 D_80093F70;
 
 void func_80057A08(X4_Obj* self) {
     struct X4_QuadObj* q;
@@ -77,22 +74,22 @@ void func_80057A08(X4_Obj* self) {
         if (!(func_8002DFB0() & 1)) {
             q = alloc_class6_slot();
             if (q != 0) {
-                M2C_FIELD(q, s8*, 0x0) = 1;
-                M2C_FIELD(q, s8*, 0x1) = 4;
+                ((Class6Obj*)q)->base.active = 1;
+                ((Class6Obj*)q)->base.id = 4;
                 random_byte();
-                M2C_FIELD(q, u16*, 0x8) = D_80093F70 & 0xFFF;
-                M2C_FIELD(q, u16*, 0xA) = self->x_pos.u.hi;
-                M2C_FIELD(q, u16*, 0xE) = self->y_pos.u.hi;
+                ((Class6Obj*)q)->base.x_pos.u.lo = D_80093F70 & 0xFFF;
+                ((Class6Obj*)q)->base.x_pos.u.hi = self->x_pos.u.hi;
+                ((Class6Obj*)q)->base.y_pos.u.hi = self->y_pos.u.hi;
             }
         }
     } else {
         self->state++;
         q2 = alloc_class6_slot();
         if (q2 != 0) {
-            M2C_FIELD(q2, s8*, 0x0) = 1;
-            M2C_FIELD(q2, s8*, 0x1) = 8;
-            M2C_FIELD(q2, u16*, 0xA) = self->x_pos.u.hi;
-            M2C_FIELD(q2, u16*, 0xE) = self->y_pos.u.hi;
+            ((Class6Obj*)q2)->base.active = 1;
+            ((Class6Obj*)q2)->base.id = 8;
+            ((Class6Obj*)q2)->base.x_pos.u.hi = self->x_pos.u.hi;
+            ((Class6Obj*)q2)->base.y_pos.u.hi = self->y_pos.u.hi;
         }
         *(u16*)((u8*)self + 0x14) = 10;
     }
@@ -113,14 +110,14 @@ void func_80057B28(u8* a0) {
     }
 }
 
-void func_80057BD4(u8* p) {
-    (*(u16*)(p + 0x14))++;
-    if (*(u16*)(p + 0x14) % 5 == 0) {
+void func_80057BD4(EffectObj* p) {
+    (p->ext.effect_main_4.unk14)++;
+    if (p->ext.effect_main_4.unk14 % 5 == 0) {
         D_800D50DE--;
         D_8009A42E -= 0x20;
         D_80093E68 -= 0x400;
         if (D_800D50DE == 0) {
-            p[4]++;
+            p->base.unk4++;
         }
     }
 }
@@ -128,8 +125,6 @@ void func_80057BD4(u8* p) {
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_80053FE4.c, AGPL-3.0 (THIRD_PARTY.md). */
 
 #define M2C_UNK s32
-
-extern s8 D_800D1C1C;
 
 void final_cutscene_despawn(void) {
     D_800D1C1C = 1;

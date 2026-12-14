@@ -1,8 +1,7 @@
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8002D3B4.c, AGPL-3.0 (THIRD_PARTY.md). */
 /* Adapted from sozud/mmx4 @29b62af src/main/object_motion.c:set_velocity_from_angle, AGPL-3.0; proven shared with X6 by exact signature e92a2af1038e (see THIRD_PARTY.md). */
 #include "types.h"
-extern s32 g_angle_x_speeds[];
-extern s32 g_angle_y_speeds[];
+#include "mmx5/globals.h"
 
 void set_velocity_from_angle(X4_Obj* arg0, s32 arg1) {
     u8 angle;

@@ -1,18 +1,16 @@
 #include "types.h"
+#include "mmx5/globals.h"
 
 extern void SsUtSetVVol(s16, s16, s16);
 extern s32 SsUtKeyOffV(s16);
-extern u8* D_8009A770[];
 
-void stop_sound(s32 arg0, s32 arg1) {
+void stop_sound(u8 arg0, u8 arg1) {
     u8* p;
     u8 v;
     u8 b;
     s8 i;
     u8 j;
 
-    arg0 &= 0xFF;
-    arg1 &= 0xFF;
     if (arg0 == 0xFF) {
         j = 0;
         do {

@@ -1,7 +1,7 @@
 #include "types.h"
 #include "mmx5/globals.h"
 
-extern void player_clear_attack(u8*);
+extern void player_clear_attack(PlayerObj*);
 
 void reach_ladder_top(u8* p) {
     func_8003B33C(p, 0x1C);

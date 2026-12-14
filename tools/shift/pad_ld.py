@@ -5,7 +5,7 @@ usage: pad_ld.py <alias> <in.ld> <out.ld> [--pad N] [--objdir DIR]
 Every object path build/<alias>/ -> DIR/ (default build/shift/<alias>; shifted objects never share build/<alias>/).
 rockx5 only: `. += N` before each code overlay's RODATA, TEXT, DATA (never data overlays 13/15/17/19, pad/toc), and
 after every overlay `ASSERT(ovlNN_VRAM_END <= bound)`, bound from config/us/shift/regions.txt (A.lo overrides A; B).
-main only: .main reordered TEXT, DATA (minus the zero tail func_800203F0.o(.data)), RODATA, `. += N` before each block;
+main only: .main reordered TEXT, DATA (minus the zero tail object's .data, the `zero tail` row), RODATA, `. += N` before each block;
 ASSERT the three end at or below the pinned tail (US 0x80091C30 = _gp), advance there, the tail, ASSERT <= bss start;
 `. = <bss start>` before .main_bss. The tail is bss-like (docs/memory-map.md), so it stays with bss. Every
 tail constant comes from the version's splat.main.yaml (tail_consts): the tail is the `zero tail` .data row (EU/JP

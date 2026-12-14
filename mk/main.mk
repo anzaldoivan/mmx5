@@ -3,7 +3,7 @@
 #        literal paths (build/us/...); tools/build/splat_root.py moves them under BUILD_ROOT before splat reads them.
 # build: as each .s, cpp|cc1|maspsx|as each .c -> ld (splat script) -> objcopy -O binary -> sha1sum -c config/check.$(VERSION).<alias>.sha (fails on mismatch).
 
-.PHONY: split build link
+.PHONY: split build link print-recipe
 
 BINARY ?= $(MAIN)
 SPLAT ?= .venv/bin/python tools/build/splat_root.py
@@ -76,60 +76,101 @@ $(S_DIR)/retail.exe: $(EXTRACTED)/$(VERSION_EXE)
 # OVL_CPPFLAGS: mk/rockx5.mk (-DOVL_ID=NN of an ovlNN unit); undefined, so empty, for main.
 $(B_DIR)/%.o: %.c $(wildcard include/*.h)
 	@mkdir -p $(dir $@)
-	$(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $(OVL_CPPFLAGS) -MMD $@.dt $< | $(CC1) $(CFLAGS) | $(MASPSX) $(POST_MASPSX) $(ASM_REROOT) | $(AS) $(CC_ASFLAGS) -o $@
+	$(CPP) $(CPPFLAGS) $(VERSION_CPPFLAGS) $(OVL_CPPFLAGS) -MMD $@.dt $< | $(CC1) $(CFLAGS) $(PRE_MASPSX) | $(MASPSX) $(POST_MASPSX) $(ASM_REROOT) | $(AS) $(CC_ASFLAGS) -o $@
 	@$(DEPFILE)
 
-# Per-unit recipes: each RECIPE_UNITS name <u> builds with <u>_CPP, CPPFLAGS + <u>_CPPFLAGS, <u>_CC1, <u>_CFLAGS,
-# MASPSX + <u>_MASPSX and POST_MASPSX = <u>_POST (`| <filter>` after maspsx; empty by default). Bound by file name
-# (pattern-specific vars, the name is unique); `make compile-only` (mk/fleet.mk) reads the same table.
-RECIPE_UNITS := func_jp_80011EB8 SpuClearReverbWorkArea
-
+# Recipe classes, dcb's library classes (refs/dcb_decomp/Makefile, cookbook C0103) plus l4: PSYQ_<cls>_{CPP,CPPFLAGS,
+# CC1,CFLAGS,MASPSX,PRE,POST}. A unit named in PSYQ_<cls>_UNITS builds with CPP, CPPFLAGS + _CPPFLAGS, CC1, CFLAGS,
+# MASPSX + _MASPSX, PRE_MASPSX = _PRE (`| <filter>` between cc1 and maspsx) and POST_MASPSX = _POST (`| <filter>`
+# after maspsx). Bound by file name (pattern-specific vars, the name is unique); `make compile-only` (mk/fleet.mk)
+# reads the same lists. The delay-slot step (aspsx_post.py --dslot: unfill before maspsx, reorder after) is on unless
+# PSYQ_DSLOT is empty (`PSYQ_DSLOT=`). tools/build/recipe_controls.sh overrides PSYQ_default_* on the command line.
+PSYQ_CLASSES := default nocse gcc2.8 game
+RECIPE_CLASSES := $(PSYQ_CLASSES) l4
+PSYQ_DSLOT ?= 1
+# PsyQ SDK objects from C (S01, R5.3-006; docs/ops/compiler-pin.md ## Per-object recipe: S_CRWA): gcc 2.7.2-psx,
+# -undef cpp, the DCB flag set, the ASPSX fill and .text padded to 16 B (PLAY.OBJ is 0x2c of code in 0x30).
+PSYQ_default_UNITS := SpuClearReverbWorkArea func_80059848 _SpuIsInAllocateArea SpuSetTransferMode _SsContMainVol \
+	_SsContRpn1 _SsNoteOn _SsSetProgramChange SSCLOSE_OBJ_0 \
+	_SsInit SsSeqPlay SsSetSerialAttr \
+	SsSetMVol _SsSndPause _SsSndPlay _SsSndNextSep _SsSndReplay \
+	_SsSndStop SsSetSerialVol _spu_setReverbAttr func_8005EB88 func_8005EE78 _SpuGetAnyVoice func_8005EED8 func_8005EF08 SpuSetVoiceAttr _spu_note2pitch SpuInitMalloc func_8005FCC8 \
+	_SsVmKeyOn vmNoiseOff _SsVmKeyOffNow _SsVmSetSeqVol _SsVmSelectToneAndVag SsSetMono SsVabClose _spu_gcSPU SsVabOpenHeadSticky \
+	SpuSetTransferStartAddr SsVabTransCompleted SpuIsTransferCompleted \
+	StSetRing CdInit CdPosToInt CdSearchFile CdRead2 StClearRing StUnSetRing \
+	data_ready_callback StSetStream \
+	StFreeRing init_ring_status CdIntToPos CdSync CdMix CD_getsector \
+	CD_getsector2 ResetGraph SetDefDrawEnv SetDefDispEnv GetTPage SetDrawMode
+PSYQ_default_CPP := tools/bin/cc/gcc-2.7.2-psx/cpp
+PSYQ_default_CPPFLAGS := -undef
+PSYQ_default_CC1 := tools/bin/cc/gcc-2.7.2-psx/cc1
+PSYQ_default_CFLAGS := -O2 -G0 -mips1 -mcpu=3000 -mgas -mhard-float -fgnu-linker -fsigned-char -fno-builtin \
+	-fdollars-in-identifiers -quiet -w
+PSYQ_default_MASPSX := --expand-div
+PSYQ_default_PRE = $(if $(PSYQ_DSLOT),| $(PY) tools/build/aspsx_post.py --dslot unfill)
+PSYQ_default_POST = | $(PY) tools/build/aspsx_post.py --pad-text 16$(if $(PSYQ_DSLOT), --dslot reorder)
+$(foreach c,nocse gcc2.8 game,$(foreach v,CPP CPPFLAGS CC1 CFLAGS MASPSX PRE POST,$(eval PSYQ_$(c)_$(v) = $$(PSYQ_default_$(v)))))
+PSYQ_nocse_UNITS :=
+PSYQ_nocse_CFLAGS += -fno-rerun-cse-after-loop
+# gcc2.8 is default's recipe for now: the SN-patched 2.8.1 cc1 and -mno-split-addresses are not built here yet.
+PSYQ_gcc2.8_UNITS :=
+# Game code built by 2.7.2: default's recipe without --pad-text 16 (a game unit carries no SDK .text padding).
+PSYQ_game_UNITS := 80038008
+PSYQ_game_POST = | $(PY) tools/build/aspsx_post.py$(if $(PSYQ_DSLOT), --dslot reorder)
 # JP-only unit (US/EU never link it): gcc 2.7.2-psx, ladder L4, plus three ASPSX rules maspsx lacks (cookbook C0510,
 # docs/ops/compiler-pin.md ## Per-unit triple).
-func_jp_80011EB8_CPP := tools/bin/cc/gcc-2.7.2-psx/cpp
-func_jp_80011EB8_CPPFLAGS := -undef
-func_jp_80011EB8_CC1 := tools/bin/cc/gcc-2.7.2-psx/cc1
-func_jp_80011EB8_CFLAGS := -O2 -G0 -g0 -msoft-float -funsigned-char -quiet -w
-func_jp_80011EB8_MASPSX := --expand-div
-func_jp_80011EB8_POST := | $(PY) tools/build/aspsx_post.py
-
-# PsyQ SDK unit (S01, R5.3-006): LIBSPU S_CRWA from C in the library's recipe, gcc 2.7.2-psx, -undef cpp, the DCB
-# flag set, the ASPSX fill and .text pad to 16 B (docs/ops/compiler-pin.md ## Per-object recipe: S_CRWA). The
-# S_CRWA_* vars are the recipe; tools/build/recipe_controls.sh overrides them. The .recipe stamp holds the recipe and the
-# cc1 sha256 and is rewritten at parse only when they change, so a changed recipe rebuilds the object (and `make -n`
-# lists it).
-S_CRWA_CC1 ?= tools/bin/cc/gcc-2.7.2-psx/cc1
-S_CRWA_CFLAGS ?= -O2 -G0 -mips1 -mcpu=3000 -mgas -mhard-float -fgnu-linker -fsigned-char -fno-builtin \
-	-fdollars-in-identifiers -quiet -w
-S_CRWA_POST ?= | $(PY) tools/build/aspsx_post.py --pad-text 16
-SpuClearReverbWorkArea_CPP := tools/bin/cc/gcc-2.7.2-psx/cpp
-SpuClearReverbWorkArea_CPPFLAGS := -undef
-SpuClearReverbWorkArea_CC1 := $(S_CRWA_CC1)
-SpuClearReverbWorkArea_CFLAGS := $(S_CRWA_CFLAGS)
-SpuClearReverbWorkArea_MASPSX := --expand-div
-SpuClearReverbWorkArea_POST := $(S_CRWA_POST)
+PSYQ_l4_UNITS := func_jp_80011EB8
+PSYQ_l4_CPP := tools/bin/cc/gcc-2.7.2-psx/cpp
+PSYQ_l4_CPPFLAGS := -undef
+PSYQ_l4_CC1 := tools/bin/cc/gcc-2.7.2-psx/cc1
+PSYQ_l4_CFLAGS := -O2 -G0 -g0 -msoft-float -funsigned-char -quiet -w
+PSYQ_l4_MASPSX := --expand-div
+PSYQ_l4_PRE :=
+PSYQ_l4_POST := | $(PY) tools/build/aspsx_post.py
 
 define RECIPE_VARS
-%/$(1).o: CPP := $$($(1)_CPP)
-%/$(1).o: CPPFLAGS += $$($(1)_CPPFLAGS)
-%/$(1).o: CC1 := $$($(1)_CC1)
-%/$(1).o: CFLAGS := $$($(1)_CFLAGS)
-%/$(1).o: MASPSX += $$($(1)_MASPSX)
-%/$(1).o: POST_MASPSX := $$($(1)_POST)
+%/$(2).o: CPP := $$(PSYQ_$(1)_CPP)
+%/$(2).o: CPPFLAGS += $$(PSYQ_$(1)_CPPFLAGS)
+%/$(2).o: CC1 := $$(PSYQ_$(1)_CC1)
+%/$(2).o: CFLAGS := $$(PSYQ_$(1)_CFLAGS)
+%/$(2).o: MASPSX += $$(PSYQ_$(1)_MASPSX)
+%/$(2).o: PRE_MASPSX := $$(PSYQ_$(1)_PRE)
+%/$(2).o: POST_MASPSX := $$(PSYQ_$(1)_POST)
 endef
-$(foreach u,$(RECIPE_UNITS),$(eval $(call RECIPE_VARS,$(u))))
-ifeq ($(BINARY),main)
-# the object comes from the unit list (B_C), never a spelled path (layout P1)
-S_CRWA_OBJ := $(patsubst %.c,$(B_DIR)/%.o,$(filter %/SpuClearReverbWorkArea.c,$(B_C)))
-S_CRWA_STAMP := $(S_CRWA_OBJ:.o=.recipe)
-S_CRWA_RECIPE := cc1=$(S_CRWA_CC1) $(firstword $(shell sha256sum $(S_CRWA_CC1) 2>/dev/null)) cflags=$(S_CRWA_CFLAGS) \
-	maspsx=$(MASPSX) --expand-div post=$(S_CRWA_POST)
-ifneq ($(S_CRWA_RECIPE),$(file <$(S_CRWA_STAMP)))
-$(shell mkdir -p $(dir $(S_CRWA_STAMP)))
-$(file >$(S_CRWA_STAMP),$(S_CRWA_RECIPE))
+$(foreach c,$(RECIPE_CLASSES),$(foreach u,$(PSYQ_$(c)_UNITS),$(eval $(call RECIPE_VARS,$(c),$(u)))))
+
+# One .recipe stamp per class with objects in this binary: its whole recipe, the cc1 sha256 and aspsx_post.py's
+# sha256. It is rewritten at parse only when it differs, and the class's objects depend on it and on the cc1, so a
+# changed recipe rebuilds them (and `make -n` lists them). Objects come from the unit list (B_C), never a spelled
+# path (layout P1).
+ASPSX_POST_SHA := $(firstword $(shell sha256sum tools/build/aspsx_post.py 2>/dev/null))
+define RECIPE_STAMP
+$(1)_OBJ := $$(patsubst %.c,$$(B_DIR)/%.o,$$(filter $$(addprefix %/,$$(addsuffix .c,$$(PSYQ_$(1)_UNITS))),$$(B_C)))
+ifneq ($$($(1)_OBJ),)
+$(1)_STAMP := $$(B_DIR)/recipe/$(1).recipe
+$(1)_RECIPE := cpp=$$(PSYQ_$(1)_CPP) $$(CPPFLAGS) $$(PSYQ_$(1)_CPPFLAGS) $$(VERSION_CPPFLAGS) cc1=$$(PSYQ_$(1)_CC1) \
+	$$(firstword $$(shell sha256sum $$(PSYQ_$(1)_CC1) 2>/dev/null)) cflags=$$(PSYQ_$(1)_CFLAGS) maspsx=$$(MASPSX) \
+	$$(PSYQ_$(1)_MASPSX) pre=$$(PSYQ_$(1)_PRE) post=$$(PSYQ_$(1)_POST) aspsx_post=$$(ASPSX_POST_SHA)
+ifneq ($$($(1)_RECIPE),$$(file <$$($(1)_STAMP)))
+$$(shell mkdir -p $$(dir $$($(1)_STAMP)))
+$$(file >$$($(1)_STAMP),$$($(1)_RECIPE))
 endif
-$(S_CRWA_OBJ): $(S_CRWA_STAMP) $(S_CRWA_CC1)
+$$($(1)_OBJ): $$($(1)_STAMP) $$(PSYQ_$(1)_CC1)
 endif
+endef
+$(foreach c,$(RECIPE_CLASSES),$(eval $(call RECIPE_STAMP,$(c))))
+
+# One `<stage>: <command>` line per stage of class RECIPE_CLASS, resolved (tools/wave/waves.py try --recipe reads it).
+# pre and post are filters (`| <cmd>`); pre is empty when PSYQ_DSLOT is.
+print-recipe:
+	$(if $(filter $(RECIPE_CLASS),$(RECIPE_CLASSES)),,$(error print-recipe: RECIPE_CLASS=<one of $(RECIPE_CLASSES)>))
+	$(info cpp: $(PSYQ_$(RECIPE_CLASS)_CPP) $(CPPFLAGS) $(PSYQ_$(RECIPE_CLASS)_CPPFLAGS) $(VERSION_CPPFLAGS))
+	$(info cc1: $(PSYQ_$(RECIPE_CLASS)_CC1) $(PSYQ_$(RECIPE_CLASS)_CFLAGS))
+	$(info pre: $(PSYQ_$(RECIPE_CLASS)_PRE))
+	$(info maspsx: $(MASPSX) $(PSYQ_$(RECIPE_CLASS)_MASPSX))
+	$(info post: $(PSYQ_$(RECIPE_CLASS)_POST))
+	$(info as: $(AS) $(CC_ASFLAGS))
+	@:
 
 $(B_DIR)/%.o: %.bin
 	@mkdir -p $(dir $@)

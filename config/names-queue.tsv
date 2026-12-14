@@ -14,8 +14,8 @@ function	main	0x80012BF4	-	xref	lead	open	-	xref caller of start_pad_vibration s
 function	main	0x80012D88	-	xref	lead	open	-	xref callee of init_system src/main/system/init_system.c:103
 function	main	0x80012E0C	create_task	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:14
 function	main	0x80012E6C	task_yield	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:16
-function	main	0x80012EAC	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:11
-function	main	0x80012EAC	-	xref	lead	open	-	xref callee of fade_task src/main/task/fade_task.c:93
+function	main	0x80012EAC	close_current_game_thread	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:3
+function	main	0x80012EAC	-	x4-xref	lead	held	named close_current_game_thread	docs/oracle/x4-xref.tsv:11
 function	main	0x80012F00	close_game_thread	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:1
 function	main	0x80012F00	end_task_slot	x6-twin	consistent-with-bytes	held	conflict rejected names.tsv:2104	docs/oracle/x6-twins.tsv:3439
 function	main	0x80012F58	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:12
@@ -42,11 +42,15 @@ function	main	0x80014064	Cd_Unk_80014064	xref	lead	held	named wait_rock_bin_read
 function	main	0x80014064	wait_rock_bin_read	xref	lead	admitted	accepted	docs/memory-map.md:136
 function	main	0x80014290	Ovl_Load3	loadmap	consistent-with-bytes	held	named poll_rock_bin_read	docs/memory-map.md:47
 function	main	0x80014290	poll_rock_bin_read	loadmap	consistent-with-bytes	admitted	provisional	docs/memory-map.md:47
-function	main	0x80014464	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:17
+function	main	0x80014464	read_cd_sector	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:4
+function	main	0x80014464	-	x4-xref	lead	held	named read_cd_sector	docs/oracle/x4-xref.tsv:17
 function	main	0x80014574	start_cd_read	xref	lead	admitted	accepted	src/main/file/read_dat_file.c:46
 function	main	0x80014684	file_load_setup	addendum	consistent-with-bytes	held	named setup_file_load	docs/leads/addendum-index.tsv:53
 function	main	0x80014684	setup_file_load	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x80014944	-	xref	lead	open	-	xref callee of setup_file_load src/main/setup_file_load.c:100
+function	main	0x80014D00	-	xref	lead	open	-	xref caller of read_cd_sector src/main/80014D00.c:25
+function	main	0x80014DEC	-	xref	lead	open	-	xref caller of read_cd_sector src/main/80014D00.c:78
+function	main	0x80015068	-	xref	lead	open	-	xref caller of read_cd_sector src/main/80014D00.c:201
 function	main	0x8001551C	wait_for_file_load	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:44
 function	main	0x8001551C	-	xref	lead	held	named wait_for_file_load	xref callee of wait_for_file_load src/main/file/wait_for_file_load.c:73
 function	main	0x800157D4	pump_file_loads	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:46
@@ -59,7 +63,9 @@ function	main	0x80015BA4	-	xref	lead	open	-	xref callee of start_xa_bgm src/main
 function	main	0x80015BCC	get_cd_status	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:2
 function	main	0x80015BCC	-	x4-xref	lead	held	named get_cd_status	docs/oracle/x4-xref.tsv:18
 function	main	0x80015BCC	get_cd_status	xref	lead	admitted	accepted	src/main/file/read_rock_bin_member.c:40
+function	main	0x80015C00	-	xref	lead	open	-	xref caller of read_cd_sector src/main/func_80015C00.c:23
 function	main	0x80015CE8	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:19
+function	main	0x80015CE8	-	xref	lead	open	-	xref caller of read_cd_sector src/main/func_80015CE8.c:22
 function	main	0x80015DDC	read_rock_bin_toc	addendum	consistent-with-bytes	admitted	accepted	docs/leads/addendum-index.tsv:47
 function	main	0x80015DDC	Ovl_ReadToc	loadmap	consistent-with-bytes	held	named read_rock_bin_toc	docs/memory-map.md:43
 function	main	0x80015DDC	read_rock_bin_toc	loadmap	consistent-with-bytes	admitted	accepted	docs/memory-map.md:43
@@ -143,8 +149,8 @@ function	main	0x8001E440	-	xref	lead	open	-	xref caller of create_task src/main/
 function	main	0x8001E534	-	xref	lead	open	-	xref caller of stop_sound src/main/func_8001E534.c:26
 function	main	0x8001E668	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:62
 function	main	0x8001E668	-	xref	lead	open	-	xref caller of stop_sound src/main/8001E668.c:12
-function	main	0x8001E6AC	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:70
-function	main	0x8001E6AC	-	xref	lead	open	-	xref caller of create_task src/main/8001E668.c:31
+function	main	0x8001E6AC	start_game_thread	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:10
+function	main	0x8001E6AC	-	x4-xref	lead	held	named start_game_thread	docs/oracle/x4-xref.tsv:70
 function	main	0x8001E6F0	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:63
 function	main	0x8001E71C	-	xref	lead	open	-	xref caller of stop_sound src/main/8001E668.c:63
 function	main	0x8001E85C	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:64
@@ -153,11 +159,14 @@ function	main	0x8001E95C	-	xref	lead	open	-	xref caller of spawn_player src/main
 function	main	0x8001EA54	-	xref	lead	open	-	xref caller of start_fade_out src/main/title/8001E8A8.c:100
 function	main	0x8001EAFC	-	xref	lead	open	-	xref caller of stop_sound src/main/title/8001E8A8.c:126
 function	main	0x8001EB84	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:65
+function	main	0x8001EB84	-	xref	lead	open	-	xref caller of update_main_objects src/main/func_8001EB84.c:11
 function	main	0x8001EBD0	-	xref	lead	open	-	xref caller of stop_sound src/main/8001EBD0.c:18
 function	main	0x8001ECBC	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:66
 function	main	0x8001ECBC	-	xref	lead	open	-	xref caller of start_fade_out src/main/8001EBD0.c:54
 function	main	0x8001ED08	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:67
 function	main	0x8001ED4C	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:68
+function	main	0x8001ED4C	-	xref	lead	open	-	xref caller of update_main_objects src/main/8001EBD0.c:99
+function	main	0x8001EDE8	-	xref	lead	open	-	xref caller of update_main_objects src/shared/func_800EECF4_ovl23.c:11
 function	main	0x8001EE44	start_title_bgm	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x8001EF38	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:69
 function	main	0x8001EF88	-	xref	lead	open	-	xref caller of stop_sound src/main/8001EF88.c:20
@@ -169,16 +178,20 @@ function	main	0x8001F1B0	-	xref	lead	open	-	xref caller of play_sound src/main/t
 function	main	0x8001F24C	-	x4-xref	lead	held	named tick_title_demo_timer	docs/oracle/x4-xref.tsv:40
 function	main	0x8001F24C	tick_title_demo_timer	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:202
 function	main	0x8001F314	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:50
+function	main	0x8001F314	-	xref	lead	open	-	xref caller of update_class3_objects src/shared/func_8001F314.c:12
 function	main	0x8001F378	enter_title_options	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x8001F608	cancel_pad_config	refs	proven-at-gate	admitted	provisional	config/refs.toml:426
 function	main	0x8001F950	-	xref	lead	open	-	xref caller of start_fade_in src/main/8001F950.c:68
 function	main	0x8001FBCC	-	xref	lead	open	-	xref caller of create_task src/main/8001F950.c:99
 function	main	0x8002002C	-	xref	lead	open	-	xref callee of enter_pad_config src/main/8002B6C0.c:72
 function	main	0x80020100	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:50
+function	main	0x80020100	-	xref	lead	open	-	xref caller of update_main_objects src/main/func_80020100.c:14
 function	main	0x80020164	-	xref	lead	open	-	xref caller of play_sound src/main/80020164.c:24
 function	main	0x80020230	-	xref	lead	open	-	xref caller of play_sound src/main/80020164.c:47
 function	main	0x8002038C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:50
+function	main	0x8002038C	-	xref	lead	open	-	xref caller of update_main_objects src/main/func_8002038C.c:14
 function	main	0x800203F0	-	xref	lead	open	-	xref caller of load_stage_ovl_b src/main/func_800203F0.c:79
+function	main	0x800205AC	-	xref	lead	open	-	xref caller of start_game_thread src/main/func_800205AC.c:31
 function	main	0x80020904	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:2
 function	main	0x80020904	-	xref	lead	open	-	xref caller of task_yield src/main/func_80020904.c:14
 function	main	0x80020950	-	xref	lead	open	-	xref caller of alloc_class3_slot src/main/func_80020950.c:25
@@ -191,6 +204,7 @@ function	main	0x80020CE8	engine_state_2	x4-xref	lead	open	-	docs/oracle/x4-xref.
 function	main	0x80020CF4	-	xref	lead	open	-	xref caller of load_stage src/main/80020CF4.c:7
 function	main	0x80020D98	check_menu_open	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x80020E94	-	xref	lead	open	-	xref caller of run_stage_frame src/main/80020D98.c:50
+function	main	0x80020F78	-	xref	lead	open	-	xref caller of pause_menu_update src/shared/func_80020F78.c:11
 function	main	0x8002107C	-	xref	lead	open	-	xref caller of load_stage src/main/80020FA0.c:39
 function	main	0x800210B8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	main	0x800210D8	-	xref	lead	open	-	xref caller of load_stage src/main/800210B8.c:24
@@ -200,33 +214,40 @@ function	main	0x80021318	-	xref	lead	open	-	xref caller of play_sound src/shared
 function	main	0x800214C4	-	xref	lead	open	-	xref caller of play_sound src/shared/func_80021318.c:24
 function	main	0x80021650	-	xref	lead	open	-	xref caller of start_fade_in src/main/80021280.c:107
 function	main	0x800216B0	-	xref	lead	open	-	xref caller of play_sound src/shared/func_80021318.c:24
+function	main	0x800217CC	-	xref	lead	open	-	xref caller of start_game_thread src/main/80021280.c:124
+function	main	0x80021828	-	xref	lead	open	-	xref caller of update_main_objects src/shared/func_80021828.c:10
 function	main	0x8002187C	-	xref	lead	open	-	xref caller of start_fade_in src/main/8002187C.c:19
 function	main	0x800218E0	-	xref	lead	open	-	xref caller of play_sound src/main/8002187C.c:43
+function	main	0x80021AD8	-	xref	lead	open	-	xref caller of update_main_objects src/shared/func_80021828.c:10
 function	main	0x80021B2C	-	xref	lead	open	-	xref caller of play_sound src/main/80021B2C.c:41
 function	main	0x80021DC8	-	xref	lead	open	-	xref caller of start_fade_in src/main/80021B2C.c:153
 function	main	0x80021F64	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:39
 function	main	0x80022084	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:37
 function	main	0x800221B0	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:40
 function	main	0x800222D0	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:41
-function	main	0x800223E4	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:46
+function	main	0x800223E4	update_class3_objects	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:16
 function	main	0x800224F8	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:42
-function	main	0x80022618	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:43
+function	main	0x80022618	update_main_objects	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:17
 function	main	0x8002272C	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:44
 function	main	0x80022844	update_layer_objects	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:386
 function	main	0x80022844	update_layer_objects	x6-twin	proven-at-gate	admitted	accepted	docs/oracle/x6-twins.tsv:927
 function	main	0x80022960	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:35
 function	main	0x80022AA0	-	xref	lead	open	-	xref caller of animate_object src/main/func_80022AA0.c:21
+function	main	0x80022C84	-	xref	lead	open	-	xref callee of update_trails src/main/update_trails.c:13
 function	main	0x80022D98	run_stage_frame	xref	lead	admitted	accepted	src/main/stage/run_stage_frame.c:38
 function	main	0x80022E80	update_dialogue	x4	proven-at-gate	admitted	provisional	docs/oracle/x4-names.tsv:13
 function	main	0x80022E80	-	x4-xref	lead	held	named update_dialogue	docs/oracle/x4-xref.tsv:385
 function	main	0x80022E80	run_text_box	x6-twin	consistent-with-bytes	held	conflict rejected names.tsv:2118	docs/oracle/x6-twins.tsv:3657
 function	main	0x80022EDC	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:54
-function	main	0x80022F3C	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:384
-function	main	0x80022F3C	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:55
+function	main	0x80022F3C	update_trails	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:18
+function	main	0x80022F3C	-	x4-xref	lead	held	named update_trails	docs/oracle/x4-xref.tsv:384
 function	main	0x80022F90	-	xref	lead	open	-	xref caller of animate_object src/main/func_80022F90.c:18
-function	main	0x80022FF0	-	objects	lead	open	-	docs/leads/objects.tsv:1306
-function	main	0x80023058	-	objects	lead	open	-	docs/leads/objects.tsv:1307
-function	main	0x80023108	-	objects	lead	open	-	docs/leads/objects.tsv:1308
+function	main	0x80022FF0	-	objects	lead	held	named trail_follow_update	docs/leads/objects.tsv:1306
+function	main	0x80022FF0	trail_follow_update	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:19
+function	main	0x80023058	-	objects	lead	held	named trail_drain_update	docs/leads/objects.tsv:1307
+function	main	0x80023058	trail_drain_update	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:20
+function	main	0x80023108	-	objects	lead	held	named trail_drain_end	docs/leads/objects.tsv:1308
+function	main	0x80023108	trail_drain_end	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:21
 function	main	0x80023260	-	xref	lead	open	-	xref caller of set_animation src/main/func_80023260.c:10
 function	main	0x800232D4	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:49
 function	main	0x800232D4	-	xref	lead	open	-	xref caller of animate_object src/main/func_800232D4.c:14
@@ -238,18 +259,27 @@ function	main	0x800235DC	run_demo_frame	xref	lead	admitted	accepted	src/main/tit
 function	main	0x8002385C	open_message_box	debugger	proven-at-gate	admitted	accepted	docs/oracle/probes.tsv:9
 function	main	0x8002385C	-	xref	lead	held	named open_message_box	xref callee of open_message_box src/main/open_message_box.c:181
 function	main	0x80023CC0	-	xref	lead	open	-	xref caller of load_palette src/main/func_80023CC0.c:77
-function	main	0x8002414C	-	xref	lead	open	-	xref caller of play_sound src/main/func_8002414C.c:109
+function	main	0x8002414C	-	xref	lead	open	-	xref caller of play_sound src/main/func_8002414C.c:107
 function	main	0x8002553C	-	string	consistent-with-bytes	held	byte table	config/oracle.strnames.tsv:32
 function	main	0x80025A74	-	string	consistent-with-bytes	held	byte table	config/oracle.strnames.tsv:33
 function	main	0x80025A74	-	xref	lead	held	byte table	xref caller of get_weapon_energy_cost src/main/func_80025A74.c:20
 function	main	0x80025D94	-	xref	lead	open	-	xref caller of get_weapon_energy_cost src/main/func_80025D94.c:19
 function	main	0x80027238	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:4
+function	main	0x80027238	-	xref	lead	open	-	xref caller of copy_layout src/main/func_80027238.c:13
 function	main	0x80027288	-	xref	lead	open	-	xref callee of start_demo src/main/title/8001E8A8.c:21
 function	main	0x800272B4	-	xref	lead	open	-	xref callee of check_menu_open src/main/80020D98.c:23
 function	main	0x800272DC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	main	0x800272DC	-	xref	lead	open	-	xref callee of leave_to_pad_config src/main/leave_to_pad_config.c:34
 function	main	0x800272FC	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:5
-function	main	0x80028FF0	-	xref	lead	open	-	xref callee of get_tile_attr_below src/main/collision/get_tile_attr_below.c:17
+function	main	0x800278E8	-	xref	lead	open	-	xref callee of background_draw src/main/background_draw.c:21
+function	main	0x80027BFC	background_draw	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:24
+function	main	0x80027CD8	-	xref	lead	open	-	xref callee of background_draw src/main/background_draw.c:34
+function	main	0x80027D84	-	xref	lead	open	-	xref callee of background_draw src/main/background_draw.c:36
+function	main	0x80027F88	-	xref	lead	open	-	xref callee of background_draw src/main/background_draw.c:35
+function	main	0x80028278	-	xref	lead	open	-	xref callee of background_draw src/main/background_draw.c:29
+function	main	0x800287F0	copy_layout	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:26
+function	main	0x800288B4	-	xref	lead	open	-	xref callee of copy_layout src/main/copy_layout.c:26
+function	main	0x80028FF0	get_layout_tile	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:27
 function	main	0x8002A440	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:49
 function	main	0x8002A4E4	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:50
 function	main	0x8002A554	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:51
@@ -258,16 +288,23 @@ function	main	0x8002A5C4	start_screen_shake_x	x4-xref	lead	held	no corroborator	
 function	main	0x8002A600	start_screen_shake_y	x4	proven-at-gate	held	no corroborator	docs/oracle/x4-names.tsv:15
 function	main	0x8002A600	start_screen_shake_y	x4-xref	lead	held	no corroborator	docs/oracle/x4-xref.tsv:446
 function	main	0x8002A6C0	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:45
+function	main	0x8002A6C0	-	xref	lead	open	-	xref caller of update_camera_y src/main/8002A63C.c:39
+function	main	0x8002A720	update_camera_x	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:32
 function	main	0x8002A770	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:46
+function	main	0x8002A7E0	update_camera_y	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:33
 function	main	0x8002ABA4	update_screen_shake_x	x4	proven-at-gate	admitted	provisional	docs/oracle/x4-names.tsv:16
 function	main	0x8002ABA4	update_screen_shake_x	x4-xref	lead	admitted	provisional	docs/oracle/x4-xref.tsv:47
 function	main	0x8002AC34	update_screen_shake_y	x4	proven-at-gate	admitted	provisional	docs/oracle/x4-names.tsv:17
 function	main	0x8002AC34	update_screen_shake_y	x4-xref	lead	admitted	provisional	docs/oracle/x4-xref.tsv:48
 function	main	0x8002ACC4	init_checkpoint_positions	x6-twin	consistent-with-bytes	admitted	provisional	docs/oracle/x6-twins.tsv:1110
 function	main	0x8002AE50	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:45
-function	main	0x8002B070	-	xref	lead	open	-	xref callee of set_stage_trigger_ovl02 src/rockx5/ovl02/800EEB14.c:89
-function	main	0x8002B520	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:6
+function	main	0x8002B070	-	xref	lead	open	-	xref caller of make_object src/main/func_8002B070.c:64
+function	main	0x8002B474	reset_placements	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:36
+function	main	0x8002B4E4	make_object	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:37
+function	main	0x8002B520	init_placements	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:38
+function	main	0x8002B520	-	x4-xref	lead	held	named init_placements	docs/oracle/x4-xref.tsv:6
 function	main	0x8002B5B4	-	xref	lead	open	-	xref callee of spawn_player src/main/spawn_player.c:191
+function	main	0x8002B61C	spawn_placement_objects	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:39
 function	main	0x8002B6C0	enter_pad_config	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x8002B8F0	confirm_pad_config	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x8002BD34	-	xref	lead	open	-	xref callee of leave_to_pad_config src/main/leave_to_pad_config.c:24
@@ -297,11 +334,13 @@ function	main	0x8002D6FC	clear_object_slot	x6	lead	held	conflict rejected names.
 function	main	0x8002D6FC	clear_object_slot	x6-twin	consistent-with-bytes	held	conflict rejected names.tsv:2124	docs/oracle/x6-twins.tsv:3820
 function	main	0x8002D760	despawn_object	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:23
 function	main	0x8002D760	despawn_object	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:388
-function	main	0x8002D800	-	xref	lead	open	-	xref callee of rubble_fall_ovl00 src/rockx5/ovl00/rubble_fall_ovl00.c:9
+function	main	0x8002D7A0	despawn_placement_object	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:42
+function	main	0x8002D800	is_far_off_screen	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:43
 function	main	0x8002D89C	is_on_screen	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:24
 function	main	0x8002D938	is_off_screen	x6-twin	consistent-with-bytes	admitted	provisional	docs/oracle/x6-twins.tsv:1160
 function	main	0x8002D9EC	update_on_screen	x4	lead	held	tier slot, no corroborator	docs/oracle/x4-names.tsv:25
 function	main	0x8002D9EC	-	xref	lead	open	-	xref callee of wall_slide_dust_init src/main/8004F458.c:22
+function	main	0x8002DAA0	-	xref	lead	open	-	xref callee of update_main_objects src/main/update_main_objects.c:27
 function	main	0x8002DB3C	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:390
 function	main	0x8002DC14	get_launch_variant	xref	lead	admitted	accepted	src/main/load_stage.c:80
 function	main	0x8002DED4	move_with_gravity	x4	lead	held	tier slot, conflict x6-twin apply_object_motion, no corroborator	docs/oracle/x4-names.tsv:26
@@ -320,15 +359,29 @@ function	main	0x8002E198	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:380
 function	main	0x8002E1C0	get_layout_screen	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:30
 function	main	0x8002E1C0	get_layout_screen	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:381
 function	main	0x8002E274	-	xref	lead	open	-	xref callee of damage_player src/main/damage_player.c:55
+function	main	0x8002E804	hitboxes_overlap	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:44
 function	main	0x8002F338	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:32
+function	main	0x8002F8FC	-	xref	lead	open	-	xref caller of set_body_probe_bounds src/main/func_8002F8FC.c:38
 function	main	0x8002FB58	CollisionRelated	x4	lead	held	tier slot, no corroborator	docs/oracle/x4-names.tsv:31
-function	main	0x8002FB58	-	xref	lead	open	-	xref callee of run_stage_frame src/main/stage/run_stage_frame.c:48
-function	main	0x800300F0	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:8
+function	main	0x8002FB58	-	xref	lead	open	-	xref caller of set_body_probe_bounds src/main/func_8002FB58.c:25
+function	main	0x8002FEAC	-	xref	lead	open	-	xref caller of get_collision_tile src/main/func_8002FEAC.c:15
+function	main	0x8002FFCC	-	xref	lead	open	-	xref caller of get_collision_tile src/main/func_8002FFCC.c:15
+function	main	0x800300F0	probe_terrain_tiles	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:45
+function	main	0x800300F0	-	x4-xref	lead	held	named probe_terrain_tiles	docs/oracle/x4-xref.tsv:8
+function	main	0x8003028C	apply_terrain_tile	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:46
 function	main	0x800305EC	get_tile_attr_top	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1204
+function	main	0x800306E0	-	xref	lead	open	-	xref caller of get_layout_tile src/main/func_800306E0.c:30
 function	main	0x80030820	get_tile_attr_bottom	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1206
 function	main	0x80030918	get_tile_attr_below	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1208
 function	main	0x80030A0C	get_tile_attr_origin	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1210
+function	main	0x80030AE4	-	xref	lead	open	-	xref caller of get_layout_tile src/main/func_80030AE4.c:16
+function	main	0x80030BB4	get_collision_tile	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:47
+function	main	0x80030D88	set_body_probe_bounds	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:48
+function	main	0x80030ED8	set_collision_offset_x	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:49
 function	main	0x80030FA4	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:7
+function	main	0x80030FA4	-	xref	lead	open	-	xref caller of get_collision_tile src/main/func_80030FA4.c:15
+function	main	0x800310E4	apply_ground_offset	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:50
+function	main	0x80031168	-	xref	lead	open	-	xref callee of probe_terrain_tiles src/main/probe_terrain_tiles.c:49
 function	main	0x800312A8	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:9
 function	main	0x80031430	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:10
 function	main	0x80031670	-	xref	lead	open	-	xref callee of damage_player src/main/damage_player.c:135
@@ -336,13 +389,16 @@ function	main	0x800317B8	damage_player	debugger	proven-at-gate	admitted	accepted
 function	main	0x80031DD0	-	xref	lead	open	-	xref callee of magma_fire_main_ovl29 src/rockx5/ovl29/magma_fire_main_ovl29.c:7
 function	main	0x80031F60	-	xref	lead	open	-	xref caller of play_hit_sound src/main/func_80031F60.c:49
 function	main	0x800321EC	play_hit_sound	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
+function	main	0x80032A0C	-	xref	lead	open	-	xref caller of hitboxes_overlap src/main/func_80032A0C.c:17
 function	main	0x80032CEC	quad_is_on_screen	x4	lead	held	scope object, tier slot, no corroborator	docs/oracle/x4-names.tsv:32
 function	main	0x80032CEC	-	xref	lead	open	-	xref callee of flash_band_init src/main/80052270.c:25
+function	main	0x80032F70	-	xref	lead	open	-	xref caller of hitboxes_overlap src/main/func_80032F70.c:13
 function	main	0x8003322C	setup_pause_weapon_slots	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x80034140	-	xref	lead	open	-	xref caller of play_sound src/main/80034140.c:40
 function	main	0x8003432C	-	xref	lead	open	-	xref caller of play_sound src/main/80034140.c:166
 function	main	0x80034508	-	xref	lead	open	-	xref caller of start_fade_out src/main/80034140.c:211
-function	main	0x80034A04	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:391
+function	main	0x80034A04	pause_menu_update	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:51
+function	main	0x80034A04	-	x4-xref	lead	held	named pause_menu_update	docs/oracle/x4-xref.tsv:391
 function	main	0x80034B84	leave_stage_play	refs	proven-at-gate	admitted	provisional	config/refs.toml:426
 function	main	0x80034C28	leave_to_pad_config	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x80034D18	-	xref	lead	open	-	xref caller of start_fade_out src/main/func_80034D18.c:16
@@ -390,6 +446,7 @@ function	main	0x800372AC	player_ladder_let_go	x6-twin	proven-at-gate	admitted	ac
 function	main	0x800372E8	player_hurt	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:392
 function	main	0x800372E8	player_hurt	x6-twin	proven-at-gate	admitted	accepted	docs/oracle/x6-twins.tsv:1413
 function	main	0x80037330	-	xref	lead	open	-	xref caller of refresh_player_palette src/main/80037330.c:16
+function	main	0x800373D0	-	xref	lead	open	-	xref caller of player_enter_idle src/main/80037330.c:57
 function	main	0x800377A0	-	xref	lead	open	-	xref caller of animate_object src/main/800377A0.c:29
 function	main	0x80037888	update_slide_down	x6-twin	consistent-with-bytes	held	x6 names 3, no basis	docs/oracle/x6-twins.tsv:1419
 function	main	0x80037888	update_wall_jump	x6-twin	consistent-with-bytes	held	x6 names 3, no basis	docs/oracle/x6-twins.tsv:1419
@@ -427,6 +484,7 @@ function	main	0x8003979C	player_check_dash_input	x4	lead	admitted	accepted	docs/
 function	main	0x8003979C	player_check_dash_input	xref	lead	admitted	accepted	src/main/player/player_check_dash_jump_walk.c:14
 function	main	0x80039864	update_double_tap_dash	x6-twin	consistent-with-bytes	admitted	provisional	docs/oracle/x6-twins.tsv:1443
 function	main	0x800399D4	-	xref	lead	open	-	xref caller of player_clear_attack src/main/func_800399D4.c:12
+function	main	0x80039A7C	-	xref	lead	open	-	xref caller of player_clear_dash_and_attack src/main/func_80039A7C.c:12
 function	main	0x80039AE0	player_check_wall	x4	lead	held	tier slot, conflict x6-twin try_enter_wall_cling, no corroborator	docs/oracle/x4-names.tsv:42
 function	main	0x80039AE0	try_enter_wall_cling	x6	lead	admitted	accepted	docs/leads/x6.tsv:5
 function	main	0x80039AE0	try_enter_wall_cling	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1447
@@ -447,8 +505,8 @@ function	main	0x8003A1FC	-	xref	lead	open	-	xref caller of refresh_player_palett
 function	main	0x8003A2C8	cancel_player_attack	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1465
 function	main	0x8003A30C	player_enter_dash	x4	lead	held	tier slot, no corroborator	docs/oracle/x4-names.tsv:46
 function	main	0x8003A30C	-	xref	lead	open	-	xref callee of player_check_dash_jump src/main/dash/player_check_dash_jump.c:9
-function	main	0x8003A418	-	xref	lead	open	-	xref callee of player_check_script src/main/player/player_check_script.c:14
-function	main	0x8003A670	-	xref	lead	open	-	xref callee of update_dash_stop src/main/dash/update_dash_stop.c:61
+function	main	0x8003A418	-	xref	lead	open	-	xref caller of player_clear_dash_and_attack src/main/func_8003A418.c:16
+function	main	0x8003A670	player_enter_idle	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:52
 function	main	0x8003A70C	-	xref	lead	open	-	xref caller of player_check_script src/main/func_8003A70C.c:13
 function	main	0x8003A7E4	player_enter_walk_start	x4	proven-at-gate	held	no corroborator	docs/oracle/x4-names.tsv:47
 function	main	0x8003A7E4	-	xref	lead	open	-	xref caller of player_set_animation_shooting src/main/func_8003A7E4.c:7
@@ -477,7 +535,7 @@ function	main	0x8003B0AC	player_enter_ladder_step_off_bottom	x6-twin	proven-at-g
 function	main	0x8003B0EC	-	xref	lead	open	-	xref caller of player_clear_dash src/main/func_8003B0EC.c:13
 function	main	0x8003B148	player_enter_ladder_down	x4	lead	held	tier slot, no corroborator	docs/oracle/x4-names.tsv:54
 function	main	0x8003B148	-	xref	lead	open	-	xref caller of player_clear_dash src/main/func_8003B148.c:13
-function	main	0x8003B1A8	-	xref	lead	open	-	xref caller of start_xa_bgm src/main/func_8003B1A8.c:24
+function	main	0x8003B1A8	-	xref	lead	open	-	xref caller of player_clear_dash_and_attack src/main/func_8003B1A8.c:15
 function	main	0x8003B28C	start_player_beam_out	refs	proven-at-gate	held	named player_enter_beam_out	config/refs.toml:426
 function	main	0x8003B28C	player_enter_beam_out	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:55
 function	main	0x8003B28C	player_enter_beam_out	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:411
@@ -501,7 +559,7 @@ function	main	0x8003CE10	player_clear_dash	x4-xref	lead	admitted	accepted	docs/o
 function	main	0x8003CE10	player_clear_dash	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1489
 function	main	0x8003CE30	player_clear_attack	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:401
 function	main	0x8003CE30	player_clear_attack	x6-twin	consistent-with-bytes	admitted	accepted	docs/oracle/x6-twins.tsv:1491
-function	main	0x8003CE64	-	xref	lead	open	-	xref caller of refresh_player_palette src/main/func_8003CE64.c:15
+function	main	0x8003CE64	player_clear_dash_and_attack	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:53
 function	main	0x8003CEA4	clear_flash_palette	x4	lead	admitted	provisional	docs/oracle/x4-xref.tsv:403
 function	main	0x8003CEA4	player_clear_flash	x4-xref	lead	held	named clear_flash_palette	docs/oracle/x4-xref.tsv:403
 function	main	0x8003CEAC	load_buffered_palette	x6-twin	consistent-with-bytes	admitted	provisional	docs/oracle/x6-twins.tsv:1495
@@ -530,14 +588,17 @@ function	main	0x8003D688	map_buttons	x6-twin	consistent-with-bytes	admitted	prov
 function	main	0x8003D72C	player_entry_beam_in	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:66
 function	main	0x8003D72C	player_entry_beam_in	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:404
 function	main	0x8003D784	-	xref	lead	open	-	xref caller of player_spawn_visual src/main/8003D72C.c:41
-function	main	0x8003D868	-	xref	lead	open	-	xref caller of stop_sound src/main/8003D868.c:12
+function	main	0x8003D868	player_death_start	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:54
 function	main	0x8003D914	-	xref	lead	open	-	xref caller of play_sound src/main/8003D868.c:52
-function	main	0x8003DAA4	player_spawn_death_orb	x4	proven-at-gate	held	no corroborator	docs/oracle/x4-names.tsv:67
-function	main	0x8003DAA4	player_spawn_death_orb	x4-xref	lead	held	no corroborator	docs/oracle/x4-xref.tsv:407
+function	main	0x8003D9A8	player_death_explode	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:55
+function	main	0x8003DA7C	player_death_end	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:56
+function	main	0x8003DAA4	player_spawn_death_orb	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:67
+function	main	0x8003DAA4	player_spawn_death_orb	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:407
+function	main	0x8003DAF4	player_spawn_death_orbs	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:58
 function	main	0x8003DB8C	-	xref	lead	open	-	xref caller of play_sound src/main/func_8003DB8C.c:37
 function	main	0x8003DD3C	-	xref	lead	open	-	xref caller of player_reset_charge src/main/func_8003DD3C.c:42
 function	main	0x8003DF20	spawn_weapon_visuals	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
-function	main	0x8003E1A8	-	xref	lead	open	-	xref caller of player_reset_charge src/main/func_8003E1A8.c:57
+function	main	0x8003E1A8	-	xref	lead	open	-	xref caller of player_clear_dash_and_attack src/main/func_8003E1A8.c:46
 function	main	0x8003E414	-	xref	lead	open	-	xref callee of player_check_ladder_shoot src/main/ladder/player_check_ladder_shoot.c:22
 function	main	0x8003E6FC	get_weapon_energy_cost	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	main	0x8003E85C	-	xref	lead	open	-	xref caller of player_reset_charge src/main/func_8003E85C.c:40
@@ -554,7 +615,7 @@ function	main	0x8003F250	player_reset_charge	x6-twin	consistent-with-bytes	admit
 function	main	0x8003F294	player_set_animation_shooting	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:427
 function	main	0x8003F294	player_set_animation_shooting	x6-twin	proven-at-gate	admitted	accepted	docs/oracle/x6-twins.tsv:1533
 function	main	0x8003F2D8	player_update_animation_shooting	xref	lead	admitted	accepted	src/main/player/800407CC.c:58
-function	main	0x8003F35C	-	xref	lead	open	-	xref callee of return_to_play src/main/80034E0C.c:38
+function	main	0x8003F35C	player_cancel_released_charge	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:59
 function	main	0x8003F4C4	-	xref	lead	open	-	xref callee of select_buster_shots src/main/select_buster_shots.c:33
 function	main	0x8003F548	-	xref	lead	open	-	xref callee of player_check_ladder_shoot src/main/ladder/player_check_ladder_shoot.c:35
 function	main	0x8003F7A0	-	xref	lead	open	-	xref caller of get_weapon_energy_cost src/main/func_8003F7A0.c:11
@@ -659,6 +720,7 @@ function	main	0x80044138	-	xref	lead	open	-	xref caller of play_sound src/main/f
 function	main	0x80044228	-	xref	lead	open	-	xref caller of player_clear_dash src/main/func_80044228.c:21
 function	main	0x800443A8	player_zero_saber_on_event	x4	proven-at-gate	held	no corroborator	docs/oracle/x4-names.tsv:83
 function	main	0x8004445C	player_check_ladder_crouch_walk	xref	lead	admitted	accepted	src/main/player/player_check_ladder_crouch_walk.c:8
+function	main	0x800444B4	-	xref	lead	open	-	xref caller of player_enter_idle src/main/func_800444B4.c:16
 function	main	0x800446A0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	main	0x800446C0	-	xref	lead	open	-	xref caller of player_set_animation_frame src/main/800446A0.c:19
 function	main	0x80044778	-	xref	lead	open	-	xref caller of play_sound src/main/80044778.c:12
@@ -849,10 +911,10 @@ function	main	0x8004D7D8	-	objects	lead	open	-	docs/leads/objects.tsv:845
 function	main	0x8004D818	-	xref	lead	open	-	xref caller of set_animation src/main/func_8004D818.c:26
 function	main	0x8004D914	debris_fall	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:98
 function	main	0x8004D914	debris_fall	x4-xref	lead	held	scope object, no corroborator	docs/oracle/x4-xref.tsv:372
-function	main	0x8004D914	-	xref	lead	open	-	xref caller of animate_object src/shared/debris_fall_ovl05.c:11
-function	main	0x8004DB18	-	xref	lead	open	-	xref caller of set_velocity_from_angle src/main/func_8004DB18.c:39
+function	main	0x8004D914	-	xref	lead	open	-	xref caller of is_far_off_screen src/shared/debris_fall_ovl05.c:9
+function	main	0x8004DB18	death_orb_init	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:60
 function	main	0x8004DC5C	-	objects	lead	open	-	docs/leads/objects.tsv:900
-function	main	0x8004DC5C	-	xref	lead	open	-	xref caller of death_orb_fly src/shared/func_800EF410_ovl11.c:7
+function	main	0x8004DC5C	-	xref	lead	open	-	xref caller of death_orb_init src/shared/func_800EF410_ovl11.c:5
 function	main	0x8004DC9C	death_orb_fly	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:99
 function	main	0x8004DC9C	death_orb_fly	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:373
 function	main	0x8004DD14	-	xref	lead	open	-	xref caller of set_animation src/main/func_8004DD14.c:64
@@ -1000,6 +1062,7 @@ function	main	0x8005314C	update_nightmare_pressure	x6-twin	consistent-with-bytes
 function	main	0x80053188	-	xref	lead	open	-	xref caller of animate_object src/main/80053188.c:19
 function	main	0x80053280	-	xref	lead	open	-	xref caller of animate_object src/main/80053188.c:36
 function	main	0x800532C0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	main	0x800532C0	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	main	0x800533B4	-	xref	lead	open	-	xref caller of set_animation src/main/800533B4.c:11
 function	main	0x80053444	-	xref	lead	open	-	xref caller of set_animation src/main/func_80053444.c:13
 function	main	0x800534B4	-	xref	lead	open	-	xref caller of set_animation src/main/800534B4.c:7
@@ -1008,7 +1071,7 @@ function	main	0x8005388C	-	xref	lead	open	-	xref caller of animate_object src/ma
 function	main	0x80053A4C	-	xref	lead	open	-	xref caller of play_sound src/main/func_80053A4C.c:34
 function	main	0x80053B68	-	xref	lead	open	-	xref caller of play_sound src/main/func_80053B68.c:54
 function	main	0x80053E3C	-	xref	lead	open	-	xref caller of play_sound src/main/func_80053E3C.c:49
-function	main	0x80054000	-	xref	lead	open	-	xref caller of play_sound src/main/func_80054000.c:58
+function	main	0x80054000	-	xref	lead	open	-	xref caller of hitboxes_overlap src/main/func_80054000.c:26
 function	main	0x800543E4	-	objects	lead	open	-	docs/leads/objects.tsv:153
 function	main	0x800543E4	update_blizzard_wolfang	x6-twin	consistent-with-bytes	held	x6 names 6, duplicate 2, no basis	docs/oracle/x6-twins.tsv:3165
 function	main	0x800543E4	update_blizzard_wolfang_boss_rush	x6-twin	consistent-with-bytes	held	x6 names 6, duplicate 2, no basis	docs/oracle/x6-twins.tsv:3165
@@ -1054,11 +1117,12 @@ function	main	0x80055B78	-	xref	lead	open	-	xref caller of find_free_visual_obj 
 function	main	0x80055C90	-	xref	lead	open	-	xref caller of set_animation src/main/80055798.c:210
 function	main	0x80055D24	-	xref	lead	open	-	xref caller of set_animation src/main/80055798.c:242
 function	main	0x80055E2C	-	xref	lead	open	-	xref caller of set_animation src/main/func_80055E2C.c:28
-function	main	0x80055F60	-	xref	lead	open	-	xref caller of despawn_object src/main/func_80055F60.c:47
+function	main	0x80055F60	-	xref	lead	open	-	xref callee of camera_trigger_init src/main/camera_trigger_init.c:14
 function	main	0x8005609C	-	objects	lead	open	-	docs/leads/objects.tsv:527
 function	main	0x8005609C	update_ground_scaravich	x6-twin	consistent-with-bytes	held	x6 names 4, duplicate 24, no basis	docs/oracle/x6-twins.tsv:1806
 function	main	0x8005609C	update_ground_scaravich_boss_rush	x6-twin	consistent-with-bytes	held	x6 names 4, duplicate 24, no basis	docs/oracle/x6-twins.tsv:1806
 function	main	0x8005609C	update_nightmare_pressure	x6-twin	consistent-with-bytes	held	x6 names 4, duplicate 24, no basis	docs/oracle/x6-twins.tsv:1806
+function	main	0x800560D8	camera_trigger_init	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:63
 function	main	0x80056144	-	xref	lead	open	-	xref caller of despawn_object src/main/80056144.c:48
 function	main	0x80056410	-	objects	lead	open	-	docs/leads/objects.tsv:558
 function	main	0x800565BC	-	objects	lead	open	-	docs/leads/objects.tsv:559
@@ -1076,7 +1140,7 @@ function	main	0x80056AA0	update_ground_scaravich_boss_rush	x6-twin	consistent-wi
 function	main	0x80056AA0	update_nightmare_pressure	x6-twin	consistent-with-bytes	held	x6 names 4, duplicate 24, no basis	docs/oracle/x6-twins.tsv:1806
 function	main	0x80056ADC	checkpoint_trigger_init	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:127
 function	main	0x80056ADC	checkpoint_trigger_init	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:51
-function	main	0x80056B28	-	xref	lead	open	-	xref caller of despawn_object src/main/80056ADC.c:35
+function	main	0x80056B28	checkpoint_trigger_wait	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:64
 function	main	0x80056BB4	-	xref	lead	open	-	xref caller of get_launch_variant src/main/func_80056BB4.c:36
 function	main	0x80056D94	-	xref	lead	open	-	xref caller of get_launch_variant src/main/func_80056D94.c:22
 function	main	0x80056E88	-	objects	lead	open	-	docs/leads/objects.tsv:640
@@ -1529,8 +1593,11 @@ data	main	0x8009A0AC	-	addendum	lead	open	-	docs/leads/addendum-index.tsv:104
 data	main	0x8009A0B5	-	addendum	consistent-with-bytes	held	named g_player_facing	docs/leads/addendum-index.tsv:105
 data	main	0x8009A0B5	g_player_facing	ram	lead	admitted	accepted	docs/leads/ram.tsv:6
 data	main	0x8009A0B5	g_player_facing	refs	lead	admitted	accepted	config/refs.toml:426
+data	main	0x8009A0B8	g_player_previous_x	refs	lead	admitted	accepted	docs/leads/ram.tsv:55
+data	main	0x8009A0BC	g_player_previous_y	refs	lead	admitted	accepted	docs/leads/ram.tsv:56
 data	main	0x8009A0FC	g_player_hp	debugger	proven-at-gate	admitted	accepted	docs/oracle/probes.tsv:4
 data	main	0x8009A0FC	g_player_health	ram	lead	held	named g_player_hp	docs/leads/ram.tsv:35
+data	main	0x8009A108	g_player_terrain_box	refs	lead	admitted	accepted	docs/leads/ram.tsv:58
 data	main	0x8009A11A	-	addendum	consistent-with-bytes	held	named g_player_no_damage	docs/leads/addendum-index.tsv:106
 data	main	0x8009A11A	g_player_no_damage	refs	lead	admitted	accepted	config/refs.toml:426
 data	main	0x8009A11C	-	addendum	consistent-with-bytes	held	named g_player_pad_held	docs/leads/addendum-index.tsv:107
@@ -1566,6 +1633,7 @@ data	main	0x8009A169	g_weapon_unlock_bits	ram	lead	held	named g_player_stages_cl
 data	main	0x8009A169	g_player_stages_cleared	refs	lead	admitted	accepted	config/refs.toml:426
 data	main	0x8009A16A	-	addendum	consistent-with-bytes	open	-	docs/leads/addendum-index.tsv:124
 data	main	0x8009A16A	g_player_read_by_boss_health	ram	lead	open	-	docs/leads/ram.tsv:8
+data	main	0x8009A175	g_player_ride_state	refs	lead	admitted	accepted	docs/leads/ram.tsv:59
 data	main	0x8009A188	-	addendum	lead	open	-	docs/leads/addendum-index.tsv:125
 data	main	0x8009A190	-	addendum	lead	open	-	docs/leads/addendum-index.tsv:126
 data	main	0x8009A197	-	addendum	consistent-with-bytes	held	named g_player_dark_hold_state	docs/leads/addendum-index.tsv:127
@@ -1591,6 +1659,7 @@ data	main	0x8009A206	-	addendum	consistent-with-bytes	held	named g_camera_y	docs
 data	main	0x8009A206	g_camera_y	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 data	main	0x8009A20E	-	addendum	lead	open	-	docs/leads/addendum-index.tsv:140
 data	main	0x8009A212	-	addendum	lead	open	-	docs/leads/addendum-index.tsv:141
+data	main	0x8009A21C	g_camera_x_max_bound	refs	lead	admitted	accepted	docs/leads/ram.tsv:62
 data	main	0x8009A420	g_main_bss_state	ram	lead	open	-	docs/leads/ram.tsv:52
 data	main	0x8009A420	main_bss_state	x4	lead	held	scope -	docs/oracle/x4-names.tsv:140
 data	main	0x8009A424	g_fade_dir	xref	lead	admitted	accepted	src/main/start_fade_in.c:19
@@ -1613,7 +1682,7 @@ data	main	0x800CD598	g_decompression_buffer	refs	proven-at-gate	admitted	accepte
 function	main	0x800CD598	g_decompression_buffer	addendum	consistent-with-bytes	admitted	accepted	docs/leads/addendum-index.tsv:56
 data	main	0x800D1C00	-	addendum	consistent-with-bytes	held	named g_playthrough_state	docs/leads/addendum-index.tsv:144
 data	main	0x800D1C00	g_playthrough_state	ram	lead	admitted	provisional	docs/leads/ram.tsv:31
-data	main	0x800D1C00	engine_obj	x4	lead	admitted	provisional	docs/oracle/x4-names.tsv:143
+data	main	0x800D1C00	engine_obj	x4	lead	held	named g_playthrough_state	docs/oracle/x4-names.tsv:143
 data	main	0x800D1C00	g_playthrough_state	x6-twin	lead	admitted	provisional	docs/oracle/x6-twins.tsv:3685
 data	main	0x800D1C01	g_scene_page	debugger	proven-at-gate	admitted	accepted	docs/oracle/probes.tsv:13
 data	main	0x800D1C03	g_mode_step	debugger	proven-at-gate	admitted	accepted	docs/oracle/probes.tsv:21
@@ -1749,7 +1818,7 @@ function	ovl00	0x800EF780	-	xref	lead	open	-	xref caller of start_pad_vibration 
 function	ovl00	0x800EF91C	-	xref	lead	open	-	xref caller of find_free_visual_obj src/shared/func_800EF91C_ovl00.c:16
 function	ovl00	0x800EFB60	-	objects	lead	open	-	docs/leads/objects.tsv:567
 function	ovl00	0x800EFC00	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EFC00_ovl00.c:13
-function	ovl00	0x800EFCD8	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EFC00_ovl00.c:41
+function	ovl00	0x800EFCD8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EFC00_ovl00.c:39
 function	ovl00	0x800EFD98	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl00	0x800EFF44	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl00/800EFF44.c:30
 function	ovl00	0x800F0028	-	xref	lead	open	-	xref caller of move_object src/shared/func_800F0028_ovl00.c:11
@@ -1771,6 +1840,7 @@ function	ovl00	0x800F0E14	update_nightmare_pressure_ovl00	x6-twin	consistent-wit
 function	ovl00	0x800F0E50	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0E50_ovl00.c:11
 function	ovl00	0x800F1080	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl00/func_800F1080_ovl00.c:27
 function	ovl00	0x800F11BC	-	objects	lead	open	-	docs/leads/objects.tsv:1067
+function	ovl00	0x800F11BC	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl00/func_800F11BC_ovl00.c:19
 function	ovl00	0x800F1380	-	objects	lead	open	-	docs/leads/objects.tsv:1069
 function	ovl00	0x800F1380	-	xref	lead	open	-	xref caller of alloc_class3_slot src/rockx5/ovl00/func_800F1380_ovl00.c:20
 function	ovl00	0x800F15AC	-	objects	lead	open	-	docs/leads/objects.tsv:1097
@@ -1917,6 +1987,8 @@ function	ovl00	0x800F9704	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl00	0x800F9768	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F9364_ovl00.c:11
 function	ovl00	0x800F9884	-	xref	lead	open	-	xref caller of start_player_event src/rockx5/ovl00/800F9884.c:11
 function	ovl00	0x800F98F0	-	xref	lead	open	-	xref caller of alloc_class3_slot src/rockx5/ovl00/800F9884.c:28
+function	ovl00	0x800F9A88	-	xref	lead	open	-	xref caller of get_layout_tile src/rockx5/ovl00/func_800F9A88_ovl00.c:10
+function	ovl00	0x800F9AD4	-	xref	lead	open	-	xref caller of get_layout_tile src/rockx5/ovl00/func_800F9AD4_ovl00.c:10
 function	ovl00	0x800F9B4C	-	objects	lead	open	-	docs/leads/objects.tsv:219
 function	ovl00	0x800F9C34	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl00	0x800F9C5C	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl00/800F9C5C.c:13
@@ -1927,7 +1999,7 @@ function	ovl00	0x800F9E3C	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl00	0x800F9EFC	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl00/800F9E3C.c:42
 function	ovl00	0x800F9F98	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl00	0x800F9FC0	-	objects	lead	open	-	docs/leads/objects.tsv:882
-function	ovl00	0x800FA044	-	xref	lead	open	-	xref caller of start_pad_vibration src/rockx5/ovl00/func_800FA044_ovl00.c:19
+function	ovl00	0x800FA044	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl00/func_800FA044_ovl00.c:12
 function	ovl00	0x800FA118	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl00/func_800FA118_ovl00.c:36
 function	ovl01	0x800EE988	-	objects	lead	open	-	docs/leads/objects.tsv:662
 function	ovl01	0x800EEA80	-	objects	lead	open	-	docs/leads/objects.tsv:529
@@ -1962,7 +2034,7 @@ function	ovl01	0x800F0204	-	objects	lead	open	-	docs/leads/objects.tsv:23
 function	ovl01	0x800F0204	update_ground_scaravich_boss_rush_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl01	0x800F0204	update_ground_scaravich_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl01	0x800F0204	update_nightmare_pressure_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806
-function	ovl01	0x800F0240	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800F0240_ovl01.c:8
+function	ovl01	0x800F0240	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800F0240_ovl01.c:6
 function	ovl01	0x800F0280	wheel_charger_drop_ovl01	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:146
 function	ovl01	0x800F02B4	wheel_charger_wait_for_player_ovl01	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:147
 function	ovl01	0x800F0324	wheel_charger_charge_ready_ovl01	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:148
@@ -2049,6 +2121,7 @@ function	ovl01	0x800F2718	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl01	0x800F2840	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl01	0x800F2840	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl01	0x800F2860	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl01	0x800F2860	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl01	0x800F2938	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F2938.c:9
 function	ovl01	0x800F298C	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl01/800F2938.c:20
 function	ovl01	0x800F2A60	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F2A60.c:10
@@ -2114,6 +2187,7 @@ function	ovl01	0x800F6200	-	objects	lead	open	-	docs/leads/objects.tsv:249
 function	ovl01	0x800F623C	-	objects	lead	open	-	docs/leads/objects.tsv:55
 function	ovl01	0x800F6298	-	xref	lead	open	-	xref caller of damage_player src/rockx5/ovl01/800F6298.c:16
 function	ovl01	0x800F6494	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl01	0x800F6538	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl01/800F6298.c:91
 function	ovl01	0x800F6624	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F6624_ovl01.c:5
 function	ovl01	0x800F66D4	-	objects	lead	open	-	docs/leads/objects.tsv:744
 function	ovl01	0x800F67B0	-	xref	lead	open	-	xref caller of move_object src/rockx5/ovl01/800F66FC.c:36
@@ -2147,6 +2221,7 @@ function	ovl01	0x800F7B14	-	objects	lead	open	-	docs/leads/objects.tsv:593
 function	ovl01	0x800F7B14	update_ground_scaravich_boss_rush_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:593 D_8006FFBC[1][0] 0x09 proven
 function	ovl01	0x800F7B14	update_ground_scaravich_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:593 D_8006FFBC[1][0] 0x09 proven
 function	ovl01	0x800F7B14	update_nightmare_pressure_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:593 D_8006FFBC[1][0] 0x09 proven
+function	ovl01	0x800F7B50	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl01/800F7B50.c:16
 function	ovl01	0x800F7CA0	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F7CA0.c:47
 function	ovl01	0x800F7EB0	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl01/800F7CA0.c:83
 function	ovl01	0x800F7FF0	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F7FF0.c:9
@@ -2160,6 +2235,7 @@ function	ovl01	0x800F81AC	update_ground_scaravich_ovl01	x6-twin	consistent-with-
 function	ovl01	0x800F81AC	update_nightmare_pressure_ovl01	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 14, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl01	0x800F81E8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl01	0x800F8208	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl01	0x800F8208	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl01	0x800F8264	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F8264.c:5
 function	ovl01	0x800F830C	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F830C.c:6
 function	ovl01	0x800F8360	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl01/800F830C.c:14
@@ -2257,7 +2333,7 @@ function	ovl02	0x800F01EC	-	objects	lead	open	-	docs/leads/objects.tsv:19
 function	ovl02	0x800F01EC	update_ground_scaravich_boss_rush_ovl02	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 5, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:19 D_8006FD94[2][0] 0x05 proven
 function	ovl02	0x800F01EC	update_ground_scaravich_ovl02	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 5, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:19 D_8006FD94[2][0] 0x05 proven
 function	ovl02	0x800F01EC	update_nightmare_pressure_ovl02	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 5, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:19 D_8006FD94[2][0] 0x05 proven
-function	ovl02	0x800F0228	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF418_ovl03.c:15
+function	ovl02	0x800F0228	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF418_ovl03.c:12
 function	ovl02	0x800F02D0	bomb_bat_hover_start_ovl02	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:163
 function	ovl02	0x800F02D0	bomb_bat_hover_start_ovl02	x4-xref	lead	held	scope object, no corroborator	docs/oracle/x4-xref.tsv:123
 function	ovl02	0x800F0308	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:135
@@ -2319,6 +2395,7 @@ function	ovl02	0x800F260C	update_nightmare_pressure_ovl02	x6-twin	consistent-wit
 function	ovl02	0x800F2648	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl02	0x800F2648	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl02	0x800F2668	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl02	0x800F2668	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl02	0x800F2704	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl02	0x800F2760	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F2760_ovl02.c:7
 function	ovl02	0x800F28BC	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F2884_ovl02.c:20
@@ -2334,6 +2411,7 @@ function	ovl02	0x800F2ED8	-	objects	lead	open	-	docs/leads/objects.tsv:142
 function	ovl02	0x800F2F24	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl02/800F2F24.c:25
 function	ovl02	0x800F2FC4	-	xref	lead	open	-	xref caller of damage_player src/rockx5/ovl02/800F2F24.c:43
 function	ovl02	0x800F3098	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl02	0x800F3098	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl02	0x800F3158	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl02/800F3100.c:20
 function	ovl02	0x800F3258	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl02/800F3258.c:13
 function	ovl02	0x800F32D0	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl02/800F3258.c:21
@@ -2355,6 +2433,7 @@ function	ovl03	0x800EED0C	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl03	0x800EEDF8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl03	0x800EEDF8	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl03	0x800EEE18	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl03	0x800EEE18	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl03	0x800EEE74	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EEE74_ovl03.c:7
 function	ovl03	0x800EEEB8	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800EEE74_ovl03.c:46
 function	ovl03	0x800EEF38	-	objects	lead	open	-	docs/leads/objects.tsv:1145
@@ -2373,7 +2452,7 @@ function	ovl03	0x800EF3DC	update_ground_scaravich_boss_rush_ovl03	x6-twin	consis
 function	ovl03	0x800EF3DC	update_ground_scaravich_ovl03	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 6, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl03	0x800EF3DC	update_nightmare_pressure_ovl03	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 6, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl03	0x800EF3E8	-	objects	lead	open	-	docs/leads/objects.tsv:859
-function	ovl03	0x800EF418	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF418_ovl03.c:15
+function	ovl03	0x800EF418	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF418_ovl03.c:12
 function	ovl03	0x800EF4C0	bomb_bat_hover_start_ovl03	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:173
 function	ovl03	0x800EF4C0	bomb_bat_hover_start_ovl03	x4-xref	lead	held	scope object, no corroborator	docs/oracle/x4-xref.tsv:127
 function	ovl03	0x800EF4F8	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:139
@@ -2422,6 +2501,7 @@ function	ovl03	0x800F0304	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl03	0x800F03EC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl03	0x800F03EC	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl03	0x800F040C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl03	0x800F040C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl03	0x800F052C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EFF4C_ovl05.c:12
 function	ovl03	0x800F06B8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F00D8_ovl05.c:11
 function	ovl03	0x800F06F8	-	objects	lead	open	-	docs/leads/objects.tsv:1074
@@ -2462,7 +2542,7 @@ function	ovl03	0x800F1F14	-	objects	lead	open	-	docs/leads/objects.tsv:211
 function	ovl03	0x800F1F80	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EF490_ovl05.c:35
 function	ovl03	0x800F2060	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EF490_ovl05.c:44
 function	ovl03	0x800F2148	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
-function	ovl03	0x800F22C4	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl03/800F2170.c:60
+function	ovl03	0x800F22C4	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl03/800F2170.c:59
 function	ovl03	0x800F23E0	-	objects	lead	open	-	docs/leads/objects.tsv:783
 function	ovl03	0x800F23E0	update_nightmare_snake_ovl03	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 2, no basis	docs/oracle/x6-twins.tsv:2192
 function	ovl03	0x800F242C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
@@ -2599,6 +2679,7 @@ function	ovl04	0x800F0B44	update_ground_scaravich_ovl04	x6-twin	consistent-with-
 function	ovl04	0x800F0B44	update_nightmare_pressure_ovl04	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:13 D_8006FD94[3][0] 0x03 proven
 function	ovl04	0x800F0B80	-	xref	lead	open	-	xref caller of damage_player src/shared/func_800F0B80_ovl04.c:20
 function	ovl04	0x800F0C70	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800F0C70_ovl04.c:7
+function	ovl04	0x800F0CB0	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800F0C70_ovl04.c:7
 function	ovl04	0x800F0D2C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0D2C_ovl04.c:5
 function	ovl04	0x800F0DA8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0DA8_ovl04.c:5
 function	ovl04	0x800F0E24	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0E24_ovl04.c:5
@@ -2625,6 +2706,7 @@ function	ovl04	0x800F1828	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl04	0x800F18B8	-	objects	lead	open	-	docs/leads/objects.tsv:431
 function	ovl04	0x800F18DC	-	xref	lead	open	-	xref caller of damage_player src/rockx5/ovl04/800F1828.c:55
 function	ovl04	0x800F19A8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl04	0x800F19A8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl04	0x800F1B38	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl04/800F1B38.c:41
 function	ovl04	0x800F1D98	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl04/800F1B38.c:109
 function	ovl04	0x800F1F88	-	xref	lead	open	-	xref caller of move_object src/rockx5/ovl04/func_800F1F88_ovl04.c:24
@@ -2634,6 +2716,7 @@ function	ovl04	0x800F23B4	update_ground_scaravich_ovl04	x6-twin	consistent-with-
 function	ovl04	0x800F23B4	update_nightmare_pressure_ovl04	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806; role: docs/leads/objects.tsv:61 D_8006FD94[3][0] 0x13 proven
 function	ovl04	0x800F23F0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl04	0x800F23F0	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
+function	ovl04	0x800F2410	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl04/800F23F0.c:22
 function	ovl04	0x800F2460	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl04/800F23F0.c:43
 function	ovl04	0x800F2608	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl04/800F2608.c:6
 function	ovl04	0x800F26FC	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl04/800F26FC.c:13
@@ -2656,7 +2739,7 @@ function	ovl04	0x800F3408	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl04	0x800F34A4	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl04	0x800F34E4	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0268_ovl11.c:6
 function	ovl04	0x800F3540	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F02C4_ovl11.c:8
-function	ovl04	0x800F35AC	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F0330_ovl11.c:20
+function	ovl04	0x800F35AC	-	xref	lead	open	-	xref caller of hitboxes_overlap src/shared/func_800F0330_ovl11.c:14
 function	ovl04	0x800F35CC	-	objects	lead	open	-	docs/leads/objects.tsv:466
 function	ovl04	0x800F36C0	-	objects	lead	open	-	docs/leads/objects.tsv:998
 function	ovl04	0x800F3700	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0484_ovl11.c:10
@@ -2708,7 +2791,7 @@ function	ovl04	0x800F5BF8	-	xref	lead	open	-	xref caller of start_player_event s
 function	ovl04	0x800F5C64	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F5A0C_ovl04.c:93
 function	ovl04	0x800F5D48	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F5A0C_ovl04.c:117
 function	ovl04	0x800F6200	-	objects	lead	open	-	docs/leads/objects.tsv:252
-function	ovl04	0x800F6358	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F6358_ovl04.c:32
+function	ovl04	0x800F6358	-	xref	lead	open	-	xref caller of is_far_off_screen src/shared/func_800F6358_ovl04.c:11
 function	ovl04	0x800F649C	-	objects	lead	open	-	docs/leads/objects.tsv:943
 function	ovl04	0x800F664C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F664C_ovl04.c:41
 function	ovl04	0x800F66D4	-	objects	lead	open	-	docs/leads/objects.tsv:747
@@ -2766,6 +2849,7 @@ function	ovl04	0x800FD9CC	-	xref	lead	open	-	xref caller of animate_object src/r
 function	ovl04	0x800FDA0C	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl04/800FD9CC.c:15
 function	ovl04	0x800FDA50	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EF574_ovl09.c:6
 function	ovl04	0x800FDA7C	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EF574_ovl09.c:6
+function	ovl04	0x800FDAA8	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl04/800FDAA8.c:10
 function	ovl04	0x800FDB30	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl04	0x800FDBE0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl04	0x800FDC20	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
@@ -2802,13 +2886,14 @@ function	ovl04	0x80100370	update_ground_scaravich_ovl04	x6-twin	consistent-with-
 function	ovl04	0x80100370	update_nightmare_pressure_ovl04	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl04	0x80100470	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl04	0x801005A4	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl04	0x801005A4	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl04	0x80100794	-	objects	lead	open	-	docs/leads/objects.tsv:1055
 function	ovl05	0x800EE988	-	objects	lead	open	-	docs/leads/objects.tsv:666
 function	ovl05	0x800EEA80	-	objects	lead	open	-	docs/leads/objects.tsv:533
 function	ovl05	0x800EEA80	update_ground_scaravich_boss_rush_ovl05	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl05	0x800EEA80	update_ground_scaravich_ovl05	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl05	0x800EEA80	update_nightmare_pressure_ovl05	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
-function	ovl05	0x800EEAF0	-	xref	lead	open	-	xref caller of despawn_object src/rockx5/ovl05/800EEABC.c:31
+function	ovl05	0x800EEAF0	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl05/800EEABC.c:15
 function	ovl05	0x800EEBCC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl05	0x800EEBEC	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EEBEC_ovl05.c:40
 function	ovl05	0x800EED34	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EEBEC_ovl05.c:57
@@ -2850,6 +2935,7 @@ function	ovl05	0x800EFD24	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl05	0x800EFE0C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl05	0x800EFE0C	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl05	0x800EFE2C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl05	0x800EFE2C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl05	0x800EFF4C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EFF4C_ovl05.c:12
 function	ovl05	0x800F00D8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F00D8_ovl05.c:11
 function	ovl05	0x800F0138	-	xref	lead	open	-	xref caller of move_object src/shared/func_800F00D8_ovl05.c:21
@@ -2878,6 +2964,7 @@ function	ovl05	0x800F1274	update_ground_scaravich_boss_rush_ovl05	x6-twin	consis
 function	ovl05	0x800F1274	update_ground_scaravich_ovl05	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl05	0x800F1274	update_nightmare_pressure_ovl05	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl05	0x800F1314	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl05	0x800F1314	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl05	0x800F1418	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl05/func_800F1418_ovl05.c:32
 function	ovl05	0x800F1574	-	objects	lead	open	-	docs/leads/objects.tsv:275
 function	ovl05	0x800F1574	update_ground_scaravich_boss_rush_ovl05	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
@@ -2886,6 +2973,7 @@ function	ovl05	0x800F1574	update_nightmare_pressure_ovl05	x6-twin	consistent-wit
 function	ovl05	0x800F15B0	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl05/800F15B0.c:19
 function	ovl05	0x800F16A4	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl05	0x800F16A4	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
+function	ovl05	0x800F16C4	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl05/800F15B0.c:46
 function	ovl05	0x800F1758	-	objects	lead	open	-	docs/leads/objects.tsv:406
 function	ovl05	0x800F188C	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl05/800F173C.c:65
 function	ovl05	0x800F18B8	-	objects	lead	open	-	docs/leads/objects.tsv:432
@@ -2903,6 +2991,8 @@ function	ovl05	0x800F2164	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl05	0x800F2258	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl05/800F204C.c:99
 function	ovl05	0x800F2378	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl05/func_800F2378_ovl05.c:59
 function	ovl05	0x800F2798	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl05/func_800F2798_ovl05.c:52
+function	ovl05	0x800F29B4	-	xref	lead	open	-	xref caller of get_layout_tile src/rockx5/ovl05/func_800F29B4_ovl05.c:33
+function	ovl05	0x800F2C44	-	xref	lead	open	-	xref caller of get_layout_tile src/rockx5/ovl05/func_800F2C44_ovl05.c:16
 function	ovl05	0x800F302C	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl05/800F302C.c:87
 function	ovl05	0x800F3338	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl05/800F302C.c:144
 function	ovl05	0x800F354C	-	xref	lead	open	-	xref caller of load_palette src/rockx5/ovl05/800F302C.c:173
@@ -2969,9 +3059,9 @@ function	ovl06	0x800F18B8	-	objects	lead	open	-	docs/leads/objects.tsv:433
 function	ovl06	0x800F1C0C	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl06/800F1108.c:402
 function	ovl06	0x800F1DD8	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl06/800F1108.c:553
 function	ovl06	0x800F23D8	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:359
-function	ovl06	0x800F2608	-	xref	lead	open	-	xref caller of find_free_visual_obj src/rockx5/ovl06/func_800F2608_ovl06.c:41
-function	ovl06	0x800F2B90	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:78
-function	ovl06	0x800F2B90	-	xref	lead	open	-	xref caller of find_free_visual_obj src/rockx5/ovl06/func_800F2B90_ovl06.c:28
+function	ovl06	0x800F2608	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl06/func_800F2608_ovl06.c:26
+function	ovl06	0x800F2B90	ride_armor_init_ovl06	refs	lead	admitted	accepted	docs/leads/x6recomp-leads.tsv:70
+function	ovl06	0x800F2B90	-	x5-leads	lead	held	named ride_armor_init_ovl06	docs/oracle/x5-leads.tsv:78
 function	ovl06	0x800F2CEC	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:357
 function	ovl06	0x800F2D38	-	xref	lead	open	-	xref caller of set_velocity_from_angle src/rockx5/ovl06/func_800F2D38_ovl06.c:38
 function	ovl06	0x800F2E38	update_ground_scaravich_boss_rush_ovl06	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806
@@ -3037,7 +3127,7 @@ function	ovl06	0x800F5CC8	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl06	0x800F5D90	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl06/800F5CC8.c:46
 function	ovl06	0x800F5EB0	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl06/800F5CC8.c:97
 function	ovl06	0x800F5FAC	ride_armor_pilot_return_to_idle_ovl06	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:194
-function	ovl06	0x800F5FE8	-	xref	lead	open	-	xref caller of despawn_object src/rockx5/ovl06/800F5FE8.c:11
+function	ovl06	0x800F5FE8	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl06/800F5FE8.c:9
 function	ovl06	0x800F6080	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl06/func_800F6080_ovl06.c:23
 function	ovl06	0x800F6200	-	objects	lead	open	-	docs/leads/objects.tsv:253
 function	ovl06	0x800F6200	update_blizzard_wolfang_boss_rush_ovl06	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 6, no basis	docs/oracle/x6-twins.tsv:3165
@@ -3053,7 +3143,7 @@ function	ovl06	0x800F66D4	update_nightmare_snake_ovl06	x6-twin	consistent-with-b
 function	ovl06	0x800F6880	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl06/800F6720.c:69
 function	ovl06	0x800F6908	-	objects	lead	open	-	docs/leads/objects.tsv:986
 function	ovl06	0x800F6948	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl06/func_800F6948_ovl06.c:20
-function	ovl06	0x800F6A0C	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl06/func_800F6A0C_ovl06.c:14
+function	ovl06	0x800F6A0C	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl06/func_800F6A0C_ovl06.c:10
 function	ovl06	0x800F6B60	-	objects	lead	open	-	docs/leads/objects.tsv:599
 function	ovl06	0x800F6D24	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EF094_ovl03.c:39
 function	ovl06	0x800F6EB0	-	xref	lead	open	-	xref caller of damage_player src/shared/func_800EF094_ovl03.c:85
@@ -3061,7 +3151,7 @@ function	ovl06	0x800F706C	-	objects	lead	open	-	docs/leads/objects.tsv:21
 function	ovl06	0x800F706C	update_ground_scaravich_boss_rush_ovl06	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl06	0x800F706C	update_ground_scaravich_ovl06	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl06	0x800F706C	update_nightmare_pressure_ovl06	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 11, no basis	docs/oracle/x6-twins.tsv:1806
-function	ovl06	0x800F70A8	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF418_ovl03.c:15
+function	ovl06	0x800F70A8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF418_ovl03.c:12
 function	ovl06	0x800F7150	bomb_bat_hover_start_ovl06	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:195
 function	ovl06	0x800F7150	bomb_bat_hover_start_ovl06	x4-xref	lead	held	scope object, no corroborator	docs/oracle/x4-xref.tsv:131
 function	ovl06	0x800F7188	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:143
@@ -3306,7 +3396,7 @@ function	ovl07	0x800F2F2C	-	xref	lead	open	-	xref caller of animate_object src/r
 function	ovl07	0x800F3008	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl07/func_800F3008_ovl07.c:13
 function	ovl07	0x800F30AC	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl07/func_800F30AC_ovl07.c:40
 function	ovl07	0x800F31E8	-	objects	lead	open	-	docs/leads/objects.tsv:728
-function	ovl07	0x800F323C	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl07/800F323C.c:20
+function	ovl07	0x800F323C	-	xref	lead	open	-	xref caller of hitboxes_overlap src/rockx5/ovl07/800F323C.c:19
 function	ovl07	0x800F330C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl07	0x800F332C	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl07/func_800F332C_ovl07.c:34
 function	ovl07	0x800F346C	-	objects	lead	open	-	docs/leads/objects.tsv:63
@@ -3317,6 +3407,7 @@ function	ovl07	0x800F34A8	-	xref	lead	open	-	xref caller of animate_object src/r
 function	ovl07	0x800F3554	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl07	0x800F3554	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl07	0x800F3574	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl07	0x800F3574	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl07	0x800F3594	-	xref	lead	open	-	xref caller of move_object src/rockx5/ovl07/800F3594.c:7
 function	ovl07	0x800F35CC	-	objects	lead	open	-	docs/leads/objects.tsv:469
 function	ovl07	0x800F3620	-	xref	lead	open	-	xref caller of move_object src/rockx5/ovl07/800F3594.c:20
@@ -3347,6 +3438,7 @@ function	ovl07	0x800F506C	update_nightmare_pressure_ovl07	x6-twin	consistent-wit
 function	ovl07	0x800F50A8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl07	0x800F50A8	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl07	0x800F50C8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl07	0x800F50C8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl07	0x800F5164	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl07	0x800F51C0	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F2760_ovl02.c:7
 function	ovl07	0x800F531C	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F2884_ovl02.c:20
@@ -3366,7 +3458,7 @@ function	ovl07	0x800F6454	update_ground_scaravich_ovl07	x6-twin	consistent-with-
 function	ovl07	0x800F6454	update_nightmare_pressure_ovl07	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 16, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl07	0x800F6490	dash_gunner_explode_ovl07	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:219
 function	ovl07	0x800F6490	dash_gunner_explode_ovl07	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:83
-function	ovl07	0x800F64FC	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800F0560_ovl08.c:15
+function	ovl07	0x800F64FC	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800F0560_ovl08.c:13
 function	ovl07	0x800F6624	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0688_ovl08.c:7
 function	ovl07	0x800F6690	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0688_ovl08.c:19
 function	ovl07	0x800F66D4	-	objects	lead	open	-	docs/leads/objects.tsv:749
@@ -3413,7 +3505,7 @@ function	ovl07	0x800F9274	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl07	0x800F9310	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl07	0x800F9350	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0268_ovl11.c:6
 function	ovl07	0x800F93AC	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F02C4_ovl11.c:8
-function	ovl07	0x800F9418	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F0330_ovl11.c:20
+function	ovl07	0x800F9418	-	xref	lead	open	-	xref caller of hitboxes_overlap src/shared/func_800F0330_ovl11.c:14
 function	ovl07	0x800F952C	-	objects	lead	open	-	docs/leads/objects.tsv:999
 function	ovl07	0x800F956C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0484_ovl11.c:10
 function	ovl07	0x800F95C0	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F04D8_ovl11.c:10
@@ -3561,7 +3653,7 @@ function	ovl08	0x800EF3D0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:73
 function	ovl08	0x800EF3E8	-	objects	lead	open	-	docs/leads/objects.tsv:864
 function	ovl08	0x800EF564	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:18
 function	ovl08	0x800EF564	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EF3D0_ovl08.c:91
-function	ovl08	0x800EF64C	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF3D0_ovl08.c:110
+function	ovl08	0x800EF64C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF3D0_ovl08.c:108
 function	ovl08	0x800EF668	-	objects	lead	open	-	docs/leads/objects.tsv:1114
 function	ovl08	0x800EF68C	-	objects	lead	open	-	docs/leads/objects.tsv:233
 function	ovl08	0x800EF68C	update_ground_scaravich_boss_rush_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
@@ -3583,7 +3675,7 @@ function	ovl08	0x800F04B8	update_ground_scaravich_ovl08	x6-twin	consistent-with-
 function	ovl08	0x800F04B8	update_nightmare_pressure_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl08	0x800F04F4	dash_gunner_explode_ovl08	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:225
 function	ovl08	0x800F04F4	dash_gunner_explode_ovl08	x4-xref	lead	admitted	accepted	docs/oracle/x4-xref.tsv:85
-function	ovl08	0x800F0560	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800F0560_ovl08.c:15
+function	ovl08	0x800F0560	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800F0560_ovl08.c:13
 function	ovl08	0x800F0688	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0688_ovl08.c:7
 function	ovl08	0x800F06F4	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0688_ovl08.c:19
 function	ovl08	0x800F06F8	-	objects	lead	open	-	docs/leads/objects.tsv:1079
@@ -3614,7 +3706,7 @@ function	ovl08	0x800F14D8	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl08	0x800F1574	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl08	0x800F15B4	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0268_ovl11.c:6
 function	ovl08	0x800F1610	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F02C4_ovl11.c:8
-function	ovl08	0x800F167C	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F0330_ovl11.c:20
+function	ovl08	0x800F167C	-	xref	lead	open	-	xref caller of hitboxes_overlap src/shared/func_800F0330_ovl11.c:14
 function	ovl08	0x800F1758	-	objects	lead	open	-	docs/leads/objects.tsv:409
 function	ovl08	0x800F1790	-	objects	lead	open	-	docs/leads/objects.tsv:1000
 function	ovl08	0x800F17D0	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0484_ovl11.c:10
@@ -3630,6 +3722,7 @@ function	ovl08	0x800F1CDC	update_ground_scaravich_boss_rush_ovl08	x6-twin	consis
 function	ovl08	0x800F1CDC	update_ground_scaravich_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl08	0x800F1CDC	update_nightmare_pressure_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl08	0x800F1D18	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl08	0x800F1D18	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl08	0x800F1DF8	-	xref	lead	open	-	xref caller of move_object src/rockx5/ovl08/800F1DDC.c:14
 function	ovl08	0x800F1EFC	jet_stingray_vortex_finish_ovl08	x4	proven-at-gate	held	scope object	docs/oracle/x4-names.tsv:230
 function	ovl08	0x800F1EFC	jet_stingray_vortex_finish_ovl08	x4-xref	lead	held	scope object	docs/oracle/x4-xref.tsv:355
@@ -3646,6 +3739,7 @@ function	ovl08	0x800F25F8	update_nightmare_pressure_ovl08	x6-twin	consistent-wit
 function	ovl08	0x800F2700	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl08/800F2634.c:41
 function	ovl08	0x800F28A8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl08	0x800F28C8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl08	0x800F28C8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl08	0x800F2A40	-	objects	lead	open	-	docs/leads/objects.tsv:1006
 function	ovl08	0x800F2A40	update_ground_scaravich_boss_rush_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl08	0x800F2A40	update_ground_scaravich_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
@@ -3660,6 +3754,7 @@ function	ovl08	0x800F2C78	update_ground_scaravich_ovl08	x6-twin	consistent-with-
 function	ovl08	0x800F2C78	update_nightmare_pressure_ovl08	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl08	0x800F2CB4	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl08/800F2CB4.c:9
 function	ovl08	0x800F2D1C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl08	0x800F2D1C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl08	0x800F2E38	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl08/800F2D3C.c:46
 function	ovl08	0x800F2E7C	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl08/800F2D3C.c:58
 function	ovl08	0x800F2FAC	-	objects	lead	open	-	docs/leads/objects.tsv:1063
@@ -3673,6 +3768,7 @@ function	ovl08	0x800F3744	-	objects	lead	open	-	docs/leads/objects.tsv:912
 function	ovl08	0x800F3780	-	objects	lead	open	-	docs/leads/objects.tsv:767
 function	ovl09	0x800EE988	-	objects	lead	open	-	docs/leads/objects.tsv:670
 function	ovl09	0x800EEA80	-	objects	lead	open	-	docs/leads/objects.tsv:537
+function	ovl09	0x800EEE50	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EEA68_ovl09.c:215
 function	ovl09	0x800EEF38	-	objects	lead	open	-	docs/leads/objects.tsv:1151
 function	ovl09	0x800EEF74	-	objects	lead	open	-	docs/leads/objects.tsv:1178
 function	ovl09	0x800EEF90	-	objects	lead	open	-	docs/leads/objects.tsv:825
@@ -3724,7 +3820,7 @@ function	ovl09	0x800F029C	-	objects	lead	open	-	docs/leads/objects.tsv:24
 function	ovl09	0x800F029C	update_ground_scaravich_boss_rush_ovl09	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl09	0x800F029C	update_ground_scaravich_ovl09	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl09	0x800F029C	update_nightmare_pressure_ovl09	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
-function	ovl09	0x800F02D8	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800F0240_ovl01.c:8
+function	ovl09	0x800F02D8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800F0240_ovl01.c:6
 function	ovl09	0x800F0318	wheel_charger_drop_ovl09	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:231
 function	ovl09	0x800F0318	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0280_ovl01.c:6
 function	ovl09	0x800F034C	wheel_charger_wait_for_player_ovl09	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:232
@@ -3887,6 +3983,7 @@ function	ovl09	0x800F90E4	update_ground_scaravich_boss_rush_ovl09	x6-twin	consis
 function	ovl09	0x800F90E4	update_ground_scaravich_ovl09	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl09	0x800F90E4	update_nightmare_pressure_ovl09	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 7, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl09	0x800F91D4	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl09	0x800F91D4	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl09	0x800F91F4	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl09/800F91F4.c:9
 function	ovl09	0x800F934C	-	xref	lead	open	-	xref caller of move_object src/rockx5/ovl09/800F91F4.c:82
 function	ovl09	0x800F9474	-	objects	lead	open	-	docs/leads/objects.tsv:1061
@@ -3955,6 +4052,7 @@ function	ovl10	0x800F001C	update_nightmare_snake_ovl10	x6-twin	consistent-with-b
 function	ovl10	0x800F0068	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0068_ovl10.c:31
 function	ovl10	0x800F0110	-	xref	lead	open	-	xref caller of damage_player src/shared/func_800F0068_ovl10.c:44
 function	ovl10	0x800F019C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl10	0x800F019C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl10	0x800F01BC	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F01BC_ovl10.c:13
 function	ovl10	0x800F0284	-	objects	lead	open	-	docs/leads/objects.tsv:299
 function	ovl10	0x800F0370	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0370_ovl10.c:12
@@ -3976,6 +4074,7 @@ function	ovl10	0x800F16CC	update_nightmare_pressure_ovl10	x6-twin	consistent-wit
 function	ovl10	0x800F1708	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl10	0x800F1708	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl10	0x800F1728	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl10	0x800F1728	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl10	0x800F1758	-	objects	lead	open	-	docs/leads/objects.tsv:411
 function	ovl10	0x800F1884	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl10/800F1884.c:7
 function	ovl10	0x800F18B8	-	objects	lead	open	-	docs/leads/objects.tsv:437
@@ -4201,7 +4300,7 @@ function	ovl11	0x800F018C	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl11	0x800F0228	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl11	0x800F0268	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F0268_ovl11.c:6
 function	ovl11	0x800F02C4	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F02C4_ovl11.c:8
-function	ovl11	0x800F0330	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F0330_ovl11.c:20
+function	ovl11	0x800F0330	-	xref	lead	open	-	xref caller of hitboxes_overlap src/shared/func_800F0330_ovl11.c:14
 function	ovl11	0x800F0444	-	objects	lead	open	-	docs/leads/objects.tsv:1001
 function	ovl11	0x800F0484	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0484_ovl11.c:10
 function	ovl11	0x800F04D8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F04D8_ovl11.c:10
@@ -4259,7 +4358,7 @@ function	ovl11	0x800F2134	-	xref	lead	open	-	xref caller of damage_player src/ro
 function	ovl11	0x800F22D8	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl11/func_800F22D8_ovl11.c:15
 function	ovl11	0x800F24E8	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl11/func_800F24E8_ovl11.c:60
 function	ovl11	0x800F2664	-	objects	lead	open	-	docs/leads/objects.tsv:40
-function	ovl11	0x800F26EC	-	xref	lead	open	-	xref caller of despawn_object src/rockx5/ovl11/800F26EC.c:12
+function	ovl11	0x800F26EC	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl11/800F26EC.c:10
 function	ovl11	0x800F289C	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl11/800F289C.c:34
 function	ovl11	0x800F2948	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl11/800F289C.c:40
 function	ovl11	0x800F2A04	train_soldier_guard_start_ovl11	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:264
@@ -4600,6 +4699,7 @@ function	ovl18	0x800F0390	-	objects	lead	open	-	docs/leads/objects.tsv:4
 function	ovl18	0x800F03DC	spike_marl_cleanup_ovl18	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:272
 function	ovl18	0x800F03DC	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF400_ovl29.c:12
 function	ovl18	0x800F042C	spike_marl_cleanup_ovl18	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:273
+function	ovl18	0x800F042C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF400_ovl29.c:12
 function	ovl18	0x800F04B8	spike_marl_patrol_begin_ovl18	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:274
 function	ovl18	0x800F04F8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EF4DC_ovl29.c:21
 function	ovl18	0x800F05A4	spike_marl_turn_start_ovl18	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:275
@@ -4630,6 +4730,7 @@ function	ovl18	0x800F1374	update_ground_scaravich_ovl18	x6-twin	consistent-with-
 function	ovl18	0x800F1374	update_nightmare_pressure_ovl18	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 12, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl18	0x800F13B0	-	xref	lead	open	-	xref caller of damage_player src/shared/func_800F0B80_ovl04.c:20
 function	ovl18	0x800F14A0	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800F0C70_ovl04.c:7
+function	ovl18	0x800F14E0	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800F0C70_ovl04.c:7
 function	ovl18	0x800F155C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0D2C_ovl04.c:5
 function	ovl18	0x800F15D8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0DA8_ovl04.c:5
 function	ovl18	0x800F1654	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0E24_ovl04.c:5
@@ -4674,6 +4775,7 @@ function	ovl18	0x800F387C	update_nightmare_pressure_ovl18	x6-twin	consistent-wit
 function	ovl18	0x800F38B8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl18	0x800F38B8	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl18	0x800F38D8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl18	0x800F38D8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl18	0x800F3974	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl18	0x800F39D0	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F2760_ovl02.c:7
 function	ovl18	0x800F3B2C	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F2884_ovl02.c:20
@@ -4681,6 +4783,7 @@ function	ovl18	0x800F3C54	-	xref	lead	open	-	xref caller of play_sound src/share
 function	ovl18	0x800F3FA0	-	xref	lead	open	-	xref caller of damage_player src/shared/func_800F2BF8_ovl02.c:56
 function	ovl18	0x800F4004	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl18	0x800F43E8	-	objects	lead	open	-	docs/leads/objects.tsv:109
+function	ovl18	0x800F440C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EEA68_ovl09.c:215
 function	ovl18	0x800F45C4	-	objects	lead	open	-	docs/leads/objects.tsv:81
 function	ovl18	0x800F45C4	update_ground_scaravich_boss_rush_ovl18	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 12, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl18	0x800F45C4	update_ground_scaravich_ovl18	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 12, no basis	docs/oracle/x6-twins.tsv:1806
@@ -4699,6 +4802,7 @@ function	ovl18	0x800F4E14	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl18	0x800F4F00	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl18	0x800F4F00	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl18	0x800F4F20	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl18	0x800F4F20	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl18	0x800F4F7C	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EEE74_ovl03.c:7
 function	ovl18	0x800F4FC0	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800EEE74_ovl03.c:46
 function	ovl18	0x800F50BC	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EEFB4_ovl03.c:6
@@ -4744,6 +4848,7 @@ function	ovl18	0x800F5EDC	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl18	0x800F5FF8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl18	0x800F5FF8	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl18	0x800F6018	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl18	0x800F6018	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl18	0x800F60F8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F5524_ovl27.c:11
 function	ovl18	0x800F6174	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F55A0_ovl27.c:20
 function	ovl18	0x800F6200	-	objects	lead	open	-	docs/leads/objects.tsv:258
@@ -4787,6 +4892,7 @@ function	ovl20	0x800F06F8	-	objects	lead	open	-	docs/leads/objects.tsv:1088
 function	ovl20	0x800F08D8	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl20/func_800F08D8_ovl20.c:22
 function	ovl20	0x800F09D8	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl20/func_800F09D8_ovl20.c:20
 function	ovl20	0x800F0AF0	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl20/func_800F0AF0_ovl20.c:22
+function	ovl20	0x800F0C80	-	xref	lead	open	-	xref caller of update_class3_objects src/shared/func_800F0C80_ovl20.c:14
 function	ovl20	0x800F0CF4	start_stage_select_bgm_ovl20	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	ovl20	0x800F0FE8	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800F0820_ovl24.c:6
 function	ovl20	0x800F15A0	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl20/800F14DC.c:43
@@ -4892,6 +4998,7 @@ function	ovl20	0x800F6B60	-	objects	lead	open	-	docs/leads/objects.tsv:605
 function	ovl21	0x800EE988	-	objects	lead	open	-	docs/leads/objects.tsv:682
 function	ovl21	0x800EE994	-	xref	lead	open	-	xref caller of find_free_visual_obj src/rockx5/ovl21/func_800EE994_ovl21.c:68
 function	ovl21	0x800EEA80	-	objects	lead	open	-	docs/leads/objects.tsv:549
+function	ovl21	0x800EEBB8	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl21/func_800EEBB8_ovl21.c:17
 function	ovl21	0x800EEC94	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:48
 function	ovl21	0x800EEC94	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800EEC94_ovl21.c:14
 function	ovl21	0x800EECC8	start_boss_intro_bgm_ovl21	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
@@ -4935,6 +5042,7 @@ function	ovl23	0x800EE988	-	objects	lead	open	-	docs/leads/objects.tsv:684
 function	ovl23	0x800EEA68	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl23/func_800EEA68_ovl23.c:24
 function	ovl23	0x800EEA80	-	objects	lead	open	-	docs/leads/objects.tsv:551
 function	ovl23	0x800EEB60	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl23/func_800EEB60_ovl23.c:40
+function	ovl23	0x800EECF4	-	xref	lead	open	-	xref caller of update_main_objects src/rockx5/ovl23/func_800EECF4_ovl23.c:11
 function	ovl23	0x800EED50	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl23/800EED50.c:32
 function	ovl23	0x800EEF38	-	objects	lead	open	-	docs/leads/objects.tsv:1162
 function	ovl23	0x800EEF74	-	objects	lead	open	-	docs/leads/objects.tsv:1189
@@ -4973,6 +5081,7 @@ function	ovl24	0x800EF74C	-	xref	lead	open	-	xref caller of play_sound src/rockx
 function	ovl24	0x800EFAF8	complete_upgrade_timer_ovl24	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	ovl24	0x800EFB60	-	objects	lead	open	-	docs/leads/objects.tsv:586
 function	ovl24	0x800EFCFC	queue_report_scenes_ovl24	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
+function	ovl24	0x800EFF14	-	xref	lead	open	-	xref caller of update_main_objects src/rockx5/ovl24/func_800EFF14_ovl24.c:16
 function	ovl24	0x800F009C	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl24/800EFFF8.c:30
 function	ovl24	0x800F00D4	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl24/800EFFF8.c:39
 function	ovl24	0x800F02CC	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl24/800F0254.c:23
@@ -4984,6 +5093,7 @@ function	ovl24	0x800F0854	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:61
 function	ovl24	0x800F08EC	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800F0820_ovl24.c:6
 function	ovl24	0x800F0980	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl24/800F0980.c:19
 function	ovl24	0x800F09E8	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl24/800F0980.c:39
+function	ovl24	0x800F0A64	-	xref	lead	open	-	xref caller of start_game_thread src/rockx5/ovl24/800F0980.c:55
 function	ovl24	0x800F0AD0	-	xref	lead	open	-	xref caller of start_fade_out src/rockx5/ovl24/func_800F0AD0_ovl24.c:10
 function	ovl24	0x800F0D3C	memcard_save_name_ovl24	string	consistent-with-bytes	held	text not the work	config/oracle.strnames.tsv:9
 function	ovl24	0x800F0D3C	-	xref	lead	open	-	xref caller of memcard_list_files src/rockx5/ovl24/func_800F0D3C_ovl24.c:80
@@ -4996,6 +5106,7 @@ function	ovl24	0x800F1878	-	xref	lead	open	-	xref caller of play_sound src/rockx
 function	ovl24	0x800F18B8	-	objects	lead	open	-	docs/leads/objects.tsv:445
 function	ovl24	0x800F2C4C	memcard_write_save_file_ovl24	string	consistent-with-bytes	admitted	provisional	config/oracle.strnames.tsv:10
 function	ovl24	0x800F2C4C	memcard_write_save_file_ovl24	x6-twin	consistent-with-bytes	admitted	provisional	docs/oracle/x6-twins.tsv:4286
+function	ovl24	0x800F2E80	-	xref	lead	open	-	xref caller of update_main_objects src/shared/func_800EECF4_ovl23.c:11
 function	ovl24	0x800F30D8	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl24/800F2EDC.c:112
 function	ovl24	0x800F3200	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl24/800F313C.c:25
 function	ovl24	0x800F32F4	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl24/800F3260.c:68
@@ -5006,6 +5117,7 @@ function	ovl24	0x800F3694	-	xref	lead	open	-	xref caller of play_sound src/rockx
 function	ovl24	0x800F3744	-	objects	lead	open	-	docs/leads/objects.tsv:919
 function	ovl24	0x800F3754	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl24/800F364C.c:51
 function	ovl24	0x800F3780	-	objects	lead	open	-	docs/leads/objects.tsv:774
+function	ovl24	0x800F37EC	-	xref	lead	open	-	xref caller of start_game_thread src/rockx5/ovl24/800F364C.c:85
 function	ovl24	0x800F3968	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl24	0x800F3988	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:367
 function	ovl24	0x800F3ABC	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl24/func_800F3ABC_ovl24.c:30
@@ -5034,6 +5146,7 @@ function	ovl25	0x800EF39C	-	objects	lead	open	-	docs/leads/objects.tsv:508
 function	ovl25	0x800EF3E8	-	objects	lead	open	-	docs/leads/objects.tsv:877
 function	ovl25	0x800EF668	-	objects	lead	open	-	docs/leads/objects.tsv:1127
 function	ovl25	0x800EFB60	-	objects	lead	open	-	docs/leads/objects.tsv:587
+function	ovl25	0x800EFF68	-	xref	lead	open	-	xref caller of update_main_objects src/rockx5/ovl25/func_800EFF68_ovl25.c:11
 function	ovl25	0x800F035C	-	xref	lead	open	-	xref caller of start_fade_out src/rockx5/ovl25/800F0228.c:55
 function	ovl25	0x800F056C	-	xref	lead	open	-	xref caller of start_fade_out src/rockx5/ovl25/800F0228.c:112
 function	ovl25	0x800F05E0	-	xref	lead	open	-	xref caller of create_task src/rockx5/ovl25/800F0228.c:135
@@ -5060,7 +5173,7 @@ function	ovl26	0x800EF298	-	objects	lead	open	-	docs/leads/objects.tsv:636
 function	ovl26	0x800EF298	update_ground_scaravich_boss_rush_ovl26	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl26	0x800EF298	update_ground_scaravich_ovl26	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl26	0x800EF298	update_nightmare_pressure_ovl26	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
-function	ovl26	0x800EF308	-	xref	lead	open	-	xref caller of despawn_object src/rockx5/ovl26/800EF2D4.c:35
+function	ovl26	0x800EF308	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl26/800EF2D4.c:19
 function	ovl26	0x800EF39C	-	objects	lead	open	-	docs/leads/objects.tsv:509
 function	ovl26	0x800EF3AC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl26	0x800EF3CC	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EF3CC_ovl26.c:74
@@ -5084,6 +5197,7 @@ function	ovl26	0x800F0B1C	-	objects	lead	open	-	docs/leads/objects.tsv:5
 function	ovl26	0x800F0B68	spike_marl_cleanup_ovl26	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:289
 function	ovl26	0x800F0B68	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF400_ovl29.c:12
 function	ovl26	0x800F0BB8	spike_marl_cleanup_ovl26	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:290
+function	ovl26	0x800F0BB8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF400_ovl29.c:12
 function	ovl26	0x800F0C44	spike_marl_patrol_begin_ovl26	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:291
 function	ovl26	0x800F0C84	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EF4DC_ovl29.c:21
 function	ovl26	0x800F0D30	spike_marl_turn_start_ovl26	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:292
@@ -5116,6 +5230,7 @@ function	ovl26	0x800F18D8	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl26	0x800F19C0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl26	0x800F19C0	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl26	0x800F19E0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl26	0x800F19E0	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl26	0x800F1A00	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F1A00_ovl26.c:6
 function	ovl26	0x800F1A84	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1A84_ovl26.c:28
 function	ovl26	0x800F1B38	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1B38_ovl26.c:6
@@ -5252,6 +5367,7 @@ function	ovl26	0x800F70E8	update_ground_scaravich_ovl26	x6-twin	consistent-with-
 function	ovl26	0x800F70E8	update_nightmare_pressure_ovl26	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl26	0x800F7124	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl26/800F7124.c:13
 function	ovl26	0x800F720C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl26	0x800F720C	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl26	0x800F7268	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl26/800F722C.c:15
 function	ovl26	0x800F7408	-	objects	lead	open	-	docs/leads/objects.tsv:310
 function	ovl26	0x800F7408	update_ground_scaravich_boss_rush_ovl26	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 10, no basis	docs/oracle/x6-twins.tsv:1806
@@ -5280,6 +5396,7 @@ function	ovl26	0x800F7A80	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl26	0x800F7B9C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl26	0x800F7B9C	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl26	0x800F7BBC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl26	0x800F7BBC	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl26	0x800F7C9C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F5524_ovl27.c:11
 function	ovl26	0x800F7D18	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F55A0_ovl27.c:20
 function	ovl26	0x800F7E2C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F56B4_ovl27.c:9
@@ -5316,7 +5433,7 @@ function	ovl27	0x800F05A4	-	xref	lead	open	-	xref caller of start_pad_vibration 
 function	ovl27	0x800F06F8	-	objects	lead	open	-	docs/leads/objects.tsv:1092
 function	ovl27	0x800F0740	-	xref	lead	open	-	xref caller of find_free_visual_obj src/shared/func_800EF91C_ovl00.c:16
 function	ovl27	0x800F0A24	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EFC00_ovl00.c:13
-function	ovl27	0x800F0AFC	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EFC00_ovl00.c:41
+function	ovl27	0x800F0AFC	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EFC00_ovl00.c:39
 function	ovl27	0x800F0BBC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl27	0x800F0D68	-	xref	lead	open	-	xref caller of set_animation src/rockx5/ovl27/800F0D68.c:30
 function	ovl27	0x800F0E4C	-	xref	lead	open	-	xref caller of move_object src/shared/func_800F0028_ovl00.c:11
@@ -5426,6 +5543,7 @@ function	ovl27	0x800F4AC0	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl27	0x800F4BA8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl27	0x800F4BA8	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl27	0x800F4BC8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl27	0x800F4BC8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl27	0x800F4BE8	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F1A00_ovl26.c:6
 function	ovl27	0x800F4C6C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1A84_ovl26.c:28
 function	ovl27	0x800F4D20	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1B38_ovl26.c:6
@@ -5445,6 +5563,7 @@ function	ovl27	0x800F5308	-	xref	lead	open	-	xref caller of set_animation src/sh
 function	ovl27	0x800F5424	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl27	0x800F5424	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl27	0x800F5444	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl27	0x800F5444	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl27	0x800F5524	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F5524_ovl27.c:11
 function	ovl27	0x800F55A0	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F55A0_ovl27.c:20
 function	ovl27	0x800F56B4	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F56B4_ovl27.c:9
@@ -5556,7 +5675,7 @@ function	ovl27	0x800FD944	-	objects	lead	open	-	docs/leads/objects.tsv:738
 function	ovl27	0x800FD990	-	objects	lead	open	-	docs/leads/objects.tsv:934
 function	ovl28	0x800EE988	-	objects	lead	open	-	docs/leads/objects.tsv:689
 function	ovl28	0x800EEA80	-	objects	lead	open	-	docs/leads/objects.tsv:556
-function	ovl28	0x800EECC0	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl28/func_800EECC0_ovl28.c:19
+function	ovl28	0x800EECC0	-	xref	lead	open	-	xref caller of player_clear_dash_and_attack src/rockx5/ovl28/func_800EECC0_ovl28.c:14
 function	ovl28	0x800EEF38	-	objects	lead	open	-	docs/leads/objects.tsv:1167
 function	ovl28	0x800EEF74	-	objects	lead	open	-	docs/leads/objects.tsv:1194
 function	ovl28	0x800EEF90	-	objects	lead	open	-	docs/leads/objects.tsv:841
@@ -5569,6 +5688,7 @@ function	ovl28	0x800EF0C4	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl28	0x800EF26C	-	objects	lead	open	-	docs/leads/objects.tsv:1052
 function	ovl28	0x800EF298	-	objects	lead	open	-	docs/leads/objects.tsv:638
 function	ovl28	0x800EF398	-	objects	lead	open	-	docs/leads/objects.tsv:1096
+function	ovl28	0x800EF398	-	xref	lead	open	-	xref caller of despawn_placement_object src/rockx5/ovl28/func_800EF398_ovl28.c:36
 function	ovl28	0x800EF39C	-	objects	lead	open	-	docs/leads/objects.tsv:511
 function	ovl28	0x800EF3E8	-	objects	lead	open	-	docs/leads/objects.tsv:880
 function	ovl28	0x800EF4D8	-	x4-xref	lead	open	-	docs/oracle/x4-xref.tsv:78
@@ -5588,7 +5708,7 @@ function	ovl28	0x800EFDB0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:17
 function	ovl28	0x800EFEEC	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:73
 function	ovl28	0x800F0080	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:18
 function	ovl28	0x800F0080	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800EF3D0_ovl08.c:91
-function	ovl28	0x800F0168	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF3D0_ovl08.c:110
+function	ovl28	0x800F0168	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF3D0_ovl08.c:108
 function	ovl28	0x800F01A8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:25
 function	ovl28	0x800F01A8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F01A8_ovl28.c:38
 function	ovl28	0x800F0344	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F01A8_ovl28.c:94
@@ -5649,6 +5769,7 @@ function	ovl28	0x800F1908	update_nightmare_snake_ovl28	x6-twin	consistent-with-b
 function	ovl28	0x800F1954	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F0068_ovl10.c:31
 function	ovl28	0x800F19FC	-	xref	lead	open	-	xref caller of damage_player src/shared/func_800F0068_ovl10.c:44
 function	ovl28	0x800F1A88	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl28	0x800F1A88	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl28	0x800F1AA8	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F01BC_ovl10.c:13
 function	ovl28	0x800F1B70	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1468_ovl26.c:37
 function	ovl28	0x800F1CB4	-	xref	lead	open	-	xref caller of move_object src/shared/func_800F15AC_ovl26.c:20
@@ -5662,6 +5783,7 @@ function	ovl28	0x800F1FE0	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl28	0x800F20C8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl28	0x800F20C8	-	xref	lead	open	-	xref caller of despawn_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl28	0x800F20E8	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
+function	ovl28	0x800F20E8	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/D_800EEBA0_ovl00.c:5
 function	ovl28	0x800F2108	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F1A00_ovl26.c:6
 function	ovl28	0x800F218C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1A84_ovl26.c:28
 function	ovl28	0x800F2240	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1B38_ovl26.c:6
@@ -5880,6 +6002,7 @@ function	ovl29	0x800EF3E8	-	objects	lead	open	-	docs/leads/objects.tsv:881
 function	ovl29	0x800EF400	spike_marl_cleanup_ovl29	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:330
 function	ovl29	0x800EF400	-	xref	lead	open	-	xref caller of despawn_object src/shared/func_800EF400_ovl29.c:12
 function	ovl29	0x800EF450	spike_marl_cleanup_ovl29	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:331
+function	ovl29	0x800EF450	-	xref	lead	open	-	xref caller of despawn_placement_object src/shared/func_800EF400_ovl29.c:12
 function	ovl29	0x800EF4DC	spike_marl_patrol_begin_ovl29	x4	proven-at-gate	admitted	accepted	docs/oracle/x4-names.tsv:332
 function	ovl29	0x800EF51C	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800EF4DC_ovl29.c:21
 function	ovl29	0x800EF5C8	spike_marl_turn_start_ovl29	x4	proven-at-gate	held	scope object, no corroborator	docs/oracle/x4-names.tsv:333
@@ -6117,7 +6240,7 @@ function	ovl29	0x800F78A0	-	xref	lead	open	-	xref caller of animate_object src/s
 function	ovl29	0x800F7920	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
 function	ovl29	0x800F7B2C	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl29/func_800F7B2C_ovl29.c:33
 function	ovl29	0x800F7DE4	-	objects	lead	open	-	docs/leads/objects.tsv:844
-function	ovl29	0x800F7E24	-	xref	lead	open	-	xref caller of is_on_screen src/rockx5/ovl29/func_800F7E24_ovl29.c:13
+function	ovl29	0x800F7E24	-	xref	lead	open	-	xref caller of is_far_off_screen src/rockx5/ovl29/func_800F7E24_ovl29.c:9
 function	ovl29	0x800F7E84	-	objects	lead	open	-	docs/leads/objects.tsv:928
 function	ovl29	0x800F7E84	-	xref	lead	open	-	xref caller of explosion_puff_animate_ovl29 src/shared/func_800EF410_ovl11.c:7
 function	ovl29	0x800F7EC4	-	xref	lead	open	-	xref caller of set_animation src/shared/func_800F1C24_ovl11.c:30
@@ -6303,7 +6426,7 @@ function	ovl32	0x800FCAAC	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl32	0x800FCFE8	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800F73B4_ovl04.c:38
 function	ovl32	0x800FD500	update_nightmare_snake_ovl32	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 2, no basis	docs/oracle/x6-twins.tsv:2192
 function	ovl32	0x800FD54C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:2
-function	ovl32	0x800FDC70	-	xref	lead	open	-	xref caller of animate_object src/shared/func_800F6358_ovl04.c:32
+function	ovl32	0x800FDC70	-	xref	lead	open	-	xref caller of is_far_off_screen src/shared/func_800F6358_ovl04.c:11
 function	ovl32	0x800FDF64	update_ground_scaravich_boss_rush_ovl32	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 2, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl32	0x800FDF64	update_ground_scaravich_ovl32	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 2, no basis	docs/oracle/x6-twins.tsv:1806
 function	ovl32	0x800FDF64	update_nightmare_pressure_ovl32	x6-twin	consistent-with-bytes	held	scope overlay, x6 names 4, duplicate 2, no basis	docs/oracle/x6-twins.tsv:1806
@@ -6813,6 +6936,7 @@ function	ovl39	0x800FE564	-	xref	lead	open	-	xref caller of set_animation src/ro
 function	ovl39	0x800FE680	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl39/800FE520.c:45
 function	ovl39	0x800FE6E8	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl39/800FE520.c:59
 function	ovl39	0x800FE788	-	xref	lead	open	-	xref caller of animate_object src/rockx5/ovl39/800FE520.c:68
+function	ovl40	0x800FA004	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl40/800FA004.c:16
 function	ovl40	0x800FA0E4	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA0E4_ovl40.c:11
 function	ovl40	0x800FA154	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl40/800FA004.c:34
 function	ovl40	0x800FA310	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl40/800FA004.c:95
@@ -6825,20 +6949,24 @@ function	ovl41	0x800FAA90	-	xref	lead	open	-	xref caller of open_message_box src
 function	ovl41	0x800FAD40	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl41/func_800FAD40_ovl41.c:19
 function	ovl41	0x800FAFB8	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl41/func_800FAFB8_ovl41.c:21
 function	ovl41	0x800FB148	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl41/func_800FB148_ovl41.c:13
+function	ovl41	0x800FB204	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl41/func_800FB204_ovl41.c:16
 function	ovl41	0x800FB2E4	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl41/func_800FB2E4_ovl41.c:9
 function	ovl41	0x800FB360	-	xref	lead	open	-	xref caller of start_xa_bgm src/shared/func_800FA6D4_ovl46.c:8
 function	ovl41	0x800FB57C	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl41/func_800FB57C_ovl41.c:23
 function	ovl41	0x800FB658	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FAB0C_ovl46.c:18
+function	ovl42	0x800FA004	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl42/800FA004.c:16
 function	ovl42	0x800FA0E4	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl42/800FA004.c:43
 function	ovl42	0x800FA150	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl42/800FA004.c:54
 function	ovl42	0x800FA1C0	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl42/800FA004.c:76
 function	ovl42	0x800FA280	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl42/800FA004.c:102
 function	ovl42	0x800FA348	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA2C0_ovl43.c:9
 function	ovl42	0x800FA394	end_dynamo_scene_ovl42	refs	proven-at-gate	admitted	provisional	config/refs.toml:426
+function	ovl43	0x800FA004	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl43/func_800FA004_ovl43.c:16
 function	ovl43	0x800FA0F8	start_virus_scene_bgm_ovl43	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	ovl43	0x800FA1B0	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl43/func_800FA1B0_ovl43.c:8
 function	ovl43	0x800FA230	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl43/func_800FA230_ovl43.c:11
 function	ovl43	0x800FA2C0	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA2C0_ovl43.c:9
+function	ovl44	0x800FA274	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl44/func_800FA274_ovl44.c:16
 function	ovl44	0x800FA354	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA0E4_ovl40.c:11
 function	ovl44	0x800FA398	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl44/func_800FA398_ovl44.c:10
 function	ovl44	0x800FA3D8	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl44/func_800FA3D8_ovl44.c:8
@@ -6849,12 +6977,14 @@ function	ovl44	0x800FA68C	-	xref	lead	open	-	xref caller of play_sound src/rockx
 function	ovl44	0x800FA700	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl44/func_800FA700_ovl44.c:11
 function	ovl44	0x800FA7A0	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA4C4_ovl47.c:7
 function	ovl45	0x800FA004	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl45/800FA004.c:21
+function	ovl45	0x800FA0DC	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl45/800FA004.c:42
 function	ovl45	0x800FA1BC	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA0E4_ovl40.c:11
 function	ovl45	0x800FA22C	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl45/800FA004.c:67
 function	ovl45	0x800FA2A4	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl45/800FA004.c:85
 function	ovl45	0x800FA410	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl45/800FA004.c:131
 function	ovl45	0x800FA5B4	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl45/800FA004.c:176
 function	ovl45	0x800FA600	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA2C0_ovl43.c:9
+function	ovl46	0x800FA118	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl46/800FA004.c:56
 function	ovl46	0x800FA18C	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl46/800FA18C.c:27
 function	ovl46	0x800FA248	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl46/800FA18C.c:57
 function	ovl46	0x800FA2D8	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl46/800FA18C.c:79
@@ -6865,11 +6995,13 @@ function	ovl46	0x800FA74C	-	xref	lead	open	-	xref caller of open_message_box src
 function	ovl46	0x800FA890	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl46/800FA18C.c:249
 function	ovl46	0x800FAA4C	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl46/800FA18C.c:331
 function	ovl46	0x800FAB0C	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FAB0C_ovl46.c:18
+function	ovl47	0x800FA004	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl47/func_800FA004_ovl47.c:16
 function	ovl47	0x800FA0F8	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl47/func_800FA0F8_ovl47.c:6
 function	ovl47	0x800FA1B8	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl47/func_800FA1B8_ovl47.c:6
 function	ovl47	0x800FA228	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl47/func_800FA228_ovl47.c:11
 function	ovl47	0x800FA404	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl47/func_800FA404_ovl47.c:18
 function	ovl47	0x800FA4C4	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA4C4_ovl47.c:7
+function	ovl48	0x800FA120	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl48/800FA004.c:61
 function	ovl48	0x800FA214	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl48/800FA194.c:11
 function	ovl48	0x800FA2D4	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl48/800FA194.c:24
 function	ovl48	0x800FA374	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl48/800FA194.c:50
@@ -6877,6 +7009,7 @@ function	ovl48	0x800FA3F8	-	xref	lead	open	-	xref caller of start_fade_out src/s
 function	ovl49	0x800FA004	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl49/func_800FA004_ovl49.c:25
 function	ovl49	0x800FA13C	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl49/func_800FA13C_ovl49.c:29
 function	ovl49	0x800FA380	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl49/func_800FA380_ovl49.c:23
+function	ovl49	0x800FA4A0	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl49/func_800FA4A0_ovl49.c:16
 function	ovl49	0x800FA6E0	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:48
 function	ovl49	0x800FA6E0	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800EEC94_ovl21.c:14
 function	ovl49	0x800FA714	-	xref	lead	open	-	xref caller of start_xa_bgm src/shared/func_800FA3C0_ovl50.c:8
@@ -6902,6 +7035,7 @@ function	ovl49	0x800FB6E8	-	xref	lead	open	-	xref caller of start_xa_bgm src/sha
 function	ovl49	0x800FB7B0	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl49/func_800FB7B0_ovl49.c:6
 function	ovl49	0x800FB7FC	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA2C0_ovl43.c:9
 function	ovl50	0x800FA004	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl50/800FA004.c:28
+function	ovl50	0x800FA14C	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl50/800FA004.c:57
 function	ovl50	0x800FA38C	-	x5-leads	lead	open	-	docs/oracle/x5-leads.tsv:48
 function	ovl50	0x800FA38C	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800EEC94_ovl21.c:14
 function	ovl50	0x800FA3C0	-	xref	lead	open	-	xref caller of start_xa_bgm src/shared/func_800FA3C0_ovl50.c:8
@@ -6926,6 +7060,7 @@ function	ovl50	0x800FB184	-	xref	lead	open	-	xref caller of open_message_box src
 function	ovl50	0x800FB224	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl50/800FA1C0.c:334
 function	ovl50	0x800FB294	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl50/800FA1C0.c:351
 function	ovl50	0x800FB318	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA594_ovl40.c:8
+function	ovl51	0x800FA004	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl51/800FA004.c:15
 function	ovl51	0x800FA0E4	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl51/800FA004.c:53
 function	ovl51	0x800FA12C	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl51/800FA004.c:63
 function	ovl51	0x800FA290	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl51/800FA004.c:126
@@ -6934,6 +7069,7 @@ function	ovl52	0x800FA1EC	-	xref	lead	open	-	xref caller of load_palette src/roc
 function	ovl52	0x800FA2DC	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl52/800FA004.c:109
 function	ovl52	0x800FA404	-	xref	lead	open	-	xref caller of load_palette src/rockx5/ovl52/800FA004.c:133
 function	ovl52	0x800FA520	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800FA520_ovl52.c:12
+function	ovl52	0x800FA5F0	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl52/800FA004.c:166
 function	ovl52	0x800FA664	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl52/800FA664.c:10
 function	ovl52	0x800FA6A8	-	xref	lead	open	-	xref caller of start_fade_out src/rockx5/ovl52/800FA664.c:19
 function	ovl52	0x800FA6EC	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl52/800FA664.c:29
@@ -6950,6 +7086,7 @@ function	ovl52	0x800FAF7C	-	xref	lead	open	-	xref caller of open_message_box src
 function	ovl52	0x800FB004	-	xref	lead	open	-	xref caller of start_fade_out src/shared/func_800FA2C0_ovl43.c:9
 function	ovl53	0x800FA004	-	xref	lead	open	-	xref caller of load_palette src/shared/func_800FA004_ovl53.c:24
 function	ovl53	0x800FA104	-	xref	lead	open	-	xref caller of load_palette src/shared/func_800FA104_ovl53.c:32
+function	ovl53	0x800FA26C	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl53/func_800FA26C_ovl53.c:16
 function	ovl53	0x800FA4B0	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA4B0_ovl53.c:8
 function	ovl53	0x800FA5CC	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl53/func_800FA5CC_ovl53.c:6
 function	ovl53	0x800FA678	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl53/func_800FA678_ovl53.c:7
@@ -6962,6 +7099,7 @@ function	ovl53	0x800FAB10	-	xref	lead	open	-	xref caller of open_message_box src
 function	ovl53	0x800FAC44	-	xref	lead	open	-	xref caller of start_fade_out src/rockx5/ovl53/func_800FAC44_ovl53.c:8
 function	ovl54	0x800FA004	-	xref	lead	open	-	xref caller of load_palette src/shared/func_800FA004_ovl53.c:24
 function	ovl54	0x800FA104	-	xref	lead	open	-	xref caller of load_palette src/shared/func_800FA104_ovl53.c:32
+function	ovl54	0x800FA26C	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl54/func_800FA26C_ovl54.c:16
 function	ovl54	0x800FA4B0	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA4B0_ovl53.c:8
 function	ovl54	0x800FA5CC	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl54/func_800FA5CC_ovl54.c:6
 function	ovl54	0x800FA678	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl54/func_800FA678_ovl54.c:7
@@ -6975,6 +7113,7 @@ function	ovl55	0x800FA478	-	xref	lead	open	-	xref caller of load_palette src/roc
 function	ovl55	0x800FA660	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl55/800FA004.c:129
 function	ovl55	0x800FA788	-	xref	lead	open	-	xref caller of play_sound src/rockx5/ovl55/800FA004.c:153
 function	ovl55	0x800FA864	-	xref	lead	open	-	xref caller of play_sound src/shared/func_800FA520_ovl52.c:12
+function	ovl55	0x800FA934	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl55/800FA004.c:183
 function	ovl55	0x800FA9A8	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl55/800FA9A8.c:22
 function	ovl55	0x800FAA0C	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl55/800FA9A8.c:32
 function	ovl55	0x800FAA84	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl55/800FA9A8.c:48
@@ -6997,6 +7136,7 @@ function	ovl55	0x800FB8FC	-	xref	lead	open	-	xref caller of start_fade_out src/s
 function	ovl56	0x800FA5C8	-	xref	lead	open	-	xref caller of load_palette src/rockx5/ovl56/800FA004.c:73
 function	ovl56	0x800FA6E4	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl56/800FA004.c:113
 function	ovl56	0x800FA834	-	xref	lead	open	-	xref caller of load_palette src/rockx5/ovl56/800FA004.c:135
+function	ovl56	0x800FAA60	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl56/func_800FAA60_ovl56.c:16
 function	ovl56	0x800FAAD4	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA454_ovl58.c:21
 function	ovl56	0x800FAB48	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl56/800FAAD4.c:19
 function	ovl56	0x800FAB90	-	xref	lead	open	-	xref caller of load_palette src/rockx5/ovl56/800FAAD4.c:36
@@ -7027,6 +7167,7 @@ function	ovl56	0x800FBD48	-	xref	lead	open	-	xref caller of start_fade_out src/r
 function	ovl57	0x800FA004	-	xref	lead	open	-	xref caller of start_fade_in src/rockx5/ovl57/800FA004.c:28
 function	ovl57	0x800FA25C	-	xref	lead	open	-	xref caller of load_palette src/rockx5/ovl57/800FA004.c:46
 function	ovl57	0x800FA34C	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl57/800FA004.c:77
+function	ovl57	0x800FA464	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl57/func_800FA464_ovl57.c:16
 function	ovl57	0x800FA544	start_awakened_light_bgm_ovl57	refs	proven-at-gate	admitted	accepted	config/refs.toml:426
 function	ovl57	0x800FA5BC	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl57/800FA4D8.c:34
 function	ovl57	0x800FA79C	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl57/800FA4D8.c:97
@@ -7037,6 +7178,7 @@ function	ovl57	0x800FA99C	-	xref	lead	open	-	xref caller of open_message_box src
 function	ovl57	0x800FAA20	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl57/800FA4D8.c:189
 function	ovl57	0x800FAA88	-	xref	lead	open	-	xref caller of start_fade_out src/rockx5/ovl57/800FA4D8.c:200
 function	ovl58	0x800FA2F8	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl58/800FA004.c:53
+function	ovl58	0x800FA3E0	-	xref	lead	open	-	xref caller of update_class3_objects src/rockx5/ovl58/func_800FA3E0_ovl58.c:16
 function	ovl58	0x800FA454	-	xref	lead	open	-	xref caller of start_fade_in src/shared/func_800FA454_ovl58.c:21
 function	ovl58	0x800FA4C8	-	xref	lead	open	-	xref caller of start_xa_bgm src/rockx5/ovl58/800FA454.c:14
 function	ovl58	0x800FA558	-	xref	lead	open	-	xref caller of open_message_box src/rockx5/ovl58/800FA454.c:43

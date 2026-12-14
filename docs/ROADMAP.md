@@ -7,9 +7,9 @@ planned work, item by item.
 
 The census counts 7647 game functions. The numbers come from [docs/progress.md](progress.md).
 
-- 7572 functions have the status finished: they are in C, and the build is byte-identical. That is 99.0%.
-- 75 functions are open: they are still in assembly, and each one has a ledger row. That is 1.0%.
-- 100 functions have a name. That is 1.3%.
+- 7582 functions have the status finished: they are in C, and the build is byte-identical. That is 99.1%.
+- 65 functions are open: they are still in assembly, and each one has a ledger row. That is 0.9%.
+- 392 functions have a name. That is 5.1%.
 
 The current work is Generation 5, the other regions of the game. Generation 4 left a clean final repository. Each file
 is a compile unit, with one declaration for each symbol. Both binaries of each version stay byte-identical from a clean
@@ -170,3 +170,30 @@ build.
   agreeing sources.
 - Code: The rules M20 and M21 govern how we study code that we have not mapped. A method lint checks the plans and
   the cookbook against them.
+
+### 5.5: Names, types and twins
+
+- Status: done
+- What and why: Phase 5.5 makes the code easier to read. Names come from two agreeing sources, and the player gets
+  a typed structure. The phase also writes C twins for the in-place edits of the Addendum.
+- Result: After `make clean`, `make check-all PY=PY` prints `check-all: 3 of 3 versions green (us, eu, jp)`. The name
+  table gained 280 accepted names since 5.4, and the named count is 392 of 7647. The player is `PlayerObj` in
+  `include/types.h`, and no raw `g_Player` offset is left in `src/`. Five more ledger functions build from C.
+- Code: The names queue refuses a name for a shared body that has only one source. In 36 functions, the C twins of
+  the Addendum edits compare equal to the patched image. These twins stay private. All 73 hack entries were judged
+  hand-written, so none of them is a C target.
+
+### 5.6: PsyQ SDK in C
+
+- Status: done
+- What and why: Phase 5.6 rebuilds PsyQ 4.7 library functions in C from dcb_decomp, an MIT source. Each unit carries
+  an attribution line. The post filter of the recipe gained a delay-slot step, and a negative control proves it.
+- Result: After `make clean`, `make check-all PY=PY` prints `check-all: 3 of 3 versions green (us, eu, jp)`. The phase
+  banked 104 library functions in C, byte-identical in us, eu and jp: LIBSND 32, LIBGPU 32, LIBCD 22 and LIBSPU 18. The
+  vendor asm count is 370 in us and eu and 373 in jp (was 474, 474 and 477). A retry wave banked 4 game functions. The
+  US census counts 7582 of 7647 game functions in C and 65 ledger rows.
+- Code: Each library object is one compile unit with its own recipe class. Vendor C does not change the game count.
+  A negative control shows that the build catches a missing delay-slot step.
+- Parked: On 2026-12-11, the developer stopped the phase early. 82 default-class functions with dcb C wait for a later
+  PsyQ phase. 71 are in LIBETC, LIBAPI, LIBPRESS, LIBC, LIBCARD, LIBGTE and LIBPAD, and 11 are in LIBGPU `SYS.OBJ`. The
+  nocse class, the gcc2.8 class and the psyz-only bodies also wait. [B13](BACKLOG.md) holds this work.

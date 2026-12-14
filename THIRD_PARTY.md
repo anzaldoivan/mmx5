@@ -36,8 +36,75 @@ class is `adapt`, or `copyleft` when licence-compatible with AGPL-3.0.
   name `a8f96d1d` in their attribution line. Those drafts keep that pin.
 
 - dcb_decomp: https://github.com/ReGame-Labs/dcb_decomp at `6c9caf124450cafa1b5f402d03d82b90bb02d16e`, MIT,
-  Copyright (c) 2026 ReGame Labs. The PsyQ library unit `src/main/SpuClearReverbWorkArea.c` adapts its
-  `dcb_decomp:src/main/psyq/libspu_s_crwa.c`. The unit uses this game's symbol names. Its first line names the source.
+  Copyright (c) 2026 ReGame Labs. Each PsyQ library unit below adapts one dcb_decomp file. Each unit uses this
+  game's symbol names. Its first line names the source.
+  - `src/main/SpuClearReverbWorkArea.c` adapts `dcb_decomp:src/main/psyq/libspu_s_crwa.c`.
+  - `src/main/func_80059848.c` adapts `dcb_decomp:src/main/psyq/libspu_s_dcb.c`.
+  - `src/main/_SpuIsInAllocateArea.c` adapts `dcb_decomp:src/main/psyq/libspu_s_m_util.c`.
+  - `src/main/SpuSetTransferMode.c` adapts `dcb_decomp:src/main/psyq/libspu_s_stm.c`.
+  - `src/main/_SsContMainVol.c` adapts `dcb_decomp:src/main/psyq/libsnd_cc_7.c`.
+  - `src/main/_SsContRpn1.c` adapts `dcb_decomp:src/main/psyq/libsnd_cc_100.c`.
+  - `src/main/_SsNoteOn.c` adapts `dcb_decomp:src/main/psyq/libsnd_midinote.c`.
+  - `src/main/_SsSetProgramChange.c` adapts `dcb_decomp:src/main/psyq/libsnd_midiprog.c`.
+  - `src/main/SSCLOSE_OBJ_0.c` adapts `dcb_decomp:src/main/psyq/libsnd_ssclose.c`.
+  - `src/main/_SsInit.c` adapts `dcb_decomp:src/main/psyq/libsnd_ssinit.c`.
+  - `src/main/SsSeqPlay.c` adapts `dcb_decomp:src/main/psyq/libsnd_miditime_3.c`.
+  - `src/main/SsSetSerialAttr.c` adapts `dcb_decomp:src/main/psyq/libsnd_sssattr.c`.
+  - `src/main/SsSetMVol.c` adapts `dcb_decomp:src/main/psyq/libsnd_sssmv.c`.
+  - `src/main/_SsSndPause.c` adapts `dcb_decomp:src/main/psyq/libsnd_pause.c`.
+  - `src/main/_SsSndPlay.c` adapts `dcb_decomp:src/main/psyq/libsnd_pause.c`.
+  - `src/main/_SsSndNextSep.c` adapts `dcb_decomp:src/main/psyq/libsnd_next.c`.
+  - `src/main/_SsSndReplay.c` adapts `dcb_decomp:src/main/psyq/libsnd_replay.c`.
+  - `src/main/_SsSndStop.c` adapts `dcb_decomp:src/main/psyq/libsnd_ssstop.c`.
+  - `src/main/SsSetSerialVol.c` adapts `dcb_decomp:src/main/psyq/libsnd_sssv.c`.
+  - `src/main/_spu_setReverbAttr.c` adapts `dcb_decomp:src/main/psyq/libspu_s_sra.c`.
+  - `src/main/func_8005EB88.c` adapts `dcb_decomp:src/main/psyq/libspu_s_snv.c`.
+  - `src/main/func_8005EE78.c` adapts `dcb_decomp:src/main/psyq/libspu_s_gnv.c`.
+  - `src/main/_SpuGetAnyVoice.c` adapts `dcb_decomp:src/main/psyq/libspu_s_gav.c`.
+  - `src/main/func_8005EED8.c` adapts `dcb_decomp:src/main/psyq/libspu_s_srv.c`.
+  - `src/main/func_8005EF08.c` adapts `dcb_decomp:src/main/psyq/libspu_s_grv.c`.
+  - `src/main/SpuSetVoiceAttr.c` adapts `dcb_decomp:src/main/psyq/libspu_s_sva.c`.
+  - `src/main/_spu_note2pitch.c` adapts `dcb_decomp:src/main/psyq/libspu_s_n2p.c`.
+  - `src/main/SpuInitMalloc.c` adapts `dcb_decomp:src/main/psyq/libspu_s_m_init.c`.
+  - `src/main/func_8005FCC8.c` adapts `dcb_decomp:src/main/psyq/libspu_s_it.c`.
+  - `src/main/_SsVmKeyOn.c` adapts `dcb_decomp:src/main/psyq/libsnd_vm_key.c`.
+  - `src/main/vmNoiseOff.c` adapts `dcb_decomp:src/main/psyq/libsnd_vm_noff.c`.
+  - `src/main/_SsVmKeyOffNow.c` adapts `dcb_decomp:src/main/psyq/libsnd_vm_nowof.c`.
+  - `src/main/_SsVmSetSeqVol.c` adapts `dcb_decomp:src/main/psyq/libsnd_vm_seq.c`.
+  - `src/main/_SsVmSelectToneAndVag.c` adapts `dcb_decomp:src/main/psyq/libsnd_vm_stav.c`.
+  - `src/main/SsSetMono.c` adapts `dcb_decomp:src/main/psyq/libsnd_func_80034bf8_2.c`, `dcb_decomp:src/main/psyq/libsnd_func_80034be8_2.c`.
+  - `src/main/SsVabClose.c` adapts `dcb_decomp:src/main/psyq/libsnd_vs_vab.c`.
+  - `src/main/_spu_gcSPU.c` adapts `dcb_decomp:src/main/psyq/libspu_s_m_int.c`.
+  - `src/main/SsVabOpenHeadSticky.c` adapts `dcb_decomp:src/main/psyq/libsnd_vs_vh.c`.
+  - `src/main/SpuSetTransferStartAddr.c` adapts `dcb_decomp:src/main/psyq/libspu_s_stsa.c`.
+  - `src/main/SsVabTransCompleted.c` adapts `dcb_decomp:src/main/psyq/libsnd_vs_vtc.c`.
+  - `src/main/SpuIsTransferCompleted.c` adapts `dcb_decomp:src/main/psyq/libspu_s_itc.c`.
+  - `src/main/StSetRing.c` adapts `dcb_decomp:src/main/psyq/libcd_cdrom.c`.
+  - `src/main/CdInit.c` adapts `dcb_decomp:src/main/psyq/libcd_event.c`.
+  - `src/main/CdPosToInt.c` adapts `dcb_decomp:src/main/psyq/libcd_sys.c`.
+  - `src/main/CdSearchFile.c` adapts `dcb_decomp:src/main/psyq/libcd_sys.c`.
+  - `src/main/CdRead2.c` adapts `dcb_decomp:src/main/psyq/libcd_cdread2.c`.
+  - `src/main/StClearRing.c` adapts `dcb_decomp:src/main/psyq/libcd_c_002.c`.
+  - `src/main/StUnSetRing.c` adapts `dcb_decomp:src/main/psyq/libcd_c_003.c`.
+  - `src/main/data_ready_callback.c` adapts `dcb_decomp:src/main/psyq/libcd_c_004.c`.
+  - `src/main/StSetStream.c` adapts `dcb_decomp:src/main/psyq/libcd_c_005.c`.
+  - `src/main/StFreeRing.c` adapts `dcb_decomp:src/main/psyq/libcd_c_007.c`.
+  - `src/main/init_ring_status.c` adapts `dcb_decomp:src/main/psyq/libcd_c_008.c`.
+  - `src/main/CdIntToPos.c` adapts `dcb_decomp:src/main/psyq/libcd_s_002.c`.
+  - `src/main/CdSync.c` adapts `dcb_decomp:src/main/psyq/libcd_s_002.c`.
+  - `src/main/CdMix.c` adapts `dcb_decomp:src/main/psyq/libcd_s_016.c`.
+  - `src/main/CD_getsector.c` adapts `dcb_decomp:src/main/psyq/libcd_bios_2.c`.
+  - `src/main/CD_getsector2.c` adapts `dcb_decomp:src/main/psyq/libcd_s_021_2.c`.
+  - `src/main/ResetGraph.c` adapts `dcb_decomp:src/main/psyq/libgpu_sys_2.c`.
+  - `src/main/SetDefDrawEnv.c` adapts `dcb_decomp:src/main/psyq/libgpu_e03.c`.
+  - `src/main/SetDefDispEnv.c` adapts `dcb_decomp:src/main/psyq/libgpu_e04.c`.
+  - `src/main/GetTPage.c` adapts `dcb_decomp:src/main/psyq/libgpu_p00.c`.
+  - `src/main/SetDrawMode.c` adapts `dcb_decomp:src/main/psyq/libgpu_p33.c`.
+  - `include/mmx5/gpu.h` adapts `dcb_decomp:include/game.h` (getTPage, _get_mode, DRAWENV, DISPENV).
+  - `include/mmx5/cd.h` adapts `dcb_decomp:src/main/psyq/libcd_s_002.c` (itob).
+
+  The `--dslot` option of `tools/build/aspsx_post.py` ports `dcb_decomp:tools/aspsx_reorder.py` and
+  `dcb_decomp:tools/unfill_epilogue.py`. The module docstring names both sources.
 
 ## Used at build or analysis time, not included
 

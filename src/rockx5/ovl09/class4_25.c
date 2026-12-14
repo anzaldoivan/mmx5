@@ -1,0 +1,8 @@
+#include "types.h"
+#include "mmx5/ovl09.h"
+
+#define D_800EFA68_ovl21 D_800FB2C4_ovl09
+
+#define func_800EF26C_ovl21 func_800F79F4_ovl09
+#include "shared/class4/func_800EF26C_ovl21.c"
+#undef func_800EF26C_ovl21

@@ -1,12 +1,11 @@
 /* Adapted from mmx6 @c1c892d src/shared/SLUS_013.95/func_8004C120.c, AGPL-3.0 (THIRD_PARTY.md). */
 #include "types.h"
+#include "mmx5/globals.h"
 
 s32 func_8002DFB0();
 void func_80032CEC();
 s32 rsin(s32);
 s32 rcos(s32);
-extern s32 D_8007BA74[];
-extern s32 D_8007BA84[];
 
 #define C120_W(p, o) (*(s32*)((u8*)(p) + (o)))
 #define C120_B(p, o) (*(u8*)((u8*)(p) + (o)))

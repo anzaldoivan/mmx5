@@ -2,4 +2,4 @@
 #include "mmx5/graphics.h"
 #include "mmx5/globals.h"
 
-#include "shared/func_800EF608_ovl03.c"
+#include "shared/ovl03/func_800EF608_ovl03.c"

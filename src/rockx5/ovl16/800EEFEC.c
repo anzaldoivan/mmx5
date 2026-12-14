@@ -53,13 +53,13 @@ void func_800EF160_ovl16(Ovl16Obj* obj) {
 }
 
 #define D_800EEC60_ovl00 func_800EF1DC_ovl16
-#include "shared/D_800EEC60_ovl00.c"
+#include "shared/ovl00/D_800EEC60_ovl00.c"
 #undef D_800EEC60_ovl00
 
 #define D_800EEC60_ovl00 func_800EF1E4_ovl16
-#include "shared/D_800EEC60_ovl00.c"
+#include "shared/ovl00/D_800EEC60_ovl00.c"
 #undef D_800EEC60_ovl00
 
 #define D_800EEC60_ovl00 func_800EF1EC_ovl16
-#include "shared/D_800EEC60_ovl00.c"
+#include "shared/ovl00/D_800EEC60_ovl00.c"
 #undef D_800EEC60_ovl00

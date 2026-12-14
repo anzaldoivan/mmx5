@@ -4,23 +4,22 @@
 #include "addr.h"
 #include "mmx5/globals.h"
 
-#include "shared/func_800F01A8_ovl28.c"
+#include "shared/ovl28/func_800F01A8_ovl28.c"
+#include "mmx5/ovl28.h"
 
 /* Adapted from mmx6 @c1c892d src/shared/rock_02/func_800EC2B8.c, AGPL-3.0 (THIRD_PARTY.md). */
-#define g_Player_as_s32 (*(s32*)&g_Player)
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8*)(expr) + (offset)))
 
 s32 func_8002E024(void*, void*);
-extern u8 D_800FD9DC_ovl28[];
 
 void func_800F047C_ovl28(void* arg0) {
-    void* g;
+    PlayerObj* g;
 
     if (--((s8*)D_1F80004C.bytes)[0x80] != 0) {
         return;
     }
-    g = &g_Player_as_s32;
-    if (M2C_FIELD(g, s16*, 0xA) - M2C_FIELD(arg0, s16*, 0xA) > 0) {
+    g = &g_Player;
+    if (g->x_pos.i.hi - M2C_FIELD(arg0, s16*, 0xA) > 0) {
         M2C_FIELD(arg0, u8*, 0x15) = 0x40;
     }
     D_1F80004C.bytes[0x85] = func_8002E024(arg0, g);
@@ -69,7 +68,6 @@ void func_800F047C_ovl28(void* arg0) {
     }
     M2C_FIELD(arg0, u8*, 6)++;
 }
-#undef g_Player_as_s32
 #undef M2C_FIELD
 
-#include "shared/func_800F0648_ovl28.c"
+#include "shared/ovl28/func_800F0648_ovl28.c"
